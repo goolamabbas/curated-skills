@@ -87,8 +87,8 @@ I'd love your take on this before Monday—especially whether you're comfortable
 
 ## Install this skill
 
-- **Claude (Web, Desktop, or Cowork — including Free plans):** Download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop:** Paste this prompt:
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md

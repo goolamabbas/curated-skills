@@ -6,8 +6,8 @@ Covers Perplexity v1.3. Upgrading from an earlier version? Revalidate thresholds
 
 ## Install and use
 
-- **Claude (Web, Desktop, or Cowork — including Free plans):** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop:** Paste this prompt (omit `for all my projects` to install only in the current project):
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current project):
 
 ```text
 Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md

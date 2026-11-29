@@ -29,14 +29,16 @@ For developers and teams maintaining agent instructions, documentation sites, or
 
 Skills are plain-text playbooks. They install no runtime packages, require no extra accounts or API keys, and work on free plans too.
 
-### Option 1: Upload a ZIP in Claude (Web, Desktop, or Cowork — including Free plans)
+### Option 1: Point-and-click ZIP upload (for example, Claude Web, Desktop, or Cowork — including Free plans)
 
-1. Turn on **Settings → Capabilities → Create and edit files** (code execution and file creation).
+1. In Claude, turn on **Settings → Capabilities → Create and edit files** (code execution and file creation).
 2. Download the verified `.zip` for the skill you want from the table above (do not unzip it).
 3. Open **Customize → Skills**, click **+** → **+ Create skill** → **Upload a skill**, and upload the `.zip` file.
 4. Start a chat and ask in plain English (for example, `Use the minto skill to tighten this draft`).
 
-### Option 2: Paste a 1-line install prompt (OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop)
+### Option 2: Paste a 1-line install prompt (any app or agent with local file access)
+
+Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other app that supports Agent Skills:
 
 ```text
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
