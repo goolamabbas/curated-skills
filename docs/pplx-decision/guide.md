@@ -47,7 +47,7 @@ With Perplexity, add `mode: "web_grounding"` to enable built-in retrieval. The A
 
 Grounding is optional, but its effect matters: it changes the evidence, cost and response time of the workflow. A high probability does not prove that retrieval succeeded or that the sources support acting. Your application needs a path for missing, stale, irrelevant or conflicting evidence.
 
-Both Perplexity's optional grounding and Parallel's documented Decisions flow share retrieved evidence across the questions in a request. Perplexity forms queries from the questions and merges the results; identical queries can share a search. Parallel's only documented mode, `fast`, includes web retrieval, with no documented supplied-state-only mode. Both return request-level evidence without a documented per-answer source mapping. These are differences in API design, not a ranking of decision quality. [Parallel documentation](https://docs.parallel.ai/api-reference/decisions/make-web-grounded-typed-decisions), [Perplexity grounding](https://docs.perplexity.ai/docs/decisions/quickstart#how-web-grounding-works)
+Both Perplexity's optional grounding and Parallel's documented Decisions flow share retrieved evidence across the questions in a request. Perplexity forms queries from the questions and merges the results; identical queries can share a search. Parallel's only documented mode, `fast`, includes web retrieval, with no documented supplied-state-only mode. Both return request-level evidence without a documented per-answer source mapping. These are differences in API design, not a ranking of decision quality. [Parallel documentation](https://docs.parallel.ai/api-reference/decisions/decisions), [Perplexity grounding](https://docs.perplexity.ai/docs/decisions/quickstart#how-web-grounding-works)
 
 ## State, questions, and answers
 
@@ -262,21 +262,25 @@ For grounded workflows, evaluate evidence quality as well as the resulting actio
 
 ## Install this skill
 
-Use an application that supports folder-based agent skills.
+- **Claude (Web, Desktop, or Cowork — including Free plans):** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill** (make sure **Settings → Capabilities → Create and edit files** is enabled).
+- **OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop:** Paste this prompt (omit `for all my projects` if you only want it inside one repository):
 
-1. [Download the collection ZIP](https://github.com/goolamabbas/curated-skills/archive/refs/heads/main.zip) and unzip it.
-2. Open the extracted `skills/` directory and find `pplx-decision/`.
-3. Copy that **whole folder** into your application’s documented skills directory. Keep `SKILL.md`, the short `README.md`, `LICENSE`, and `references/` together. Back up an existing copy before replacing it.
-4. Follow your application’s reload instructions. Open the relevant project, or choose a workspace for a new one.
-5. In the agent’s chat, ask: “Find the installed pplx-decision skill, read its instructions, and tell me which file you loaded. Do not change any files.” If it cannot find the skill, check the folder location and reload before continuing.
+```text
+Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
+```
 
-**Using Codex?** For a personal installation, place the folder at `~/.agents/skills/pplx-decision/`, where `~` means your home folder. Codex detects skill changes automatically; restart it if the skill does not appear. See the [official Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills). Other applications may use different locations and reload procedures.
+<details>
+<summary>Manual folder copy & CLI options</summary>
 
-**Supplying files manually?** Give the agent `SKILL.md` and the complete `references/` folder so it can follow the linked guidance. Keep the license with redistributed copies.
+- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill pplx-decision --global` (omit `--global` for one project).
+- **Manual folder install:** Unzip [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and copy the entire `pplx-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, and `references/`) into your app's skills folder: `~/.claude/skills/` (Claude Code), `~/.agents/skills/` (Codex / ChatGPT Desktop), `~/.config/opencode/skills/` (OpenCode), or `~/.commandcode/skills/` (Command Code). Back up any previous version and replace the whole folder so old files do not remain.
+- **Verify it loaded:** In a fresh chat, ask: *"Find the installed pplx-decision skill, read its instructions, and tell me which file you loaded. Do not change any files."*
 
-The full guide, [Choose between Standard, Flash, and Jev](model-comparison.md), and [worked example](worked-example.md) are website documentation outside the skill folder. Install the current package as a complete folder rather than retaining files from older packages.
+</details>
 
-Installing the skill does not provide API credentials or model-service access. Project exploration and offline tests—tests using saved example inputs without calling the model—can proceed without live inference. Calling Perplexity Decisions requires provider access and may incur charges; agree on data and spending limits before live testing, and keep credentials outside prompts and source files.
+See the [full installation guide](../../README.md#installation) for checksums and troubleshooting.
+
+The full guide, [Choose between Standard, Flash, and Jev](model-comparison.md), and [worked example](worked-example.md) live on the website outside the skill folder. Installing the skill does not grant API credentials or make live calls: project exploration and offline tests run locally without calling the model, and live API testing requires your own Perplexity access and agreed spending limits.
 
 ### What this skill helps with
 

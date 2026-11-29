@@ -6,9 +6,14 @@ Covers Perplexity v1.3. Upgrading from an earlier version? Revalidate thresholds
 
 ## Install and use
 
-Copy this entire `pplx-decision` folder into your application's supported skills directory. Keep [SKILL.md](SKILL.md), this README, [LICENSE](LICENSE), and the complete [references/](references/) folder together. Follow the application's reload instructions.
+- **Claude (Web, Desktop, or Cowork — including Free plans):** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop:** Paste this prompt (omit `for all my projects` to install only in the current project):
 
-Before updating, back up the existing installation. Replace the complete folder with the current package so obsolete files are not retained. The reader guide, model comparison, and worked example live on the website, outside the installable skill.
+```text
+Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
+```
+
+For manual installation, copy the entire `pplx-decision/` folder (`SKILL.md`, this `README.md`, `LICENSE`, and `references/`) into your application's skills directory, backing up any previous version before replacing it so obsolete files do not remain. The full reader guide, model comparison, and worked example live on the website, outside the installable skill.
 
 Example request:
 

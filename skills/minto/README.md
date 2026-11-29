@@ -1,25 +1,25 @@
 # Minto
 
-Turn a draft or idea into an argument the reader can follow: a clear question, a direct answer, and supporting ideas that actually justify it.
+Turn a rambling draft, memo, or raw idea into an argument a busy reader can follow in seconds: a direct answer up front, grouped proof underneath, and missing assumptions flagged before you hit send.
 
-Minto is useful when the facts are present but the takeaway is buried, paragraphs do not build toward a conclusion, or a proposal lists benefits without explaining why they support the recommendation. It can also help develop an unstructured idea.
+Minto shines when all the facts are on the page, but the main takeaway is buried at the bottom, paragraphs wander in chronological order, or a proposal lists points without proving why they justify the decision.
 
 ## When to use it
 
-- Restructure a proposal, memo, article, announcement, or presentation narrative.
-- Identify gaps between a recommendation and its supporting evidence.
-- Develop a provisional outline from an idea without inventing the author's position.
+- Tighten a proposal, executive memo, status email, customer announcement, or slide storyline.
+- Spot logical gaps between a recommendation and its supporting evidence.
+- Shape a half-formed idea into a provisional outline without letting the AI invent your position.
 
-For spelling, a quick summary, or a tone-only edit, a direct editing request is usually enough. Minto evaluates the argument; it does not automatically verify every factual claim or conduct research.
+For quick spelling fixes, summaries, or pure tone tweaks, ask your AI directly. Minto audits and rebuilds your argument; it does not browse or fact-check claims unless you ask.
 
 ## Choose the result you want
 
-| Request | Expected result |
+| Request | What you get back |
 | --- | --- |
-| Review or audit a draft | Diagnosis and specific restructuring recommendations. |
-| Improve, revise, or rewrite a draft | Diagnosis plus the complete revised text within your requested scope. |
-| Develop an idea | A proposed answer and outline, with assumptions and evidence needs. |
-| Request a visual pyramid | A visual deliverable when supported, with the same underlying argument analysis. |
+| Review or audit a draft | Structural diagnosis and specific move/cut/strengthen recommendations. |
+| Improve, revise, or rewrite a draft | Diagnosis plus the complete revised text within your voice and length limits. |
+| Develop an idea | A proposed answer and outline, with assumptions and evidence gaps called out. |
+| Request a visual pyramid | An optional visual diagram alongside the same underlying argument analysis. |
 
 ## Copyable examples
 
@@ -56,41 +56,63 @@ Propose an argument and identify what evidence we still need.
 
 ## Before and after
 
-An illustrative edit, not a recorded model result. The facts below belong to this fictional scenario.
+Observed run on **29 November 2026** using the `minto` skill on a realistic workplace email draft (fictional company details).
 
 ### Before
 
-We have discussed rebuilding the help centre. The support team answered 40 questions about password resets last week. A full rebuild would take six weeks. We could update the password-reset guide in two days. I think we should start there and see whether it helps.
+**Subject:** Thoughts on the Q1 website refresh
+
+Hey Maya — wanted to share a few notes before Monday's planning meeting. Over the past couple of weeks I've been talking to the customer support team and looking at our sign-up numbers. The agency quote for the full marketing site redesign came back at $18,000 and six weeks of work, which is more than we expected. Meanwhile, support logged 64 tickets last month from new customers who got stuck on the billing-details screen during sign-up, and our analytics show about a third of people who start sign-up drop off on that exact step. Sam thinks we could simplify that form and add clearer error messages in about four days of work. We also haven't checked yet whether the agency quote includes mobile layouts. Anyway, I've been going back and forth on this, and I think maybe we should hold off on the full redesign for a month and fix the sign-up screen first to see if conversions improve before we commit the $18,000. Let me know what you think!
 
 ### After
 
-Update the password-reset guide before committing to a full help-centre rebuild. The support team answered 40 password-reset questions last week, making this a concrete issue to address. The guide update would take two days; a full rebuild would take six weeks. Track password-reset questions after the update to assess whether it helps before deciding on the larger project.
+**Subject:** Q1 website refresh: pause redesign to fix sign-up first?
+
+Hey Maya —
+
+Ahead of Monday's planning meeting, I recommend we hold off on the full marketing site redesign for a month and fix our sign-up billing-details screen first. That way, we can see if conversions improve before committing $18,000.
+
+Two things are driving this recommendation:
+
+- **The sign-up screen is a clear bottleneck with a quick fix.** Last month, support logged 64 tickets from new customers stuck on the billing-details step, and our analytics show about a third of people who start sign-up drop off on that exact screen. Sam thinks we can simplify the form and add clearer error messages in about four days of work.
+- **The full redesign is a bigger commitment with an open scope question.** The agency quote came back higher than we expected at $18,000 and six weeks of work, and we haven't checked yet whether that includes mobile layouts.
+
+I'd love your take on this before Monday—especially whether you're comfortable pausing the redesign while we test the sign-up fix and clarify the agency's mobile scope.
 
 ### What changed
 
-The recommendation comes first, followed by the observed problem, the effort comparison, and the next decision. The revision preserves the uncertainty: it proposes checking the result rather than promising fewer support questions.
+- **Recommendation moved to Sentence 1:** Cut chronological throat-clearing (*"Over the past couple of weeks..."*) and heavy hedging (*"I think maybe..."*) so Maya sees the decision immediately.
+- **Two conclusion-led branches instead of a wall of facts:** Grouped the 64 tickets, drop-off rate, and four-day fix together, paired against the $18,000 quote and unverified mobile scope.
+- **Evidence boundaries kept intact:** Unlike a generic rewrite that often overstates estimates or invents next steps, Minto kept Sam's four-day estimate conditional, preserved *"see if conversions improve,"* and tied the closing question directly to Monday's decision.
 
-## Get a better result
+## Install this skill
 
-Supply the intended reader, the question or decision, the draft or idea, and any length, voice, or format constraints. Include the evidence you want used and identify claims that are provisional. If you want research, say so and specify any source restrictions.
+- **Claude (Web, Desktop, or Cowork — including Free plans):** Download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop:** Paste this prompt:
 
-The skill checks whether supporting ideas justify their parent conclusion and whether ideas at the same level belong together. It uses Situation, Complication, Question when helpful, without forcing that introduction onto every message. Branch counts and depth follow the argument.
+```text
+Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
+```
 
-A precise answer can be conditional. Useful analysis may conclude that the evidence does not yet support the proposed recommendation. An already sound draft may need few changes. Narrative openings can remain when they serve the audience and purpose.
+See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
+
+## How to get a better result
+
+Tell your AI who is reading the piece, what decision it needs to enable, and any length, voice, or format constraints. Point out which facts are provisional.
+
+Minto checks whether every supporting bullet actually justifies the claim above it and whether sibling points belong at the same level. It uses Situation, Complication, Question only when it clarifies the opener, keeps conditional answers honest, and leaves already-strong drafts mostly intact.
 
 ## What to expect
 
-Usually a concise Markdown response with the main diagnosis, proposed argument, suggested opener, and prioritized changes. Narrow requests need fewer sections. Improvement requests also receive the full revised text, with the structural changes visible in it.
-
-Visual output is optional. The agent reads [visual guidance](references/visual-output.md) only when a visual artifact is requested. File creation and preview depend on the environment.
+A concise Markdown diagnosis (main flaw, proposed pyramid, and prioritized edits), followed by the complete revised text whenever you ask for an improvement or rewrite. Visual output is optional; the agent reads [visual guidance](references/visual-output.md) only if you ask for a diagram.
 
 ## Origin and adaptations
 
-Adapted from [Ole Lehmann's Minto skill](https://github.com/olelehmann1337/claude-skills/blob/main/skills/minto/SKILL.md).
+Adapted from [Ole Lehmann's Minto skill](https://github.com/olelehmann1337/claude-skills/blob/main/skills/minto/SKILL.md) with permission to publish under MIT.
 
-The underlying framework is Barbara Minto's Pyramid Principle; see [Minto's concept](https://www.barbaraminto.com/concept). This is an independent practical adaptation, not an official Minto publication.
+Based on Barbara Minto's Pyramid Principle ([Minto's concept](https://www.barbaraminto.com/concept)). This is an independent practical adaptation, not an official Minto publication.
 
-This version replaces fixed branch counts and mandatory HTML with flexible structure and optional visual delivery. It preserves justified uncertainty, distinguishes proposed claims from the author's position, strengthens evidence assessment, and makes improvement requests end with a complete revision.
+This version replaces rigid branch counts and mandatory HTML with flexible structure and optional visuals, preserves justified uncertainty, separates proposed claims from the author's position, and makes rewrite requests end with a complete finished draft.
 
 ## License
 

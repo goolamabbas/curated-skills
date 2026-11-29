@@ -6,7 +6,9 @@ From this directory, install the pinned build dependency with `npm ci`, then run
 
 The skill packages themselves do not require Node or the site dependency. The Pages workflow builds and deploys the site when changes are pushed to `main`, or when manually triggered in GitHub Actions. Only generated site content should be deployed, never the project parent or private maintainer records.
 
-The build generates guide, supporting reference, and attribution pages and preserves relative navigation for a GitHub Pages repository subpath. External reading links open in a labelled new tab, following the visual references. Downloads retain normal browser behavior. Copy controls fall back to selecting the text if clipboard access is unavailable.
+The build generates guide, supporting reference, license, and attribution pages and preserves relative navigation for a GitHub Pages repository subpath. External reading links open in a new tab with screen-reader-only labels. Verified release ZIP downloads and `SHA256SUMS` retain normal browser download behavior. Copy controls cover prompts, commands, and JSON examples, falling back to text selection if clipboard access is unavailable.
+
+To package per-skill release ZIPs and `SHA256SUMS` into `dist/` (gitignored) before publishing a GitHub Release, run `python3 scripts/package-skills.py` from the repository root.
 
 The Perplexity Decisions reader pages live in `docs/pplx-decision/`: `guide.md`, `model-comparison.md`, and `worked-example.md`. They are excluded from the installable skill folder. The `documentationPages` map in `build.mjs` preserves their public paths under `skills/pplx-decision/`: `index.html`, `model-comparison.html`, and `worked-example.html`. The guide is rendered once through the skill-guide template; the supporting-page loop skips that source. Preserve existing section anchors and copyable prompts when changing source locations.
 

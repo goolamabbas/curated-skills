@@ -1,40 +1,40 @@
 # Xray
 
-Examine a public story by asking who benefits, what actually changed, and what may happen next. Xray helps distinguish a persuasive narrative from the evidence supporting it.
+Look past a news headline by asking what actually changed, who benefits, and what could happen next. Xray separates a persuasive narrative from the evidence supporting it, without assuming a conspiracy.
 
-Its value is in comparing explanations. A routine process, an honest error, or an inconclusive finding can be the best answer. The skill does not start from the assumption that somebody planted the story.
+Sometimes the best explanation is an ordinary business move, an honest mistake, or a story that simply lacks enough proof to judge yet. Xray compares competing explanations so you can make up your own mind.
 
 ## When to use it
 
-Use Xray for a public announcement, policy move, company story, or media narrative when you want to understand incentives, competing explanations, or likely consequences. It is especially useful when a headline invites a strong inference about intent that the reporting may not establish.
+Reach for Xray on a public announcement, policy shift, company story, or viral media narrative when a headline invites a strong jump to conclusions.
 
-For a simple summary or standalone fact check, ask directly. Xray is not for medical images or speculation about private personal disputes.
+For a quick summary or a simple fact check, ask your AI directly. Xray is not for medical X-rays or speculating about private personal disputes.
 
-## Two distinctions that matter
+## Two distinctions that keep analysis honest
 
-**Benefiting is not causing.** A competitor gaining from bad news does not establish that it arranged the coverage. Xray separates observed or projected benefits from evidence of influence, intent, or control.
+**Benefiting is not causing.** A rival gaining from bad news does not mean they planted the story. Xray separates who gains from actual evidence of influence, intent, or control.
 
-**Truth is separate from placement.** A documented announcement can be true and deliberately distributed through a coordinated communications campaign. Coordination does not by itself establish deception. Conversely, a false story can spread without a coordinated campaign.
+**Truth is separate from placement.** A true announcement can still be pushed through a coordinated PR campaign, and a false rumor can go viral without anyone orchestrating it.
 
-When relevant, the assessment uses separate ratings:
+When relevant, Xray scores those two questions separately:
 
-| Question | Ratings | Interpretation |
+| Question | Ratings | What it means |
 | --- | --- | --- |
-| Are the core claims supported? | VERIFIED, PARTIALLY VERIFIED, UNVERIFIED, CONTRADICTED | Ratings apply to specified claims. Lack of verification is not proof of falsity. |
-| Is deliberate seeding or coordination established? | NOT ESTABLISHED, POSSIBLE, SUPPORTED | POSSIBLE needs concrete suggestive evidence; SUPPORTED needs specific evidence of the activity. |
+| Are the core claims supported? | VERIFIED, PARTIALLY VERIFIED, UNVERIFIED, CONTRADICTED | Applies to specific claims. Unverified does not mean false. |
+| Is deliberate seeding or coordination established? | NOT ESTABLISHED, POSSIBLE, SUPPORTED | POSSIBLE requires concrete suggestive evidence; SUPPORTED requires specific proof. |
 
-Convenient timing, anonymous sources, outrage, or similar headlines alone do not establish placement. Normal syndication, embargoes, and a shared source can explain similar coverage. These ratings are the skill's analytical conventions, not an external certification.
+Convenient timing, anonymous sources, outrage, or similar headlines across outlets do not prove coordination on their own (wire syndication, embargoes, and shared press releases often explain them).
 
-## Choose a mode
+## Pick a mode
 
-| Mode | Focus |
+| Mode | Best for |
 | --- | --- |
-| Default / xray | The event, beneficiaries, and best-supported explanation; other lenses as useful. |
-| Quick take | A brief assessment of the event and beneficiaries, including uncertainty or an alternative. |
-| Predict | Checkable forecasts or conditional scenarios based on explanations and incentives. |
-| Is this planted? | Evidence for the story and for deliberate coordination, assessed separately. |
+| Default (`xray`) | What changed, who benefits, and the best-supported explanation, pulling in extra lenses only when useful. |
+| `quick take` | A brief read on the event, key beneficiaries, and the strongest alternative explanation. |
+| `predict` | Checkable forecasts or conditional scenarios grounded in incentives. |
+| `is this planted` | Assessing factual claims separately from evidence of deliberate coordination. |
 
-Modes guide emphasis rather than force a fixed sequence. Unassessed areas stay omitted or are labeled NOT ASSESSED. A quick take does not need a forecast or a game-theory section.
+Modes guide focus rather than forcing a rigid template. Anything unassessed stays omitted or labeled `NOT ASSESSED`.
 
 ## Copyable examples
 
@@ -46,7 +46,7 @@ What materially changed, who benefits, and which explanation is best supported?
 Consider the strongest ordinary explanation and show what remains uncertain.
 ```
 
-### Get a quick take from supplied text
+### Get a quick take from pasted text
 
 ```text
 Use the xray skill for a quick take on the article below.
@@ -56,7 +56,7 @@ Make clear which conclusions would need external verification.
 [paste article]
 ```
 
-### Assess possible placement
+### Check whether a story looks coordinated
 
 ```text
 Use the xray skill to assess whether this story was deliberately planted:
@@ -65,7 +65,7 @@ Assess the factual claims separately from coordination of coverage.
 Compare the coordination explanation with syndication or a shared source.
 ```
 
-### Make useful predictions
+### Make checkable predictions
 
 ```text
 Use the xray skill in predict mode on this announcement: [URL or full text].
@@ -74,23 +74,30 @@ Give observable outcomes, deadlines, key conditions, and what would weaken
 the leading explanation. If no defensible forecast follows, say so.
 ```
 
-## Get a better result
+## Install this skill
 
-Provide the actual article or announcement, its date if known, and the question you care about. Specify the period or actors of interest and any research restrictions. A headline alone supports questions and conditional scenarios, not a confident conclusion about hidden motives.
+- **Claude (Web, Desktop, or Cowork — including Free plans):** Download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop:** Paste this prompt:
 
-External verification depends on available research tools. The agent should report access gaps and distinguish supplied material from independently checked evidence. Repeated coverage of one source is not independent corroboration.
+```text
+Install the xray skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
+```
 
-The output should identify the assessment, supporting evidence, strongest alternative, uncertainty, and what would change the conclusion. Confidence about an event can be much higher than confidence about its motive or future effects. Forecasts can be conditional; a scheduled event is not itself a novel prediction.
+See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
 
-Deeper analysis uses [strategic guidance](references/strategic-analysis.md) when needed and [forecasting guidance](references/forecasting.md) when making predictions. The skill does not require all eight analytical lenses or eight output headings in every response.
+## How to get a sharper result
+
+Paste the actual article or announcement (not just a headline), its date if you have it, and the question you care about. A headline alone is enough to raise good questions, not to prove hidden motives.
+
+External fact-checking depends on what search or browsing tools your AI has connected. Xray reports access gaps clearly and treats reprints of one source as a single source, not independent confirmation.
+
+For deeper work, the agent loads [strategic guidance](references/strategic-analysis.md) or [forecasting guidance](references/forecasting.md) only when needed.
 
 ## Origin and adaptations
 
-Adapted from [Alex Prompter's /xray prompt](https://x.com/alex_prompter/status/2097339435260272829).
+Adapted from [Alex Prompter's /xray prompt](https://x.com/alex_prompter/status/2097339435260272829) with permission to publish under MIT.
 
-This version separates factual verification from placement, beneficiaries from instigators, and evidence from inference. It permits ordinary explanations, flexible analytical coverage, conditional forecasts, and explicit access limitations.
-
-Treat the assessment as an aid to judgment, not proof of coordination or a guarantee of future events.
+This adaptation separates factual verification from placement, beneficiaries from instigators, and evidence from inference. It welcomes ordinary explanations, keeps forecasts conditional, and reports browsing limits honestly. Use it as an aid to judgment, not proof of coordination.
 
 ## License
 
