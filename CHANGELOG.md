@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.2.0
 
+- Overhaul the GitHub Pages site for everyday AI users and builders: sharper hero value proposition, Everyday vs. Builder skill grouping (eliminating the orphan 5th card), side-by-side live-observed Minto before-and-after example (29 November 2026), plain-English glossary, and balanced closing CTAs.
+- Add non-programmer onboarding with per-skill verified release ZIPs (`<skill>.zip` + `SHA256SUMS`), a deterministic packaging script (`scripts/package-skills.py`), and a root `install.md` supporting safe SHA-256 verified installs and personal/project scope rules.
+- Fix duplicate prompts and orphaned opening paragraphs across skill guides, fix `SKILL.html` and `references/*.html` breadcrumbs to link back to their parent skill guide, add `LICENSE.html`, unminify and clean `site/style.css`, and add copy buttons for commands and JSON blocks.
 - Expand Perplexity Decisions usage prompts for project assessment, a known integration, and a new project with supplied state and questions; keep agent instructions unchanged.
 
 - Credit the TypeSafe Jev skill and ryana’s Jevify prompt as inspirations for the MIT-licensed Perplexity adaptation.

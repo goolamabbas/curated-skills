@@ -1,3 +1,5 @@
 .DS_Store
 site/node_modules/
 _site/
+dist/
+

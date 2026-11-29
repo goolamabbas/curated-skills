@@ -1,89 +1,600 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {Marked} from 'marked';
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const out=path.join(root,'_site');
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const repo='https://github.com/goolamabbas/curated-skills';
-const siteUrl='https://goolamabbas.github.io/curated-skills/';
-const skills=[
- {id:'minto',name:'Minto',category:'Clearer arguments',hook:'Find the point.\nBuild the argument.',example:1},
- {id:'xray',name:'Xray',category:'Evidence & incentives',hook:'Look beyond\nthe headline.',example:0},
- {id:'agents-md-author',name:'AGENTS.md Author',category:'Better agent instructions',hook:'Keep the rules\nthat help.',example:0},
- {id:'github-pages-guide',name:'GitHub Pages Guide',category:'Educational websites',hook:'Make your repository\neasier to understand.',example:1},
- {id:'pplx-decision',guideSource:'docs/pplx-decision/guide.md',sourceOrder:true,name:'Perplexity Decisions',category:'Application decisions',hook:'Turn context into\nstructured judgments.',example:0}
+import { fileURLToPath } from 'node:url';
+import { Marked } from 'marked';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, '_site');
+const repo = 'https://github.com/goolamabbas/curated-skills';
+const releaseBase = `${repo}/releases/latest/download`;
+const rawInstallUrl = 'https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md';
+const siteUrl = 'https://goolamabbas.github.io/curated-skills/';
+
+const esc = (s) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const extLink = (href, label, cls = '') =>
+  `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label} <span class="external" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;
+
+const skills = [
+  {
+    id: 'minto',
+    group: 'everyday',
+    name: 'Minto',
+    category: 'Clearer arguments',
+    hook: 'Lead with the point. Prove it cleanly.',
+    summary:
+      'Turns a rambling email, memo, or pitch into a top-down argument with the decision up front, grouped proof underneath, and missing assumptions flagged.',
+    sampleAsk: 'Use the minto skill to tighten this proposal',
+  },
+  {
+    id: 'xray',
+    group: 'everyday',
+    name: 'Xray',
+    category: 'Critical reading',
+    hook: 'Look past the headline.',
+    summary:
+      'Examines a news story or announcement by asking what actually changed, who benefits, and what could happen next, separating evidence from narrative without assuming a conspiracy.',
+    sampleAsk: 'Use the xray skill on this announcement',
+  },
+  {
+    id: 'agents-md-author',
+    group: 'builder',
+    name: 'AGENTS.md Author',
+    category: 'Agent instructions',
+    hook: 'Keep the rules agents actually follow.',
+    summary:
+      'Drafts, audits, and trims AGENTS.md project files so coding agents keep the rules that matter instead of drowning in bloated or conflicting notes.',
+    sampleAsk: 'Use the agents-md-author skill to audit AGENTS.md',
+  },
+  {
+    id: 'github-pages-guide',
+    group: 'builder',
+    name: 'GitHub Pages Guide',
+    category: 'Documentation sites',
+    hook: 'Turn a repo into a readable guide.',
+    summary:
+      'Builds or refines an educational GitHub Pages site from your maintained Markdown so newcomers understand what you built and take the right next step.',
+    sampleAsk: 'Use the github-pages-guide skill to build a site',
+  },
+  {
+    id: 'pplx-decision',
+    group: 'builder',
+    guideSource: 'docs/pplx-decision/guide.md',
+    name: 'Perplexity Decisions',
+    category: 'Decision models',
+    hook: 'Turn context into structured judgments.',
+    summary:
+      'Helps you compare Perplexity Standard, Flash, and TypeSafe/Jev and build apps that route, score, or extract text using calibrated probabilities.',
+    sampleAsk: 'Use the pplx-decision skill to assess this project',
+  },
 ];
-function list(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(path.join(dir,e.name)):[path.join(dir,e.name)]);}
-const workedExampleSource='docs/pplx-decision/worked-example.md';
-const comparisonSource='docs/pplx-decision/model-comparison.md';
-const documentationPages=new Map([
- ['docs/pplx-decision/guide.md','skills/pplx-decision/index.html'],
- [comparisonSource,'skills/pplx-decision/model-comparison.html'],
- [workedExampleSource,'skills/pplx-decision/worked-example.html']
+
+const skillById = new Map(skills.map((s) => [s.id, s]));
+
+function list(dir) {
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? list(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+}
+
+const workedExampleSource = 'docs/pplx-decision/worked-example.md';
+const comparisonSource = 'docs/pplx-decision/model-comparison.md';
+const documentationPages = new Map([
+  ['docs/pplx-decision/guide.md', 'skills/pplx-decision/index.html'],
+  [comparisonSource, 'skills/pplx-decision/model-comparison.html'],
+  [workedExampleSource, 'skills/pplx-decision/worked-example.html'],
 ]);
-const sources=[...list(path.join(root,'skills')).filter(f=>f.endsWith('.md')),...[...documentationPages.keys()].map(rel=>path.join(root,rel))];
+
+const sources = [
+  ...list(path.join(root, 'skills')).filter((f) => f.endsWith('.md')),
+  ...[...documentationPages.keys()].map((rel) => path.join(root, rel)),
+];
+
 // Reader documentation is separate from the installable skill; records are not published.
-const pageFor=rel=>documentationPages.has(rel)?documentationPages.get(rel):rel.endsWith('/README.md')?rel.replace(/README\.md$/,'index.html'):rel==='README.md'?'index.html':rel.replace(/\.md$/,'.html');
-const relLink=(current,dest)=>path.posix.relative(path.posix.dirname(current),dest)||path.posix.basename(dest);
-function write(dest,data){fs.mkdirSync(path.dirname(path.join(out,dest)),{recursive:true});fs.writeFileSync(path.join(out,dest),data);}
+const pageFor = (rel) =>
+  documentationPages.has(rel)
+    ? documentationPages.get(rel)
+    : rel.endsWith('/README.md')
+      ? rel.replace(/README\.md$/, 'index.html')
+      : rel === 'README.md'
+        ? 'index.html'
+        : rel.replace(/\.md$/, '.html');
+
+const relLink = (current, dest) => path.posix.relative(path.posix.dirname(current), dest) || path.posix.basename(dest);
+
+function write(dest, data) {
+  fs.mkdirSync(path.dirname(path.join(out, dest)), { recursive: true });
+  fs.writeFileSync(path.join(out, dest), data);
+}
+
 // Rebuild generated output from scratch so retired pages and downloads cannot linger.
-fs.rmSync(out,{recursive:true,force:true});
-fs.mkdirSync(out,{recursive:true});
-const docs=new Set([...sources.map(f=>path.relative(root,f)),'ATTRIBUTION.md','README.md']);
-function render(text,source,current){
- const toc=[],ids=new Map();
- const md=new Marked({gfm:true});
- const renderer={
- heading({tokens,depth}){const body=this.parser.parseInline(tokens);const slug=body.replace(/<[^>]+>/g,'').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s+/g,'-');const count=ids.get(slug)||0;ids.set(slug,count+1);const id=count?`${slug}-${count}`:slug;if(depth===2 && body!=='License')toc.push({id,label:body});return `<h${depth} id="${id}">${body}</h${depth}>\n`;},
- code({text,lang}){return `<div class="code-wrap"><div class="code-head"><span>${lang==='text'?'Prompt to try':'Source example'}</span>${lang==='text'?'<button class="copy" type="button">Copy prompt</button>':''}</div><pre><code>${esc(text)}</code></pre></div>`;},
- link({href,title,tokens}){let label=this.parser.parseInline(tokens);if(href.startsWith(siteUrl)){const target=new URL(href);const dest=target.pathname.slice(new URL(siteUrl).pathname.length)||'index.html';return `<a href="${esc(relLink(current,dest)+target.search+target.hash)}">${label}</a>`;}if(/^https?:/.test(href) && /\.(?:zip|tar\.gz|tgz)(?:[?#]|$)/i.test(href))return `<a href="${esc(href)}">${label}</a>`;if(/^https?:/.test(href))return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label} <span class="external" aria-label="opens in a new tab">↗</span></a>`;let [file,fragment]=href.split('#');let target=file?path.posix.normalize(path.posix.join(path.posix.dirname(source),file)):source;let url=docs.has(target)?relLink(current,pageFor(target)):relLink(current,target);if(fragment)url+='#'+fragment;return `<a href="${esc(url)}">${label}</a>`;}
- };md.use({renderer});
- let html=md.parse(text).replace(/<table>/g,'<div class="table-scroll" role="region" aria-label="Comparison table" tabindex="0"><table>').replace(/<\/table>/g,'</table></div>');return {html,toc};
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+
+const docs = new Set([...sources.map((f) => path.relative(root, f)), 'ATTRIBUTION.md', 'README.md']);
+
+function isDownloadUrl(href) {
+  return /\.(?:zip|tar\.gz|tgz)(?:[?#]|$)/i.test(href) || /\/SHA256SUMS(?:[?#]|$)/.test(href);
 }
-function shell(title,body,current='index.html',description='Reusable approaches for clearer arguments, thoughtful news analysis, better agent instructions, educational websites, and application decisions.'){
- const home=relLink(current,'index.html'),asset=n=>relLink(current,n);
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Curated Skills</title><meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)} · Curated Skills"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(new URL(current,siteUrl).href)}"><link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset('style.css')}"><script src="${asset('app.js')}" defer></script></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="header"><a class="brand" href="${home}"><span class="mark" aria-hidden="true">c.</span>Curated Skills</a><nav class="nav" aria-label="Main navigation"><a href="${home}#skills">Explore skills</a><a href="${home}#installation">Install</a><a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub <span aria-label="opens in a new tab">↗</span></a></nav></header><main id="main">${body}</main><footer class="footer"><div>Selected, adapted & maintained by Yusuf Goolamabbas.<br>A growing collection. Use what helps.</div><nav aria-label="Footer"><a href="${asset('ATTRIBUTION.html')}">Attribution</a><a href="${asset('LICENSE')}">MIT license</a><a href="${repo}" target="_blank" rel="noopener noreferrer">Repository ↗<span class="status"> (opens in a new tab)</span></a></nav></footer></div><p id="copy-status" class="status" role="status" aria-live="polite"></p></body></html>`;
-}
-const collection=fs.readFileSync(path.join(root,'README.md'),'utf8');
-const installation=collection.split('## Installation\n\n')[1].split('\n## Usage')[0];
-if(!installation)throw Error('Missing installation section');
-const mintoGuide=fs.readFileSync(path.join(root,'skills/minto/README.md'),'utf8');
-const workedExample=mintoGuide.split('## Before and after\n\n')[1].split('## Get a better result')[0];
-const details=skills.map(skill=>{const rel=skill.guideSource||`skills/${skill.id}/README.md`;const md=fs.readFileSync(path.join(root,rel),'utf8');const intro=md.split('\n\n')[1];const prompts=[...md.matchAll(/```text\n([\s\S]*?)\n```/g)].map(m=>m[1]);if(!prompts[skill.example])throw Error(`Missing example for ${skill.id}`);return {...skill,rel,md,intro,prompt:prompts[skill.example]};});
-let cards=details.map(s=>`<article class="card"><p class="eyebrow">${s.category}</p><h3>${s.name}</h3><p class="card-hook">${s.hook.replace('\n',' ')}</p><p>${esc(s.intro)}</p><div class="name">Ask for <code>${s.id}</code></div><div class="card-links"><a href="skills/${s.id}/index.html">Read the guide →</a><a href="skills/${s.id}/index.html#${s.sourceOrder?'choose-a-starting-point':'try-it'}">${s.sourceOrder?'Choose a prompt':'See an example'} →</a></div></article>`).join('');
-const home=`<section class="hero"><p class="eyebrow">A collection by Yusuf Goolamabbas</p><h1>${skills.length} skills for<br><em>your AI agent.</em></h1><p class="lead">Structure an argument, examine a news story, improve AGENTS.md, build an educational website, or develop an application with Perplexity Decisions. Choose a skill, install its folder, and ask for it in plain language.</p><div class="actions"><a class="button" href="#skills">Find a skill →</a><a class="text-link" href="#installation">Ready to install?</a></div></section><aside class="intro-strip"><strong>What is a skill?</strong><p>A skill is a folder of instructions for a particular task. These skills are shared as-is: use your judgment when reviewing the output. Results depend on the model, your inputs, and the tools available to your agent.</p></aside><section class="section" id="skills"><div class="section-head"><p class="eyebrow">Skills</p><h2>What are you working on?</h2><p>Each skill stands on its own. Start with the problem you recognize, not the whole collection.</p></div><div class="cards">${cards}</div></section><section class="section"><p class="eyebrow">Minto in practice</p><h2>A clearer recommendation.</h2><div class="article worked-example">${render(workedExample,'skills/minto/README.md','index.html').html}</div><a href="skills/minto/index.html">Explore Minto →</a></section><section class="section" id="installation"><p class="eyebrow">Get started</p><h2>Choose one. Keep the whole folder.</h2><div class="article">${render(installation,'README.md','index.html').html}</div><div class="actions"><a class="button" href="${repo}" target="_blank" rel="noopener noreferrer">Open the repository ↗<span class="status"> (opens in a new tab)</span></a><a href="${repo}/archive/refs/heads/main.zip">Download the collection ZIP</a></div><div class="callout"><p><strong>Once installed, ask in plain language.</strong></p><p>Ask: <code>Use the &lt;skill&gt; skill to …</code>, replacing <code>&lt;skill&gt;</code> with its slug. Each guide has ready-to-copy prompts.</p></div></section>`;
-write('index.html',shell(`${skills.length} skills for your AI agent`,home));
-for(const s of details){const current=pageFor(s.rel);let body=s.md.replace(/^# .+\n\n/,'');body=body.slice(s.intro.length).trim();
- if(s.sourceOrder){
-  const rendered=render(body,s.rel,current);
-  // Preserve previously shared section links while keeping the maintained guide reading order.
-  const aliases={
-   'choose-a-starting-point':['try-it','copyable-examples','what-to-provide','what-to-expect'],
-   'perplexity-decisions-and-typesafejev':['jev-typesafe-and-perplexity-decisions']
+
+function render(text, source, current) {
+  const toc = [];
+  const ids = new Map();
+  const md = new Marked({ gfm: true });
+  const renderer = {
+    heading({ tokens, depth }) {
+      const body = this.parser.parseInline(tokens);
+      const slug = body
+        .replace(/<[^>]+>/g, '')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
+        .trim()
+        .replace(/\s+/g, '-');
+      const count = ids.get(slug) || 0;
+      ids.set(slug, count + 1);
+      const id = count ? `${slug}-${count}` : slug;
+      if (depth === 2 && body !== 'License') toc.push({ id, label: body });
+      return `<h${depth} id="${id}">${body}</h${depth}>\n`;
+    },
+    code({ text: codeText, lang }) {
+      const normalized = (lang || '').trim().toLowerCase();
+      let headLabel = 'Example';
+      let buttonLabel = '';
+      if (normalized === 'text') {
+        headLabel = 'Prompt to try';
+        buttonLabel = 'Copy prompt';
+      } else if (normalized === 'bash' || normalized === 'sh' || normalized === 'shell') {
+        headLabel = 'Command';
+        buttonLabel = 'Copy command';
+      } else if (normalized === 'json') {
+        headLabel = 'Example JSON';
+        buttonLabel = 'Copy JSON';
+      }
+      const copyBtn = buttonLabel ? `<button class="copy" type="button" data-label="${esc(buttonLabel)}">${esc(buttonLabel)}</button>` : '';
+      return `<div class="code-wrap"><div class="code-head"><span>${esc(headLabel)}</span>${copyBtn}</div><pre><code>${esc(codeText)}</code></pre></div>`;
+    },
+    link({ href, tokens }) {
+      const label = this.parser.parseInline(tokens);
+      if (href.startsWith(siteUrl)) {
+        const target = new URL(href);
+        const dest = target.pathname.slice(new URL(siteUrl).pathname.length) || 'index.html';
+        return `<a href="${esc(relLink(current, dest) + target.search + target.hash)}">${label}</a>`;
+      }
+      if (/^https?:/.test(href) && isDownloadUrl(href)) {
+        return `<a href="${esc(href)}">${label}</a>`;
+      }
+      if (/^https?:/.test(href)) {
+        return extLink(href, label);
+      }
+      const [file, fragment] = href.split('#');
+      const target = file ? path.posix.normalize(path.posix.join(path.posix.dirname(source), file)) : source;
+      let url = docs.has(target) ? relLink(current, pageFor(target)) : relLink(current, target);
+      if (fragment) url += '#' + fragment;
+      return `<a href="${esc(url)}">${label}</a>`;
+    },
   };
-  for(const [target,ids] of Object.entries(aliases)){
-   const heading=`<h${target==='choose-a-starting-point'?2:3} id="${target}">`;
-   if(!rendered.html.includes(heading))throw Error(`Missing alias target ${target}`);
-   rendered.html=rendered.html.replace(heading,ids.map(id=>`<span id="${id}"></span>`).join('')+heading);
-  }
-  const links=rendered.toc.map(x=>`<a href="#${x.id}">${x.label}</a>`).join('');
-  const content=`<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${s.name}</div><header class="guide-hero"><p class="eyebrow">${s.category}</p><h1>${s.name}</h1><p class="lead">${esc(s.intro)}</p><div class="actions"><a class="button" href="#what-is-a-decision-model">Start with the primer ↓</a><a class="text-link" href="#install-this-skill">Install this skill</a><a class="text-link" href="#choose-a-starting-point">Choose a prompt</a><a class="text-link" href="model-comparison.html">Choose between Standard, Flash, and Jev →</a><a class="text-link" href="worked-example.html">Follow the worked example →</a></div></header><div class="guide-layout"><aside class="toc" aria-label="On this page"><p>In this guide</p>${links}</aside><article class="article beginner-guide"><details class="mobile-contents"><summary>In this guide</summary>${links}</details>${rendered.html}</article></div>`;
-  write(current,shell(s.name,content,current,s.intro));
-  continue;
- }
- const existingInstall=body.match(/^## Install and invoke\n\n([\s\S]*?)(?=^## |(?![\s\S]))/m);let installBody='';if(existingInstall){installBody=render(existingInstall[1],s.rel,current).html;body=body.replace(existingInstall[0],'');}let primer={html:'',toc:[]};if(s.primerHeading){const heading=`## ${s.primerHeading}\n`;const start=body.indexOf(heading);if(start<0)throw Error(`Missing primer for ${s.id}`);const end=body.indexOf('\n## ',start+heading.length);const text=body.slice(start,end<0?undefined:end);primer=render(text,s.rel,current);body=body.replace(text,'').trim();}const primerLinks=primer.toc.map(x=>`<a href="#${x.id}">${x.label}</a>`).join('');const rendered=render(body,s.rel,current);const links=rendered.toc.map(x=>`<a href="#${x.id}">${x.label}</a>`).join('');const prompt=render('```text\n'+s.prompt+'\n```',s.rel,current).html;const content=`<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${s.name}</div><header class="guide-hero"><p class="eyebrow">${s.category}</p><h1>${s.name}</h1><p class="lead">${esc(s.intro)}</p><div class="actions">${primer.toc.length ? `<a class="button" href="#${primer.toc[0].id}">Start with the primer ↓</a><a class="text-link" href="#try-it">Try an example</a>` : '<a class="button" href="#try-it">Try an example ↓</a>'}<a class="text-link" href="#install-this-skill">Install this skill</a></div></header><div class="guide-layout"><aside class="toc" aria-label="On this page"><p>In this guide</p>${primerLinks}<a href="#try-it">Try it on your own work</a><a href="#install-this-skill">Install this skill</a>${links}</aside><article class="article"><details class="mobile-contents"><summary>In this guide</summary>${primerLinks}<a href="#try-it">Try it on your own work</a><a href="#install-this-skill">Install this skill</a>${links}</details>${primer.html}<section id="try-it"><p class="eyebrow">An example to get started</p><h2 class="try-heading">Try it on your own work.</h2><p>Install the skill, then adapt this prompt with your details.</p>${prompt}</section><section id="install-this-skill"><h2>Install this skill</h2>${existingInstall ? '<span id="install-and-invoke"></span>' : ''}${installBody || `<p>From the collection ZIP, copy the complete <code>skills/${s.id}/</code> folder into your application’s skills directory, keeping all its files and subfolders. Back up any existing copy, then follow your application’s reload instructions.</p>`}<p><a href="../../index.html#installation">Full installation steps</a> · <a href="${repo}/tree/main/skills/${s.id}" target="_blank" rel="noopener noreferrer">View the skill folder ↗<span class="status"> (opens in a new tab)</span></a></p></section>${rendered.html}</article></div>`;write(current,shell(s.name,content,current,s.intro));}
-for(const source of [...sources.map(f=>path.relative(root,f)),'ATTRIBUTION.md']){if(source.endsWith('/README.md')||details.some(s=>s.rel===source))continue;const text=fs.readFileSync(path.join(root,source),'utf8').replace(/^---\n[\s\S]*?\n---\n/,''),current=pageFor(source);const title=text.match(/^# (.+)$/m)?.[1]||source;const html=render(text,source,current).html;
- const comparison=source===comparisonSource;
- const example=source===workedExampleSource;
- const readerPage=comparison||example;
- const backPage=readerPage?'skills/pplx-decision/index.html':'index.html';
- const backLabel=readerPage?'Perplexity Decisions guide':'Collection';
- const description=comparison?'Choose between Perplexity Standard, Flash, and TypeSafe Jev by task, input, question handling, and total workflow cost.':example?'An illustrative support workflow across Standard, Flash, and Jev: define questions, interpret probabilities, and use code to route or review.':undefined;
- write(current,shell(title,`<div class="breadcrumb"><a href="${relLink(current,backPage)}">← ${backLabel}</a></div><section class="section"><article class="article${readerPage?' beginner-guide reader-page':''}">${html}</article></section>`,current,description));
+  md.use({ renderer });
+  const html = md
+    .parse(text)
+    .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Comparison table" tabindex="0"><table>')
+    .replace(/<\/table>/g, '</table></div>');
+  return { html, toc };
 }
-for(const name of ['style.css','app.js'])write(name,fs.readFileSync(path.join(root,'site',name)));
-write('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#325b48"/><text x="13" y="45" fill="#f7f6f0" font-family="Georgia,serif" font-size="45">c.</text></svg>');
-write('LICENSE',fs.readFileSync(path.join(root,'LICENSE')));
-for(const s of skills)write(`skills/${s.id}/LICENSE`,fs.readFileSync(path.join(root,'skills',s.id,'LICENSE')));
-console.log(`Built ${list(out).length} files in _site. Guides and prompt examples derive from maintained Markdown.`);
+
+function shell(
+  title,
+  body,
+  current = 'index.html',
+  description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, cleaner AGENTS.md rules, GitHub Pages sites, and decision-model apps.'
+) {
+  const home = relLink(current, 'index.html');
+  const asset = (n) => relLink(current, n);
+  const canonicalUrl = current === 'index.html' ? siteUrl : new URL(current, siteUrl).href;
+  const pageTitle = current === 'index.html' ? title : `${title} · Curated Skills`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta property="og:title" content="${esc(pageTitle)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(canonicalUrl)}">
+  <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
+  <link rel="stylesheet" href="${asset('style.css')}">
+  <script src="${asset('app.js')}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="header">
+      <a class="brand" href="${home}"><span class="mark" aria-hidden="true">c.</span>Curated Skills</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="${home}#skills">Skills</a>
+        <a href="${home}#example">Before &amp; after</a>
+        <a href="${home}#installation">Install</a>
+      </nav>
+    </header>
+    <main id="main">${body}</main>
+    <footer class="footer">
+      <div>Selected, adapted, and maintained by Yusuf Goolamabbas.<br>Free, open-source playbooks under MIT.</div>
+      <nav aria-label="Footer">
+        <a href="${asset('ATTRIBUTION.html')}">Attribution</a>
+        <a href="${asset('LICENSE.html')}">MIT license</a>
+        ${extLink(repo, 'GitHub repository')}
+      </nav>
+    </footer>
+  </div>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
+`;
+}
+
+// Parse the maintained Minto before-and-after example as the single source of truth.
+const mintoGuide = fs.readFileSync(path.join(root, 'skills/minto/README.md'), 'utf8');
+const workedBlock = mintoGuide.split('## Before and after\n\n')[1]?.split('\n## Install this skill')[0];
+if (!workedBlock) throw new Error('Missing Minto Before and after section');
+
+const beforePart = workedBlock.split('### Before\n\n')[1]?.split('\n### After\n\n')[0];
+const afterPart = workedBlock.split('### After\n\n')[1]?.split('\n### What changed\n\n')[0];
+const changedPart = workedBlock.split('### What changed\n\n')[1];
+if (!beforePart || !afterPart || !changedPart) {
+  throw new Error('Could not parse Before / After / What changed subsections from skills/minto/README.md');
+}
+
+const details = skills.map((skill) => {
+  const rel = skill.guideSource || `skills/${skill.id}/README.md`;
+  const md = fs.readFileSync(path.join(root, rel), 'utf8');
+  const intro = md.split('\n\n')[1];
+  return { ...skill, rel, md, intro };
+});
+
+function renderSkillCard(s) {
+  return `<article class="card">
+    <p class="eyebrow">${esc(s.category)}</p>
+    <h3><a href="skills/${s.id}/index.html">${esc(s.name)}</a></h3>
+    <p class="card-hook">${esc(s.hook)}</p>
+    <p>${esc(s.summary)}</p>
+    <div class="sample-ask"><span>Try:</span> “${esc(s.sampleAsk)}”</div>
+    <div class="card-links">
+      <a href="skills/${s.id}/index.html">Read guide &amp; examples <span aria-hidden="true">→</span></a>
+    </div>
+  </article>`;
+}
+
+const everydayCards = details.filter((s) => s.group === 'everyday').map(renderSkillCard).join('\n');
+const builderCards = details.filter((s) => s.group === 'builder').map(renderSkillCard).join('\n');
+
+const zipDownloads = details
+  .map(
+    (s) =>
+      `<a class="zip-pill" href="${releaseBase}/${s.id}.zip"><span>${esc(s.id)}.zip</span><span aria-hidden="true">↓</span></a>`
+  )
+  .join('\n');
+
+const installPromptBlock = render(
+  `\`\`\`text\nInstall the minto skill for all my projects by following ${rawInstallUrl}\n\`\`\``,
+  'README.md',
+  'index.html'
+).html;
+
+const cmdCliBlock = render(
+  `\`\`\`bash\ncmd skills add goolamabbas/curated-skills --skill minto --global\n\`\`\``,
+  'README.md',
+  'index.html'
+).html;
+
+const homeBody = `
+<section class="hero">
+  <p class="eyebrow">Curated skills by Yusuf Goolamabbas</p>
+  <h1>Give your AI<br><em>sharper habits.</em></h1>
+  <p class="lead">Out of the box, AI assistants write generic first drafts and skim past the real question unless you coach them from scratch every chat. A skill loads a tested playbook into your AI once, so you get structured arguments, sharper news analysis, and cleaner software workflows just by asking in plain English. Free, open-source, and under a minute to add in Claude, OpenCode Desktop, Command Code Desktop, Claude Code, or Codex.</p>
+  <div class="actions">
+    <a class="button" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#installation">Install in 1 minute <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#example">See a before &amp; after <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-head">
+    <p class="eyebrow">The collection</p>
+    <h2>Pick the skill for the job.</h2>
+    <p>Every skill stands on its own. Start with the one problem you want your AI to handle better, whether you write memos for a living or ship software with coding agents.</p>
+  </div>
+
+  <div class="skill-group">
+    <div class="group-head">
+      <h3>Everyday writing &amp; critical reading</h3>
+      <p>Useful for founders, analysts, managers, and writers. No coding required.</p>
+    </div>
+    <div class="cards cards-2">
+      ${everydayCards}
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="group-head">
+      <h3>Builders &amp; AI agent workflows</h3>
+      <p>For developers and teams maintaining agent rules, documentation sites, or decision-model software.</p>
+    </div>
+    <div class="cards cards-3">
+      ${builderCards}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="example">
+  <div class="section-head">
+    <p class="eyebrow">Real run · 29 November 2026</p>
+    <h2>Why a skill beats “make this clearer.”</h2>
+    <p>We ran the same messy workplace email (fictional company details) through a generic prompt and through the <strong>Minto</strong> skill. A plain rewrite tidied sentences and quietly invented an unasked next step; Minto led with the decision, grouped the evidence into two parallel branches, and preserved every caveat.</p>
+  </div>
+
+  <div class="compare-grid">
+    <article class="compare-card compare-before">
+      <p class="eyebrow">Before · Messy draft</p>
+      <div class="compare-body">${render(beforePart, 'skills/minto/README.md', 'index.html').html}</div>
+    </article>
+    <article class="compare-card compare-after">
+      <p class="eyebrow">After · With the Minto skill</p>
+      <div class="compare-body">${render(afterPart, 'skills/minto/README.md', 'index.html').html}</div>
+    </article>
+  </div>
+
+  <div class="callout">
+    <p><strong>What Minto changed</strong></p>
+    ${render(changedPart, 'skills/minto/README.md', 'index.html').html}
+  </div>
+
+  <p class="section-cta"><a href="skills/minto/index.html">Explore the Minto guide &amp; prompts <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section class="section" id="installation">
+  <span id="install"></span>
+  <div class="section-head">
+    <p class="eyebrow">Install in under a minute</p>
+    <h2>Two easy ways to add a skill.</h2>
+    <p>Skills are plain-text playbooks. They install no software, require no extra account or API key, and work on free plans too.</p>
+  </div>
+
+  <div class="install-grid">
+    <div class="install-card">
+      <p class="eyebrow">Option 1 · Point-and-click upload</p>
+      <h3>Claude (Web, Desktop, or Cowork)</h3>
+      <p class="install-note">Works on Free, Pro, Max, Team, and Enterprise plans (checked 29 November 2026).</p>
+      <ol>
+        <li>In Claude, make sure <strong>Settings → Capabilities → Create and edit files</strong> (code execution and file creation) is turned on.</li>
+        <li>Download the verified <code>.zip</code> for the skill you want below. Leave it zipped.</li>
+        <li>Open <strong>Customize → Skills</strong>, click <strong>+</strong> → <strong>+ Create skill</strong> → <strong>Upload a skill</strong>, and pick the <code>.zip</code>.</li>
+        <li>Start a chat and ask in plain English. Uploaded skills also work in Cowork and sync to Claude Code.</li>
+      </ol>
+      <div class="zip-downloads" aria-label="Verified skill ZIP downloads">
+        ${zipDownloads}
+      </div>
+      <p class="small-note">Verify hashes with <a href="${releaseBase}/SHA256SUMS">SHA256SUMS</a> · ${extLink(`${repo}/releases/latest`, 'View latest release')}</p>
+    </div>
+
+    <div class="install-card">
+      <p class="eyebrow">Option 2 · Paste one prompt</p>
+      <h3>OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop</h3>
+      <p class="install-note">Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
+      ${installPromptBlock}
+      <p>Swap <code>minto</code> for <code>xray</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, or <code>all five skills</code>.</p>
+      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto and Xray so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
+    </div>
+  </div>
+
+  <details class="install-details">
+    <summary>Manual folder copy, CLI shortcuts &amp; app paths</summary>
+    <div class="details-body">
+      <p><strong>Command Code CLI shortcut:</strong></p>
+      ${cmdCliBlock}
+      <p><strong>Manual folder install:</strong> Unzip a skill's <code>.zip</code> from above and copy the <strong>whole folder</strong> (<code>SKILL.md</code>, <code>LICENSE</code>, <code>README.md</code>, and any <code>references/</code> or <code>agents/</code> subfolders) into your app's skills directory. Back up any existing copy before replacing it. Downloading <code>SKILL.md</code> alone is not a complete install.</p>
+      <div class="table-scroll" role="region" aria-label="App skill directories" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Personal (all projects)</th>
+              <th>Single project</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Claude Code</td>
+              <td><code>~/.claude/skills/&lt;skill&gt;/</code></td>
+              <td><code>.claude/skills/&lt;skill&gt;/</code></td>
+            </tr>
+            <tr>
+              <td>Codex &amp; ChatGPT Desktop</td>
+              <td><code>~/.agents/skills/&lt;skill&gt;/</code></td>
+              <td><code>.agents/skills/&lt;skill&gt;/</code></td>
+            </tr>
+            <tr>
+              <td>OpenCode Desktop &amp; CLI</td>
+              <td><code>~/.config/opencode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code>)</td>
+              <td><code>.opencode/skills/&lt;skill&gt;/</code></td>
+            </tr>
+            <tr>
+              <td>Command Code Desktop &amp; CLI</td>
+              <td><code>~/.commandcode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code>)</td>
+              <td><code>.commandcode/skills/&lt;skill&gt;/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note"><strong>Using ChatGPT on the web?</strong> Standalone local skill folders load in the ChatGPT desktop app and Codex; web-only ChatGPT distributes skills through plugins.</p>
+    </div>
+  </details>
+</section>
+
+<section class="section" id="basics">
+  <div class="section-head">
+    <p class="eyebrow">In plain English</p>
+    <h2>A few terms, minus the jargon.</h2>
+  </div>
+  <div class="glossary-grid">
+    <article class="glossary-card">
+      <h3>Skill</h3>
+      <p>A reusable playbook folder (<code>SKILL.md</code> plus any supporting reference notes) that teaches your AI how to approach a recurring job, like handing a smart colleague a proven checklist.</p>
+    </article>
+    <article class="glossary-card">
+      <h3>Personal vs. project install</h3>
+      <p>Installing “for all my projects” keeps a skill ready across every folder and chat. A project install lives inside one repository so only work in that folder loads it.</p>
+    </article>
+    <article class="glossary-card">
+      <h3>What a skill does (and doesn’t)</h3>
+      <p>Skills sharpen how your AI reasons and structures output. They do not verify external facts automatically, replace your judgment, or guarantee identical answers across models.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section next-section">
+  <div class="next-cards">
+    <a class="next-card" href="skills/minto/index.html">
+      <p class="eyebrow">Best first test</p>
+      <h3>Start with Minto</h3>
+      <p>Drop in a messy email or proposal and watch it turn into a crisp top-down argument in one prompt.</p>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="next-card" href="#skills">
+      <p class="eyebrow">Browse again</p>
+      <h3>Back to all ${skills.length} skills</h3>
+      <p>Compare everyday writing and critical reading skills alongside builder and agent workflows.</p>
+      <span class="next-arrow" aria-hidden="true">↑</span>
+    </a>
+  </div>
+</section>
+`;
+
+write('index.html', shell('Curated Skills · Give your AI sharper habits', homeBody, 'index.html'));
+
+// Render each skill guide in natural source order (no duplicate prompts or orphaned paragraphs).
+for (const s of details) {
+  const current = pageFor(s.rel);
+  let body = s.md.replace(/^# .+\n\n/, '');
+  body = body.slice(s.intro.length).trim();
+  const rendered = render(body, s.rel, current);
+
+  // Preserve previously shared section anchors across all guides.
+  const aliases =
+    s.id === 'pplx-decision'
+      ? {
+          'choose-a-starting-point': ['try-it', 'copyable-examples', 'what-to-provide', 'what-to-expect'],
+          'perplexity-decisions-and-typesafejev': ['jev-typesafe-and-perplexity-decisions'],
+        }
+      : {
+          'copyable-examples': ['try-it'],
+          'install-this-skill': ['install-and-invoke'],
+        };
+
+  for (const [target, ids] of Object.entries(aliases)) {
+    const level = target === 'perplexity-decisions-and-typesafejev' ? 3 : 2;
+    const heading = `<h${level} id="${target}">`;
+    if (!rendered.html.includes(heading)) {
+      throw new Error(`Missing alias target #${target} in ${s.rel}`);
+    }
+    rendered.html = rendered.html.replace(heading, ids.map((id) => `<span id="${id}"></span>`).join('') + heading);
+  }
+
+  const tocLinks = rendered.toc.map((x) => `<a href="#${x.id}">${x.label}</a>`).join('');
+  const heroActions =
+    s.id === 'pplx-decision'
+      ? `<a class="button" href="#what-is-a-decision-model">Start with the primer <span aria-hidden="true">↓</span></a>
+         <a class="text-link" href="#choose-a-starting-point">Choose a prompt <span aria-hidden="true">↓</span></a>
+         <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>`
+      : `<a class="button" href="#try-it">Copy a prompt <span aria-hidden="true">↓</span></a>
+         <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>
+         <a class="text-link" href="${releaseBase}/${s.id}.zip">Download ${s.id}.zip <span aria-hidden="true">↓</span></a>`;
+
+  const content = `
+<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
+<header class="guide-hero">
+  <p class="eyebrow">${esc(s.category)}</p>
+  <h1>${esc(s.name)}</h1>
+  <p class="lead">${esc(s.intro)}</p>
+  <div class="actions">${heroActions}</div>
+</header>
+<div class="guide-layout">
+  <aside class="toc" aria-label="On this page">
+    <p>In this guide</p>
+    ${tocLinks}
+  </aside>
+  <article class="article${s.id === 'pplx-decision' ? ' beginner-guide' : ''}">
+    <details class="mobile-contents">
+      <summary>In this guide</summary>
+      ${tocLinks}
+    </details>
+    ${rendered.html}
+  </article>
+</div>`;
+
+  write(current, shell(s.name, content, current, s.intro));
+}
+
+// Render supporting pages, SKILL.html files, reference pages, and Attribution with proper parent breadcrumbs.
+for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTION.md']) {
+  if (source.endsWith('/README.md') || details.some((s) => s.rel === source)) continue;
+  const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+  const current = pageFor(source);
+  const title = text.match(/^# (.+)$/m)?.[1] || source;
+  const html = render(text, source, current).html;
+
+  const comparison = source === comparisonSource;
+  const example = source === workedExampleSource;
+  const readerPage = comparison || example;
+  const skillMatch = current.match(/^skills\/([^/]+)\//);
+  const parentSkill = skillMatch ? skillById.get(skillMatch[1]) : undefined;
+
+  const backPage = parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
+  const backLabel = parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
+  const description = comparison
+    ? 'Choose between Perplexity Standard, Flash, and TypeSafe Jev by task, input, question handling, and total workflow cost.'
+    : example
+      ? 'An illustrative support workflow across Standard, Flash, and Jev: define questions, interpret probabilities, and use code to route or review.'
+      : undefined;
+
+  write(
+    current,
+    shell(
+      title,
+      `<div class="breadcrumb"><a href="${relLink(current, backPage)}">← ${esc(backLabel)}</a></div>
+       <section class="section"><article class="article${readerPage ? ' beginner-guide reader-page' : ''}">${html}</article></section>`,
+      current,
+      description
+    )
+  );
+}
+
+// Render a clean LICENSE.html inside site chrome alongside raw LICENSE files.
+const licenseText = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8').trim();
+write(
+  'LICENSE.html',
+  shell(
+    'MIT License',
+    `<div class="breadcrumb"><a href="index.html">← Curated Skills</a></div>
+     <section class="section"><article class="article"><h1>MIT License</h1><pre class="license-text">${esc(licenseText)}</pre></article></section>`,
+    'LICENSE.html',
+    'MIT license for Curated Skills.'
+  )
+);
+
+for (const name of ['style.css', 'app.js']) {
+  write(name, fs.readFileSync(path.join(root, 'site', name)));
+}
+
+write(
+  'favicon.svg',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#325b48"/><text x="13" y="45" fill="#f7f6f0" font-family="Georgia,serif" font-size="45">c.</text></svg>'
+);
+write('LICENSE', fs.readFileSync(path.join(root, 'LICENSE')));
+for (const s of skills) {
+  write(`skills/${s.id}/LICENSE`, fs.readFileSync(path.join(root, 'skills', s.id, 'LICENSE')));
+}
+
+console.log(`Built ${list(out).length} files in _site. Guides and examples derive from maintained Markdown.`);

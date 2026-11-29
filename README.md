@@ -1,45 +1,72 @@
 # Curated Skills
 
-A growing collection of agent skills selected, adapted, and maintained by Yusuf Goolamabbas for practical use.
+Practical AI skill playbooks selected, adapted, and maintained by Yusuf Goolamabbas.
 
-Each skill provides focused instructions for an AI agent. Choose the skill that fits your task; the collection does not need to be used as a bundle.
+A skill loads a tested playbook into your AI once, so you get structured arguments, sharper news analysis, and cleaner software workflows just by asking in plain English. Every skill stands on its own; install only the ones you want.
 
-| Skill | What it helps you do | Guide |
-| --- | --- | --- |
-| **Minto** | Structure an argument around the reader's question, a clear answer, and supporting logic. | [Use Minto](skills/minto/README.md) |
-| **Xray** | Examine public news through incentives, evidence, competing explanations, and possible next events. | [Use Xray](skills/xray/README.md) |
-| **AGENTS.md Author** | Create, audit, or prune a project’s AGENTS.md. | [Use AGENTS.md Author](skills/agents-md-author/README.md) |
-| **GitHub Pages Guide** | Build educational sites that explain repository content and help readers get started. | [Use GitHub Pages Guide](skills/github-pages-guide/README.md) |
-| **Perplexity Decisions** | Build, evaluate, or migrate applications that use structured model judgments. | [Use Perplexity Decisions](docs/pplx-decision/guide.md) |
+Browse the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for before-and-after examples, guided walkthroughs, and step-by-step setup.
 
-Read the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for examples, guided introductions, and installation help.
+## Everyday writing & critical reading
+
+Useful for any founder, analyst, writer, or team member — no coding required.
+
+| Skill | What it helps you do | Guide | Verified ZIP |
+| --- | --- | --- | --- |
+| **Minto** | Turn a rambling email, memo, or pitch into a clear top-down argument with supporting proof and flagged assumptions. | [Use Minto](skills/minto/README.md) | [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip) |
+| **Xray** | Look past a news headline by asking what actually changed, who benefits, and what could happen next, without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
+
+## Builders & AI agent workflows
+
+For developers and teams maintaining agent instructions, documentation sites, or decision-model software.
+
+| Skill | What it helps you do | Guide | Verified ZIP |
+| --- | --- | --- | --- |
+| **AGENTS.md Author** | Draft, audit, or prune `AGENTS.md` project rules so coding agents actually follow them. | [Use AGENTS.md Author](skills/agents-md-author/README.md) | [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) |
+| **GitHub Pages Guide** | Turn a repository into a clear, readable educational website on GitHub Pages. | [Use GitHub Pages Guide](skills/github-pages-guide/README.md) | [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip) |
+| **Perplexity Decisions** | Choose between Perplexity Standard, Flash, and TypeSafe/Jev and build apps using structured probability judgments. | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
 
 ## Installation
 
-1. [Download the collection ZIP](https://github.com/goolamabbas/curated-skills/archive/refs/heads/main.zip) and unzip it.
-2. Inside the extracted collection folder, open `skills/` and choose one folder: `minto`, `xray`, `agents-md-author`, `github-pages-guide`, or `pplx-decision`.
-3. Copy that **whole folder** into your application's documented skills directory. Keep `SKILL.md`, the license, and any `references/` or `agents/` subfolders together. Back up an existing copy before replacing it.
-4. Follow your application's reload instructions, then ask for the skill by its slug using an example from its guide.
+Skills are plain-text playbooks. They install no runtime packages, require no extra accounts or API keys, and work on free plans too.
 
-Your application must support folder-based agent skills. Its documentation determines the installation location and reload procedure; these vary by application. The collection itself needs no additional runtime packages.
+### Option 1: Upload a ZIP in Claude (Web, Desktop, or Cowork — including Free plans)
 
-The README in each folder introduces the skill and provides or links to its human guide; `SKILL.md` contains the agent instructions. Downloading `SKILL.md` alone is not a complete installation.
+1. Turn on **Settings → Capabilities → Create and edit files** (code execution and file creation).
+2. Download the verified `.zip` for the skill you want from the table above (do not unzip it).
+3. Open **Customize → Skills**, click **+** → **+ Create skill** → **Upload a skill**, and upload the `.zip` file.
+4. Start a chat and ask in plain English (for example, `Use the minto skill to tighten this draft`).
+
+### Option 2: Paste a 1-line install prompt (OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop)
+
+```text
+Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
+```
+
+Swap `minto` for `xray`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, or `all five skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically.
+
+### Manual folder copy & CLI shortcuts
+
+- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill minto --global`
+- **Manual copy:** Unzip the skill's `.zip` and copy the complete folder (`SKILL.md`, `LICENSE`, `README.md`, and any `references/` or `agents/` subfolders) into your app's skills directory:
+  - Claude Code: `~/.claude/skills/` (personal) or `.claude/skills/` (project)
+  - Codex / ChatGPT Desktop: `~/.agents/skills/` (personal) or `.agents/skills/` (project)
+  - OpenCode: `~/.config/opencode/skills/` (also discovers `~/.agents/skills/` and `~/.claude/skills/`)
+  - Command Code: `~/.commandcode/skills/` (also discovers `~/.agents/skills/`)
+- Back up any existing copy before replacing it. Downloading `SKILL.md` alone is not a complete installation.
 
 ## Usage
 
-Ask in plain language:
+Once installed, ask in plain language:
 
 ```text
 Use the minto skill to improve this draft for [audience]:
 [paste draft]
 ```
 
-Use the same plain-language pattern for any skill: ‘Use the [skill slug] skill to…’. The guides provide complete examples and explain what to expect. These requests assume the skill is installed and available to your agent; no application-specific command syntax is required by the examples.
+Each skill guide includes copy-paste prompts and what to expect.
 
-## Origins
+## Origins & License
 
-Curation includes selecting existing ideas, adapting instructions, and maintaining useful boundaries. Each skill guide records its origin and substantive adaptations. Attribution does not imply endorsement by the original author.
+Each skill guide records its upstream origin and adaptations; see [ATTRIBUTION.md](ATTRIBUTION.md). Attribution does not imply endorsement by the original author.
 
-## License
-
-[MIT](LICENSE). Each skill folder includes a copy of the license so it travels with independent installations. See [attribution](ATTRIBUTION.md) for upstream credits.
+Licensed under [MIT](LICENSE). Every skill folder includes its own copy of `LICENSE` so it travels with standalone installations.
