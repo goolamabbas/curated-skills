@@ -9,35 +9,37 @@ Help readers understand the subject and take a useful next step. Adapt the site 
 
 ## Choose the reader journey
 
-Make the opening answer what this is, who it is for, and what the reader can do here. Prefer concrete descriptions to slogans; explain unfamiliar terms where they first matter. Choose an information structure suited to the task:
+Lead Sentence 1 of the opening with the sharpest "why this matters" insight, make clear who the site is for and what readers can do here, and land a clear payoff instead of cutting off abruptly or opening with a defensive disclaimer strip. Prefer concrete descriptions to slogans. Choose an information structure suited to the task:
 
-- Introductions explain the idea with enough context, examples, and limitations to make the next action meaningful.
-- Catalogues help visitors choose a relevant item, understand its use case, and reach an example or installation instructions quickly.
+- Introductions explain the idea with enough context, concrete examples, and honest boundaries to make the next action meaningful.
+- Catalogues help visitors choose a relevant item quickly. When a collection spans distinct audiences (such as everyday users and developers), group items by audience or job rather than dumping unrelated entries into one flat grid or leaving awkward orphan cards.
 - Reference pages prioritize lookup and navigation; procedures follow dependencies.
 
-Provide a clear route to the reader’s first useful action, whether reading, comparing, downloading, setting up, or contributing. Put necessary prerequisites beside that action; use progressive disclosure for optional depth without hiding essential qualifications. Offer shortcuts for experienced readers without crowding the introduction. Choose page count, navigation, and calls to action from the content rather than copying another site’s sequence.
+Provide a clear route to the reader’s first useful action. When non-programmers are part of the audience, put GUI, 1-click, or verified package-upload paths ahead of terminal or manual steps (tucking CLI and manual paths inside collapsible `<details>` drawers). When showing agent install prompts for general-purpose skills or tools, check whether they default to project-only or personal/global scope (for example, `"for all my projects"`) so everyday users do not lose the setup when switching folders. Put warm, concrete definitions where they help without stalling momentum before the primary call to action. Choose page count, navigation, and calls to action from the content rather than copying another site’s sequence.
 
 For explanatory arguments, group supporting ideas beneath clear conclusions, check logical order and evidence, and preserve justified uncertainty. Use the Minto skill when explicitly requested or when a substantial argument needs its fuller method and the skill is available. It is not a dependency for ordinary copy, layout changes, or a working site.
 
 ## Reader experience
 
-Give each section a distinct job. Consolidate repeated explanations and caveats, retaining essential context on pages that readers may reach directly. Use consistent names and headings that help readers predict the content. Prefer a concrete, audience-appropriate example when it explains more than additional prose; distinguish illustrative examples from observed results. Do not require an example or fixed section layout on every site.
+Give each section one clear job. Cut repeated explanations, defensive caveats, and redundant summary strips that repeat what sits directly above or below them (especially numbered badges that collide on mobile). Write plain, confident prose that articulates why the project is valuable rather than underselling it with textbook hedging or insider jargon. When improving an existing section, tighten or replace prose rather than bolting on walls of text.
 
-Add search, filtering, or interactive builders only when a reader need justifies their implementation and upkeep.
+Use consistent names and headings that help readers predict the content. Prefer a relatable, audience-appropriate example when it explains more than extra prose; distinguish illustrative examples from observed results. Add search, filtering, or interactive builders only when a reader need justifies their implementation and upkeep.
 
 Treat reference sites as visual direction, not permission to copy their claims, branding, or content. Reuse approved project conventions; otherwise choose typography, spacing, contrast, and responsive layouts for legibility. Avoid imposing a fixed palette or page template.
 
 ## Navigation and links
 
-Link wording and visual indicators should match the destination and action; distinguish on-page jumps, other pages, external sources, and downloads. Ordinary internal navigation and section links stay in the same tab. Prefer the site's rendered edition for reading, with separately labelled repository source links where useful.
+Keep top navigation to 3–4 clean, single-line internal anchors. Drop links that duplicate the primary hero call to action, and avoid cold jumps straight to raw GitHub repositories from top nav or bottom CTA cards when an on-page value or install section exists. Link rendered source or reference subpages back to their parent guide rather than blindly to the site root.
 
-Follow the user's preference or a consistent existing convention for external links. Without one, use normal same-tab navigation unless readers need a supporting resource alongside the current page. Clearly indicate new-tab links and use `rel="noopener noreferrer"` with `target="_blank"`. Preserve downloads, fragments, and non-web links.
+Match link wording and directional arrows consistently (`→` another site page, `↓` or `↑` on-page jump, `↗` external source, `↓` download). Ordinary internal navigation and section links stay in the same tab. Prefer the site's rendered edition for reading, with separately labelled repository source links where useful.
+
+Follow the user's preference or a consistent existing convention for external links. Without one, use normal same-tab navigation unless readers need a supporting resource alongside the current page. Use `rel="noopener noreferrer"` with `target="_blank"`, and keep `(opens in a new tab)` labels screen-reader-only rather than visually cluttering cards, prose, or footers. Preserve downloads, fragments, and non-web links.
 
 ## Maintained content
 
 Identify the authoritative content and existing build approach before changing the site. Derive repeated prompts, tables, commands, and outputs from their maintained source where practical. Avoid separately maintained copies that can drift. When a name, term, label, procedure, packaging, or supported behavior changes, search maintained sources and templates for related occurrences and reconcile affected guides, examples, and links. Prefer links to authoritative procedures over repeated copies. Source content may be Markdown, structured records, templates, or another project format; do not introduce a new framework just to use this skill.
 
-Keep presentation copy distinguishable from source material. Preserve dates, attribution, licenses, limitations, and the distinction between fictional scenarios, actual outputs, and editorial summaries. An editorial or visual revision does not establish fresh factual verification. Make clear what verification dates cover, and do not imply that one observed example establishes broader compatibility or reliability. Flag missing or conflicting source material rather than silently inventing it.
+Verify external claims, URLs, plan availability, pricing, and tool onboarding steps against current official documentation before writing or revising them. Keep presentation copy distinguishable from source material. Preserve dates, attribution, licenses, limitations, and the distinction between fictional scenarios, actual outputs, and editorial summaries. An editorial or visual revision does not establish fresh factual verification. Make clear what verification dates cover, and do not imply that one observed example establishes broader compatibility or reliability. Flag missing or conflicting source material rather than silently inventing it.
 
 ## Finish the authorized task
 
@@ -47,5 +49,5 @@ Use incremental previews when requested or useful to resolve design uncertainty;
 
 ## Conditional references
 
-- Read the relevant sections of [implementation.md](references/implementation.md) for link handling, copy controls, anchors, accessibility, GitHub Pages deployment, and publication checks.
+- Read the relevant sections of [implementation.md](references/implementation.md) for link handling, copy controls, anchors, Markdown/CSS pitfalls, accessibility, GitHub Pages deployment, and publication checks.
 - Read [project-lessons.md](references/project-lessons.md) only when examples of the originating design decisions would help. Those examples do not prescribe a new site's design.

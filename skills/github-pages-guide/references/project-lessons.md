@@ -18,6 +18,14 @@ The overview explained the method, offered a concrete example, and then led towa
 
 Transferable lesson: show enough of the result to make its value concrete, preserve evidence labels, and avoid source drift. Neither a separate sample page nor new-tab navigation is compulsory for other sites.
 
+## Curated Skills
+
+[Visit Curated Skills](https://goolamabbas.github.io/curated-skills/).
+
+An early version listed five unrelated skills in one flat two-column grid (leaving an orphan fifth card), opened with a defensive disclaimer box, and asked non-programmers to unzip an entire repository manually. Splitting the catalogue into everyday vs. builder groups, replacing a weak synthetic snippet with a side-by-side live-observed example, and offering verified per-skill ZIP uploads alongside a 1-line install prompt made the site immediately usable for non-programmers without losing developer depth.
+
+Transferable lesson: group multi-audience catalogues by reader job, verify live app install flows before writing setup steps, and keep manual/CLI details inside collapsible drawers.
+
 ## Apply selectively
 
 Carry over useful principles, not repository URLs, provider-specific content, council methodology, exact colours, or page counts. Do not modify the originating sites as an implicit part of applying these lessons elsewhere.

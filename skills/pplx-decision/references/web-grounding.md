@@ -130,7 +130,7 @@ shares retrieved evidence across questions. Parallel’s top-level `citations`
 apply to the whole request, can be empty and do not map sources to individual
 answers. Its refusal answer is separate from a judgment and is not a documented
 guarantee of insufficient-evidence detection. Shared retrieval does not establish
-joint model evaluation. See its [endpoint](https://docs.parallel.ai/api-reference/decisions/make-web-grounded-typed-decisions)
+joint model evaluation. See its [endpoint](https://docs.parallel.ai/api-reference/decisions/decisions)
 and [question types](https://docs.parallel.ai/decisions/question-types).
 
 Use this distinction when explaining or evaluating evidence paths. Do not transfer

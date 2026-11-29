@@ -1,6 +1,6 @@
 ---
 name: minto
-description: Apply Minto's Pyramid Principle to drafts and ideas. Use for explicit Minto requests or substantive argument restructuring; skip summaries, proofreading, and tone-only edits.
+description: Apply Minto's Pyramid Principle to memos, proposals, pitches, emails, and ideas where the main point is buried or the logic is messy. Use for explicit Minto requests or substantive argument restructuring; skip summaries, proofreading, and tone-only edits.
 ---
 
 # Minto
@@ -56,7 +56,7 @@ Scale the output to the task. By default, deliver concise Markdown containing:
 
 1. **Main diagnosis:** The most consequential structural issue, or a brief confirmation if the structure already works.
 2. **Proposed pyramid:** Reader's question, answer, supporting ideas, and their evidence or gaps. Use a nested outline or compact table; distinguish extracted content from proposed changes.
-3. **Suggested opener:** Exact wording appropriate to the reader. Usually state the answer early; add only the context needed to understand it. Preserve an intentional narrative or case opening when it serves the user's purpose. Check that the opener signals the actual subject.
+3. **Suggested opener:** Exact wording appropriate to the reader. Usually state the answer early; add only the context needed to understand it. Preserve an intentional narrative or case opening when it serves the user's purpose. Check that the opener signals the actual subject. When delivering a full revision of a short draft, fold the opener into the revised text instead of repeating it separately.
 4. **Prioritized changes:** Specific moves, merges, splits, cuts, or additions tied to source locations, with reasons. Preserve necessary context and qualifications. For raw ideas, provide a draft skeleton and evidence needs instead of invented edit locations.
 
 Omit unnecessary sections for a narrow request, and avoid inventing defects when the existing structure is sound. When delivering revised text, make the diagnosed structural improvements visible in the revision; an opener or outline alone does not complete an improvement request.
