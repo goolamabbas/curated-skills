@@ -1,6 +1,6 @@
 # Curated Skills — Repo Rules
 
-- **Audience & voice:** Write for everyday AI users (non-programmers using Claude, OpenCode Desktop, Command Code Desktop, ChatGPT Desktop) as well as builders. Keep prose plain, confident, and free of defensive hedging or insider jargon.
+- **Audience & voice:** Write for everyday AI users (non-programmers using Claude, ChatGPT Desktop, OpenCode, Command Code, or any Agent Skills app) as well as builders. Keep prose plain, confident, and free of defensive hedging or insider jargon.
 - **Verify live before claiming:** Check external URLs, plan availability, and app skill-directory paths against official documentation before writing or updating onboarding copy.
 - **Single sources of truth:** Skill guides live in `skills/*/README.md` (and `docs/pplx-decision/*.md` for `pplx-decision`); installation rules live in `install.md`. Never edit `_site/` directly.
 - **Markdown gotcha:** Never put paired single tildes (`~...~`) on the same line; GFM renders them as `<del>` strikethroughs (write `about ...`).

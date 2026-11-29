@@ -292,7 +292,7 @@ const homeBody = `
 <section class="hero">
   <p class="eyebrow">Curated skills by Yusuf Goolamabbas</p>
   <h1>Give your AI<br><em>sharper habits.</em></h1>
-  <p class="lead">Out of the box, AI assistants write generic first drafts and skim past the real question unless you coach them from scratch every chat. A skill loads a tested playbook into your AI once, so you get structured arguments, sharper news analysis, and cleaner software workflows just by asking in plain English. Free, open-source, and under a minute to add in Claude, OpenCode Desktop, Command Code Desktop, Claude Code, or Codex.</p>
+  <p class="lead">Out of the box, AI assistants write generic first drafts and skim past the real question unless you coach them from scratch every chat. A skill loads a tested playbook into your AI once, so you get structured arguments, sharper news analysis, and cleaner software workflows just by asking in plain English. Free, open-source, and under a minute to add in Claude, OpenCode, Command Code, Claude Code, Codex, or any app that supports Agent Skills.</p>
   <div class="actions">
     <a class="button" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
     <a class="text-link" href="#installation">Install in 1 minute <span aria-hidden="true">↓</span></a>
@@ -364,9 +364,9 @@ const homeBody = `
 
   <div class="install-grid">
     <div class="install-card">
-      <p class="eyebrow">Option 1 · Point-and-click upload</p>
-      <h3>Claude (Web, Desktop, or Cowork)</h3>
-      <p class="install-note">Works on Free, Pro, Max, Team, and Enterprise plans (checked 29 November 2026).</p>
+      <p class="eyebrow">Option 1 · Point-and-click ZIP upload</p>
+      <h3>Claude (Web, Desktop, or Cowork) &amp; GUI upload apps</h3>
+      <p class="install-note">Works on Claude Free, Pro, Max, Team, and Enterprise plans (checked 29 November 2026), or any app that accepts single-skill ZIP uploads.</p>
       <ol>
         <li>In Claude, make sure <strong>Settings → Capabilities → Create and edit files</strong> (code execution and file creation) is turned on.</li>
         <li>Download the verified <code>.zip</code> for the skill you want below. Leave it zipped.</li>
@@ -381,8 +381,8 @@ const homeBody = `
 
     <div class="install-card">
       <p class="eyebrow">Option 2 · Paste one prompt</p>
-      <h3>OpenCode Desktop, Command Code Desktop, Claude Code, Codex, or ChatGPT Desktop</h3>
-      <p class="install-note">Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
+      <h3>Any app or agent with local file access</h3>
+      <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
       <p>Swap <code>minto</code> for <code>xray</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, or <code>all five skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto and Xray so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
@@ -416,19 +416,19 @@ const homeBody = `
               <td><code>.agents/skills/&lt;skill&gt;/</code></td>
             </tr>
             <tr>
-              <td>OpenCode Desktop &amp; CLI</td>
+              <td>OpenCode</td>
               <td><code>~/.config/opencode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code>)</td>
               <td><code>.opencode/skills/&lt;skill&gt;/</code></td>
             </tr>
             <tr>
-              <td>Command Code Desktop &amp; CLI</td>
+              <td>Command Code</td>
               <td><code>~/.commandcode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code>)</td>
               <td><code>.commandcode/skills/&lt;skill&gt;/</code></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="small-note"><strong>Using ChatGPT on the web?</strong> Standalone local skill folders load in the ChatGPT desktop app and Codex; web-only ChatGPT distributes skills through plugins.</p>
+      <p class="small-note"><strong>Using Cursor, Droid, Windsurf, or another Agent Skills app?</strong> Copy the unzipped skill folder into that app's skills directory. <strong>Using ChatGPT on the web?</strong> Standalone local skill folders load in ChatGPT Desktop and Codex; web-only ChatGPT distributes skills through plugins.</p>
     </div>
   </details>
 </section>
