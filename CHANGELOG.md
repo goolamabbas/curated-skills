@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0
+
+- Refine `github-pages-guide` (`SKILL.md`, `references/implementation.md`, and `references/project-lessons.md`) to encode proven reader-first hero framing, multi-audience catalogue grouping, non-programmer onboarding order, global vs. project scope checks, screen-reader-only new-tab labels, GFM paired-tilde `<del>` QA checks, and CSS Grid mobile overflow prevention.
+- Refine `xray` (`SKILL.md`) with plain-English trigger phrasing and remove the legacy eight-lens checklist so mode-driven outputs stay concise.
+- Refine `minto` (`SKILL.md`) with everyday memo/proposal/email trigger phrasing and fold the suggested opener into short full rewrites instead of repeating it.
+- Update the redirected Parallel Decisions docs link in `skills/pplx-decision/references/web-grounding.md`.
+- Add uniform `agents/openai.yaml` display metadata to `minto`, `xray`, `agents-md-author`, and `pplx-decision` (matching `github-pages-guide`).
+
 ## v0.2.0
 
 - Overhaul the GitHub Pages site for everyday AI users and builders: sharper hero value proposition, Everyday vs. Builder skill grouping (eliminating the orphan 5th card), side-by-side live-observed Minto before-and-after example (29 November 2026), plain-English glossary, and balanced closing CTAs.

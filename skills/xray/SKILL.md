@@ -1,6 +1,6 @@
 ---
 name: xray
-description: Analyze public news for incentives and competing explanations. Use for "xray", "cui bono", or planted-story assessments; skip simple summaries, standalone fact checks, medical X-rays, and private disputes.
+description: Analyze public news, announcements, or PR narratives for who benefits, evidence, competing explanations, and likely next moves. Use for "xray", "cui bono", spin, or planted-story assessments; skip simple summaries, standalone fact checks, medical X-rays, and private disputes.
 ---
 
 # Xray
@@ -16,7 +16,7 @@ Assess **who benefits, what actually changed, and what may happen next**, within
 | `predict` | Relevant explanations, incentives, and checkable forecasts or conditional scenarios. |
 | `is this planted` | Verification and evidence for deliberate seeding or coordination, assessed separately. |
 
-The eight lenses are narrative, beneficiaries, competing hypotheses, strategic interaction, power mapping, verification/placement, prediction, and synthesis. They are available coverage, not a required sequence or report template. Select depth from the question and evidence. Omit unassessed fields or mark them `NOT ASSESSED`; never fill them with invented conclusions. Essential source checks apply in every mode.
+Select depth from the question and evidence rather than forcing a fixed report template. Omit unassessed areas or mark them `NOT ASSESSED`; never fill gaps with invented conclusions. Essential source checks apply in every mode.
 
 Read [references/strategic-analysis.md](references/strategic-analysis.md) when competing explanations, strategic responses, or changes in power need deeper assessment. Read [references/forecasting.md](references/forecasting.md) for `predict` requests or whenever making forecasts. Quick takes and placement assessments normally need only this root document.
 
@@ -55,7 +55,7 @@ Anonymous sourcing, outrage, convenient timing, omitted perspectives, and unifor
 
 Deliver the assessment with its strongest evidence, strongest credible alternative or counterargument, material uncertainty and access gaps, and what would change the conclusion. If evidence cannot distinguish explanations, make that the finding. Give concise supporting reasons rather than exhaustive phase notes.
 
-Choose prose, a table, or headings to suit the request. Include beneficiaries, strategic interaction, separate verification/placement ratings, or forecasts when relevant to the selected coverage. Do not require eight labeled fields. Cite consequential factual claims where they appear; add a compact source list when it helps readers inspect the evidence.
+Choose prose, a table, or concise headings to suit the request. Include beneficiaries, strategic interaction, separate verification/placement ratings, or forecasts only when relevant to the selected coverage. Cite consequential factual claims where they appear; add a compact source list when it helps readers inspect the evidence.
 
 Explain confidence in the central assessment. If using LOW/MEDIUM/HIGH, use LOW for thin evidence or consequential unresolved alternatives; MEDIUM for a favored explanation with material gaps; HIGH for strong evidence and well-tested alternatives. Confidence in an event may exceed confidence in its motive or forecast.
 
