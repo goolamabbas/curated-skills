@@ -2,7 +2,7 @@
 
 Understand decision models, choose between Perplexity Standard, Flash, and TypeSafe/Jev, and turn their judgments into useful application behavior. Then use the Perplexity Decisions skill with a coding agent to build and evaluate an integration.
 
-This guide covers **Perplexity Decider v1.3 and Flash v1.3**. Model behavior, limits and pricing were checked on **13 November 2026**. We update the guide as releases change the documented behavior.
+This guide covers **Perplexity Decider v1.3 and Flash v1.3**. Model behavior, limits and pricing were checked on **30 November 2026**. We update the guide as releases change the documented behavior.
 
 **Upgrading from an earlier version?** Revalidate your thresholds and request grouping; this guide describes v1.3 behavior.
 
@@ -41,17 +41,17 @@ State is the information supplied to the model. There are three useful ways to m
 | Built-in web grounding | The API retrieves web evidence before the decision model answers. | The judgment depends on public facts that may have changed or are missing from your input. |
 | Application-managed retrieval | Your application retrieves and selects evidence, then supplies it as state. | You need explicit source controls, private-data access, or a saved evidence snapshot. |
 
-With Perplexity, add `mode: "web_grounding"` to enable built-in retrieval. The API prepares searches from your questions and state, adds the results to the model's input, and returns the retrieved evidence alongside its judgments. A state consisting of a page URL can also be fetched before searching. Without this mode, the API does not fetch or search for evidence; this does not mean the model has no knowledge from training. [Perplexity documentation](https://docs.perplexity.ai/docs/decisions/quickstart#web-grounding)
+With Perplexity, add `mode: "web_grounding"` to enable built-in retrieval. The API prepares searches from your questions and state, adds the results to the model's input, and returns the retrieved evidence alongside its judgments. A state consisting of a page URL can also be fetched before searching. Without this mode, the API does not fetch or search for evidence; this does not mean the model has no knowledge from training. [Perplexity documentation](https://docs.perplexity.ai/docs/decisions/decisions#web-grounding)
 
 **Supplied information + questions + optional retrieval → model judgments → application rules → action or review.**
 
 Grounding is optional, but its effect matters: it changes the evidence, cost and response time of the workflow. A high probability does not prove that retrieval succeeded or that the sources support acting. Your application needs a path for missing, stale, irrelevant or conflicting evidence.
 
-Both Perplexity's optional grounding and Parallel's documented Decisions flow share retrieved evidence across the questions in a request. Perplexity forms queries from the questions and merges the results; identical queries can share a search. Parallel's only documented mode, `fast`, includes web retrieval, with no documented supplied-state-only mode. Both return request-level evidence without a documented per-answer source mapping. These are differences in API design, not a ranking of decision quality. [Parallel documentation](https://docs.parallel.ai/api-reference/decisions/decisions), [Perplexity grounding](https://docs.perplexity.ai/docs/decisions/quickstart#how-web-grounding-works)
+Both Perplexity's optional grounding and Parallel's documented Decisions flow share retrieved evidence across the questions in a request. Perplexity forms queries from the questions and merges the results; identical queries can share a search. Parallel's only documented mode, `fast`, includes web retrieval, with no documented supplied-state-only mode. Both return request-level evidence without a documented per-answer source mapping. These are differences in API design, not a ranking of decision quality. [Parallel documentation](https://docs.parallel.ai/api-reference/decisions/decisions), [Perplexity grounding](https://docs.perplexity.ai/docs/decisions/decisions#web-grounding)
 
 ## State, questions, and answers
 
-**State** is the information available for a decision: a message, document, image, or relevant application data. Supported inputs vary: [Perplexity accepts images](https://docs.perplexity.ai/docs/decisions/quickstart#images-in-state); [Jev accepts text and images](https://docs.typesafe.ai/models). **Questions** describe what to judge, including the options or scoring criteria. Both providers support these three judgment types; Perplexity also supports text extraction with `locate`, introduced below:
+**State** is the information available for a decision: a message, document, image, or relevant application data. Supported inputs vary: [Perplexity accepts images](https://docs.perplexity.ai/docs/decisions/decisions#ask-about-images); [Jev accepts text and images](https://docs.typesafe.ai/models). **Questions** describe what to judge, including the options or scoring criteria. Both providers support these three judgment types; Perplexity also supports text extraction with `locate`, introduced below:
 
 | Type | Illustrative question | Result |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Here the ticket goes to a person; the model has not established that data was ac
 <details>
 <summary>See the request and answer as JSON</summary>
 
-An illustrative request using the [documented API shape](https://docs.perplexity.ai/docs/decisions/quickstart):
+An illustrative request using the [documented API shape](https://docs.perplexity.ai/docs/decisions/decisions#basic-usage):
 
 ```json
 {
@@ -142,7 +142,7 @@ Even when searches return no evidence, the API can still answer from the availab
 <details>
 <summary>If you supply a page URL</summary>
 
-If you supply a page URL as the entire state, inspect `fetched_results` too. `max_staleness` can limit that fetched copy's crawl age; it does not control search-result freshness.
+If you supply a page URL as the entire state, inspect `fetched_results` too. Note that `max_staleness` is accepted for backward compatibility but currently ignored by Perplexity: it does not check crawl age or trigger a fresh crawl. If you need strict freshness control, fetch the page in application code and supply the text as `state`.
 
 </details>
 
@@ -180,7 +180,7 @@ A synthetic answer excerpt—not a recorded model result—shows the span format
 
 The application can highlight the phrase for a reviewer. `end` is exclusive and offsets count Unicode characters. A span's score is distinct from a rubric score and is not an established probability of correctness. An empty list means no match was identified, not proven absence.
 
-**Locate requires string state, excludes images and built-in web grounding, and limits the whole mixed request to 128 questions.** Keep the object-state triage example separate. For extraction from web pages, retrieve the text first and preserve its source. See [locate handling and evaluation](../../skills/pplx-decision/references/locate.md) for source mapping, Unicode handling and long-input limitations. [Perplexity locate documentation](https://docs.perplexity.ai/docs/decisions/quickstart#locate-find-text-in-the-content)
+**Locate requires string state, excludes images, and limits the whole mixed request to 128 questions (or 100 when combined with `mode: "web_grounding"`, where a bare page URL `state` returns `400`).** Keep the object-state triage example separate. With built-in web grounding, spans matched inside search snippets include a `search_result` index pointing into `search_results`. For extraction from a specific web page, retrieve the text first and preserve its source. See [locate handling and evaluation](../../skills/pplx-decision/references/locate.md) for source mapping, Unicode handling and long-input limitations. [Perplexity locate documentation](https://docs.perplexity.ai/docs/decisions/decisions#locate)
 
 ## Choose a model to evaluate
 
@@ -194,15 +194,15 @@ The application can highlight the phrase for a reviewer. `end` is exclusive and 
 
 These are starting points, not exclusive categories or measured rankings. More than one model can suit the same application. Standard can also evaluate a single question; Flash is not automatically cheaper for a multi-question workflow.
 
-Standard and Flash v1.3 process questions together. Each question reads the shared information and its own instructions, but the model interprets that information in light of all the questions. For our support ticket, asking whether the message requires human review can therefore affect how the model interprets it when choosing a team—even though the team question does not directly read the review question. The original message stays unchanged; the influence is inside the model, not one answer being passed to another. This is a possible effect of the architecture, not a measured result for this ticket. See [the support-ticket comparison with Jev](model-comparison.md#how-the-requests-differ). [Keep grouping fixed while tuning thresholds](https://docs.perplexity.ai/docs/decisions/quickstart#grouping-questions-in-one-request), and re-evaluate when it changes. With web grounding, changing the question set can also change the shared retrieved evidence.
+Standard and Flash v1.3 process questions together. Each question reads the shared information and its own instructions, but the model interprets that information in light of all the questions. For our support ticket, asking whether the message requires human review can therefore affect how the model interprets it when choosing a team—even though the team question does not directly read the review question. The original message stays unchanged; the influence is inside the model, not one answer being passed to another. This is a possible effect of the architecture, not a measured result for this ticket. See [the support-ticket comparison with Jev](model-comparison.md#how-the-requests-differ). [Keep grouping fixed while tuning thresholds](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions), and re-evaluate when it changes. With web grounding, changing the question set can also change the shared retrieved evidence.
 
 **Why consider Jev alongside Perplexity?** Jev is an alternative provider with documented independent question evaluation against shared state. In Jev’s documented design, the team question is evaluated without the review question supplying extra context. Perplexity v1.3 can allow that influence through its interpretation of shared state. Compare application quality, actual billed usage, latency and integration fit. Both providers accept images; their supported formats and question types differ.
 
-The Standard and Flash starting guidance follows the [Perplexity quickstart](https://docs.perplexity.ai/docs/decisions/quickstart). Including Jev is this guide's suggestion, based on the question isolation and shared-state processing described in the [TypeSafe introduction](https://docs.typesafe.ai/introduction) and [model documentation](https://docs.typesafe.ai/models). Read [Choose between Standard, Flash, and Jev](model-comparison.md) for operational limits and answer interpretation.
+The Standard and Flash starting guidance follows the [Perplexity Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#models). Including Jev is this guide's suggestion, based on the question isolation and shared-state processing described in the [TypeSafe introduction](https://docs.typesafe.ai/introduction) and [model documentation](https://docs.typesafe.ai/models). Read [Choose between Standard, Flash, and Jev](model-comparison.md) for operational limits and answer interpretation.
 
 ### Perplexity Decisions and TypeSafe/Jev
 
-**Perplexity Decisions** is Perplexity’s API for its **`pplx-decider` models**. They return structured judgments and can extract matching text spans; they do not write replies, generate code, or explain their reasoning. See the [Perplexity Decisions quickstart](https://docs.perplexity.ai/docs/decisions/quickstart).
+**Perplexity Decisions** is Perplexity’s API for its **`pplx-decider` models**. They return structured judgments and can extract matching text spans; they do not write replies, generate code, or explain their reasoning. See the [Perplexity Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions) and [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart).
 
 **TypeSafe** provides **Jev**, another decision model built around state and typed questions. The [TypeSafe introduction](https://docs.typesafe.ai/introduction) explains its approach. These are separate services; this skill helps you build with Perplexity or [migrate an existing TypeSafe/Jev workflow](#port-a-typesafejev-workflow).
 
@@ -218,7 +218,7 @@ If the workflow needs public web evidence, choose built-in grounding or applicat
 
 Compare the **same work**, including how often each model bills the information supplied. A token is a unit used to measure model input; the number of billed tokens can differ from the length of the customer's message.
 
-Suppose each ticket supplies **10,000 tokens of state and asks three questions**. That illustrative state could include a support policy and retrieved account context; the short message in our worked example is much smaller. Both v1.3 models answer all three in one processing group, within the input limit. Using [Perplexity's rates](https://docs.perplexity.ai/docs/decisions/quickstart#pricing), checked on **13 November 2026**:
+Suppose each ticket supplies **10,000 tokens of state and asks three questions**. That illustrative state could include a support policy and retrieved account context; the short message in our worked example is much smaller. Both v1.3 models answer all three in one processing group, within the input limit. Using [Perplexity's rates](https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing), checked on **30 November 2026**:
 
 | For this workload | Standard v1.3 | Flash v1.3 |
 | --- | --- | --- |
@@ -230,7 +230,7 @@ Suppose each ticket supplies **10,000 tokens of state and asks three questions**
 
 **This is ungrounded, state-only arithmetic, not a complete bill or a model benchmark.** Add question tokens, other input overhead and billed retries. Either model repeats state if a large request is split into groups. The model calls have free output tokens and no per-request fee, but optional web grounding adds retrieval charges and more input tokens.
 
-At the [grounding rates checked on 13 November 2026](https://docs.perplexity.ai/docs/getting-started/pricing#web-grounding), each completed search costs $0.001, including a search with no results, and each successful URL fetch costs $0.001. One successful fetch plus three distinct completed searches therefore costs $0.004 before model input tokens. Questions that produce the same query can share a search. Count billed operations, not the number of returned sources; completed retrieval can remain billable if the model request subsequently fails.
+At the [grounding rates checked on 30 November 2026](https://docs.perplexity.ai/docs/getting-started/pricing#web-grounding), each completed search costs $0.001, including a search with no results, and each successful URL fetch costs $0.0005. One successful fetch plus three distinct completed searches therefore costs $0.0035 before model input tokens. Questions that produce the same query can share a search. Read `usage.tool_calls_details` (not the number of returned sources) for billable operation counts; completed retrieval can remain billable if the model request subsequently fails.
 
 **Where does Jev fit in this illustration?** At its [documented $0.042 per million input tokens](https://docs.typesafe.ai/models), 10,000 billable state tokens would cost **$0.00042 if counted once**—more than either Perplexity state-only figure above. This is conditional arithmetic, not a verified Jev charge. TypeSafe documents ingesting state once, while its [API reference](https://docs.typesafe.ai/api#response-usage-input-tokens) defines returned billable usage without explicitly specifying repeated-state billing in the passages checked. Tokenizers can differ, so compare returned usage. Jev's inclusion here is about its question-handling approach, not a demonstrated cost advantage.
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.4.0
+
+- Sync the `pplx-decision` skill and reader guides (`SKILL.md`, `references/*`, and `docs/pplx-decision/*`) with live Perplexity Decisions hosted documentation checked on 30 November 2026:
+  - Document `locate` support with `mode: "web_grounding"` over string `state` (including the `search_result` snippet index on `LocateSpan`, the 100-question grounded cap, and `400` on bare URL `state`).
+  - Update URL fetch pricing from `$0.001` to `$0.0005` per successful fetch (`$0.0035` for 1 fetch + 3 searches).
+  - Reflect Perplexity's changelog correction that `max_staleness` is accepted for backward compatibility but currently ignored.
+  - Document `usage.tool_calls_details` (`search_web.invocation` and `fetch_url.invocation`) for grounded requests.
+  - Document official Python (`perplexityai>=0.44.0`) and TypeScript (`@perplexity-ai/perplexity_ai>=0.39.0`) `client.decisions.create()` SDK support (noting `mode` still uses `extra_body` / object spread).
+  - Update broken `docs/decisions/quickstart#...` deep links to the new `docs/decisions/decisions#...` reference page and refresh image-token and legacy-alias notes.
+- Make onboarding wording inclusive across all Agent Skills apps (`PR #3`).
+
 ## v0.3.0
 
 - Refine `github-pages-guide` (`SKILL.md`, `references/implementation.md`, and `references/project-lessons.md`) to encode proven reader-first hero framing, multi-audience catalogue grouping, non-programmer onboarding order, global vs. project scope checks, screen-reader-only new-tab labels, GFM paired-tilde `<del>` QA checks, and CSS Grid mobile overflow prevention.

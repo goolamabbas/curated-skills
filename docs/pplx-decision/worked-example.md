@@ -39,7 +39,7 @@ Define the rubric as **0: routine request, no reported disruption; 1: work is im
 <details>
 <summary>Inspect a complete Perplexity Standard request body</summary>
 
-This JSON follows the [documented Perplexity request structure](https://docs.perplexity.ai/docs/decisions/quickstart). It is a prepared example, not an executed request.
+This JSON follows the [documented Perplexity request structure](https://docs.perplexity.ai/docs/decisions/decisions#basic-usage). It is a prepared example, not an executed request.
 
 ```json
 {
@@ -101,7 +101,7 @@ For Jev, use the [TypeSafe API and SDK documentation](https://docs.typesafe.ai/i
 
 If a later question actually needs an earlier answer, use a separate stage: receive the answer, then explicitly put relevant information in the next request's state. Questions sent together should not be treated as a sequential program.
 
-These layouts follow [Perplexity's hosted guidance](https://docs.perplexity.ai/docs/decisions/quickstart#grouping-questions-in-one-request) and the [TypeSafe state guide](https://docs.typesafe.ai/concepts/state), checked on **13 November 2026**. No comparative performance is implied.
+These layouts follow [Perplexity's hosted guidance](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions) and the [TypeSafe state guide](https://docs.typesafe.ai/concepts/state), checked on **30 November 2026**. No comparative performance is implied.
 
 ## Turn answers into application behavior
 

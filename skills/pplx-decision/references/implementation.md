@@ -1,21 +1,25 @@
 # Implement Perplexity Decisions
 
 Verify the relevant [endpoint schema](https://docs.perplexity.ai/api-reference/decisions-post.md)
-and [model guidance](https://docs.perplexity.ai/docs/decisions/quickstart.md) before
+and [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions.md) before
 coding; reuse documentation already checked in this task. The
 [dated API snapshot](api-snapshot.md) provides an offline baseline.
 
 ## Connect to the API
 
 Send JSON to POST https://api.perplexity.ai/v1/decisions with bearer
-authentication. Supply model, state, and named questions; consume answers
-by question ID.
+authentication (or use `client.decisions.create()` in the official Python
+`perplexityai>=0.44.0` / TypeScript `@perplexity-ai/perplexity_ai>=0.39.0` SDKs;
+check whether `mode` still requires `extra_body` / object spread). Supply model,
+state, and named questions; consume answers by question ID.
 
 Require at least one question. Cap grounded requests at 100; a request containing
-`locate` is text-only, cannot be grounded, and has at most 128 total questions.
-Other ungrounded requests have no universal question-count cap stated in the
-checked documentation; enforce context and body limits. Omit undocumented fields
-such as `temperature`. See [locate.md](locate.md) before building extraction.
+`locate` requires string state with no images and has at most 128 total
+questions (100 with `mode: "web_grounding"`, where a page URL `state` returns
+`400`). Other ungrounded requests have no universal question-count cap stated in
+the checked documentation; enforce context and body limits. Omit undocumented
+fields such as `temperature`. See [locate.md](locate.md) before building
+extraction.
 
 For public web evidence, choose the retrieval path using
 [web-grounding.md](web-grounding.md). Keep evidence sufficiency separate from

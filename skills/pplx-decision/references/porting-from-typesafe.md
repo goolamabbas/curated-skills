@@ -60,10 +60,11 @@ generative work that remains.
 
 ## Adapt transport and interpretation
 
-Use a verified supported Perplexity SDK interface if one exists for the installed
-version; otherwise write a thin wrapper around the documented HTTP endpoint.
-The reviewed cookbook uses HTTP for Decisions and a separate SDK for Agent API
-calls; that is not evidence for a `client.decisions.*` method.
+Use a verified supported Perplexity SDK interface (official Python
+`perplexityai>=0.44.0` and TypeScript `@perplexity-ai/perplexity_ai>=0.39.0`
+expose `client.decisions.create()`, though `mode: "web_grounding"` still uses
+`extra_body` in Python or object spread in TypeScript as of 30 November 2026);
+otherwise write a thin wrapper around the documented HTTP endpoint.
 
 Put complete question meaning in instructions rather than relying on IDs or
 other questions. Keep question order fixed when comparing runs.
@@ -75,7 +76,7 @@ primitive's outer criteria shape.
 Treat response similarities as interface conveniences, not calibrated equivalence.
 Noul has no separate confidence; choice/score confidence is distinct from the
 selected probability. TypeSafe [publishes its confidence formulas](https://docs.typesafe.ai/confidence).
-Perplexity's [published choice formula](https://docs.perplexity.ai/docs/decisions/quickstart)
+Perplexity's [published choice formula](https://docs.perplexity.ai/docs/decisions/decisions#score)
 matches TypeSafe's for more than one option. Their score formulas normalize
 distance differently: Perplexity's baseline is the average distance of all levels
 from the most likely level; TypeSafe's is measured from the rubric midpoint.
@@ -89,7 +90,8 @@ IDs, and required values explicitly. Follow [implementation.md](implementation.m
 for invalid responses, splitting, image checks, and retry handling.
 
 For extraction, Perplexity [locate](locate.md) requires a string state and no
-images or grounding. Jev’s Box primitive is not an interchangeable text-span
+images (it works with `mode: "web_grounding"` over string state, though not a
+bare URL `state`). Jev’s Box primitive is not an interchangeable text-span
 contract; inspect the actual source workflow before mapping types.
 
 ## Establish behavioral equivalence or an intentional change

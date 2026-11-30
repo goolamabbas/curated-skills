@@ -1,7 +1,7 @@
 # Use web evidence in Decisions
 
-Perplexity v1.3 documentation checked **13 November 2026**; no live Decisions calls were made for
-this reference. Recheck the [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart#web-grounding),
+Perplexity v1.3 documentation checked **30 November 2026**; no live Decisions calls were made for
+this reference. Recheck the [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#web-grounding),
 [endpoint](https://docs.perplexity.ai/api-reference/decisions-post) and
 [pricing](https://docs.perplexity.ai/docs/getting-started/pricing#web-grounding)
 when implementing or making current claims.
@@ -26,10 +26,12 @@ Do not enable grounding on a private support-state object without reviewing what
 Set `mode: "web_grounding"` with the ordinary `model`, `state` and named
 `questions`. Omit mode for no built-in retrieval; other values, including null
 and the empty string, return 400. Both Standard and Flash support grounding.
-Grounded requests require 1–100 questions and cannot contain `locate`. For
-text extraction, retrieve and save the text first, then use an ungrounded
-[locate request](locate.md). Added evidence consumes input capacity;
-allow headroom within the current context and body limits.
+Grounded requests require 1–100 questions. `locate` works with `web_grounding`
+over string `state` (returning `search_result` indices for spans found in search
+snippets), but sending a page URL as `state` with `locate` returns `400`
+(`param: "state"`). For text extraction from a specific web page, retrieve and
+save the text first, then run [locate](locate.md). Added evidence consumes input
+capacity; allow headroom within the current context and body limits.
 
 The gateway builds queries from question instructions and criteria followed by the
 state prefix, with a 256-byte budget. When state text is present, the question
@@ -46,24 +48,28 @@ The documented retrieval limits are up to five results per search and a merged s
 
 The returned evidence lists do not report per-query completion. The number of returned URLs is not a search counter.
 
-Prefer a raw JSON request or a verified SDK interface. At this check, the quickstart
-uses Python `extra_body` and `response.to_dict()` for grounding fields that the SDK
-does not yet expose as named fields. Date such workarounds and recheck the installed
-SDK; do not invent typed parameters.
+Prefer a raw JSON request or a verified SDK interface. At this check, the
+official Python (`perplexityai>=0.44.0`) and TypeScript
+(`@perplexity-ai/perplexity_ai>=0.39.0`) SDKs expose `client.decisions.create()`
+but do not yet have a typed `mode` parameter; the Decisions guide passes it via
+`extra_body={"mode": "web_grounding"}` in Python and object spread in TypeScript.
+Date such workarounds and recheck the installed SDK; do not invent typed parameters.
 
 ## URL fetching and freshness
 
 A state consisting of a single page URL is fetched before search. The retrieved
 page text replaces the URL for evaluation; the model also receives any search
 evidence. A URL mixed into prose is searched as text rather than fetched. Consult
-the quickstart for structured text-part forms; page fetching does not change the
-separate image data-URL requirements.
+the [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#ask-about-a-web-page)
+for input shapes; page fetching does not change the separate image data-URL
+requirements.
 
-For URL-only state, `max_staleness` is a non-negative integer number of seconds since the
-fetched page's last crawl. An older cached copy triggers a new crawl. Omitting it
-permits a cached copy without an age limit. It is ignored without grounding and
-does not filter search results. Crawl age is not the date on which a source's claim
-became true, nor a guarantee that the page contains current information.
+`max_staleness` (non-negative integer) is accepted for backward compatibility
+but **currently ignored**: Perplexity's changelog correction and OpenAPI schema
+state that it does not check the age of a fetched page or trigger a crawl, and
+it does not filter search results. Do not rely on `max_staleness` to enforce
+freshness; if freshness guarantees are required, fetch the page in application
+code and pass the saved text as `state`.
 
 The inspected Decisions schema does not expose standalone Search API domain,
 date or country filters. Do not pass those fields to this endpoint. Mentioning a
@@ -97,16 +103,16 @@ separate from retrieval success and model certainty.
 ## Account for the full cost
 
 At the checked rates, each completed search costs $0.001, including one with empty
-results. Each successful page fetch costs $0.001. Failed/timed-out searches and
+results. Each successful page fetch costs $0.0005. Failed/timed-out searches and
 failed fetches are not billed. Completed retrieval remains billable if a later
 stage fails. Identical queries can share a search, so question count is not always
 billable search count either.
 
 Report token-based inference and retrieval as separate subtotals, then sum them once with other workflow costs. Calculate the token subtotal using `usage.input_tokens`. Fetched text and search evidence are already included in that usage; do not add their tokens twice. The enriched state is billed per processing group on either v1.3 model. Include billed retries and mark unavailable cost information explicitly.
 
-The documented Decisions response reports token usage but does not expose billed search or fetch counts. Returned source lists cannot establish the exact retrieval charge. When billing records do not provide a reliable breakdown, report an estimate or bound and state its assumptions: no more than one search per question, with duplicate queries sharing a search and some searches skipped or unsuccessful, plus at most one successful URL fetch. Do not treat the presence or absence of usable fetched text as a documented billing receipt. Reconcile with provider billing records where possible without assuming they expose per-request attribution.
+With `mode: "web_grounding"`, the documented response includes `usage.tool_calls_details` reporting billable grounding operations after deduplication: `search_web.invocation` (distinct searches that returned, including searches with no results) and `fetch_url.invocation` (URL fetches that returned, including fetches with no page text). Failed, timed-out, and unstarted operations are omitted, and the object is omitted when no billable grounding operation ran. Note that `tool_calls_details` reports operation counts, not invoice charges, and a failed request returns no response usage object even if earlier retrieval completed. Do not count `search_results` length as search invocations; reconcile totals against provider billing records where possible.
 
-One successful fetch plus three distinct completed searches costs $0.004 before
+One successful fetch plus three distinct completed searches costs $0.0035 before
 model input tokens. This is billing arithmetic, not a measured workload result.
 
 ## Evaluate the resulting application
@@ -123,8 +129,8 @@ sets, clients or dates. See [evaluation.md](evaluation.md).
 
 ## Distinguish another provider's contract
 
-Parallel comparison last checked **5 November 2026**. Its only documented Decisions mode, `fast`, includes web retrieval with
-shared evidence for related questions and published per-request pricing. No
+Parallel comparison last checked **30 November 2026**. Its only documented Decisions mode, `fast`, includes web retrieval with
+shared evidence for related questions and published per-request pricing (with optional `advanced_settings` for `after_date`, `location`, and `include_excerpts`). No
 supplied-state-only mode is documented. Perplexity's optional grounding also
 shares retrieved evidence across questions. Parallel’s top-level `citations`
 apply to the whole request, can be empty and do not map sources to individual
