@@ -13,8 +13,9 @@ An investigation does not itself authorize production changes.
 
 ## Establish the evidence
 
-Consult the current Perplexity Decisions quickstart:
-https://docs.perplexity.ai/docs/decisions/quickstart.md
+Consult the current Perplexity Decisions documentation:
+- Quickstart: https://docs.perplexity.ai/docs/decisions/quickstart.md
+- Decisions guide: https://docs.perplexity.ai/docs/decisions/decisions.md
 
 Use the documentation index for additional relevant material:
 https://docs.perplexity.ai/llms.txt

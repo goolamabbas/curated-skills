@@ -111,7 +111,7 @@ evidence can change between runs. Simulated retrieval failures test application
 handling; they do not establish the provider's observed failure rate.
 
 Report retrieval charges separately from the token-based inference subtotal, including completed retrieval in requests that later failed. Sum the token subtotal, retrieval charges and other workflow costs once to obtain the total. Mark unobserved costs as estimates or unknown. See
-[web-grounding.md](web-grounding.md) for billing observability and estimate assumptions.
+[web-grounding.md](web-grounding.md) for `usage.tool_calls_details` and billing reconciliation.
 
 With grounding on either Perplexity model, changing the question set can change the shared retrieved evidence. Keep the question set and retrieval configuration fixed while tuning thresholds; test modifications and use saved evidence when isolating decision behaviour.
 

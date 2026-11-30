@@ -1,7 +1,7 @@
 # Extract matching text with locate
 
-Covers Standard and Flash **v1.3**, checked **13 November 2026** against the
-[quickstart](https://docs.perplexity.ai/docs/decisions/quickstart#locate-find-text-in-the-content)
+Covers Standard and Flash **v1.3**, checked **30 November 2026** against the
+[Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#locate)
 and [endpoint](https://docs.perplexity.ai/api-reference/decisions-post).
 No live extraction was run for this reference.
 
@@ -14,29 +14,40 @@ Extraction does not establish truth, authorize actions or explain internal reaso
 
 ## Construct a compatible request
 
-- Use `pplx-decider-v1.3` or `pplx-decider-flash-v1.3`.
+- Use `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, or their `-latest` aliases.
 - State must be a string. Object/array state and images are unsupported when any
   question is locate. Preserve the exact string used for source mapping.
 - Set `type: "locate"` and string `instructions` describing what to find. Other
   question members, including criteria, are ignored; omit them.
 - Mix locate with noul, choice and score if useful, but cap the entire request
-  at 128 questions. Context and body limits still apply.
-- Omit `mode`: locate cannot use built-in web grounding. Grounded locate returns
-  400 with `param: "questions"`. Other locate compatibility errors can use
-  `type: "invalid_request"` without `param`; branch on status, not exact messages.
+  at 128 questions (or 100 when combined with `mode: "web_grounding"`). Context
+  and body limits still apply.
+- Built-in web grounding (`mode: "web_grounding"`) works with `locate` over
+  string `state`, returning spans from either `state` or retrieved search
+  snippets. However, a page URL `state` with `locate` and `web_grounding`
+  returns `400` with `param: "state"`. Compatibility errors can use
+  `type: "invalid_request"` or `invalid_request_error`; branch on HTTP status,
+  not exact messages.
 
-For source pages, retrieve text separately, retain its URL and retrieval time,
-and pass a saved text snapshot as state. Do not send a bare URL expecting locate
-to fetch it. See [web-grounding.md](web-grounding.md) for evidence-path choices.
+For extracting from a specific web page, retrieve its text separately, retain
+its URL and retrieval time, and pass a saved text snapshot as string `state`. Do
+not send a bare URL expecting `locate` to fetch it. See
+[web-grounding.md](web-grounding.md) for evidence-path choices.
 
 ## Validate and map the response
 
 Each locate answer has `type: "locate"` and `spans`, possibly empty. Each span
-contains `text`, `start`, `end` and `score`. Offsets count Unicode characters;
-`end` is exclusive. In Python, `state[start:end]` must equal `text`.
+contains `text`, `start`, `end`, and `score`, plus an optional integer
+`search_result` when `mode: "web_grounding"` matched text inside search
+evidence. Offsets count Unicode characters; `end` is exclusive. When
+`search_result` is absent, `start`, `end`, and `text` refer to `state`; when
+`search_result` is present, validate `0 <= search_result < len(search_results)`
+and resolve `start`, `end`, and `text` against `search_results[search_result].snippet`
+instead of `state`. In Python, `target[start:end]` must equal `text`.
 
-Validate the required answer ID/type, spans array, integer bounds
-`0 <= start < end <= len(state)`, exact substring agreement and a finite numeric
+Validate the required answer ID/type, spans array, target string (`state` or
+the indexed `search_results` snippet), integer bounds
+`0 <= start < end <= len(target)`, exact substring agreement and a finite numeric
 score. A missing/malformed answer is unavailable, not an empty successful result.
 The docs describe higher scores as more certain, but do not establish calibrated
 correctness probabilities. Do not confuse span score with the rubric `score`

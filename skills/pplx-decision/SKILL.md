@@ -14,7 +14,7 @@ Start from the user-visible behavior and identify the semantic judgments
 it requires. Keep deterministic rules and execution in application code.
 Preserve the user's stack and requested scope.
 
-This skill’s baseline is v1.3, checked 13 November 2026. Preserve an explicitly
+This skill’s baseline is v1.3, checked 30 November 2026. Preserve an explicitly
 selected model; verify its contract rather than silently upgrading it. For an
 upgrade, revalidate thresholds and request grouping. Future versions require
 explicit documentation review before assuming this baseline applies.
@@ -45,6 +45,7 @@ Use Perplexity documentation as the source of truth:
 
 - Index: https://docs.perplexity.ai/llms.txt
 - Quickstart: https://docs.perplexity.ai/docs/decisions/quickstart.md
+- Decisions guide (models, question types, images, grounding, limits): https://docs.perplexity.ai/docs/decisions/decisions.md
 - Request/response schema: https://docs.perplexity.ai/api-reference/decisions-post.md
 
 Check relevant current documentation before implementing or claiming current models,

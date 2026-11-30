@@ -1,6 +1,6 @@
 # Perplexity Decisions API baseline
 
-Baseline checked **13 November 2026** for `pplx-decider-v1.3` and
+Baseline checked **30 November 2026** for `pplx-decider-v1.3` and
 `pplx-decider-flash-v1.3`: models, grouping, pricing, limits, locate, grounding,
 errors and documented timing observations. This is a dated documentation baseline,
 not a live inference test or a promise about future releases. Preserve explicitly
@@ -8,7 +8,9 @@ selected versions; check their current contract before applying this baseline.
 Upgrading from an earlier version requires threshold and grouping revalidation.
 
 Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
+[decisions guide](https://docs.perplexity.ai/docs/decisions/decisions.md),
 [endpoint schema](https://docs.perplexity.ai/api-reference/decisions-post.md),
+[pricing](https://docs.perplexity.ai/docs/getting-started/pricing.md),
 [index](https://docs.perplexity.ai/llms.txt), and
 [model-change notices](https://docs.perplexity.ai/docs/resources/changelog.md).
 
@@ -17,7 +19,7 @@ Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
 - This baseline was checked against documentation, without live inference.
   Use the documented contract for supported inputs; flag conflicting evidence.
 - Image-size guidance remains uncertain: older developer-relations correspondence
-  conflicts with the current quickstart. Neither behavior was independently tested
+  conflicts with the current Decisions guide. Neither behavior was independently tested
   on v1.3; use conservative resizing and measured usage as described below.
 
 - Fixtures verify request construction and application logic. Measure model quality,
@@ -35,15 +37,16 @@ where they change an implementation decision.
 accepted and returns 401. Keep credentials outside source and diagnostics.
 
 Required top-level fields: `model`, `state`, `questions`. The schema disallows
-unknown top-level fields; the quickstart documents a 400 response. `state` is a
+unknown top-level fields; the Decisions guide documents a 400 response. `state` is a
 string, object, or array, not null. `questions` maps non-empty names to questions;
 answers use those names.
 
 Optional `mode: "web_grounding"` adds retrieval before inference. Optional
-`max_staleness` controls the crawl age of a page fetched from URL-only state, not
-search-result freshness. The response can add `search_results` and
-`fetched_results`. See [web-grounding.md](web-grounding.md) for evidence handling,
-failure behaviour and billing; the ordinary answer types remain unchanged.
+`max_staleness` (non-negative integer) is accepted for backward compatibility
+but currently ignored: it does not check the age of a fetched page or trigger a
+crawl. The response can add `search_results`, `fetched_results`, and
+`usage.tool_calls_details`. See [web-grounding.md](web-grounding.md) for evidence
+handling, failure behaviour and billing; the ordinary answer types remain unchanged.
 
 Omit `temperature`: it is not a documented request field. Do not use it to
 control decision variability.
@@ -55,18 +58,19 @@ criteria supply its meaning. Outer `criteria` shapes remain type-specific:
 | --- | --- | --- |
 | `noul` | Supply instructions or criteria (or both). Criteria is an object defining `true`/`false`; those definitions may be strings, objects, arrays, or null. Do not rely on empty definitions to convey meaning. | `type`, `noul` (probability of yes); no separate confidence |
 | `choice` | Required option-name map; descriptions can be strings, objects, arrays, or null. Null lets the option name carry meaning. | `type`, `choice`, `confidence`, `probabilities` keyed by option |
-| `locate` | String instructions describing matching text; criteria and other question members are ignored. String state only, no images or grounding; at most 128 total questions. | `type`, `spans`, each with `text`, `start`, `end`, `score`; see [locate.md](locate.md) |
+| `locate` | String instructions describing matching text; criteria and other question members are ignored. String state only, no images; at most 128 total questions (100 with `web_grounding`, where a page URL `state` returns `400`). | `type`, `spans`, each with `text`, `start`, `end`, `score`, plus optional `search_result` index when grounded; see [locate.md](locate.md) |
 | `score` | Required ordered array; each level is a string, object, or array, never null. Use at least two meaningful levels. | `type`, `score`, `confidence`, `legend`, `probabilities` |
 
 `score` is the expected zero-based rubric index. `legend` and its probability map
 use string keys (`"0"`, `"1"`, ...). Choice/score confidence is not the top
 probability or demonstrated accuracy. Distributions sum approximately to one.
 Top-level responses contain `model`, `answers`, and
-`usage: {input_tokens, output_tokens}`. `model` echoes the requested name.
+`usage: {input_tokens, output_tokens}` (plus `tool_calls_details` when billable
+grounding operations ran). `model` echoes the requested name.
 
 ### Confidence calculations
 
-The [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md) and
+The [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions.md#score) and
 [schema](https://docs.perplexity.ai/api-reference/decisions-post.md) define:
 
 - `choice`, for `n > 1` options: `(p_top - 1/n) / (1 - 1/n)`,
@@ -86,13 +90,13 @@ for its baseline; see [porting-from-typesafe.md](porting-from-typesafe.md).
 
 | Constraint | Documented value |
 | --- | --- |
-| Questions per request | At least one; maximum 100 with web grounding; maximum 128 total if any question is locate (which cannot be grounded). No universal cap is stated for other ungrounded requests. Context, body and rate limits still apply. |
+| Questions per request | At least one; maximum 100 with web grounding; maximum 128 total if any question is locate (100 if also using `web_grounding`). No universal cap is stated for other ungrounded requests. Context, body and rate limits still apply. |
 | Options per choice | 1–255 |
 | Levels per score | 1–10; one level always scores zero |
 | Input | State, its images, and each individual question must fit under 256K tokens; both v1.3 models split questions that do not fit together |
 | Request body | 32 MiB |
 | Images | Up to 8 per question; PNG, JPEG, or WebP data URLs; none with locate |
-| Image size | Quickstart still specifies at most 2,048 tiles of 32 × 32 pixels; see the uncertainty below |
+| Image size | Decisions guide specifies at most 2,048 tiles of 32 × 32 pixels (e.g., 1440 × 1440 and 2048 × 1024 fit; 1600 × 1310 returns 504); see the uncertainty below |
 | Request rate | 10 requests/second per organization, shared across both models; an additional token limit applies to large bursts |
 
 Place an image part anywhere in state:
@@ -100,18 +104,21 @@ Place an image part anywhere in state:
 The API does not fetch HTTP(S) image URLs. State is read as serialized JSON, with
 images in place; preserve meaningful ordering.
 
-The locate cap applies to the entire mixed request, not just its locate questions.
+The locate cap applies to the entire mixed request, not just its locate questions
+(128 ungrounded, or 100 when combined with `mode: "web_grounding"`).
 Other ungrounded requests still have context, body and rate constraints. Label
 stricter batching caps as client policy rather than provider limits.
 
-The current quickstart specifies rounding image dimensions to multiples of 32,
-then limiting images to 2,048 tiles. Its oversized-image timeout description
-conflicts with older staff correspondence about server-side resizing. That
-correspondence predates this baseline and does not establish v1.3 behavior.
-Use conservative client resizing while preserving required detail; check formats,
-encoded body size and total-input limits separately. Do not assume server resizing
-or a particular failure for oversized images. Budget from returned usage, not
-historical megapixel estimates. No image billing formula was verified for v1.3.
+The current Decisions guide limits images to 2,048 tiles of 32 × 32 pixels
+(stating 1440 × 1440 and 2048 × 1024 fit while 1600 × 1310 returns `504` after
+about a minute) and estimates about 1,000 input tokens per megapixel. Its
+oversized-image timeout description conflicts with older staff correspondence
+about server-side resizing. That correspondence predates this baseline and does
+not establish v1.3 behavior. Use conservative client resizing while preserving
+required detail; check formats, encoded body size and total-input limits
+separately. Do not assume server resizing or a particular failure for oversized
+images. Treat the megapixel figure as an estimate and budget from returned
+`usage.input_tokens`.
 
 ## Grouping, models, and billing
 
@@ -133,8 +140,11 @@ changes to grouping; the inspected response has no explicit split indicator.
 | `pplx-decider-flash-v1.3` | `pplx-decider-flash-latest` | 0.01 |
 
 Output tokens are free; there is no request fee. Aliases follow newer models and
-bill at the selected model's rate. Retired version names reroute to replacements;
-neither an alias nor a versioned name proves immutable serving identity.
+bill at the selected model's rate. Earlier models (`pplx-decider-v1.2`,
+`pplx-decider-flash-v1.2`, and `pplx-decider-v1-27b`, with legacy alias
+`pplx-decider-v1.1-27b`) remain supported without `locate`, and aliases or
+version routing can change over time; neither an alias nor a versioned name
+proves immutable serving identity.
 
 The latest aliases currently select the v1.3 models above; their `perplexity/`
 prefixed forms are also accepted. Response `model` echoes the requested name,
@@ -148,14 +158,15 @@ shared across models. See [evaluation.md](evaluation.md).
 
 With grounding, retrieval charges are separate from inference. Fetched text and
 search evidence are already included in input usage and repeat per processing
-group on either model. Evidence lists are not billing counters. See
+group on either model. Use `usage.tool_calls_details` (not evidence list length)
+to inspect billable search and fetch operation counts. See
 [grounding costs](web-grounding.md#account-for-the-full-cost).
 
 ## Errors and headers
 
 | Status | Documented interpretation |
 | --- | --- |
-| 400 | Invalid JSON, fields, model, types, limits, unsupported image URL, invalid `mode` (including null or empty), more than 100 grounded questions, or invalid locate model/state/mode/count combination |
+| 400 | Invalid JSON, fields, model, types, limits, unsupported image URL, invalid `mode` (including null or empty), more than 100 grounded questions, or invalid locate model/state/URL-grounding/count combination |
 | 401 | Missing/invalid key or incorrect authentication header |
 | 404 / 405 | Wrong path / method; empty body |
 | 413 | Body too large |
