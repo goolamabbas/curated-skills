@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cold-Eyes Audit"
+  short_description: "Two-lens pre-publish check: hostile evidence audit + newcomer UX"

@@ -10,10 +10,18 @@ Resolve relative URLs against each page's actual URL. Classify links using both 
 
 - **Avoid paired single tildes in Markdown:** Never put two single `~` characters on the same line (such as `~$5 ... ~$10`), because GFM renders them as `<del>` strikethroughs; write `"about ..."` instead.
 - **Prevent mobile horizontal overflow in grids:** Use `minmax(0, 1fr)` on CSS Grid columns and set `min-width: 0` plus `overflow-wrap: anywhere` on cards and `<pre><code>` blocks so long URLs or copyable install prompts wrap cleanly on phones.
-- Keep two-column tables readable on phones; put genuinely wide tables in labelled, keyboard-accessible horizontal scroll regions without overflowing the page.
+- **Prevent silent table clipping and stack wide tables on phones:** Never put a blanket `min-width` (such as `min-width: 580px`) on 2-column tables; it passes page-level `documentElement.scrollWidth` checks while silently clipping columns inside multi-column grids and on `390px` phones. Keep 2-column tables naturally responsive; for 3+ column tables, emit `data-label` attributes on cells and stack rows cleanly on phones (`.stack-mobile`) or verify scroll containers do not clip critical payoff columns.
+- **Bind compact numeric transitions:** Use non-breaking spaces in heading or card units (such as `(6&nbsp;→&nbsp;15)`) so arrows and numbers do not orphan onto separate lines.
+- **Harden custom Markdown renderers and wrapped HTML reports:** When writing a zero-dependency Markdown renderer, always pass callback functions to `String.prototype.replace` (so literal strings like `"$10"` are not corrupted by `$1` backreference syntax), test nested inline emphasis (`**... *italic* ...**`), and test multi-paragraph or indented-sub-bullet `<ol>` lists so numbering does not reset to `1.`. When wrapping saved HTML reports inside site chrome, downgrade duplicate `<h1>` tags, include an inline SVG favicon (avoiding `/favicon.ico` 404s), rewrite relative transcript links, and set `word-break: normal` so mobile table headers do not wrap letter by letter.
 - Copy the complete source block, preserving characters and line breaks; visual wrapping must not alter copied content. Label controls for their actual content: prompt, command, endpoint, configuration, or JSON. Verify success and provide a usable fallback.
 - Give repeated headings unique stable IDs. Direct links into collapsed `<details>` content should reveal it. Preserve native mobile anchor behaviour; do not close a navigation disclosure in a way that shifts the destination unexpectedly.
 - Reserve image dimensions to avoid anchor shifts. Keep visible focus, meaningful link labels, status announcements, and reduced-motion support.
+
+## Installers, checksums, and security disclosures
+
+- **Pin tagged releases cleanly:** Do not fall back to `/releases/latest/` inside version-pinned installers or prompts that promise a fixed release. When publishing a copyable install prompt for a specific release, embed the expected SHA-256 directly in the prompt or reference a matching `SHA256SUMS` asset for that exact tag.
+- **State the real checksum boundary:** A SHA-256 hosted in the same repository detects download corruption or partial transfers, not repository compromise. State what the checksum does and does not protect against rather than overselling it as independent signing.
+- **Disclose test conditions behind isolation claims:** If an observed security or isolation result (such as `"0 tool calls"`) was measured in an empty clean-room folder or with approval prompts bypassed, state those test conditions plainly rather than implying OS-enforced isolation in live workspaces with inherited MCP servers or tools.
 
 ## Page identity and sharing
 
@@ -25,7 +33,16 @@ Inspect the existing publishing configuration and output directory. Respect the 
 
 ## Publication checks
 
-Before publication, inspect the diff and run the existing build when the project uses one. Verify `0` broken internal links and fragments, `0` unexpected `<del>` tags in generated HTML, valid assets, canonical URLs, and consistent new-tab classification. Compare copied/source-derived blocks to the maintained source. Check desktop and phone rendering (including zero horizontal overflow), the main reading journey, and relevant interactions in a real browser. For new-tab links, verify that the source page retains its location and expanded state.
+Before publication, inspect the diff and run the existing build when the project uses one. Run a lightweight static QA check (locally and in CI when appropriate) asserting:
+- `0` broken internal links and fragments, `0` duplicate IDs, and `0` unexpected `<del>` tags in generated HTML.
+- Exactly one `<h1>` per page, `0` raw Markdown leaks (`**`, unparsed links), `0` local filesystem path leaks (`/Users/`, `/home/`), and `0` leaked internal builder shorthand (`Step 01`, `Card 01–04`, `Brief 1–4`, `Phase A/B`) in user-facing copy.
+- `0` competing adjacent links to the same anchor (such as `below` sitting next to `Try this test ↓`), valid assets, canonical URLs, consistent new-tab classification, raw report exclusion from `sitemap.xml`, and version/SHA sync across installers and guides.
+- Where structured evidence files exist (such as `evidence/*/summary.json`), programmatically reconcile published headline counts (`found / declined / missed` and per-source tallies) against those files.
+
+Verify real rendered output in a headless or real browser at desktop (`1280px`) and mobile (`390px`) widths — not just static builds:
+- Assert `0px` horizontal overflow on `documentElement` **and** `el.scrollWidth <= el.clientWidth + 1` on every `.table-scroll` or card container that should not clip.
+- Inspect actual screenshots, click interactive tabs/disclosures/copy buttons, and confirm new-tab links preserve source page scroll position and expanded state.
+- Compare copied/source-derived blocks to the maintained source.
 
 After authorized publication, confirm the correct commit and deployment succeeded. Verify live output matches the tested build and follow the main live navigation. If a browser shows old content, distinguish cached state from a failed deployment; refresh before changing correct source. Stop after bounded checks pass unless new evidence warrants more work.
 

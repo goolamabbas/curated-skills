@@ -69,7 +69,7 @@ Share the repository, who the site is for, and what you want visitors to underst
 
 A site shaped around the reader's journey, with single-source content, working copy controls, and verified links and responsive layouts. Publication runs also check the live GitHub Pages deployment and report the final URL and any remaining limits.
 
-The optional `agents/` metadata provides a display label for apps that support it; other apps simply ignore it. Pairing with the Minto skill is helpful for major argument restructuring, but completely optional.
+The optional `agents/` metadata provides a display label for apps that support it; other apps simply ignore it. Pairing with [Minto](../minto/README.md) (for major argument restructuring) or [Cold-Eyes Audit](../cold-eyes-audit/README.md) (for a pre-launch beginner-UX and claim-vs-evidence pass) is helpful, but completely optional.
 
 ## Origin and license
 

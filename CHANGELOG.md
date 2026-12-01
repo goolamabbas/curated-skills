@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.0
+
+- Add **Cold-Eyes Audit** (`cold-eyes-audit`), a lean cross-format pre-publication skill (Everyday writing & critical reading) that runs two separate outside-reader passes — a hostile claim-vs-evidence audit against raw artifacts and a first-60-seconds reader-friction pass — on guides, READMEs, X Articles, newsletters, and launch posts.
+- Upgrade **GitHub Pages Guide** (`SKILL.md`, `references/implementation.md`, `references/project-lessons.md`) with battle-tested lessons from `separate-intelligence-and-search` and `portable-llm-council`:
+  - Lead with the cost of the status quo (**Hero → Proof → First Action** before architecture or catalogs), show one real visual artifact of the payoff early, enforce 3-layer progressive disclosure, use compact multi-persona proof tabs jumping to pre-selected starter prompts, keep raw backend URLs out of 1-click GUI steps, put prerequisites/OS caveats/download links in Step 1, and maintain cross-page plan-gate, reference-doc, `install.md`, and patch-version parity.
+  - Encode container-level `.table-scroll` clipping assertions and 3+ column mobile card stacking, zero-dependency Markdown and wrapped-HTML renderer hardening, automated pre-merge static & browser QA checks (`1280px` + `390px`), and honest installer pinning, same-repo checksum, and clean-room isolation disclosures.
+- Update the homepage to a balanced 3 + 3 grid (3 Everyday + 3 Builder skills) and update `README.md`, `install.md`, and `ATTRIBUTION.md`.
+
 ## v0.4.0
 
 - Sync the `pplx-decision` skill and reader guides (`SKILL.md`, `references/*`, and `docs/pplx-decision/*`) with live Perplexity Decisions hosted documentation checked on 30 November 2026:
