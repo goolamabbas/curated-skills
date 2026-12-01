@@ -38,6 +38,16 @@ const skills = [
     sampleAsk: 'Use the xray skill on this announcement',
   },
   {
+    id: 'cold-eyes-audit',
+    group: 'everyday',
+    name: 'Cold-Eyes Audit',
+    category: 'Pre-publish audit',
+    hook: 'Catch weak claims and reader friction before you ship.',
+    summary:
+      'Audits your guide, README, article, or launch post through two separate outside lenses: a hostile skeptic checking claims against raw evidence and a busy newcomer reading the first 60 seconds.',
+    sampleAsk: 'Use the cold-eyes-audit skill on this draft before I publish',
+  },
+  {
     id: 'agents-md-author',
     group: 'builder',
     name: 'AGENTS.md Author',
@@ -312,7 +322,7 @@ const homeBody = `
       <h3>Everyday writing &amp; critical reading</h3>
       <p>Useful for founders, analysts, managers, and writers. No coding required.</p>
     </div>
-    <div class="cards cards-2">
+    <div class="cards cards-3">
       ${everydayCards}
     </div>
   </div>
@@ -384,8 +394,8 @@ const homeBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>xray</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, or <code>all five skills</code>.</p>
-      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto and Xray so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
+      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, or <code>all six skills</code>.</p>
+      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
 

@@ -6,6 +6,7 @@ Available skills in this repository:
 
 - `minto` — Structure drafts, memos, and proposals around a clear answer and supporting logic.
 - `xray` — Analyze public news for incentives, evidence, competing explanations, and forecasts.
+- `cold-eyes-audit` — Run a two-lens pre-publication audit (hostile claim-vs-evidence check + first-60-seconds reader friction) on any public draft.
 - `agents-md-author` — Draft, audit, or prune `AGENTS.md` project instructions.
 - `github-pages-guide` — Build or refine educational GitHub Pages sites from repository content.
 - `pplx-decision` — Build, evaluate, or port applications using Perplexity Decisions (`/v1/decisions`).
@@ -14,7 +15,7 @@ Each skill installs instructions and reference material only. None of these skil
 
 ## Choose the skill and destination scope
 
-1. Identify which skill(s) the user requested (`minto`, `xray`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, or all five). If the user did not name a skill, ask which skill they want before downloading.
+1. Identify which skill(s) the user requested (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, or all six). If the user did not name a skill, ask which skill they want before downloading.
 2. Honor the scope requested by the user or project instructions:
    - Treat **"for all my projects"** (or "globally" / "personally") as a personal installation for the **current application** only (do not write into every application on the machine).
    - For project-only installation, use the current application's project skills folder:
@@ -27,7 +28,7 @@ Each skill installs instructions and reference material only. None of these skil
      - Codex / ChatGPT Desktop: `~/.agents/skills/<skill>`
      - OpenCode: `~/.config/opencode/skills/<skill>` (also discovers `~/.agents/skills/<skill>` and `~/.claude/skills/<skill>`)
      - Command Code: `~/.commandcode/skills/<skill>` (also discovers `~/.agents/skills/<skill>`)
-   - If scope is unspecified inside an open project, prefer project scope and state that choice clearly (or ask if the user asked for an everyday writing/reading skill like `minto` or `xray` where personal scope may be preferred). If no project is open, install personally or confirm first.
+   - If scope is unspecified inside an open project, prefer project scope and state that choice clearly (or ask if the user asked for an everyday writing/reading skill like `minto`, `xray`, or `cold-eyes-audit` where personal scope may be preferred). If no project is open, install personally or confirm first.
 3. If a sandbox blocks writes to the chosen directory, request permission for that specific path using the application's normal prompt. Do not disable sandbox protections, switch scope silently, or alter global settings to work around a blocked write.
 
 ## Obtain and verify the release package

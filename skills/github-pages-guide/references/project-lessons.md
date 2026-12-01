@@ -6,17 +6,17 @@ These historical examples explain design choices in two educational sites. They 
 
 [Visit Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/).
 
-The introduction needed readers to understand the distinction between an assistant and research tools before making setup decisions. Moving secondary actions into navigation reduced competition with that explanation. A larger cookbook benefited from search, filtering, expandable examples, and stable anchors; the short introduction did not need those features.
+Over 55+ PRs and multiple reader and cold-eyes reviews, placing an architecture diagram and full provider catalog between the proof and the first action caused non-technical readers to lose momentum, a single domain example alienated readers outside that domain, and a parenthetical custom MCP URL inside 1-click GUI steps misled beginners into thinking they had to paste a URL. Moving to **Hero → Multi-persona proof tabs → Pre-selected starter prompt → Zero-plumbing 1-click setup** fixed conversion while keeping deep reference detail inside expandable sections and companion guides.
 
-Transferable lesson: choose actions and navigation for the reader's immediate question and the amount of content. A catalogue visitor may reasonably want installation much sooner.
+Transferable lesson: beat the status quo before explaining architecture, keep 1-click GUI steps free of raw backend URLs, and match navigation and proof examples to the reader's immediate job.
 
 ## Portable LLM Council
 
 [Visit Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/).
 
-The overview explained the method, offered a concrete example, and then led toward setup. A full sample could open separately so readers could compare it with the overview. The sample distinguished a fictional scenario, actual returned outputs, and editorial summaries. Builders reused maintained prompts and outputs rather than manually duplicating them.
+Reader and hostile-skeptic audits caught four recurring traps: zero above-the-fold visual artifacts of the finished report; audit telemetry leaking onto the landing and sample pages instead of living on a dedicated verification page; blanket table `min-width` rules that passed page-level overflow checks while clipping columns inside grids and phones; and subtle drift between front-door summary numbers, raw run artifacts, and bundled reference pages. Separating outcome, worked example, and verification across three layers — and enforcing automated CI + container-clipping browser QA — resolved them cleanly.
 
-Transferable lesson: show enough of the result to make its value concrete, preserve evidence labels, and avoid source drift. Neither a separate sample page nor new-tab navigation is compulsory for other sites.
+Transferable lesson: lead with a real visual artifact of the payoff, isolate audit telemetry from reader onboarding, audit table containers (not only page width), and reconcile every summary claim against raw artifacts and rendered subpages.
 
 ## Curated Skills
 
