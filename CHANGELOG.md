@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.1
+
+- Add newcomer usage tips to `skills/cold-eyes-audit/README.md`: run the audit in a fresh chat to avoid author blindness, name `cold-eyes-audit` explicitly for reliable loading, attach raw evidence files, and pair it as a separate second step after `github-pages-guide` or `minto` (since skills do not auto-chain).
+- Add a same-chat safeguard to `skills/cold-eyes-audit/SKILL.md` so an agent asked to audit a draft it wrote earlier in the same thread warns the user that a fresh chat gives sharper cold eyes and audits strictly from what is on the page.
+
 ## v0.5.0
 
 - Add **Cold-Eyes Audit** (`cold-eyes-audit`), a lean cross-format pre-publication skill (Everyday writing & critical reading) that runs two separate outside-reader passes — a hostile claim-vs-evidence audit against raw artifacts and a first-60-seconds reader-friction pass — on guides, READMEs, X Articles, newsletters, and launch posts.

@@ -20,7 +20,9 @@ skeptical scrutiny never turns plain writing into legal disclaimers.
 
 Run both passes by default. Run only one pass if the user asks specifically for
 a credibility check or a reader-friction pass. Keep edits read-only unless the
-user asks you to apply fixes.
+user asks you to apply fixes. If you helped write this draft earlier in the same
+conversation, tell the user upfront that a fresh chat gives sharper cold eyes,
+then audit strictly from the text on the page rather than earlier intent.
 
 ## Pass 1: Hostile credibility and claim-vs-evidence check
 
