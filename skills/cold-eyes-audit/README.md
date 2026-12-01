@@ -78,9 +78,10 @@ See the [full installation steps](../../README.md#installation) for manual folde
 
 ## How to get a sharper result
 
-Give the agent your raw evidence files (such as `summary.json`, benchmark tables, or test transcripts) alongside the draft whenever your piece makes quantitative or comparative claims. Without raw artifacts, Pass 1 will mark those claims as unverified rather than rubber-stamping them.
-
-If you are publishing a GitHub Pages site, Cold-Eyes Audit pairs naturally with [GitHub Pages Guide](../github-pages-guide/README.md) (which handles site structure, responsive CSS, and automated build/browser QA) — each skill stands on its own.
+- **Always run it in a fresh chat:** Do not ask the same conversation that just wrote your draft to audit it. An AI that spent 20 turns writing a piece suffers from the same author blindness humans do: it remembers what it *meant* to say. Opening a brand-new chat (or launching a fresh sub-agent) gives you real cold eyes with zero attachment to the draft.
+- **Name the skill explicitly:** While your AI may sometimes pick up `cold-eyes-audit` automatically from its description, saying *"Use the `cold-eyes-audit` skill..."* guarantees it loads the full two-pass playbook across every app and model.
+- **Attach your raw evidence files:** Include `summary.json`, benchmark tables, or test transcripts alongside the draft whenever your piece makes quantitative or comparative claims. Without raw artifacts, Pass 1 marks those claims as unverified rather than rubber-stamping them.
+- **Pairing with other skills (no auto-chaining):** Neither [GitHub Pages Guide](../github-pages-guide/README.md) nor [Minto](../minto/README.md) automatically calls Cold-Eyes Audit — that is intentional, so every skill stands on its own and quick edits stay fast. The cleanest workflow is two separate steps: build or structure the draft in one chat (with `github-pages-guide` or `minto`), then open a **fresh chat** and run `cold-eyes-audit` right before you publish.
 
 ## Origin and license
 
