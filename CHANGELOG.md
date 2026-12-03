@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.4
+
+- Upgrade **Cold-Eyes Audit** (`skills/cold-eyes-audit/SKILL.md` and `README.md`) with lessons from the `pplx-decision` internal + Perplexity Computer external audit loop:
+  - Add symmetric vendor skepticism (applying equal caveats to every vendor's benchmark and architectural claims) and primary SDK/package type verification plus live-fixture consistency checks to Pass 1.
+  - Add runnable first-screen proof checks for programmer/API guides, defensive over-hedging checks, and check-date drift checks to Pass 2.
+  - Add an optional **Pass 3: Agent-Skill Pack Effectiveness** lens covering cross-file repetition, conflicting local-snapshot vs live-fetch directives, and production-steering code examples, plus fresh re-audit guidance after substantive rewrites.
+- Upgrade **GitHub Pages Guide** (`skills/github-pages-guide/references/implementation.md` and `project-lessons.md`) with the `.table-scroll { position: relative; }` containing-block fix (preventing `position: absolute` `.sr-only` spans on external links inside scrolled tables from expanding mobile viewports past `390px`) and explicit `window.innerWidth === 390` + `documentElement.scrollWidth <= clientWidth` mobile browser QA assertions.
+
 ## v0.5.3
 
 - Apply external audit findings from Perplexity Computer (`audits/2026-12-03-pplx-decision-external.md`) across `docs/pplx-decision/*`, `skills/pplx-decision/*`, and `site/build.mjs`:
