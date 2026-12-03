@@ -15,22 +15,14 @@ providers' field names, criteria shapes, limits, and missing-answer behavior.
 ## Reconsider grouping first
 
 TypeSafe's [state guide](https://docs.typesafe.ai/concepts/state.md) describes
-independent question evaluation; its [fan-out guide](https://docs.typesafe.ai/patterns/fan-out.md)
-encourages speculative branch questions whose unused results code ignores.
-Perplexity v1.3 isolates direct question attention, but shared state can let even
-unused questions indirectly influence consumed answers. Both models share state
-within processing groups and bill it again when split.
-
-For example, a ticket says, "After importing a CSV, my saved contacts disappeared."
-State also supplies the policy: possible lost data requires human review, and
-Technical Support owns imports and missing records. Ask whether review is needed
-and which team should own the ticket. In v1.3, adding the review question can
-affect the model's internal interpretation of the message that the routing
-question reads. Jev documents evaluating the routing question independently,
-without the review question supplying extra context. This illustrates the
-processing distinction, not measured outputs for this ticket. Neither design
-passes the review answer to the routing question. Code must enforce that a
-suggested team cannot bypass required human review.
+independent question evaluation, and its
+[fan-out guide](https://docs.typesafe.ai/patterns/fan-out.md) encourages
+speculative branch questions whose unused results code ignores. On Perplexity
+v1.3, direct question attention is isolated while Perplexity notes questions
+"can still affect one another a little through the shared `state`" (see
+`SKILL.md`). When porting speculative TypeSafe fan-out branches, prune unused
+questions rather than assuming zero interaction, and never rely on question
+ordering to enforce policy—keep enforcement in code.
 
 Group questions about the same state when useful; compare separate requests when
 interaction could alter important decisions. Put complete policy and evidence in
@@ -60,11 +52,11 @@ generative work that remains.
 
 ## Adapt transport and interpretation
 
-Use a verified supported Perplexity SDK interface (official Python
-`perplexityai>=0.44.0` and TypeScript `@perplexity-ai/perplexity_ai>=0.39.0`
-expose `client.decisions.create()`, though `mode: "web_grounding"` still uses
-`extra_body` in Python or object spread in TypeScript as of 3 December 2026);
-otherwise write a thin wrapper around the documented HTTP endpoint.
+Use `client.decisions.create()` in `perplexityai>=0.44.0` /
+`@perplexity-ai/perplexity_ai>=0.39.0` for plain `noul`/`choice`/`score`
+calls, or a thin HTTP wrapper. As of `0.50.0` (Python) and `0.45.0`
+(TypeScript), generated SDK types omit `mode`, `locate`, and `search_results`,
+so use raw HTTP or explicit casts for grounding and extraction.
 
 Put complete question meaning in instructions rather than relying on IDs or
 other questions. Keep question order fixed when comparing runs.

@@ -3,8 +3,16 @@
 Covers Standard and Flash **v1.3**, checked **3 December 2026** against the
 [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#locate)
 and [endpoint](https://docs.perplexity.ai/api-reference/decisions-post).
-A small mixed `locate` + `noul` request was smoke-tested live on `pplx-decider-v1.3`;
-long-input extraction, grounding offsets, and quality benchmarks were not run.
+A small mixed `locate` + `noul` request was smoke-tested live on Standard
+(`pplx-decider-v1.3`; see
+[smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)).
+Long-input extraction, grounding offsets, and quality benchmarks were not run.
+
+**SDK note:** As of `perplexityai` `0.50.0` (Python) and
+`@perplexity-ai/perplexity_ai` `0.45.0` (TypeScript), generated SDK types cover
+only `noul`, `choice`, and `score`—not `locate`, `mode`, or `search_results`.
+Use raw HTTP for `locate` requests, or cast explicitly, and recheck on SDK
+upgrades.
 
 ## Choose extraction deliberately
 

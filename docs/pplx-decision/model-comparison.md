@@ -1,48 +1,44 @@
 # Choose between Standard, Flash, and Jev
 
-All three return structured judgments your code can act on directly: a yes/no probability (`noul`), a choice, or a rubric score. Pick starting candidates from the work they need to do, then evaluate actual application decisions on your own labelled examples.
+All three return structured judgments your code can act on directly: a yes/no probability (`noul`), a choice, or a rubric score. **Default recommendation:** start on **Perplexity Standard (`pplx-decider-v1.3`)**; move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set; include **TypeSafe/Jev** if you already use TypeSafe or want to test an alternative provider documenting independent question evaluation.
 
-Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API, checked **3 December 2026**. Upgrading from an earlier Perplexity version? Revalidate thresholds and request grouping. No model-quality or latency benchmark was run for this guide; evaluate candidates and thresholds on your own workload.
+Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API, checked **3 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
 
 ## Where to start
 
-**Standard and Flash belong to Perplexity; Jev is a separate TypeSafe service.** If you are building with Perplexity and unsure where to begin, evaluate Standard first. Test Flash if you have high volumes of clear, repetitive judgments and want to verify whether it meets your quality bar at lower cost. If you are comparing providers for independent judgments on text—especially several questions over shared state—include Jev.
-
 | Candidate | Consider it when | What to verify |
 | --- | --- | --- |
-| **Perplexity Standard** (`pplx-decider-v1.3`) | Criteria are nuanced, errors are costly, or several related questions describe one decision. Perplexity recommends it as the default. | Whether the chosen grouping improves outcomes, and whether cost and latency meet your targets. |
-| **Perplexity Flash** (`pplx-decider-flash-v1.3`) | You have high volumes of clear, focused judgments. | Whether it meets the same quality bar; a lower token rate must hold up after accounting for review volume and errors. |
-| **TypeSafe/Jev** | You want documented question isolation over shared text state, or already use TypeSafe. | Quality on your task, context limits, and provider-specific confidence and version handling. |
+| **Perplexity Standard** (`pplx-decider-v1.3`) | Default starting point: nuanced criteria, costly errors, or several related questions describing one decision. | Quality, latency, and cost on your labelled set. |
+| **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High volumes of clear, repetitive judgments once Standard gives you a baseline. | That it meets the same quality bar without raising human-review volume. |
+| **TypeSafe/Jev** | You already run TypeSafe or want to compare a provider documenting independent question evaluation. | Quality on your task, context limits, and provider-specific score confidence. |
 
-Standard and Flash guidance follows the [Perplexity Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#models); including Jev reflects the question isolation described in the [TypeSafe introduction](https://docs.typesafe.ai/introduction). The categories overlap, and all three can serve the support workflow below.
+### Vendor-reported performance and stability
 
-Both Perplexity v1.3 models share state within each processing group (isolating direct question attention while permitting indirect influence through state), whereas Jev documents independent evaluation against shared state.
+Both vendors publish architectural or benchmark claims worth treating as starting evidence rather than measured quality on your workload. In Perplexity's [12 November 2026 release post](https://www.perplexity.ai/hub/blog/perplexity-decider), Perplexity reported the following head-to-head comparisons against Jev 1.14:
+
+| Metric (Perplexity-reported) | Standard v1.3 | Jev 1.14 | Caveat |
+| --- | :---: | :---: | --- |
+| Agreement with frontier LLM judges (1M production requests) | 93.98% | 93.35% | LLM-judge agreement on Perplexity's sampled traffic, not human-verified ground truth. |
+| Repeat variability on identical inputs | 0% changes | 1.88% changes | Vendor-run serving stability test. |
+| Flips under label or option reordering | 0.27% | 2.69–4.84% | Vendor-run prompt-sensitivity test. |
+
+Likewise, TypeSafe's claim that Jev evaluates questions independently is vendor-documented rather than independently audited here. Treat both vendors' claims with equal skepticism and validate on your own labelled dataset.
 
 ## How the requests differ
 
-A **request** is one API call containing state and questions. A **processing group** is the set of questions either Perplexity model evaluates together; a very large request splits into multiple groups.
+A **request** is one API call containing state and questions. On Perplexity v1.3, state is processed once per request (splitting into consecutive **groups** only if total input exceeds 256K tokens).
 
-Consider the support ticket from our walkthrough:
-
-> “After importing a CSV, my saved contacts disappeared. My team cannot work.”
-
-The shared state contains that message and the support policy (possible lost data needs human review; Technical Support owns imports and missing records). Compare two questions: **Does this message require human review under the policy?** and **Which team should own it?**
+Consider a support ticket asking two questions over the same message and policy: **Does this message require human review?** and **Which team should own it?**
 
 | What happens | Standard and Flash v1.3 | Jev’s documented design |
 | --- | --- | --- |
-| What the team question reads | Its own instructions and the shared information. | Its own question and the same shared information, evaluated independently. |
-| Does adding the review question matter? | It can. The model interprets the shared information in light of all questions in the group, so the review question can indirectly affect the team answer. | The review question does not supply extra context to the independently evaluated team question. |
-| Is the review answer passed to the team question? | No. Questions run together in one processing group, not as sequential steps. | No. Application code combines the independent answers. |
+| What each question reads | Its own instructions and the shared state. | Its own question and the shared state, evaluated independently. |
+| Can adding another question affect the answer? | Slightly. Perplexity notes questions *"can still affect one another a little through the shared `state`"* ([grouping docs](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). | Documented as independent across questions ([TypeSafe state guide](https://docs.typesafe.ai/concepts/state)). |
+| Is one answer passed to the next question? | No. Questions run together in one request, not as sequential steps. | No. Application code combines the answers. |
 
-**“Indirect influence” means influence through the model’s internal representation of the shared state.** The customer's original message is unchanged. In v1.3, Perplexity describes state tokens as attending to all questions while each question attends only to state and its own tokens ([Perplexity’s architecture post](https://www.perplexity.ai/hub/blog/perplexity-decider)). Adding a review question can therefore shift how the model represents the ticket for the team question.
+Perplexity describes state tokens as attending to all questions in the request while each question attends only to state and its own tokens ([architecture post](https://www.perplexity.ai/hub/blog/perplexity-decider)). Keep the question set fixed while tuning thresholds, put shared policy in `state` with complete non-overlapping criteria in each question, and enforce routing rules in application code—never rely on implicit interaction to enforce policy.
 
-Jev documents independent evaluation against shared state ([TypeSafe’s state guide](https://docs.typesafe.ai/concepts/state)), so the team question must carry its full context—message, routing policy, and options—without relying on other questions in the same call.
-
-Keep the question set and grouping fixed while tuning thresholds. If state plus all questions exceeds the input limit, Perplexity splits questions into consecutive groups and bills state again per group (state plus any single question must fit). Leave headroom, re-evaluate whenever grouping changes, and compare grouped vs separate requests whenever question interaction could flip an important action.
-
-For either provider, put shared policy in state and complete meaning in each question. If routing must strictly depend on the review result, enforce that rule in application code or make a second request—never rely on indirect influence to enforce policy.
-
-Question isolation does not guarantee bit-identical probabilities across repeated calls. Measure whether run-to-run variation near your cutoffs changes application actions.
+If state plus all questions exceeds 256K tokens on Perplexity, the API splits questions into consecutive groups and bills state per group (state plus any single question must fit). Leave headroom below 256K and compare grouped vs separate requests only if interaction could change an important action.
 
 See the [same support workflow across all three](worked-example.md#choose-the-request-layout). These descriptions cover the hosted APIs.
 
@@ -52,23 +48,19 @@ Prices below are USD per million input tokens; all three hosted services current
 
 | Hosted option | Inputs and default context | Input rate and shared state |
 | --- | --- | --- |
-| Standard v1.3 | Text and images; state plus each question must fit under 256K tokens. Oversized question sets split into consecutive groups. | **$0.02/M**; state billed once per processing group. |
-| Flash v1.3 | Text and images; state plus each question must fit under 256K tokens. | **$0.01/M**; state billed once per processing group. |
-| Jev 1.13 / 1.14 | Text and images; 64K per request and 32K for state plus each question by default. | **$0.042/M**; TypeSafe describes ingesting state once per multi-question request. Measure returned usage for the complete request. |
+| Standard v1.3 | Text and images; state plus each question must fit under 256K tokens (oversized question sets split into groups). | **$0.02/M**; state billed once per request (or per group on overflow). |
+| Flash v1.3 | Text and images; state plus each question must fit under 256K tokens. | **$0.01/M**; state billed once per request (or per group on overflow). |
+| Jev 1.13 / 1.14 | Text and images; 64K per request and 32K for state plus each question by default. | **$0.042/M**; TypeSafe documents that a batched call pays for state once ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). |
 
-Sources: [Perplexity models, grouping, and pricing](https://docs.perplexity.ai/docs/decisions/decisions#models), [TypeSafe models and limits](https://docs.typesafe.ai/models). Jev offers an opt-in 262K-token long-context mode that TypeSafe notes is slower and less accurate, so evaluate it separately rather than assuming default performance. Perplexity image inputs have additional format, tile-count, and body-size limits; see the [API reference](../../skills/pplx-decision/references/api-snapshot.md#limits-and-images).
+Sources: [Perplexity models, grouping, and pricing](https://docs.perplexity.ai/docs/decisions/decisions#models), [TypeSafe models and limits](https://docs.typesafe.ai/models). Jev offers an opt-in 262K-token long-context mode that TypeSafe notes is slower and less accurate, so evaluate it separately. Perplexity image inputs have additional format, tile-count, and body-size limits; see the [API reference](../../skills/pplx-decision/references/api-snapshot.md#limits-and-images).
 
-For **three questions over a 10,000-token state**, state alone costs **$0.0002 on Standard** in one group versus **$0.0001 on Flash** (state-only arithmetic excluding question tokens, overhead, and retries). Tokenization differs across providers, so compare returned `usage.input_tokens`, quality, latency, and human-review workload rather than token rates alone. See the [guide's cost breakdown](guide.md#what-a-small-workflow-might-cost).
-
-For Jev, **10,000 billable state tokens at $0.042/M would cost $0.00042 if counted once**, above both Perplexity figures. TypeSafe documents single-pass state ingestion, though its [API usage definition](https://docs.typesafe.ai/api/system-one#response-usage-input-tokens) does not explicitly state repeated-state billing rules in the checked passages, so verify against returned usage on real payloads.
+For **three questions over a 10,000-token state**, state alone costs **$0.0002 on Standard**, **$0.0001 on Flash**, and **$0.00042 on Jev** (state-only arithmetic excluding question tokens, overhead, and retries). Tokenization differs across providers, so compare actual returned `usage.input_tokens`, quality, latency, and human-review workload rather than token rates alone. See the [guide's cost breakdown](guide.md#what-a-small-workflow-might-cost).
 
 **High-volume suitability is not a throughput guarantee:** Perplexity's [published default limits](https://docs.perplexity.ai/docs/decisions/decisions#request-limits) are 4 million tokens per minute for Flash versus 15 million for Standard, with 10 requests per second shared across both. Check your account limits early and request increases before scaling up.
 
 ### Account for optional web grounding
 
-Standard and Flash both support optional built-in web grounding (`mode: "web_grounding"`). Retrieval runs before inference, and shared-state processing still applies. Fetched page text and search snippets count as input tokens and repeat per processing group on either model. The state-only figures above exclude retrieval charges and evidence tokens. See [where evidence comes from](guide.md#where-does-the-evidence-come-from) and the [grounding reference](../../skills/pplx-decision/references/web-grounding.md).
-
-Because retrieved evidence is shared across the request, changing the grounded question set can change the retrieved sources and shift other answers. Keep both the question set and retrieval configuration fixed while tuning thresholds.
+Standard and Flash both support optional built-in web grounding (`mode: "web_grounding"`). Retrieval runs before inference, and fetched text plus search snippets count as input tokens (repeating per group only on overflow). Because retrieved evidence is shared across the request, changing the grounded question set can change retrieved sources; keep both the question set and retrieval configuration fixed while tuning thresholds. See [where evidence comes from](guide.md#where-does-the-evidence-come-from) and the [grounding reference](../../skills/pplx-decision/references/web-grounding.md).
 
 Perplexity also supports [locate text extraction](../../skills/pplx-decision/references/locate.md), returning character-offset spans rather than classification distributions.
 
@@ -77,7 +69,7 @@ Perplexity also supports [locate text extraction](../../skills/pplx-decision/ref
 - **Yes/no probability (`noul`)** estimates whether the statement is true. Near `0.5` means uncertainty, not medium urgency. `noul` has no separate `confidence` field.
 - **Choice** selects among supplied options. Option coverage matters: a confident choice cannot fix a missing category.
 - **Score** averages over ordered rubric levels. The weighted average can hide split uncertainty between extremes, so inspect the full distribution when it matters.
-- **Confidence** summarizes a distribution; it is not a measured accuracy rate. Perplexity and TypeSafe normalize `score` confidence differently, so never transfer cutoffs blindly between them.
+- **Confidence** summarizes a distribution; Perplexity describes probabilities as calibrated, but verify calibration on your own labelled data before locking cutoffs. Perplexity and TypeSafe normalize `score` confidence differently, so never transfer cutoffs blindly between them.
 
 The [worked example](worked-example.md#turn-answers-into-application-behavior) connects these signals to application rules. Exact formulas, version identity, and migration checks are in the checklist below.
 
@@ -86,11 +78,11 @@ The [worked example](worked-example.md#turn-answers-into-application-behavior) c
 <details>
 <summary>Before building or migrating an integration</summary>
 
-- **Define what you are comparing.** Keep each configuration’s state, questions, and grouping fixed across repeated runs of the same case, and compare candidates on the same held-out cases. Allow documented model-specific request designs when comparing complete workflows, and report those differences. Evaluate grouped requests on both v1.3 models and compare separate requests when interaction matters. The [migration reference](../../skills/pplx-decision/references/porting-from-typesafe.md#reconsider-grouping-first) explains why speculative unused questions matter.
-- **Check what each number means.** A score is a probability-weighted rubric index, so the same average can hide different distributions. Both providers' published choice formulas agree for more than one option: `(p_top - 1/n) / (1 - 1/n)`. Their score formulas both normalize probability-weighted distance from the most likely level, but use different baselines: [Perplexity](https://docs.perplexity.ai/docs/decisions/decisions#score) averages distances from the most likely level, while [TypeSafe](https://docs.typesafe.ai/confidence#score) averages distances from the rubric midpoint. On Perplexity’s three-level published example (`spread ≈ 0.2161`), Perplexity’s baseline of 1 gives confidence about **0.78**, while TypeSafe’s baseline of 2/3 gives about **0.68**—so a `0.70` cutoff triggers different actions. See the [API snapshot](../../skills/pplx-decision/references/api-snapshot.md#confidence-calculations) for exact formulas and the single-level case. Never transfer confidence thresholds or custom confidence code across providers without re-evaluating thresholds and **calibration** (how closely predicted probabilities match observed outcomes) on labelled data.
+- **Define what you are comparing.** Keep each configuration’s state, questions, and layout fixed across runs, and compare candidates on the same held-out cases. Allow documented model-specific request designs when comparing complete workflows, and report those differences. The [migration reference](../../skills/pplx-decision/references/porting-from-typesafe.md#reconsider-grouping-first) explains why speculative unused TypeSafe fan-out questions should be pruned when porting.
+- **Check what each number means.** Both providers' choice confidence formulas agree for more than one option: `(p_top - 1/n) / (1 - 1/n)`. Their score formulas both normalize probability-weighted distance from the most likely level, but use different baselines: [Perplexity](https://docs.perplexity.ai/docs/decisions/decisions#score) averages distances from the most likely level, while [TypeSafe](https://docs.typesafe.ai/confidence#score) averages distances from the rubric midpoint. On Perplexity’s three-level published example (`spread ≈ 0.2161`), Perplexity’s baseline of 1 gives confidence about **0.78**, while TypeSafe’s baseline of 2/3 gives about **0.68**—so a `0.70` cutoff triggers different actions. See the [API snapshot](../../skills/pplx-decision/references/api-snapshot.md#confidence-calculations) for exact formulas.
 - **Distinguish a requested model name from serving identity.** [TypeSafe's response identifies the version that answered](https://docs.typesafe.ai/models). [Perplexity echoes the requested name](https://docs.perplexity.ai/api-reference/decisions-post), and [aliases or retired version names can route to newer models](https://docs.perplexity.ai/docs/decisions/decisions#previous-versions). Record requested names and evaluation dates, follow changelog notices, and re-evaluate after routing changes.
-- **Compare the completed workflow.** Measure errors, review rates, latency, and total billed input at your actual operating thresholds—including repeated state, retries, retrieval, and any generative calls. See the [cost example](guide.md#what-a-small-workflow-might-cost) and [evaluation guidance](../../skills/pplx-decision/references/evaluation.md).
-- **Check the operational contract.** Use the [API snapshot](../../skills/pplx-decision/references/api-snapshot.md) and live provider docs. Both Perplexity models split oversized question sets and repeat state per group. Perplexity `locate` requires text-only string state with no images (and works with web grounding over string state, though not a bare page URL `state`); Jev 1.14 lists Box, a different primitive with its own contract.
+- **Compare the completed workflow.** Measure errors, review rates, latency, and total billed input at your operating thresholds—including retries, retrieval, and any generative calls. See the [cost example](guide.md#what-a-small-workflow-might-cost) and [evaluation guidance](../../skills/pplx-decision/references/evaluation.md).
+- **Check the operational contract.** Use the [API snapshot](../../skills/pplx-decision/references/api-snapshot.md) and live provider docs. Perplexity `locate` requires text-only string state with no images (and works with web grounding over string state, though not a bare page URL `state`); Jev 1.14 lists Box, a different primitive with its own contract.
 
 </details>
 
@@ -99,14 +91,14 @@ The [worked example](worked-example.md#turn-answers-into-application-behavior) c
 <details>
 <summary>Can an unused fourth question change the first answer?</summary>
 
-Yes. On either Perplexity v1.3 model, adding a question can change how the model internally represents the shared state read by another question—even though the original text is unchanged and no answer is passed between questions. With web grounding, an extra question can also change the shared retrieved evidence. Jev documents independent question evaluation, though repeated calls are still not guaranteed to be numerically identical. Test both interaction and run-to-run stability where they could flip an action.
+It can, slightly. Perplexity notes that questions in one request *"can still affect one another a little through the shared `state`"* (and with web grounding, an extra question can change the shared retrieved evidence). Neither vendor publishes a task-specific magnitude; prune speculative unused questions and test whether adding or dropping questions affects actions on your own cases.
 
 </details>
 
 <details>
 <summary>Does a score of 1 mean the model confidently chose the middle of three levels?</summary>
 
-No. Probabilities `(0, 1, 0)` and `(0.5, 0, 0.5)` both average to 1 on levels 0, 1, and 2: one concentrates all mass on the middle level, while the other splits evenly between extremes. [TypeSafe’s score formula](https://docs.typesafe.ai/confidence#score) gives these confidence values of 1 and 0, respectively. Inspect the distribution whenever extremes carry different costs.
+No. Probabilities `(0, 1, 0)` and `(0.5, 0, 0.5)` both average to `1` on levels `0`, `1`, and `2`: one concentrates all probability on the middle level, while the other splits evenly between extremes. Under [Perplexity’s score-confidence formula](https://docs.perplexity.ai/docs/decisions/decisions#score), `(0, 1, 0)` has `spread = 0` (confidence `1.0`), whereas `(0.5, 0, 0.5)` has `spread = 1.0` against `baseline = 1.0` (confidence `0.0`). Inspect the distribution whenever extremes carry different costs.
 
 </details>
 

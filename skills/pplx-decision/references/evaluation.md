@@ -34,11 +34,11 @@ the intended request shapes.
 Record state preparation, question wording, rubric, grouping, requested
 model, and policy. Change one factor at a time when diagnosing failures.
 
-Test alternative groupings on both v1.3 models deliberately. They share state and
-isolate direct question attention, with possible indirect influence through state.
-Keep question set and grouping fixed while tuning; re-evaluate changes and leave
-headroom for automatic splitting. On upgrades, retain the previous configuration
-as a baseline and compare held-out application outcomes before adopting thresholds.
+Follow the shared-state grouping rule in `SKILL.md`: keep the question set
+fixed while tuning, test separate requests only when interaction could flip an
+action, and leave headroom below 256K tokens to avoid automatic splitting. On
+upgrades, keep the previous configuration as a baseline and compare held-out
+application outcomes before adopting new thresholds.
 
 ## Evaluate extraction
 
@@ -49,22 +49,24 @@ long inputs and chunk boundaries. An empty result does not prove absence, includ
 for PII. Test classification-only versus mixed locate requests when both are used;
 do not assume adding extraction leaves other judgments unchanged.
 
-Treat provider benchmark figures as attributed evidence, not your measured quality.
-The [release blog](https://www.perplexity.ai/hub/blog/perplexity-decider) reports
-judge agreement on sampled production requests, not human-verified accuracy.
-Its locate aggregate combines task-specific metrics and its cost comparison uses
-different serving surfaces. Evaluate your workload rather than transferring those
-figures into a performance or cost guarantee.
+Treat all vendor claims—whether Perplexity's benchmark figures in the
+[release blog](https://www.perplexity.ai/hub/blog/perplexity-decider) (LLM-judge
+agreement, mixed locate metrics, repeat-stability figures) or TypeSafe's
+question-independence claims—as attributed starting evidence, not measured
+quality on your workload.
 
 ## Tune policy to consequences
 
-Inspect distributions and resulting actions. Choose thresholds using
-the error tradeoffs and review capacity of the application. Compare candidate
-workflows against the same acceptance criteria; their numerical thresholds need
-not be identical.
+Inspect distributions and resulting actions. Choose thresholds using the error
+tradeoffs and review capacity of the application, and store raw probabilities so
+cutoffs can be adjusted later without re-querying. Compare candidate workflows
+against the same acceptance criteria; their numerical thresholds need not be
+identical.
 
-Check repeated runs around important boundaries. Where variation causes
-unstable actions, consider a review band or other explicit policy.
+Perplexity's guide notes that *"identical requests usually return identical
+numbers, but they can differ in the second decimal place, so set thresholds
+with some margin."* Check repeated runs around important boundaries and use a
+review band where variation could flip actions.
 
 Do not move a threshold solely to clear one observed cluster. Test current boundary
 behavior against independently labelled held-out cases.
