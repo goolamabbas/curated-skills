@@ -75,7 +75,7 @@ const skills = [
     category: 'Decision models',
     hook: 'Turn context into structured judgments.',
     summary:
-      'Helps you compare Perplexity Standard, Flash, and TypeSafe/Jev and build apps that route, score, or extract text using structured probabilities.',
+      'Build apps that route, score, rerank, and extract text with Perplexity’s Decisions API, and compare Standard, Flash, and TypeSafe/Jev.',
     sampleAsk: 'Use the pplx-decision skill to assess this project',
   },
 ];

@@ -1,0 +1,664 @@
+{
+  "date": "2026-12-03",
+  "note": "Live smoke checks against Perplexity Decisions hosted v1.3 API (n = 1 per request, not a benchmark). API key omitted.",
+  "records": [
+    {
+      "id": "guide_single_noul_standard",
+      "recorded_at": "2026-12-03T18:01:48.971Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "cd141d2b-bbda-49c1-9156-36afccdc331c",
+      "elapsed_ms": 614,
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "After importing a CSV, my saved contacts disappeared. My team cannot work.",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.9977897685315831
+          }
+        },
+        "usage": {
+          "input_tokens": 204,
+          "output_tokens": 1
+        }
+      }
+    },
+    {
+      "id": "guide_web_grounding_standard",
+      "recorded_at": "2026-12-03T18:01:50.838Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "1b65a428-aad1-41fc-922c-f8fa57d8ab8d",
+      "elapsed_ms": 1865,
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "mode": "web_grounding",
+        "state": "Python programming language; official site python.org; pinned version 3.13.0.",
+        "questions": {
+          "newer_stable_release": {
+            "type": "noul",
+            "instructions": "Has Python released a stable version newer than 3.13.0, including patch releases but excluding prereleases?"
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "newer_stable_release": {
+            "type": "noul",
+            "noul": 0.999311950844975
+          }
+        },
+        "usage": {
+          "input_tokens": 3270,
+          "output_tokens": 1,
+          "tool_calls_details": {
+            "search_web": {
+              "invocation": 1
+            }
+          }
+        },
+        "search_results": [
+          {
+            "title": "Download Python | Python.org",
+            "url": "https://www.python.org/downloads/",
+            "snippet": "Download Python | Python.org\n…\n## Active Python releases\nFor more information visit the Python Developer's Guide.\nPython version Maintenance status First released End of support Release schedule\n1. 3.16 pre-release Download 2027-10-06 (planned) 2032-10 PEP 826\n2. 3.15 bugfix Download 2026-10-09 2031-10 PEP 790\n3. 3.14 bugfix Download 2025-10-07 2030-10 PEP 745\n4. 3.13 security Download 2024-10-07 2029-10 PEP 719\n5. 3.12 security Download 2023-10-02 2028-10 PEP 693\n6. 3.11 security Download 2022-10-24 2027-10 PEP 664\n7. 3.10 end-of-life, last release was 3.10.22 Download 2021-10-04 2026-10-01 PEP 619\n## Looking for a specific release?\nPython releases by version number:\n1. Python 3.15.2 Oct. 25, 2026 Download Release notes\n2. Python 3.15.1 Oct. 21, 2026 Download Release notes\n3. Python 3.15.0 Oct. 9, 2026 Download Release notes\n4. Python 3.14.10 Oct. 25, 2026 Download Release notes\n5. Python 3.14.9 Oct. 21, 2026 Download Release notes\n6. Python 3.14.8 Sept. 30, 2026 Download Release notes\n7. Python 3.14.7 Aug. 5, 2026 Download Release notes\n8. Python 3.14.6 June 10, 2026 Download Release notes\n9. Python 3.14.5 May 10, 2026 Download Release notes\n10. Python 3.14.4 April 7, 2026 Download Release notes\n11. Python 3.14.3 Feb. 3, 2026 Download Release notes\n12. Python 3.14.2 Dec. 5, 2025 Download Release notes\n13. Python 3.14.1 Dec. 2, 2025 Download Release notes\n14. Python 3.14.0 Oct. 7, 2025 Download Release notes\n15. Python 3.13.18 Oct. 25, 2026 Download Release notes\n16. Python 3.13.17 Oct. 21, 2026 Download Release notes\n17. Python 3.13.16 Sept. 30, 2026 Download Release notes\n18. Python 3.13.15 Aug. 5, 2026 Download Release notes\n19. Python 3.13.14 June 10, 2026 Download Release notes\n20. Python 3.13.13 April 7, 2026 Download Release notes\n21. Python 3.13.12 Feb. 3, 2026 Download Release notes\n22. Python 3.13.11 Dec. 5, 2025 Download Release notes\n23. Python 3.13.10 Dec. 2, 2025 Download Release notes\n24. Python 3.13.9 Oct. 14, 2025 Download Release notes\n25. Python ",
+            "date": "2026-06-10",
+            "last_updated": "2026-12-03"
+          },
+          {
+            "title": "Python documentation by version",
+            "url": "https://www.python.org/doc/versions/",
+            "snippet": "Python documentation by version | Python.org\n# Python documentation by version\n## Release versions\n### Python 3.15\n- Python 3.15.2, released on 25 October 2026\n- Python 3.15.1, released on 21 October 2026\n- Python 3.15.0, released on 9 October 2026\n### Python 3.14\n- Python 3.14.10, released on 25 October 2026\n- Python 3.14.9, released on 21 October 2026\n- Python 3.14.8, released on 30 September 2026\n- Python 3.14.7, released on 5 August 2026\n...\n- Python 3.14.2, released on 5 December 2025\n...\n- Python 3.14.0, released on 7 October 2025\n### Python 3.13\n- Python 3.13.18, released on 25 October 2026\n- Python 3.13.17, released on 21 October 2026\n- Python 3.13.16, released on 30 September 2026\n- Python 3.13.15, released on 5 August 2026\n- Python 3.13.14, released on 10 June 2026\n- Python 3.13.13, released on 7 April 2026\n- Python 3.13.12, released on 3 February 2026\n- Python 3.13.11, released on 5 December 2025\n- Python 3.13.10, released on 2 December 2025\n- Python 3.13.9, released on 14 October 2025\n- Python 3.13.8, released on 7 October 2025\n- Python 3.13.7, released on 14 August 2025\n- Python 3.13.6, released on 6 August 2025\n- Python 3.13.5, released on 11 June 2025\n- Python 3.13.4, released on 3 June 2025\n- Python 3.13.3, released on 8 April 2025\n- Python 3.13.2, released on 4 February 2025\n- Python 3.13.1, released on 3 December 2024\n- Python 3.13.0, released on 7 October 2024\n### Python 3.12\n- Python 3.12.16, released on 25 October 2026\n- Python 3.12.15, released on 30 September 2026\n...\n### Python 3.9\n- Python 3.9.25, released on 31 October 2025\n- Python 3.9.24, released on 9 October 2025",
+            "date": "2010-03-14",
+            "last_updated": "2026-10-27"
+          },
+          {
+            "title": "Posts tagged \"releases\" | Python Insider",
+            "url": "https://blog.python.org/tags/releases/",
+            "snippet": "Posts tagged \"releases\" | Python Insider\n...\n### Python 3.16.0 alpha 2 is now available\nSavannah Ostrowski·November 10, 2026\nThe second developer preview of Python 3.16 is ready for testing.\n...\n### Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.18 are out\n...\n### Python 3.15.1, 3.14.9 and 3.13.17 are out\nHugo van Kemenade·October 21, 2026\n...\n### Python 3.15.0 (final) is here!\nHugo van Kemenade·October 9, 2026\nA brand new Python here for you to enjoy!\n...\n### Python 3.10.22, 3.11.17, 3.12.15, 3.13.16 and 3.14.8 are now available!\nPablo Galindo·October 1, 2026\nSecurity updates across Python 3.10–3.14, the final maintenance release of 3.13, and a farewell to Python 3.10.\n...\n### Python 3.14.6 and 3.13.14 are now available!\n...\n### Python 3.15.0a8, 3.14.4 and 3.13.13 are out!\n...\n### Python 3.12.13, 3.11.15 and 3.10.20 are now available!\n...\n### Python 3.14.3 and 3.13.12 are now available!\nThomas Wouters·February 3, 2026\nPython 3.14.3 is now available!\n...\n### Python 3.14.2 and 3.13.11 are now available!\nHugo van Kemenade·December 5, 2025\n...\n### Python 3.13.10 is now available, too, you know!\nThomas Wouters·December 2, 2025\nThe latest version of Python 3.13 is now available!\nPython 3.13.10 https://www.python.org/downloads/release/python-31310/ This is the tenth maintenance rel...### Python 3.14.1 is now available!\n...\n### Python 3.13.9 is now available!\nThomas Wouters·October 14, 2025\nPython 3.13.9 https://www.python.org/downloads/release/python-3139/ 3.13.9 is an expedited release containing a fix for one specific regression in Python 3.1...### Python 3.12.12, 3.11.14, 3.10.19 and 3.9.24 are now available!\n...\n### Python 3.14.0 (final) is here!\nHugo van Kemenade·October 7, 2025\n!Two snakes enjoying a pie with 3.14 on the top and π crimping Python 3.14.0 is now available python.org/downloads/release/python-3140/ This is the stable re...### Python 3.14.0rc3 is go!\n...\n### Python 3.14.0rc2 and 3.13.7 are go!\n...\n### Python 3.7.0 is now available (and so is 3.6.6)!\n.",
+            "date": "2012-06-01",
+            "last_updated": "2026-11-11"
+          },
+          {
+            "title": "Python Release Python 3.13.0",
+            "url": "https://www.python.org/downloads/release/python-3130/",
+            "snippet": "Python Release Python 3.13.0 | Python.org\n# Python 3.13.0\nNote: Python 3.13.0 has been superseded by Python 3.13.18.\n**Release date:** Oct. 7, 2024\n# This is the stable release of Python 3.13.0\nPython 3.13.0 is the newest major release of the Python programming language, and it contains many new features and optimizations compared to Python 3.12.",
+            "date": "2018-03-13",
+            "last_updated": "2026-10-30"
+          },
+          {
+            "title": "What’s New In Python 3.13 — Python 3.13.18 documentation",
+            "url": "https://docs.python.org/3.13//whatsnew/3.13.html",
+            "snippet": "### Navigation\n- 3.13.18 Documentation »\n- |\n# What’s New In Python 3.13 ¶\n- **Editors:**\n...\nThis article explains the new features in Python 3.13, compared to 3.12.\nPython 3.13 was released on October 7, 2024.\n...\n## Summary – Release Highlights ¶\nPython 3.13 is the latest stable release of the Python programming\nlanguage, with a mix of changes to the language, the implementation\nand the standard library.",
+            "date": "2018-03-13",
+            "last_updated": "2026-12-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guide_locate_mixed_standard",
+      "recorded_at": "2026-12-03T18:01:51.231Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "c2dff127-a3a4-4d5e-aaf0-c816f2fbc118",
+      "elapsed_ms": 391,
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "state": "My saved contacts disappeared after import.",
+        "questions": {
+          "reported_symptom": {
+            "type": "locate",
+            "instructions": "Extract the exact phrase describing what went wrong."
+          },
+          "possible_data_loss": {
+            "type": "noul",
+            "instructions": "Does the message report possible loss of saved data?"
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "reported_symptom": {
+            "type": "locate",
+            "spans": [
+              {
+                "start": 3,
+                "end": 42,
+                "text": "saved contacts disappeared after import",
+                "score": 0.6451146602630615
+              }
+            ]
+          },
+          "possible_data_loss": {
+            "type": "noul",
+            "noul": 0.9948315432430155
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 2
+        }
+      }
+    },
+    {
+      "id": "triage_invoice_standard",
+      "recorded_at": "2026-12-03T18:01:51.690Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "54e1520b-f6f5-4f82-8a60-0f504c215058",
+      "elapsed_ms": 457,
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "Please send the invoice for last month's subscription. Everything is working.",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          },
+          "team": {
+            "type": "choice",
+            "instructions": "Which team should own this ticket under the supplied policy? Choose technical or billing whenever the topic matches, even if human review is also required; choose unclear only when ownership cannot be determined from the message.",
+            "criteria": {
+              "technical": "Product failures, imports, or missing records",
+              "billing": "Charges, refunds, subscriptions, or invoices",
+              "unclear": "Ownership cannot be determined or falls outside Technical Support and Billing"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "What urgency does the reported disruption justify under the supplied policy?",
+            "criteria": [
+              "Routine request, no reported disruption",
+              "Work is impaired, with no reported lost data or complete blockage",
+              "Possible lost data or work is blocked"
+            ]
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.0006763202998394234
+          },
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.9989983434350053,
+            "probabilities": {
+              "technical": 0.00034434141808039183,
+              "billing": 0.9993322289566702,
+              "unclear": 0.0003234296252495071
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 0.001884502097397387,
+            "confidence": 0.9981154979026026,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.998312973175089,
+              "1": 0.0014895515524245985,
+              "2": 0.00019747527248639428
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 346,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "id": "triage_invoice_flash",
+      "recorded_at": "2026-12-03T18:01:52.064Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "32553dec-3c0b-4f92-985e-527fa381587c",
+      "elapsed_ms": 371,
+      "request": {
+        "model": "pplx-decider-flash-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "Please send the invoice for last month's subscription. Everything is working.",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          },
+          "team": {
+            "type": "choice",
+            "instructions": "Which team should own this ticket under the supplied policy? Choose technical or billing whenever the topic matches, even if human review is also required; choose unclear only when ownership cannot be determined from the message.",
+            "criteria": {
+              "technical": "Product failures, imports, or missing records",
+              "billing": "Charges, refunds, subscriptions, or invoices",
+              "unclear": "Ownership cannot be determined or falls outside Technical Support and Billing"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "What urgency does the reported disruption justify under the supplied policy?",
+            "criteria": [
+              "Routine request, no reported disruption",
+              "Work is impaired, with no reported lost data or complete blockage",
+              "Possible lost data or work is blocked"
+            ]
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-flash-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.0037061716532213024
+          },
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.9960474124938234,
+            "probabilities": {
+              "technical": 0.0009266009797623969,
+              "billing": 0.997364941662549,
+              "unclear": 0.0017084573576885234
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 0.006768783703581204,
+            "confidence": 0.9932312162964188,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.9946789341222853,
+              "1": 0.003873348051848497,
+              "2": 0.0014477178258663539
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 346,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "id": "triage_unclear_standard",
+      "recorded_at": "2026-12-03T18:01:52.449Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "09a58837-40fe-445a-8c46-3bcd87691607",
+      "elapsed_ms": 384,
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "Something changed after yesterday. Can you fix it?",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          },
+          "team": {
+            "type": "choice",
+            "instructions": "Which team should own this ticket under the supplied policy? Choose technical or billing whenever the topic matches, even if human review is also required; choose unclear only when ownership cannot be determined from the message.",
+            "criteria": {
+              "technical": "Product failures, imports, or missing records",
+              "billing": "Charges, refunds, subscriptions, or invoices",
+              "unclear": "Ownership cannot be determined or falls outside Technical Support and Billing"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "What urgency does the reported disruption justify under the supplied policy?",
+            "criteria": [
+              "Routine request, no reported disruption",
+              "Work is impaired, with no reported lost data or complete blockage",
+              "Possible lost data or work is blocked"
+            ]
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.967291310967491
+          },
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.2719644483165351,
+            "probabilities": {
+              "technical": 0.5146429655443567,
+              "billing": 0.004736173463459184,
+              "unclear": 0.4806208609921841
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.2776799436814352,
+            "confidence": 0.44696575972042096,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.045504774919142094,
+              "1": 0.6313105064802806,
+              "2": 0.32318471860057724
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 342,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "id": "triage_unclear_flash",
+      "recorded_at": "2026-12-03T18:01:52.916Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "55821c72-a57e-43c7-9f0b-3e573c1c7f2c",
+      "elapsed_ms": 466,
+      "request": {
+        "model": "pplx-decider-flash-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "Something changed after yesterday. Can you fix it?",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          },
+          "team": {
+            "type": "choice",
+            "instructions": "Which team should own this ticket under the supplied policy? Choose technical or billing whenever the topic matches, even if human review is also required; choose unclear only when ownership cannot be determined from the message.",
+            "criteria": {
+              "technical": "Product failures, imports, or missing records",
+              "billing": "Charges, refunds, subscriptions, or invoices",
+              "unclear": "Ownership cannot be determined or falls outside Technical Support and Billing"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "What urgency does the reported disruption justify under the supplied policy?",
+            "criteria": [
+              "Routine request, no reported disruption",
+              "Work is impaired, with no reported lost data or complete blockage",
+              "Possible lost data or work is blocked"
+            ]
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-flash-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.9683483071127542
+          },
+          "team": {
+            "type": "choice",
+            "choice": "unclear",
+            "confidence": 0.413563308825232,
+            "probabilities": {
+              "technical": 0.3858970488075757,
+              "billing": 0.00506074530893628,
+              "unclear": 0.609042205883488
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.1768746951744105,
+            "confidence": 0.5546544705401857,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.06001116223273285,
+              "1": 0.7031029803601238,
+              "2": 0.23688585740714338
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 342,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "id": "triage_missing_contacts_standard",
+      "recorded_at": "2026-12-03T18:01:53.321Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "027e4a0d-7b98-4be0-9dcb-069e06250d49",
+      "elapsed_ms": 404,
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "After importing a CSV, my saved contacts disappeared. My team cannot work.",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          },
+          "team": {
+            "type": "choice",
+            "instructions": "Which team should own this ticket under the supplied policy? Choose technical or billing whenever the topic matches, even if human review is also required; choose unclear only when ownership cannot be determined from the message.",
+            "criteria": {
+              "technical": "Product failures, imports, or missing records",
+              "billing": "Charges, refunds, subscriptions, or invoices",
+              "unclear": "Ownership cannot be determined or falls outside Technical Support and Billing"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "What urgency does the reported disruption justify under the supplied policy?",
+            "criteria": [
+              "Routine request, no reported disruption",
+              "Work is impaired, with no reported lost data or complete blockage",
+              "Possible lost data or work is blocked"
+            ]
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.9935131073090706
+          },
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.9977862586998228,
+            "probabilities": {
+              "technical": 0.9985241724665486,
+              "billing": 0.0002945571662815174,
+              "unclear": 0.0011812703671700126
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.9980733664999073,
+            "confidence": 0.9980733664999073,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.00040429260820323376,
+              "1": 0.0011180482836862233,
+              "2": 0.9984776591081106
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 347,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "id": "triage_missing_contacts_flash",
+      "recorded_at": "2026-12-03T18:01:53.641Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "f2b1e746-0150-45ae-ac69-f29c6bb6777d",
+      "elapsed_ms": 318,
+      "request": {
+        "model": "pplx-decider-flash-v1.3",
+        "state": {
+          "product": "A contact manager",
+          "customer_message": "After importing a CSV, my saved contacts disappeared. My team cannot work.",
+          "triage_policy": {
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
+            "technical": "Product failures, imports, and missing records (even if human review is also required)",
+            "billing": "Charges, refunds, subscriptions, and invoices",
+            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+          }
+        },
+        "questions": {
+          "human_review": {
+            "type": "noul",
+            "instructions": "Does this message require human review under the supplied triage policy?"
+          },
+          "team": {
+            "type": "choice",
+            "instructions": "Which team should own this ticket under the supplied policy? Choose technical or billing whenever the topic matches, even if human review is also required; choose unclear only when ownership cannot be determined from the message.",
+            "criteria": {
+              "technical": "Product failures, imports, or missing records",
+              "billing": "Charges, refunds, subscriptions, or invoices",
+              "unclear": "Ownership cannot be determined or falls outside Technical Support and Billing"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "What urgency does the reported disruption justify under the supplied policy?",
+            "criteria": [
+              "Routine request, no reported disruption",
+              "Work is impaired, with no reported lost data or complete blockage",
+              "Possible lost data or work is blocked"
+            ]
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-flash-v1.3",
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.7401477671273221
+          },
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.9960337602128837,
+            "probabilities": {
+              "technical": 0.9973558401419225,
+              "billing": 0.0005041508950269321,
+              "unclear": 0.0021400089630505526
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.9942883751774796,
+            "confidence": 0.9942883751774798,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.0009801428928431445,
+              "1": 0.003751339036833854,
+              "2": 0.9952685180703229
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 347,
+          "output_tokens": 3
+        }
+      }
+    }
+  ]
+}

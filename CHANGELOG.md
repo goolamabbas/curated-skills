@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.3
+
+- Apply external audit findings from Perplexity Computer (`audits/2026-12-03-pplx-decision-external.md`) across `docs/pplx-decision/*`, `skills/pplx-decision/*`, and `site/build.mjs`:
+  - **Real live v1.3 walkthrough & artifacts:** Fix the overlapping `review` option in `docs/pplx-decision/worked-example.md` (`technical`, `billing`, `unclear`), replace fictional teaching fixtures with real live `pplx-decider-v1.3` and `pplx-decider-flash-v1.3` outputs across all three tickets, and publish the 9 redacted request/response records (with `x-request-id`s) in `examples/pplx-decision-smoke/`.
+  - **First-screen runnable `curl` & sharper hook:** Add an uncollapsed `curl` request + real live response right under the opening section of `docs/pplx-decision/guide.md`, add an opt-in live smoke step to the starter prompt, lead the homepage card (`site/build.mjs`) and guide hero with Perplexity Decisions' own outcome, and trim remaining inline hedging.
+  - **Balanced model comparison:** Quote Perplexity's `"a little"` shared-state wording, add a clearly attributed table of Perplexity's vendor-reported agreement and stability figures with balanced caveats for both vendors, state a clear default recommendation (`Standard -> Flash -> Jev`), switch the score-confidence quiz to Perplexity's formula, and link TypeSafe's `parallel_questions.md` single-pass state billing.
+  - **First-party patterns & SDK craft:** Add a **Rerank candidates with `noul`** subsection in `guide.md`, quote Perplexity's second-decimal threshold-margin rule, document storing raw probabilities and the Python SDK's default `max_retries=2`, and warn agents across `SKILL.md` and references that `perplexityai` `0.50.0` / `@perplexity-ai/perplexity_ai` `0.45.0` do not yet type `mode`, `locate`, or `search_results`.
+  - **Leaner Agent Skill:** Invert `SKILL.md` so agents start from `api-snapshot.md` and fetch live docs on explicit triggers, deduplicate cross-cutting rules across references, remove the unbacked hosted `"separate forward passes"` phrase, replace the defensive probability-sum validator in `implementation.md` with a practical Python HTTP client (timeout, `Retry-After`, bounded retries, 10 RPS throttling), standardize `"request"` vs overflow `"group"`, and fix minor links in `api-snapshot.md`.
+
 ## v0.5.2
 
 - Address all Pass 1 (credibility) and Pass 2 (reader-friction) findings from the cold-eyes audit of `pplx-decision` (`docs/pplx-decision/*`, `skills/pplx-decision/*`, `site/build.mjs`, `README.md`):

@@ -2,10 +2,11 @@
 
 Baseline checked **3 December 2026** for `pplx-decider-v1.3` and
 `pplx-decider-flash-v1.3`: models, grouping, pricing, limits, locate, grounding,
-errors and documented timing observations. This is a dated documentation baseline,
-not a live inference test or a promise about future releases. Preserve explicitly
-selected versions; check their current contract before applying this baseline.
-Upgrading from an earlier version requires threshold and grouping revalidation.
+errors, and timing observations. This is a dated documentation baseline backed by
+small live v1.3 smoke checks (not a benchmark or a promise about future releases).
+Preserve explicitly selected versions; check their current contract before
+applying this baseline. Upgrading from an earlier version requires threshold and
+grouping revalidation.
 
 Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
 [decisions guide](https://docs.perplexity.ai/docs/decisions/decisions.md),
@@ -17,9 +18,10 @@ Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
 ## Evidence limits
 
 - Checked against live Perplexity documentation on **3 December 2026**, with
-  small live smoke calls against `pplx-decider-v1.3` and `pplx-decider-flash-v1.3`
-  confirming HTTP 200 contract shapes for `noul`, `choice`, `score`, `locate`,
-  and `mode: "web_grounding"` (including `usage.tool_calls_details`).
+  9 live smoke calls against `pplx-decider-v1.3` (all primitives, `locate`, and
+  `mode: "web_grounding"`) and `pplx-decider-flash-v1.3` (3-question triage)
+  confirming HTTP 200 contract shapes and `usage.tool_calls_details`
+  ([recorded smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)).
 - Oversized-image behavior, automatic question splitting, high-concurrency rate
   limits, and model quality were not benchmarked on v1.3.
 - Fixtures verify request construction and application logic. Measure model quality,
@@ -68,7 +70,7 @@ grounding operations ran). `model` echoes the requested name.
 
 ### Confidence calculations
 
-The [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions.md#score) and
+The [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#score) and
 [schema](https://docs.perplexity.ai/api-reference/decisions-post.md) define:
 
 - `choice`, for `n > 1` options: `(p_top - 1/n) / (1 - 1/n)`,
@@ -117,17 +119,15 @@ megapixel figure as an estimate and budget from returned `usage.input_tokens`.
 
 ## Grouping, models, and billing
 
-Both v1.3 models process questions together using shared state. Each question
-attends directly to state and its own tokens; shared state permits indirect
-interaction. Supply complete question meaning and keep grouping fixed while
-comparing runs or tuning thresholds. Do not infer fully independent predictions
-or reusable question-independent prompt caching.
-
-If state plus all questions exceeds the input limit, both models split questions
-into consecutive groups, repeating and billing state per group. Returned usage
-already includes repetition. Groups run sequentially, increasing latency. State
-plus any single question that cannot fit returns 400. Leave headroom and evaluate
-changes to grouping; the inspected response has no explicit split indicator.
+Per `SKILL.md`, both v1.3 models evaluate all questions in a request over shared
+state (Perplexity notes questions *"can still affect one another a little through
+the shared `state`"*). State is billed once per request unless total input
+exceeds 256K tokens, in which case the API splits questions into consecutive
+**groups**, runs them sequentially (adding latency), and bills state per group.
+Returned usage already includes any repetition; there is no explicit split
+indicator in the response. State plus any single question that cannot fit
+returns `400`. Leave headroom below 256K and keep question sets fixed while
+tuning thresholds.
 
 | Model | Alias | USD per million input tokens |
 | --- | --- | --- |
@@ -146,15 +146,15 @@ prefixed forms are also accepted. Response `model` echoes the requested name,
 not a resolved serving version. Revalidate after model-routing changes.
 
 Compare complete billed usage and quality rather than token rates alone. Both
-models bill state once when the request fits one group. Published default
+models bill state once per request unless input overflows 256K tokens. Published default
 per-minute token limits are 15 million/minute for Standard and 4 million/minute
 for Flash; the OpenAPI spec also notes rolling per-hour token limits without
 publishing default hourly caps. The organization-wide 10 requests/second limit
 is shared across models. See [evaluation.md](evaluation.md).
 
 With grounding, retrieval charges are separate from inference. Fetched text and
-search evidence are already included in input usage and repeat per processing
-group on either model. Use `usage.tool_calls_details` (not evidence list length)
+search evidence are already included in input usage (repeating per overflow
+group only if total input exceeds 256K tokens). Use `usage.tool_calls_details` (not evidence list length)
 to inspect billable search and fetch operation counts. See
 [grounding costs](web-grounding.md#account-for-the-full-cost).
 
@@ -183,14 +183,15 @@ dispatch field. Check status and content before parsing JSON.
 Preserve the project's timeout policy and choose deadlines from measured
 workload latency. Perplexity's Decisions guide uses a 30-second client timeout
 in its starter examples, and the
-[ticket-triage cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage)
+[ticket-triage cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage/README.md)
 reports 150 to 250 ms for most small requests (590 to 659 input tokens) with
 occasional multi-second responses. In our 3 December 2026 smoke checks on 100 to
-313 input tokens, ungrounded calls took 0.28 to 0.64 s and a single grounded
-call took 0.69 s. Large inputs, question splitting, mixing `locate` with
-decision questions (separate forward passes), web retrieval, and load can add
-significant latency. The OpenAPI spec documents a gateway timeout at about a
-minute (`504`); increasing the client deadline cannot prevent it.
+347 input tokens ([smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),
+ungrounded calls took 0.32 to 0.61 s and a single grounded call (3,270 tokens)
+took 1.87 s. Large inputs, overflow splitting, mixed `locate` requests (hosted
+serving path undocumented; measure latency directly), web retrieval, and load
+can add significant latency. The OpenAPI spec documents a gateway timeout at
+about a minute (`504`); increasing the client deadline cannot prevent it.
 
 Measure tail latency on real payload sizes rather than assuming 30 seconds fits
 every large request. Use bounded backoff within an overall deadline. For

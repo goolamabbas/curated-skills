@@ -1,7 +1,9 @@
 # Use web evidence in Decisions
 
 Perplexity v1.3 and Parallel documentation checked **3 December 2026**; a small
-`mode: "web_grounding"` request was smoke-tested live on `pplx-decider-v1.3`,
+`mode: "web_grounding"` request was smoke-tested live on Standard
+(`pplx-decider-v1.3`; see
+[smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),
 while URL fetching, freshness, and evidence quality were not benchmarked here.
 Recheck the [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#web-grounding),
 [endpoint](https://docs.perplexity.ai/api-reference/decisions-post) and
@@ -50,12 +52,12 @@ The documented retrieval limits are up to five results per search and a merged s
 
 The returned evidence lists do not report per-query completion. The number of returned URLs is not a search counter.
 
-Prefer a raw JSON request or a verified SDK interface. At this check, the
-official Python (`perplexityai>=0.44.0`) and TypeScript
-(`@perplexity-ai/perplexity_ai>=0.39.0`) SDKs expose `client.decisions.create()`
-but do not yet have a typed `mode` parameter; the Decisions guide passes it via
-`extra_body={"mode": "web_grounding"}` in Python and object spread in TypeScript.
-Date such workarounds and recheck the installed SDK; do not invent typed parameters.
+Prefer raw HTTP for grounded requests until the SDK types catch up. As of
+`perplexityai` `0.50.0` (Python) and `@perplexity-ai/perplexity_ai` `0.45.0`
+(TypeScript), generated SDK types cover only `noul`, `choice`, and `score`,
+with no `mode`, `locate`, or `search_results`. If using the SDK anyway, pass
+`mode` via `extra_body={"mode": "web_grounding"}` (Python) or object spread
+(TypeScript) and cast `search_results` explicitly; recheck on upgrade.
 
 ## URL fetching and freshness
 

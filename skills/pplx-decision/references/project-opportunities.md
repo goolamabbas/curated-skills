@@ -13,17 +13,8 @@ An investigation does not itself authorize production changes.
 
 ## Establish the evidence
 
-Consult the current Perplexity Decisions documentation:
-- Quickstart: https://docs.perplexity.ai/docs/decisions/quickstart.md
-- Decisions guide: https://docs.perplexity.ai/docs/decisions/decisions.md
-
-Use the documentation index for additional relevant material:
-https://docs.perplexity.ai/llms.txt
-
-For exact requests use the [endpoint schema](https://docs.perplexity.ai/api-reference/decisions-post.md).
-Reuse relevant docs already checked for the task. If live docs are unavailable,
-use the [dated baseline](api-snapshot.md). When using this guide without companion
-files, use the direct official links.
+Start from [api-snapshot.md](api-snapshot.md) and check live Perplexity docs per
+`SKILL.md` when pricing, limits, or models newer than v1.3 affect the assessment.
 
 Inspect enough of the project to understand its purpose, relevant execution
 paths, data, and operating constraints. Follow evidence into additional
@@ -84,11 +75,11 @@ before adapting its design; examples do not override current model guidance.
 
 | Pattern | Starting example | Grouping consideration |
 | --- | --- | --- |
-| Route and escalate | [Ticket triage](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage/README.md) | Test related facets over shared state on either v1.3 model; evaluate indirect question interaction. |
-| Select instead of generate; rerank | [Quote finder](https://docs.perplexity.ai/docs/cookbook/examples/decisions-quote-finder/README.md) | Start independent candidate scores in separate requests; deliberate comparison is a different design to evaluate. |
-| Verify claims and repair | [Answer gate](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-answer-gate/README.md) | Isolate independent claims; retain joint evidence where the judgment depends on relationships. |
-| Check proposed actions | [Action gate](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-action-gate/README.md) | Related checks of one action may group on either v1.3 model; isolate independent proposed actions. Code still enforces permission. |
-| Respond to changing state | [Browser agent](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-browser-agent/README.md) | Related judgments of one observation may group on either v1.3 model; a newly observed state is a new stage. |
+| Route and escalate | [Ticket triage](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage/README.md) | Group related facets of one ticket in a single request; keep criteria non-overlapping. |
+| Select instead of generate; rerank | [Quote finder](https://docs.perplexity.ai/docs/cookbook/examples/decisions-quote-finder/README.md) | Score each candidate document in its own request and sort by yes-probability. |
+| Verify claims and repair | [Answer gate](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-answer-gate/README.md) | Isolate independent claims; group only claims that share the same evidence passage. |
+| Check proposed actions | [Action gate](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-action-gate/README.md) | Group related checks of one action; keep permission enforcement in code. |
+| Respond to changing state | [Browser agent](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-browser-agent/README.md) | Group checks for one observation; treat each newly observed state as a new request. |
 
 For exact source-text highlighting, entity extraction or PII review, consider
 [locate](locate.md). Combine extraction and classification over string state when

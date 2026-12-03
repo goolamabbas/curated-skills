@@ -1,17 +1,18 @@
 # Implement Perplexity Decisions
 
-Verify the relevant [endpoint schema](https://docs.perplexity.ai/api-reference/decisions-post.md)
-and [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions.md) before
-coding; reuse documentation already checked in this task. The
-[dated API snapshot](api-snapshot.md) provides an offline baseline.
+Start from [api-snapshot.md](api-snapshot.md) and fetch live Perplexity docs
+when pricing, limits, or models newer than v1.3 matter (see `SKILL.md`).
 
 ## Connect to the API
 
-Send JSON to POST https://api.perplexity.ai/v1/decisions with bearer
-authentication (or use `client.decisions.create()` in the official Python
-`perplexityai>=0.44.0` / TypeScript `@perplexity-ai/perplexity_ai>=0.39.0` SDKs;
-check whether `mode` still requires `extra_body` / object spread). Supply model,
-state, and named questions; consume answers by question ID.
+Send JSON to `POST https://api.perplexity.ai/v1/decisions` with bearer
+authentication, or use `client.decisions.create()` in the official Python
+(`perplexityai>=0.44.0`) or TypeScript (`@perplexity-ai/perplexity_ai>=0.39.0`)
+SDKs. Note that as of SDK versions `0.50.0` (Python) and `0.45.0` (TypeScript),
+generated types cover only `noul`, `choice`, and `score`—with no `mode`,
+`locate`, or `search_results`. Use raw HTTP (or explicit casts) for `locate`
+and `web_grounding`, and recheck on upgrade. Supply `model`, `state`, and
+named `questions`; consume answers by question ID.
 
 Require at least one question. Cap grounded requests at 100; a request containing
 `locate` requires string state with no images and has at most 128 total
@@ -69,15 +70,11 @@ Consider Flash for clear, repetitive judgments at volume when it meets the same
 application quality target. Compare complete billed usage and review workload;
 a lower token rate does not establish a cheaper useful outcome.
 
-Both v1.3 models process questions together over shared state. Each question
-reads state and its own text, not the other questions directly. The model processes
-that shared information in light of all the questions, so adding a question can
-change the internal representation another question reads. This does not rewrite
-the supplied input or pass one answer to another; it may affect another judgment,
-but need not do so. See [Perplexity's architecture explanation](https://www.perplexity.ai/hub/blog/perplexity-decider).
-Give every question complete meaning and put shared evidence/policy in state.
-Evaluate grouping and keep it fixed while tuning.
-Do not treat grouped questions as sequential steps or guarantee independence.
+Per `SKILL.md`, both v1.3 models evaluate a request's questions over shared
+state (Perplexity notes questions can affect one another "a little" through
+state). Give every question complete meaning, put shared evidence and policy in
+state, keep the question set fixed while tuning, and do not treat grouped
+questions as sequential steps.
 
 Prefer a selected versioned name for evaluated deployments. Use an alias when
 automatic upgrades are intentional and evaluated. Retired versions can also
@@ -107,72 +104,70 @@ is an integration failure, not probability zero.
 Keep application explanations traceable to the rule and evidence used.
 Do not label these explanations as the model's internal reasoning.
 
-## Small offline example
+## Reference client (HTTP, retries, and rate limit)
 
-This synthetic request asks one rubric question. Its versioned model is from the
-[snapshot](api-snapshot.md); check current availability before sending it.
-
-```json
-{
-  "model": "pplx-decider-v1.3",
-  "state": {
-    "trusted_context": {"service": "team workspace"},
-    "user_content": {"message": "All of our team's saved reports disappeared."}
-  },
-  "questions": {
-    "severity": {
-      "type": "score",
-      "instructions": "Rate the impact described in user_content.message.",
-      "criteria": ["No disruption", "A workflow is blocked", "Data loss or widespread outage"]
-    }
-  }
-}
-```
-
-The consumer checks the expected rubric distribution before using its highest
-level. It returns a route from a parsed HTTP success body, using an illustrative
-0.25 action threshold. The configurable sum tolerance of 1e-3 is an application
-starting value for this small rubric, separate from the action threshold. It accepts
-small rounding differences while rejecting materially inconsistent distributions.
+A small Python client demonstrating a 30-second timeout, `Retry-After` handling,
+bounded retries, a simple rate-limit gate (below the shared 10 RPS org limit),
+and an explicit unavailable-result fallback:
 
 ```python
-import math
+import time
+import httpx
 
-PROBABILITY_SUM_TOLERANCE = 1e-3
+DECISIONS_URL = "https://api.perplexity.ai/v1/decisions"
 
-def route(body, *, sum_tolerance=PROBABILITY_SUM_TOLERANCE):
-    if (type(sum_tolerance) not in (int, float) or sum_tolerance < 0
-            or not math.isfinite(sum_tolerance)):
-        raise ValueError("Expected a finite nonnegative sum tolerance")
-    answer = body["answers"]["severity"]  # missing fields fail, never become zero
-    if answer["type"] != "score":
-        raise ValueError("Expected a score answer")
-    probabilities = answer["probabilities"]
-    if not isinstance(probabilities, dict) or set(probabilities) != {"0", "1", "2"}:
-        raise ValueError("Incomplete or unexpected rubric probabilities")
-    values = list(probabilities.values())
-    if any(type(p) not in (int, float) or not 0 <= p <= 1
-           or not math.isfinite(p) for p in values):
-        raise ValueError("Invalid probability")
-    if not math.isclose(sum(values), 1.0, rel_tol=0.0, abs_tol=sum_tolerance):
-        raise ValueError("Probabilities do not sum to one")
-    return "escalate" if probabilities["2"] >= 0.25 else "review"
+
+def call_decisions(
+    payload: dict,
+    api_key: str,
+    *,
+    timeout_s: float = 30.0,
+    max_attempts: int = 3,
+    min_interval_s: float = 0.11,  # stay under 10 RPS per org
+    last_call_at: list[float] | None = None,
+) -> dict | None:
+    """Return parsed JSON on HTTP 200, or None for the unavailable path."""
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    with httpx.Client(timeout=timeout_s) as client:
+        for attempt in range(max_attempts):
+            if last_call_at is not None:
+                wait = min_interval_s - (time.monotonic() - last_call_at[0])
+                if wait > 0:
+                    time.sleep(wait)
+                last_call_at[0] = time.monotonic()
+            try:
+                resp = client.post(DECISIONS_URL, headers=headers, json=payload)
+            except httpx.TransportError:
+                if attempt + 1 == max_attempts:
+                    return None
+                time.sleep(min(2.0 ** attempt, 5.0))
+                continue
+            if resp.status_code == 200:
+                return resp.json()
+            if resp.status_code in (400, 401, 404, 405, 413):
+                resp.raise_for_status()  # client bug or bad input; do not retry
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt + 1 < max_attempts:
+                retry_after = resp.headers.get("Retry-After")
+                delay = float(retry_after) if retry_after and retry_after.isdigit() else min(2.0 ** attempt, 5.0)
+                time.sleep(delay)
+                continue
+            return None
+    return None
 ```
 
-Integration code normalizes structural and value failures (`KeyError`, `TypeError`,
-`ValueError`) into its unavailable-result path; catching only `ValueError` misses
-absent fields. Record validation failures so fallback use is visible. Tune the sum
-tolerance to observed precision and rubric size; the API specifies approximately
-normalized distributions without a numeric tolerance. Accepted values remain
-unchanged: renormalizing could move a probability across the action threshold.
-This policy reads the critical-level probability; validate any additional fields
-consumed by other policies.
+On `None` or a missing/wrong-typed answer field, route to the unavailable path
+(never treat a missing answer as probability `0`). Store raw returned
+probabilities alongside verdicts so thresholds can be retuned later without
+re-querying the API.
 
 ## Handle operational failures
 
 Use shared rate throttling across workers and models, plus bounded concurrency.
-Concurrency alone does not enforce requests per second. Budget other organization
-traffic and token bursts against the [published limits](api-snapshot.md#limits-and-images).
+Concurrency alone does not enforce requests per second. Note that the official
+Python SDK retries `429` and `5xx` twice by default (`max_retries=2`); set
+`max_retries=0` or account for it in your retry budget so retries do not stack
+or double-bill completed grounded searches. Budget other organization traffic
+and token bursts against the [published limits](api-snapshot.md#limits-and-images).
 
 | Response | Handling |
 | --- | --- |
