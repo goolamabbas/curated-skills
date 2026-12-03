@@ -1,9 +1,10 @@
 # Extract matching text with locate
 
-Covers Standard and Flash **v1.3**, checked **30 November 2026** against the
+Covers Standard and Flash **v1.3**, checked **3 December 2026** against the
 [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#locate)
 and [endpoint](https://docs.perplexity.ai/api-reference/decisions-post).
-No live extraction was run for this reference.
+A small mixed `locate` + `noul` request was smoke-tested live on `pplx-decider-v1.3`;
+long-input extraction, grounding offsets, and quality benchmarks were not run.
 
 ## Choose extraction deliberately
 

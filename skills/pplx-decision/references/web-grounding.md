@@ -1,7 +1,9 @@
 # Use web evidence in Decisions
 
-Perplexity v1.3 documentation checked **30 November 2026**; no live Decisions calls were made for
-this reference. Recheck the [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#web-grounding),
+Perplexity v1.3 and Parallel documentation checked **3 December 2026**; a small
+`mode: "web_grounding"` request was smoke-tested live on `pplx-decider-v1.3`,
+while URL fetching, freshness, and evidence quality were not benchmarked here.
+Recheck the [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#web-grounding),
 [endpoint](https://docs.perplexity.ai/api-reference/decisions-post) and
 [pricing](https://docs.perplexity.ai/docs/getting-started/pricing#web-grounding)
 when implementing or making current claims.
@@ -129,7 +131,7 @@ sets, clients or dates. See [evaluation.md](evaluation.md).
 
 ## Distinguish another provider's contract
 
-Parallel comparison last checked **30 November 2026**. Its only documented Decisions mode, `fast`, includes web retrieval with
+Parallel's only documented Decisions mode, `fast`, includes web retrieval with
 shared evidence for related questions and published per-request pricing (with optional `advanced_settings` for `after_date`, `location`, and `include_excerpts`). No
 supplied-state-only mode is documented. Perplexity's optional grounding also
 shares retrieved evidence across questions. Parallel’s top-level `citations`

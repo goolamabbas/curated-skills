@@ -194,19 +194,19 @@ Branch on HTTP status. Read `error.message` for diagnosis and tolerate both
 `invalid_request` and `invalid_request_error`; do not dispatch on one `type`
 spelling, exact message wording, or the inconsistently typed `error.code`.
 Use the project's timeout policy and the
-[dated timing evidence](api-snapshot.md#timeout-starting-values), then adjust from
-measured workload behavior; 30 seconds is not sufficient for every valid request.
+[timeout starting values](api-snapshot.md#timeout-starting-values), then adjust
+from measured workload behavior; 30 seconds may not suffice for large, split, or
+grounded requests.
 
 Use an explicit unavailable-result path. Ensure retries of inference
 cannot duplicate downstream actions.
 
 Check current request and image limits. Supply supported image data URLs,
-not remote image links. The [snapshot](api-snapshot.md#limits-and-images) records
-the conflict between documented tile limits and provisional staff reports of
-server-side resizing. Use conservative client resizing to control input size;
-preserve evidence required by the question. Do not assume either resizing or
-failure on the server. Use returned `usage.input_tokens` for billing rather than
-an image-size formula, and keep body and total-input checks separate.
+not remote image links. Resize images client-side to stay within the documented
+2,048-tile limit ([api-snapshot.md](api-snapshot.md#limits-and-images)) while
+preserving the visual detail required by the question. Use returned
+`usage.input_tokens` for billing rather than an image-size formula, and keep body
+and total-input checks separate.
 
 Record available request IDs, usage, timing, requested model, question
 version, grouping, and policy version. Retain only appropriate input data.

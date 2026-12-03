@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.2
+
+- Address all Pass 1 (credibility) and Pass 2 (reader-friction) findings from the cold-eyes audit of `pplx-decision` (`docs/pplx-decision/*`, `skills/pplx-decision/*`, `site/build.mjs`, `README.md`):
+  - Replace `"using calibrated probabilities"` with `"using structured probabilities"` on the website homepage card (`site/build.mjs`) and clarify in `README.md` that calling external APIs like Perplexity Decisions still requires your own API key.
+  - Remove uncited staff-correspondence image remarks, unverified hourly token caps (`900M/h`, `240M/h`), and unlinked latency timings from `skills/pplx-decision/references/api-snapshot.md` and `implementation.md`, replacing them with live-verified Perplexity docs and cookbook timings (checked 3 December 2026).
+  - Run live v1.3 smoke checks (`noul`, `choice`, `score`, `locate`, and `mode: "web_grounding"` on `pplx-decider-v1.3` and `pplx-decider-flash-v1.3`) confirming HTTP 200 payloads, `usage.tool_calls_details`, and a real Standard vs Flash threshold-sensitivity callout in `docs/pplx-decision/worked-example.md`.
+  - Reorder `docs/pplx-decision/guide.md` so developers reach **Install this skill** and **Choose a starting point** within the first minute, put the 1-line coding-agent install prompt first (honestly scoping the Claude Web ZIP upload), add `agents/` to manual install lists, update redirecting TypeSafe `/api` links to `/api/system-one`, fold repetitive defensive disclaimers into crisp page-level scope notes, move the Parallel comparison into a collapsed note, and deduplicate repeated check dates.
+- Add `audits/` to `.gitignore` so local pre-publication audit archives stay out of Git and the build system.
+
 ## v0.5.1
 
 - Add newcomer usage tips to `skills/cold-eyes-audit/README.md`: run the audit in a fresh chat to avoid author blindness, name `cold-eyes-audit` explicitly for reliable loading, attach raw evidence files, and pair it as a separate second step after `github-pages-guide` or `minto` (since skills do not auto-chain).
