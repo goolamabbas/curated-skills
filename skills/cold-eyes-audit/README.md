@@ -18,8 +18,9 @@ For restructuring a messy argument from scratch, use [Minto](../minto/README.md)
 
 | Pass | Reader lens | What it catches |
 | --- | --- | --- |
-| **Pass 1: Credibility & Evidence** | Skeptical technical reviewer | Missing live control tests, scraped-HTML traps, summary counts that drift from raw logs, unbacked percentages, paraphrased "tested" prompts, untested surface claims, and hidden confounds (`n = 1`, author grading, unpriced plans). |
-| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels ("coding-agent apps"), dev jargon in everyday examples, unasked-for objections, unclear mental models, colliding product/step names, leaked internal shorthand (`Card 01`, `Brief 2`), volatile vendor rosters, and clashing time or cost figures. |
+| **Pass 1: Credibility & Evidence** | Skeptical technical reviewer | Missing live control tests, scraped-HTML traps, summary counts drifting from raw logs, asymmetric vendor skepticism, published SDK type gaps, fixtures contradicting live outputs, unbacked smoke claims, and hidden confounds (`n = 1`, author grading, unpriced plans). |
+| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, dev jargon in everyday onboarding, missing runnable first-screen calls in developer API guides, repetitive defensive hedging, unclear mental models, colliding names, leaked shorthand (`Card 01`, `Brief 2`), repeated check dates, and clashing numbers. |
+| **Pass 3 (Optional): Agent-Skill Pack** | Coding agent loading the skill | Cross-file rule repetition wasting context, conflicting local-snapshot vs live-doc directives, and boilerplate code examples instead of production client patterns. |
 
 Findings are separated into **Blocker** and **Polish**, citing exact quotes and minimal fixes. Once the concrete blockers from both passes are fixed, the skill tells you to stop synthetic auditing and ship to real humans.
 
@@ -78,14 +79,14 @@ See the [full installation steps](../../README.md#installation) for manual folde
 
 ## How to get a sharper result
 
-- **Always run it in a fresh chat:** Do not ask the same conversation that just wrote your draft to audit it. An AI that spent 20 turns writing a piece suffers from the same author blindness humans do: it remembers what it *meant* to say. Opening a brand-new chat (or launching a fresh sub-agent) gives you real cold eyes with zero attachment to the draft.
+- **Always run it in a fresh chat (and re-audit after big edits):** Do not ask the same conversation that just wrote or rewrote your draft to audit it. An AI that spent 20 turns writing a piece suffers from the same author blindness humans do: it remembers what it *meant* to say. Opening a brand-new chat—or running an independent second model/harness on the published page—gives you real cold eyes with zero attachment to the draft.
 - **Name the skill explicitly:** While your AI may sometimes pick up `cold-eyes-audit` automatically from its description, saying *"Use the `cold-eyes-audit` skill..."* guarantees it loads the full two-pass playbook across every app and model.
 - **Attach your raw evidence files:** Include `summary.json`, benchmark tables, or test transcripts alongside the draft whenever your piece makes quantitative or comparative claims. Without raw artifacts, Pass 1 marks those claims as unverified rather than rubber-stamping them.
 - **Pairing with other skills (no auto-chaining):** Neither [GitHub Pages Guide](../github-pages-guide/README.md) nor [Minto](../minto/README.md) automatically calls Cold-Eyes Audit — that is intentional, so every skill stands on its own and quick edits stay fast. The cleanest workflow is two separate steps: build or structure the draft in one chat (with `github-pages-guide` or `minto`), then open a **fresh chat** and run `cold-eyes-audit` right before you publish.
 
 ## Origin and license
 
-Distilled by Yusuf Goolamabbas from real-reader reviews, live control tests, and cold-eyes audits across [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/), [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/), and adapting those guides into X Articles, newsletters, and messaging posts.
+Distilled by Yusuf Goolamabbas from real-reader reviews, live control tests, and internal plus independent external cold-eyes audits across [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/), [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/), [Curated Skills](https://goolamabbas.github.io/curated-skills/), and adapting those guides into X Articles, newsletters, and messaging posts.
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 

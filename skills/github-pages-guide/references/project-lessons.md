@@ -24,7 +24,9 @@ Transferable lesson: lead with a real visual artifact of the payoff, isolate aud
 
 An early version listed five unrelated skills in one flat two-column grid (leaving an orphan fifth card), opened with a defensive disclaimer box, and asked non-programmers to unzip an entire repository manually. Splitting the catalogue into everyday vs. builder groups, replacing a weak synthetic snippet with a side-by-side live-observed example, and offering verified per-skill ZIP uploads alongside a 1-line install prompt made the site immediately usable for non-programmers without losing developer depth.
 
-Transferable lesson: group multi-audience catalogues by reader job, verify live app install flows before writing setup steps, and keep manual/CLI details inside collapsible drawers.
+A later external audit and mobile QA pass on the `pplx-decision` guide also surfaced two technical lessons: adding `position: relative` to `.table-scroll` stops `.sr-only` external-link spans inside scrolled tables from silently widening mobile viewports past `390px`, and replacing fictional walkthrough fixtures with live-recorded API artifacts plus an uncollapsed first-screen `curl` call eliminates both defensive hedging and fixture-vs-reality drift.
+
+Transferable lesson: group multi-audience catalogues by reader job, verify live app install flows before writing setup steps, assert exact `window.innerWidth === 390` in mobile QA, and back developer walkthroughs with runnable calls and real recorded outputs.
 
 ## Apply selectively
 
