@@ -1,6 +1,6 @@
 # Perplexity Decisions API baseline
 
-Baseline checked **30 November 2026** for `pplx-decider-v1.3` and
+Baseline checked **3 December 2026** for `pplx-decider-v1.3` and
 `pplx-decider-flash-v1.3`: models, grouping, pricing, limits, locate, grounding,
 errors and documented timing observations. This is a dated documentation baseline,
 not a live inference test or a promise about future releases. Preserve explicitly
@@ -16,16 +16,14 @@ Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
 
 ## Evidence limits
 
-- This baseline was checked against documentation, without live inference.
-  Use the documented contract for supported inputs; flag conflicting evidence.
-- Image-size guidance remains uncertain: older developer-relations correspondence
-  conflicts with the current Decisions guide. Neither behavior was independently tested
-  on v1.3; use conservative resizing and measured usage as described below.
-
+- Checked against live Perplexity documentation on **3 December 2026**, with
+  small live smoke calls against `pplx-decider-v1.3` and `pplx-decider-flash-v1.3`
+  confirming HTTP 200 contract shapes for `noul`, `choice`, `score`, `locate`,
+  and `mode: "web_grounding"` (including `usage.tool_calls_details`).
+- Oversized-image behavior, automatic question splitting, high-concurrency rate
+  limits, and model quality were not benchmarked on v1.3.
 - Fixtures verify request construction and application logic. Measure model quality,
-  calibration, cost, and serving performance on the target workload.
-- Published timings and probability examples come from specific earlier runs.
-  Use them as starting points, then evaluate the current model and application.
+  calibration, cost, and tail latency on your target workload.
 
 State relevant limits once in the task's results; retain inline qualifications
 where they change an implementation decision.
@@ -109,16 +107,13 @@ The locate cap applies to the entire mixed request, not just its locate question
 Other ungrounded requests still have context, body and rate constraints. Label
 stricter batching caps as client policy rather than provider limits.
 
-The current Decisions guide limits images to 2,048 tiles of 32 × 32 pixels
-(stating 1440 × 1440 and 2048 × 1024 fit while 1600 × 1310 returns `504` after
-about a minute) and estimates about 1,000 input tokens per megapixel. Its
-oversized-image timeout description conflicts with older staff correspondence
-about server-side resizing. That correspondence predates this baseline and does
-not establish v1.3 behavior. Use conservative client resizing while preserving
-required detail; check formats, encoded body size and total-input limits
-separately. Do not assume server resizing or a particular failure for oversized
-images. Treat the megapixel figure as an estimate and budget from returned
-`usage.input_tokens`.
+Both the Decisions guide and the OpenAPI spec limit images to 2,048 tiles of
+32 × 32 pixels (stating 1440 × 1440 and 2048 × 1024 fit, while 1600 × 1310
+returns `504` after about a minute) and estimate about 1,000 input tokens per
+megapixel. Resize images client-side before sending while preserving required
+visual detail (oversized-image timeouts were not live-tested on v1.3); check
+formats, encoded body size, and total-input limits separately. Treat the
+megapixel figure as an estimate and budget from returned `usage.input_tokens`.
 
 ## Grouping, models, and billing
 
@@ -151,10 +146,11 @@ prefixed forms are also accepted. Response `model` echoes the requested name,
 not a resolved serving version. Revalidate after model-routing changes.
 
 Compare complete billed usage and quality rather than token rates alone. Both
-models bill state once when the request fits one group. Default token limits are
-15 million/minute and 900 million/hour for Standard, and 4 million/minute and
-240 million/hour for Flash. The organization-wide 10 requests/second limit is
-shared across models. See [evaluation.md](evaluation.md).
+models bill state once when the request fits one group. Published default
+per-minute token limits are 15 million/minute for Standard and 4 million/minute
+for Flash; the OpenAPI spec also notes rolling per-hour token limits without
+publishing default hourly caps. The organization-wide 10 requests/second limit
+is shared across models. See [evaluation.md](evaluation.md).
 
 With grounding, retrieval charges are separate from inference. Fetched text and
 search evidence are already included in input usage and repeat per processing
@@ -171,7 +167,7 @@ to inspect billable search and fetch operation counts. See
 | 404 / 405 | Wrong path / method; empty body |
 | 413 | Body too large |
 | 429 | Request/token rate limit; `Retry-After` is seconds |
-| 5xx | Service failure or timeout; 504 may contain HTML. Oversized-image behavior is unverified; see the uncertainty above. |
+| 5xx | Service failure or timeout; 504 may contain HTML. The OpenAPI spec notes that images over 2,048 tiles also return 504 after about a minute. |
 
 Branch on HTTP status and use `error.message` for diagnosis. The schema lists both
 `invalid_request` and `invalid_request_error`; tolerate both rather than depending
@@ -184,14 +180,20 @@ dispatch field. Check status and content before parsing JSON.
 
 ## Timeout starting values
 
-Preserve the project's timeout policy and choose deadlines from workload and
-response-time requirements. In documentation tests dated **12 November 2026**,
-about 243,000 input tokens took 16 seconds on Standard v1.3 and 5 seconds on Flash
-v1.3; about 135,000 took 7 and 2 seconds respectively. These are provider-reported
-observations, not service guarantees or measurements by this guide. Splitting,
-retrieval and load can add time. The docs describe a gateway timeout at about a
-minute; increasing the client deadline cannot prevent it.
+Preserve the project's timeout policy and choose deadlines from measured
+workload latency. Perplexity's Decisions guide uses a 30-second client timeout
+in its starter examples, and the
+[ticket-triage cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage)
+reports 150 to 250 ms for most small requests (590 to 659 input tokens) with
+occasional multi-second responses. In our 3 December 2026 smoke checks on 100 to
+313 input tokens, ungrounded calls took 0.28 to 0.64 s and a single grounded
+call took 0.69 s. Large inputs, question splitting, mixing `locate` with
+decision questions (separate forward passes), web retrieval, and load can add
+significant latency. The OpenAPI spec documents a gateway timeout at about a
+minute (`504`); increasing the client deadline cannot prevent it.
 
-Use bounded backoff within an overall deadline. For repeated heavy-request
-timeouts, reduce input or questions and re-evaluate changed grouping. See
-[implementation.md](implementation.md) for failure handling.
+Measure tail latency on real payload sizes rather than assuming 30 seconds fits
+every large request. Use bounded backoff within an overall deadline. For
+repeated heavy-request timeouts, reduce input or questions and re-evaluate
+changed grouping. See [implementation.md](implementation.md) for failure
+handling.

@@ -7,7 +7,7 @@ opportunity audit.
 
 ## Verify both contracts
 
-Consult the current [TypeSafe API](https://docs.typesafe.ai/api.md), installed SDK
+Consult the current [TypeSafe API](https://docs.typesafe.ai/api/system-one.md), installed SDK
 types, and [Perplexity schema](https://docs.perplexity.ai/api-reference/decisions-post.md).
 Use the [Perplexity baseline](api-snapshot.md) as a dated fallback. Verify both
 providers' field names, criteria shapes, limits, and missing-answer behavior.
@@ -63,7 +63,7 @@ generative work that remains.
 Use a verified supported Perplexity SDK interface (official Python
 `perplexityai>=0.44.0` and TypeScript `@perplexity-ai/perplexity_ai>=0.39.0`
 expose `client.decisions.create()`, though `mode: "web_grounding"` still uses
-`extra_body` in Python or object spread in TypeScript as of 30 November 2026);
+`extra_body` in Python or object spread in TypeScript as of 3 December 2026);
 otherwise write a thin wrapper around the documented HTTP endpoint.
 
 Put complete question meaning in instructions rather than relying on IDs or

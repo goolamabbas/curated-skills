@@ -2,18 +2,19 @@
 
 An agent skill for building, evaluating, and migrating applications that use Perplexity Decisions. Use it to identify suitable judgments, implement judgments and text-span extraction, or port a TypeSafe/Jev workflow. It does not provide general Perplexity search or API credentials.
 
-Covers Perplexity v1.3. Upgrading from an earlier version? Revalidate thresholds and request grouping.
+Covers Perplexity's hosted `/v1/decisions` v1.3 API (checked 3 December 2026); if upgrading from an earlier version, revalidate thresholds and request grouping.
 
 ## Install and use
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current project):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current project):
 
 ```text
 Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-For manual installation, copy the entire `pplx-decision/` folder (`SKILL.md`, this `README.md`, `LICENSE`, and `references/`) into your application's skills directory, backing up any previous version before replacing it so obsolete files do not remain. The full reader guide, model comparison, and worked example live on the website, outside the installable skill.
+- **Claude Web, Desktop, or Cowork ZIP upload:** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
+
+For manual installation, copy the entire `pplx-decision/` folder (`SKILL.md`, this `README.md`, `LICENSE`, `references/`, and `agents/`) into your application's skills directory, backing up any previous version before replacing it so obsolete files do not remain. The full reader guide, model comparison, and worked example live on the website, outside the installable skill.
 
 Example request:
 

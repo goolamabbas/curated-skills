@@ -28,7 +28,7 @@ For developers and teams maintaining agent instructions, documentation sites, or
 
 ## Installation
 
-Skills are plain-text playbooks. They install no runtime packages, require no extra accounts or API keys, and work on free plans too.
+Skills are plain-text playbooks. They install no runtime packages, require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key), and work on free plans too.
 
 ### Option 1: Point-and-click ZIP upload (for example, Claude Web, Desktop, or Cowork — including Free plans)
 
