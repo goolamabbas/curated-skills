@@ -251,6 +251,19 @@ Both Perplexity's optional grounding and Parallel's Decisions API share retrieve
 
 **`choice` and `score` answers also include `confidence`, a number from 0 to 1 derived from the probability distribution. It summarizes model certainty, not the probability that the answer is correct.** Perplexity and TypeSafe normalize `score` confidence differently; see [Choose between Standard, Flash, and Jev](model-comparison.md#interpreting-the-answers).
 
+### Instructions vs. criteria
+
+A useful mental model across decision-model APIs (Perplexity Decisions, TypeSafe/Jev, and Parallel Decisions) is the split between `instructions` and `criteria`: **`instructions` frames the question** (what judgment or signal to look for in `state`), while **`criteria` defines the answer space and rubric** (what counts as `true`/`false`, the allowed option keys and their meanings, or the ordered scoring levels).
+
+| Type | Role of `instructions` | Role of `criteria` (Perplexity schema) |
+| --- | --- | --- |
+| `noul` | Asks a yes/no question or states what to check | Optional `{"true": ..., "false": ...}` boundary definitions; Perplexity accepts `instructions`, `criteria`, or both |
+| `choice` | Asks which category or route best fits `state` | Required map of option keys to descriptions (`null` lets a self-explanatory key carry meaning; 1–255 options) |
+| `score` | Asks where `state` falls on an ordered scale | Required ordered array of rubric levels from lowest to highest (1–10 levels; use at least two meaningful levels) |
+| `locate` | Describes the exact text spans to extract | Ignored (Perplexity-only primitive) |
+
+Keep `instructions` focused on the single judgment you want made, and put per-question label meanings, edge-case boundaries, and rubric rungs into `criteria`. When several questions share the same policy rules, put the shared policy in `state` and keep each question's own labels in `criteria`, as in the [worked example](worked-example.md#ask-three-focused-questions).
+
 ### Rerank candidates with `noul`
 
 A primary first-party pattern for Perplexity Decisions is **reranking search results or candidate passages**: send one candidate document per request with a yes/no (`noul`) relevance question (or a short `score` rubric), then sort candidates in application code by the returned probability. Because each candidate is scored independently in its own request, you can run them concurrently up to the shared 10 RPS org limit and filter out low-probability passages before handing context to a generative LLM. See [Decider as Reranker](https://docs.perplexity.ai/docs/decisions/decisions#decider-as-reranker) and the [Quote Finder cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-quote-finder/README.md).

@@ -59,6 +59,10 @@ If Markdown retrieval fails, try the HTML page without `.md`.
   no separate `confidence` field (near 0.5 means uncertainty, not medium
   intensity), and a `locate` span score is not a rubric score or correctness
   probability.
+- **Instructions vs. criteria:** Keep `instructions` focused on the judgment to
+  evaluate against `state`, and put label definitions, `true`/`false` edge
+  cases, and ordered rubric levels into `criteria` (or shared `state` when
+  multiple questions rely on the same policy); `locate` ignores `criteria`.
 - **Probabilities and thresholds:** Perplexity describes these as calibrated
   probabilities; confirm calibration on your own labelled data before locking
   thresholds. Keep `confidence` distinct from the probability of the selected
