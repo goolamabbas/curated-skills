@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.10
+
+- Clarify the `instructions` vs. `criteria` mental model in `pplx-decision`:
+  - Added a concise **Instructions vs. criteria** subsection and 4-type summary table (`noul`, `choice`, `score`, `locate`) to `docs/pplx-decision/guide.md` explaining how `instructions` frames the question while `criteria` defines the answer space and rubric across Perplexity Decisions, TypeSafe/Jev, and Parallel Decisions (using Perplexity's verified schema limits and linking to the live worked example).
+  - Added a matching **Instructions vs. criteria** design rule to `skills/pplx-decision/SKILL.md` so coding agents keep questions separate from label definitions and rubric boundaries.
+
 ## v0.5.9
 
 - Apply three targeted generalization polishes to `skills/cold-eyes-audit/SKILL.md` based on out-of-distribution testing across non-AI drafts:
