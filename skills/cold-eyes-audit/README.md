@@ -18,7 +18,7 @@ For restructuring a messy argument from scratch, use [Minto](../minto/README.md)
 
 | Pass | Reader lens | What it catches |
 | --- | --- | --- |
-| **Pass 1: Credibility & Evidence** | Skeptical technical reviewer | Missing live control tests, scraped-HTML traps, summary counts drifting from raw logs, asymmetric vendor skepticism, published SDK type gaps, fixtures contradicting live outputs, unbacked smoke claims, and hidden confounds (`n = 1`, author grading, unpriced plans). |
+| **Pass 1: Credibility & Evidence** | Skeptical technical reviewer | Missing live control tests, scraped-HTML traps, summary counts drifting from raw logs, asymmetric vendor skepticism, published SDK type gaps, trimmed payloads drifting from logged artifacts, stale universal negatives, fixtures contradicting live outputs, and hidden confounds (`n = 1`, author grading, unpriced plans). |
 | **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, dev jargon in everyday onboarding, missing runnable first-screen calls in developer API guides, repetitive defensive hedging, unclear mental models, colliding names, leaked shorthand (`Card 01`, `Brief 2`), repeated check dates, and clashing numbers. |
 | **Pass 3 (Optional): Agent-Skill Pack** | Coding agent loading the skill | Cross-file rule repetition wasting context, conflicting local-snapshot vs live-doc directives, and boilerplate code examples instead of production client patterns. |
 

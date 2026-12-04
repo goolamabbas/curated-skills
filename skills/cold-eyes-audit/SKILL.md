@@ -52,11 +52,15 @@ under inspection:
   architectural or stability claims at face value, or that omit published
   numbers cutting against the draft's thesis. Require equal caveats on every
   vendor's self-reported claims.
-- **Verify published SDKs and live examples (developer/API guides):** When
-  auditing an API or coding guide, check published SDK type definitions (PyPI,
-  npm, or official references) for missing parameters or response fields instead
-  of trusting prose wrapper notes. Flag fictional teaching fixtures that
-  contradict recorded live outputs on the recommended default model.
+- **Verify published SDKs, payload parity, and universal negatives (developer/API guides):**
+  When auditing an API or coding guide, check published SDK type definitions
+  (PyPI, npm, or official references) for missing parameters or response fields
+  instead of trusting prose wrapper notes. Verify that displayed request
+  snippets match logged artifact payloads byte-for-byte (never trim a JSON
+  payload for display while keeping untrimmed token counts or outputs), flag
+  fictional fixtures that contradict recorded live outputs, and hunt blanket
+  negative claims (`"without X"`, `"never"`, `"does not support"`) that
+  silently contradict newer feature sections in the same doc.
 - **Quote tested prompts verbatim and mark untested surfaces:** Flag paraphrased
   takeaway prompts presented as tested wording, and flag compatibility claimed
   on apps or plans that were not actually tested.
@@ -114,10 +118,11 @@ and `references/`):
   local API snapshot while telling agents to fetch multiple live docs before
   every task; prefer snapshot-first with explicit live-refresh triggers (pricing,
   limits, newer versions, unexpected `400`, or stale check date).
-- **Audit bundled code examples for agent steering:** Agents imitate the code
-  they read. Flag overly defensive boilerplate validators where a compact
-  production client (timeout, rate limit, `Retry-After`, bounded retries, clean
-  fallback) would steer generated code far better.
+- **Audit and bug-check bundled code examples:** Agents imitate the code they
+  read. Flag overly defensive boilerplate validators where a compact production
+  client (timeout, rate limit, `Retry-After`, bounded retries, clean fallback)
+  would steer generated code better—and code-review the snippet itself for real
+  bugs such as opt-in-only rate limiting or unbounded total retry deadlines.
 
 ## Output and stopping rule
 

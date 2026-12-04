@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.5
+
+- Incorporate live API verification and DevRel feedback from Andrew Madson (Head of Developer Relations at Perplexity, `audits/2026-12-04-pplx-decision-devrel-andrew-madson.md`):
+  - **Exact `curl` payload parity (`docs/pplx-decision/guide.md`, `examples/pplx-decision-smoke/`):** Ran the exact 1-field `triage_policy` `curl` payload 5 times on `pplx-decider-v1.3` (`131` input tokens, `noul: 0.9974`, `422 ms` median, 5/5 identical) so the displayed `curl` and recorded artifact match byte-for-byte.
+  - **Deterministic `locate` example (`docs/pplx-decision/guide.md`, `examples/pplx-decision-smoke/`):** Replaced the fragile symptom-extraction snippet with `"Order 48213 shipped to Lisbon on 4 March."` (`city` + `shipped`), verified 5/5 identical on both `pplx-decider-v1.3` (`99` tokens, `379 ms` median) and `pplx-decider-flash-v1.3` (`99` tokens, `272 ms` median).
+  - **Parallel comparison accuracy (`docs/pplx-decision/guide.md`):** Qualified `"without per-answer source mapping"` to apply to `noul`, `choice`, and `score`, noting that Perplexity `locate` spans matched in search snippets do carry a `search_result` index into `search_results`.
+  - **Authoritative v1.2 grouping, mixed `locate`, and rate-limit clarifications (`skills/pplx-decision/references/api-snapshot.md`):** Documented that `pplx-decider-v1.2` lets questions see each other while `pplx-decider-flash-v1.2` answers each independently; noted that mixed `locate` + decision requests run as one inference call counting `state` once; and clarified that 10 RPS / per-minute token caps are org defaults and `x-ratelimit-limit` reports your organization's actual RPS limit.
+  - **Hardened Python reference client (`skills/pplx-decision/references/implementation.md`):** Replaced opt-in `call_decisions` with a thread-safe `DecisionsClient` that always enforces the default 10 RPS throttle and bounds both per-call timeouts and `Retry-After` waits under an explicit `total_deadline_s`.
+- Refine **Cold-Eyes Audit** (`skills/cold-eyes-audit/SKILL.md` and `README.md`) to explicitly check universal negative claims against newly added feature sections, verify displayed request snippets match logged artifacts byte-for-byte, and code-review bundled skill snippets for production bugs.
+
 ## v0.5.4
 
 - Upgrade **Cold-Eyes Audit** (`skills/cold-eyes-audit/SKILL.md` and `README.md`) with lessons from the `pplx-decision` internal + Perplexity Computer external audit loop:
