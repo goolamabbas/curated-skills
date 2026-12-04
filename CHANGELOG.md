@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.9
+
+- Apply three targeted generalization polishes to `skills/cold-eyes-audit/SKILL.md` based on out-of-distribution testing across non-AI drafts:
+  - **Severity calibration:** Added an explicit definition of **Blocker** vs. **Polish** so missing policy details or plausible unsupported first-party statements stay **Polish** unless a headline claim depends on them.
+  - **Zero skill-internal chatter or non-finding padding:** Expanded the empty-pass rule to prohibit mentioning inapplicable passes/checks (such as Pass 3 or tool-comparison rules on general drafts) and itemizing unchecked details that are not findings.
+  - **General-audience Pass 2 wording:** Broadened Pass 2 gatekeeping language from developer-specific phrasing to insider jargon, unexpanded acronyms, and buried actions or deadlines.
+
 ## v0.5.8
 
 - Apply homepage conversion, honesty, and skill-craft refinements from the whole-site external audit (which returned 0 Blockers and 0 Highs):

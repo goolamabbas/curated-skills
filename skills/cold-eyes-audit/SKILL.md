@@ -70,11 +70,12 @@ under inspection:
 Read like an intelligent first-time reader from the intended audience seeing the
 piece cold:
 
-- **Remove accidental gatekeeping and unasked-for objections:** Flag labels,
-  examples, or developer jargon that act like a "Keep Out" sign for non-coders
-  on everyday guides, redundant phrasing, and arguments answering objections
-  beginners do not hold. Reframe technical tools by the everyday capability they
-  unlock.
+- **Remove accidental gatekeeping and unasked-for objections:** Flag insider
+  jargon or unexpanded acronyms that act like a "Keep Out" sign for outside
+  readers, a main action or deadline buried below background throat-clearing,
+  redundant phrasing, and arguments answering objections beginners do not hold.
+  When a draft mentions technical tools for a general audience, reframe them by
+  the everyday capability they unlock.
 - **Cut defensive over-hedging:** One clear scope note per page is honest;
   repeating `"illustrative"`, `"unvalidated"`, or `"not a benchmark"` every
   third paragraph slows reading and signals insecurity.
@@ -93,7 +94,10 @@ piece cold:
 
 Report findings in clearly labeled sections (**Pass 1: Credibility & Evidence**,
 **Pass 2: First-60-Seconds Reader Friction**, and **Pass 3: Agent-Skill Pack**
-when applicable), ordered by severity (**Blocker** first, then **Polish**):
+when applicable), ordered by severity (**Blocker** first, then **Polish**). A
+**Blocker** would mislead a reader or stop them from acting as intended; a
+missing policy detail or an unsupported but plausible first-party statement is
+**Polish** unless a headline claim depends on it:
 
 - For each finding, include the exact quote or file location, why a skeptic,
   newcomer, or agent would stumble, and the smallest concrete fix.
@@ -102,7 +106,9 @@ when applicable), ordered by severity (**Blocker** first, then **Polish**):
   raw logs or live controls were missing — name exactly what to check), or a
   **judgment call** (UX or structural recommendation in Pass 2/3).
 - **Do not pad empty passes:** If a pass finds no material defects or friction,
-  say so in one sentence instead of manufacturing nitpicks.
+  say so in one sentence instead of manufacturing nitpicks. Do not mention
+  passes or checks that do not apply to this draft, and do not itemize details
+  you could not check unless one of them is a finding.
 - Preserve the author's voice; fix real credibility gaps and comprehension
   blockers instead of rewriting clean prose for style points.
 - **Stopping rule:** Once concrete blockers from the applicable passes are
