@@ -13,9 +13,9 @@ Consult the relevant sections when changing links, rendering, interactive contro
 
 - **Avoid paired single tildes in Markdown:** Never put two single `~` characters on the same line (GFM renders them as `<del>` strikethroughs); write `"about ..."` instead.
 - **Prevent mobile grid and code overflow:** Use `minmax(0, 1fr)` on CSS Grid columns, and set `min-width: 0` plus `overflow-wrap: anywhere` on cards, `<pre><code>` blocks, and article links (`.article a`) so long URLs wrap cleanly on phones.
-- **Prevent table clipping and `.sr-only` viewport escape:**
+- **Prevent table clipping and screen-reader-span viewport escape:**
   - Never put a blanket `min-width` on 2-column tables (it clips columns inside grids and on `390px` phones while passing naive page-width checks); keep 2-column tables naturally responsive (`min-width: 0`).
-  - Always set `position: relative; max-width: 100%; overflow-x: auto;` on `.table-scroll` (with `overflow-x: clip;` on `body`). `position: relative` is the primary containing-block fix: without it, `position: absolute` `.sr-only` spans on external links inside wider scrollable tables escape to `<html>` and silently expand mobile viewports past `390px`.
+  - Always set `position: relative; max-width: 100%; overflow-x: auto;` on horizontal table scroll wrappers (such as `.table-scroll`, with `overflow-x: clip;` on `body`). `position: relative` is the primary containing-block fix: without it, `position: absolute` screen-reader spans (such as `.sr-only`) on external links inside wider scrolled tables escape to `<html>` and silently expand mobile viewports past `390px`.
   - For 3+ column tables, stack rows on phones using `data-label` attributes or verify horizontal scroll containers do not clip key columns.
 - **Keep compact numeric transitions together:** Use `&nbsp;` inside short numeric ranges or transitions so arrows and numbers do not orphan across lines.
 - **Harden custom Markdown renderers and wrapped HTML:**
@@ -35,6 +35,7 @@ Consult the relevant sections when changing links, rendering, interactive contro
 - Check descriptive `<title>`, `<meta name="description">`, favicon, and Open Graph tags on new or updated pages.
 - Emit `<link rel="canonical">` and `og:url` matching the deployed directory path (for example, `.../` rather than `.../index.html` on directory index pages).
 - Respect the repository's existing build and Pages workflow. Account for project-site subpaths and static-hosting constraints (never assume root-relative `/` paths work on project sites). Keep credentials and private source records out of published output.
+- **First-time GitHub Pages setup:** When a repository has no build or Pages workflow yet, start with plain static HTML/CSS or a zero-dependency Node build script outputting `_site/`, add a minimal GitHub Actions workflow (`actions/configure-pages` + `upload-pages-artifact` + `deploy-pages`), and tell the user to enable **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Publication QA checks
 

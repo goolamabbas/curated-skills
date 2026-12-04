@@ -1,7 +1,7 @@
 # Developer, API guide, and Agent Skill pack checks
 
-Read this reference only when auditing a **developer/API guide** or an
-**installable Agent Skill pack** (`SKILL.md` and `references/`).
+Read this reference when auditing a **developer/API guide** or an **installable
+Agent Skill pack** (`SKILL.md` and `references/`).
 
 ## Pass 1 additions: Developer and API guides
 
@@ -23,21 +23,22 @@ Read this reference only when auditing a **developer/API guide** or an
   command (`curl` or minimal code + real output) behind theory or collapsed
   drawers, or copyable prompts that universally forbid live calls even as an
   opt-in low-cost smoke check.
-- **Check install ordering for repo skills:** Coding-agent skills that inspect
-  or edit local repositories should put local coding-agent install first and
-  scope web-only ZIP uploads honestly.
+- **Match install ordering to the skill's environment:** Skills that inspect or
+  edit local repositories should lead with local coding-agent install and scope
+  web-only upload paths honestly.
 
 ## Pass 3: Agent-Skill pack effectiveness
 
-Run this pass when the target includes `SKILL.md` and optional `references/`:
+Run this pass whenever the target includes `SKILL.md` and optional `references/`:
 
 - **Cut cross-file repetition and tiny-file overhead:** Flag cross-cutting rules
   restated across `SKILL.md` and multiple references (state once in `SKILL.md`
-  and specialize references). Flag tiny reference files (under ~100 words) that
-  force an extra file-read round-trip for a few lines that belong inline.
+  and specialize references). Flag tiny reference files (under about 100 words)
+  that force an extra file-read round-trip for a few lines that belong inline.
 - **Check `README.md`-vs-`SKILL.md` contract parity and triggers:** Verify that
-  every output format, mode, or taxonomy promised in `README.md` is actually
-  specified in `SKILL.md`, and that triggers and exclusions are unambiguous.
+  every output format, mode, or action taxonomy promised in `README.md` is
+  actually specified in `SKILL.md`, and that triggers and exclusions are
+  unambiguous.
 - **Check directive scannability and project overfitting:** Flag 120+ word
   wall-of-text paragraphs packing unrelated rules into one block (causing
   mid-paragraph attention drop), and flag past-project anecdotes hardcoded into
@@ -45,5 +46,5 @@ Run this pass when the target includes `SKILL.md` and optional `references/`:
 - **API-skill specifics (when applicable):** Flag conflicting local-snapshot vs
   live-doc fetch directives (prefer snapshot-first with explicit live-refresh
   triggers). Audit and bug-check bundled code snippets for real production
-  defects (such as opt-in-only rate limiting, unbounded retry deadlines, or
-  overly defensive boilerplate validators instead of practical client patterns).
+  defects (such as silent opt-in guards, unbounded retry deadlines, or overly
+  defensive boilerplate validators instead of practical client patterns).

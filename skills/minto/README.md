@@ -50,7 +50,7 @@ I'd love your take on this before Monday—especially whether you're comfortable
 
 - **Recommendation moved to Sentence 1:** Cut chronological throat-clearing (*"Over the past couple of weeks..."*) and heavy hedging (*"I think maybe..."*) so Maya sees the decision immediately.
 - **Two conclusion-led branches instead of a wall of facts:** Grouped the 64 tickets, drop-off rate, and four-day fix together, paired against the $18,000 quote and unverified mobile scope.
-- **Evidence boundaries kept intact:** Kept Sam's four-day estimate conditional, preserved *"see if conversions improve,"* invented no unasked next steps, and tied the closing question directly to Monday's decision.
+- **Evidence boundaries kept intact:** Kept Sam's four-day estimate conditional, preserved *"see if conversions improve,"* added no new facts or numbers, and tied the closing question directly to Monday's decision.
 
 ## Copyable examples
 
@@ -86,7 +86,7 @@ Propose an argument and identify what evidence we still need.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** First turn on **Settings → Capabilities → Create and edit files**, download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files**, download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text

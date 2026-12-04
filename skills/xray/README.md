@@ -87,7 +87,7 @@ the leading explanation. If no defensible forecast follows, say so.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** First turn on **Settings → Capabilities → Create and edit files**, download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files**, download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text

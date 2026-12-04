@@ -184,7 +184,12 @@ function render(text, source, current) {
       }
       const [file, fragment] = href.split('#');
       const target = file ? path.posix.normalize(path.posix.join(path.posix.dirname(source), file)) : source;
-      let url = docs.has(target) ? relLink(current, pageFor(target)) : relLink(current, target);
+      let url =
+        path.posix.basename(target) === 'LICENSE'
+          ? relLink(current, 'LICENSE.html')
+          : docs.has(target)
+            ? relLink(current, pageFor(target))
+            : relLink(current, target);
       if (fragment) url += '#' + fragment;
       else if (target === 'README.md' && label.trim() === 'Back to all skills') url += '#skills';
       return `<a href="${esc(url)}">${label}</a>`;
@@ -218,9 +223,18 @@ function shell(
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonicalUrl)}">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(pageTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonicalUrl)}">
+  <meta property="og:image" content="${siteUrl}og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Curated Skills: 6 open-source Agent Skills under MIT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(pageTitle)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${siteUrl}og-card.png">
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="${asset('style.css')}">
   <script src="${asset('app.js')}" defer></script>
@@ -231,8 +245,8 @@ function shell(
     <header class="header">
       <a class="brand" href="${home}"><span class="mark" aria-hidden="true">c.</span>Curated Skills</a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="${home}#skills">Skills</a>
         <a href="${home}#example">Before &amp; after</a>
+        <a href="${home}#skills">Skills</a>
         <a href="${home}#installation">Install</a>
       </nav>
     </header>
@@ -310,12 +324,38 @@ const homeBody = `
 <section class="hero">
   <p class="eyebrow">Curated skills by Yusuf Goolamabbas</p>
   <h1>Give your AI<br><em>sharper habits.</em></h1>
-  <p class="lead">Out of the box, AI assistants write generic first drafts and skim past the real question unless you coach them from scratch every chat. A skill loads a tested playbook into your AI once, so you get structured arguments, sharper news analysis, and cleaner software workflows just by asking in plain English. Free, open-source, and under a minute to add in Claude, OpenCode, Command Code, Claude Code, Codex, or any app that supports Agent Skills.</p>
+  <p class="lead">Load a tested playbook into your AI once for structured writing, sharper news analysis, pre-publish audits, and cleaner software workflows—just by asking in plain English. Open-source (MIT) and under a minute to add in Claude, Codex, OpenCode, Command Code, or any Agent Skills app.</p>
   <div class="actions">
-    <a class="button" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
+    <a class="button" href="#example">See a before &amp; after <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
     <a class="text-link" href="#installation">Install in 1 minute <span aria-hidden="true">↓</span></a>
-    <a class="text-link" href="#example">See a before &amp; after <span aria-hidden="true">↓</span></a>
   </div>
+</section>
+
+<section class="section" id="example">
+  <div class="section-head">
+    <p class="eyebrow">Single observed run · 29 November 2026 (n = 1)</p>
+    <h2>What a structured playbook changes in one pass.</h2>
+    <p>Here is a realistic workplace email (fictional company details) before and after running the <strong>Minto</strong> skill: it moved the decision to Sentence 1, grouped the evidence into two parallel branches, and kept every caveat intact without inventing new facts or numbers.</p>
+  </div>
+
+  <div class="compare-grid">
+    <article class="compare-card compare-before">
+      <p class="eyebrow">Before · Messy draft</p>
+      <div class="compare-body">${render(beforePart, 'skills/minto/README.md', 'index.html').html}</div>
+    </article>
+    <article class="compare-card compare-after">
+      <p class="eyebrow">After · With the Minto skill</p>
+      <div class="compare-body">${render(afterPart, 'skills/minto/README.md', 'index.html').html}</div>
+    </article>
+  </div>
+
+  <div class="callout">
+    <p><strong>What Minto changed</strong></p>
+    ${render(changedPart, 'skills/minto/README.md', 'index.html').html}
+  </div>
+
+  <p class="section-cta"><a href="skills/minto/index.html">Explore the Minto guide &amp; prompts <span aria-hidden="true">→</span></a></p>
 </section>
 
 <section class="section" id="skills">
@@ -346,47 +386,21 @@ const homeBody = `
   </div>
 </section>
 
-<section class="section" id="example">
-  <div class="section-head">
-    <p class="eyebrow">Single observed run · 29 November 2026 (n = 1)</p>
-    <h2>What a structured playbook changes in one pass.</h2>
-    <p>Here is a realistic workplace email (fictional company details) before and after running the <strong>Minto</strong> skill: it moved the decision to Sentence 1, grouped the evidence into two parallel branches, and kept every caveat intact without inventing unasked next steps.</p>
-  </div>
-
-  <div class="compare-grid">
-    <article class="compare-card compare-before">
-      <p class="eyebrow">Before · Messy draft</p>
-      <div class="compare-body">${render(beforePart, 'skills/minto/README.md', 'index.html').html}</div>
-    </article>
-    <article class="compare-card compare-after">
-      <p class="eyebrow">After · With the Minto skill</p>
-      <div class="compare-body">${render(afterPart, 'skills/minto/README.md', 'index.html').html}</div>
-    </article>
-  </div>
-
-  <div class="callout">
-    <p><strong>What Minto changed</strong></p>
-    ${render(changedPart, 'skills/minto/README.md', 'index.html').html}
-  </div>
-
-  <p class="section-cta"><a href="skills/minto/index.html">Explore the Minto guide &amp; prompts <span aria-hidden="true">→</span></a></p>
-</section>
-
 <section class="section" id="installation">
   <span id="install"></span>
   <div class="section-head">
     <p class="eyebrow">Install in under a minute</p>
     <h2>Two easy ways to add a skill.</h2>
-    <p>Skills are plain-text playbooks. They install no software, require no extra account or API key to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key), and work on free plans too.</p>
+    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key).</p>
   </div>
 
   <div class="install-grid">
     <div class="install-card">
       <p class="eyebrow">Option 1 · Point-and-click ZIP upload</p>
       <h3>Claude (Web, Desktop, or Cowork) &amp; GUI upload apps</h3>
-      <p class="install-note">Works on Claude Free, Pro, Max, Ultra, Team, and Enterprise plans (checked 4 December 2026), or any app that accepts single-skill ZIP uploads.</p>
+      <p class="install-note">Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability), or any app that accepts single-skill ZIP uploads.</p>
       <ol>
-        <li>In Claude, make sure <strong>Settings → Capabilities → Create and edit files</strong> (code execution and file creation) is turned on.</li>
+        <li>In Claude, make sure <strong>Settings → Capabilities → Create and edit files</strong> (or organization settings on Team/Enterprise plans) is turned on.</li>
         <li>Download the verified <code>.zip</code> for the skill you want below. Leave it zipped.</li>
         <li>Open <strong>Customize → Skills</strong>, click <strong>+</strong> → <strong>+ Create skill</strong> → <strong>Upload a skill</strong>, and pick the <code>.zip</code>.</li>
         <li>Start a chat and ask in plain English. Uploaded skills also work in Cowork and sync to Claude Code for claude.ai-signed-in sessions.</li>
@@ -446,7 +460,7 @@ const homeBody = `
           </tbody>
         </table>
       </div>
-      <p class="small-note"><strong>Using Cursor, Droid, Windsurf, or another Agent Skills app?</strong> Copy the unzipped skill folder into that app's skills directory. <strong>Using ChatGPT on the web?</strong> Standalone local skill folders load in ChatGPT Desktop and Codex; web-only ChatGPT distributes skills through plugins.</p>
+      <p class="small-note"><strong>Note on Command Code CLI:</strong> <code>cmd skills add</code> installs directly from the repository rather than the checksummed release ZIP. <strong>Using Cursor, Droid, Windsurf, or another Agent Skills app?</strong> Copy the unzipped skill folder into that app's skills directory. <strong>Using ChatGPT on the web?</strong> Web skill upload availability varies by plan tier; standalone local skill folders load in ChatGPT Desktop and Codex.</p>
     </div>
   </details>
 </section>
@@ -602,7 +616,7 @@ write(
   )
 );
 
-for (const name of ['style.css', 'app.js']) {
+for (const name of ['style.css', 'app.js', 'og-card.png']) {
   write(name, fs.readFileSync(path.join(root, 'site', name)));
 }
 

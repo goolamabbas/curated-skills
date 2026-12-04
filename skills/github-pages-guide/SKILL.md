@@ -15,9 +15,9 @@ Help readers understand the subject and reach a useful next step. Adapt the site
   - *Multi-audience catalogues:* Group items by audience or reader job rather than dumping unrelated entries into one flat grid or leaving awkward orphan cards.
   - *Reference and developer guides:* Put a real artifact or runnable example early so builders can verify the payoff in the first minute.
 - **Remove onboarding friction:**
-  - Order install paths for the primary audience: put GUI or verified ZIP upload ahead of terminal steps when non-programmers are included (keeping raw backend URLs out of 1-click GUI steps), and put local coding-agent install first for developer/repo skills.
   - Put prerequisites, OS caveats, and direct download links visibly in Step 1 rather than buried in collapsed drawers.
-  - Check whether global vs. project install scope matches the skill (for example, `"for all my projects"` for everyday skills).
+  - Order setup paths for the primary audience: lead with GUI or zero-terminal steps when non-programmers are included, and lead with local CLI or coding-agent setup for developer-only repos.
+  - When documenting a skill or tool catalogue, match personal vs. project install scope to the reader's job and keep raw backend URLs out of 1-click GUI steps.
   - When one proof example alienates other personas, use compact persona tabs or clearly labelled entry points that jump straight to ready-to-paste starter prompts.
 
 ## Write for readability
