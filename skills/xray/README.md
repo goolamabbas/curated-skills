@@ -96,11 +96,17 @@ Install the xray skill for all my projects by following https://raw.githubuserco
 
 See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
 
+## Pair Xray with stronger search (optional)
+
+Xray works on pasted text alone (great for `quick take` mode), and gets noticeably sharper when your AI can search primary filings, official statements, and independent reporting on its own.
+
+Built-in chat search handles basic lookups, while external search connectors (such as Parallel, Exa, or Keenable via MCP) often surface primary records and independent coverage that built-in search misses. For free 30-second connector setups across Claude, ChatGPT, and MCP apps (plus an [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill) that helps your assistant pick search providers automatically), see the companion guide [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/).
+
 ## How to get a sharper result
 
 Paste the actual article or announcement (not just a headline), its date if you have it, and the question you care about. A headline alone is enough to raise good questions, not to prove hidden motives.
 
-External fact-checking depends on what search or browsing tools your AI has connected. Xray reports access gaps clearly and treats reprints of one source as a single source, not independent confirmation.
+Xray reports access gaps clearly when browsing is unavailable or restricted, and treats reprints of one source as a single source rather than independent confirmation.
 
 For deeper strategic or power-shift analysis, the agent loads [strategic guidance](references/strategic-analysis.md) only when needed.
 

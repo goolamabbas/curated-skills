@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.11
+
+- Connect `xray` to optional external search tooling without hard-coupling `SKILL.md`:
+  - **`skills/xray/README.md`:** Added a prominent **Pair Xray with stronger search (optional)** section right after installation linking to [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) and its [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill) for readers who want free external MCP search connectors (Parallel, Exa, Keenable) behind `xray`.
+  - **`skills/xray/SKILL.md`:** Kept the skill tool-agnostic while nudging agents to use the strongest web search or research tools available in the current environment.
+
 ## v0.5.10
 
 - Clarify the `instructions` vs. `criteria` mental model in `pplx-decision`:
