@@ -80,7 +80,7 @@ hesitate, misunderstand the mechanism, or feel this is not for you.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** First turn on **Settings → Capabilities → Create and edit files**, download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files**, download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text

@@ -94,8 +94,10 @@ from established lessons. Neither mode requires finishing an unrelated task firs
 ## Verify and report
 
 - **Read-only audit mode:** Return a structured recommendation per rule or section
-  (`keep`, `merge`, `move`, or `drop`), the target destination for any move, and the
-  concrete evidence or reason—without modifying files.
+  (`keep`, `tighten`, `merge`, `move`, or `drop`), the target destination for any
+  move, and the concrete evidence or reason—without modifying files.
+- **Loading check:** Report whether the active app loads the target file and flag any
+  sibling instruction file (such as `CLAUDE.md`) that shadows or overrides it.
 - Re-read edited files from disk and review the diff for accidental deletions, changed scope,
   broken links, duplication, and conflicts with applicable instructions.
 - Verify changed paths and command guidance against project sources. Run relevant safe checks

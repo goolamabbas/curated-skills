@@ -26,7 +26,7 @@ Replace any bracketed placeholders (`[path]`) with your repository's real filena
 
 ```text
 Use the agents-md-author skill to audit this project's AGENTS.md.
-Recommend which rules to keep, merge, move, or remove, with reasons.
+Recommend which rules to keep, tighten, merge, move, or drop, with reasons.
 Check for unnecessary prerequisite reading and repeated approval requests.
 Do not change any files yet.
 ```
@@ -79,13 +79,13 @@ For every rule, the skill checks whether it has recurring value, a clear trigger
 
 ## What to expect
 
-Audits return specific `keep / merge / move / drop` recommendations with target destinations and concrete reasons. Cleanup runs update the file, verify any referenced commands against project scripts without running destructive or deploy commands, and summarize what moved or changed.
+Audits return specific `keep / tighten / merge / move / drop` recommendations with target destinations and concrete reasons. Cleanup runs update the file, verify any referenced commands against project scripts without running destructive or deploy commands, and summarize what moved or changed.
 
 Skip this skill for ordinary prose edits or routine session summaries that do not affect standing instructions.
 
 ## Origin
 
-Maintained by Yusuf Goolamabbas as part of this collection. This version emphasizes user-chosen destinations, evidence-backed conventions, conditional reading pointers, and clear completion boundaries.
+An original skill maintained by Yusuf Goolamabbas as part of this collection. It emphasizes user-chosen destinations, evidence-backed conventions, conditional reading pointers, and clear completion boundaries.
 
 The skill authors `AGENTS.md` (flagging conflicts if sibling tool-specific files like `CLAUDE.md` exist) and checks the active app's loading rules rather than assuming one tool's behavior.
 

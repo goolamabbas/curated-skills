@@ -4,10 +4,11 @@ description: >-
   Run a multi-lens pre-publication audit on any public guide, article, README,
   benchmark write-up, Agent Skill, or announcement (X Articles, newsletters,
   Telegram, WhatsApp, Slack, or landing pages). Separates (1) a hostile
-  claim-vs-evidence check against raw sources from (2) a first-60-seconds
-  reader-friction pass, plus an optional (3) Agent Skill pack check. Use before
-  publishing your own draft; not for restructuring a messy argument from scratch
-  (use Minto) or analyzing someone else's public news or PR (use Xray).
+  claim-vs-evidence check against primary sources from (2) a first-60-seconds
+  reader-friction pass, plus (3) an Agent Skill pack check when auditing a
+  `SKILL.md`. Use before publishing your own draft; not for restructuring a
+  messy argument from scratch (use Minto) or analyzing someone else's public
+  news or PR (use Xray).
 ---
 
 # Cold-Eyes Audit
@@ -18,51 +19,51 @@ Audit a public-facing draft as distinct outside readers before publishing: a
 the passes separate so prose polish never hides an evidence hole and skeptical
 scrutiny never turns plain writing into legal disclaimers.
 
-Run Pass 1 and Pass 2 by default, plus optional Pass 3 whenever auditing an
-Agent Skill pack. Run only one pass if the user asks specifically for a
-credibility check, a reader-friction pass, or an Agent Skill check. Keep edits
-read-only unless the user asks you to apply fixes. If you helped write or revise
-the draft earlier in the same conversation, warn the user upfront that a fresh
-chat (or independent second model/harness) gives sharper cold eyes, then audit
-strictly from what is on the page. Re-audit after substantive rewrites so new
-edits do not introduce fresh contradictions.
+Run Pass 1 and Pass 2 by default. Pass 3 runs when the target includes a
+`SKILL.md` (read [references/developer-and-skills.md](references/developer-and-skills.md)
+first; also read it when auditing a developer or API guide). Run only one pass
+if the user asks specifically for a credibility check, a reader-friction pass,
+or an Agent Skill check. Keep edits read-only unless the user asks you to apply
+fixes.
 
-When auditing a **developer/API guide or an Agent Skill pack**, also read
-[references/developer-and-skills.md](references/developer-and-skills.md) for
-SDK verification, payload parity, runnable first-screen proof, and Pass 3 skill
-pack checks.
+If you helped write or revise the draft earlier in the same conversation, warn
+the user upfront that a fresh chat (or independent second model/harness) gives
+sharper cold eyes, then audit strictly from what is on the page. Re-audit after
+substantive rewrites so new edits do not introduce fresh contradictions.
+
+Verify external URLs, pricing, or live documentation claims when browsing tools
+are available and the draft makes external factual assertions; otherwise tag
+unchecked external assertions as unverified claims.
 
 ## Pass 1: Hostile credibility and claim-vs-evidence check
 
 Read like a sharp, skeptical reviewer looking for the first claim that breaks
 under inspection:
 
-- **Demand a live control arm:** Never accept "sounds plausible" claims that a
-  built-in default fails. Flag any superiority claim not tested live against the
-  actual default, or any control-arm claim whose prompt, model, or output is
-  missing.
-- **Check structured ground truth, not only scraped text:** Web themes and
-  cached fetches mislead (hidden text, stale prices). Flag comparative numbers
-  pulled solely from scraped page text without verifying structured data, APIs,
-  or live state.
-- **Reconcile every number against raw sources:** Check every headline
-  percentage, count, and `"X of Y"` sentence against the underlying spreadsheets,
-  logs, or tables. Flag underived percentages, claims generalized past the exact
-  app or run where they held, extrapolated cost ranges, unbacked smoke-test
-  claims lacking committed redacted artifacts, and summary folders mislabeled as
-  full raw transcripts.
-- **Apply symmetric skepticism across vendors and alternatives:** Flag one-sided
-  comparisons that critique one vendor's benchmarks while accepting another
-  vendor's claims at face value, or that omit published figures cutting against
-  the draft's thesis. Require equal caveats on every vendor's claims.
+- **Reconcile every number against primary sources:** Check every headline
+  percentage, count, cost range, and `"X of Y"` sentence against the underlying
+  spreadsheets, logs, or tables. Flag underived figures, claims generalized past
+  the exact run or surface where they held, and evidence claims lacking
+  supporting artifacts.
 - **Hunt stale universal negatives and quote verbatim:** Flag blanket negative
   claims (`"never"`, `"without X"`, `"does not support"`) that silently
-  contradict newer sections in the same doc, paraphrased prompts presented as
+  contradict newer sections in the same draft, paraphrased prompts presented as
   tested wording, and compatibility claimed on untested apps or plans.
 - **Put limits beside the headline claim:** Where a summary draws on `n = 1`,
-  author grading, missing ground truth, confounds, or older versions, require a
-  brief plain disclosure right next to the summary rather than buried in an
-  appendix.
+  author grading, missing ground truth, confounds, or older tested versions,
+  require a brief plain disclosure right next to the summary rather than buried
+  in an appendix.
+- **When the draft compares tools or reports tests:**
+  - *Demand a live control arm:* Never accept "sounds plausible" claims that a
+    built-in default fails. Flag superiority claims not tested live against the
+    default, or control-arm claims whose prompt, model, or output is missing.
+  - *Check structured ground truth:* Flag comparative numbers pulled solely
+    from scraped page text without verifying structured data, APIs, or live
+    state.
+  - *Apply symmetric skepticism:* Flag one-sided comparisons that critique one
+    vendor's benchmarks while accepting another vendor's claims at face value,
+    or that omit published figures cutting against the draft's thesis. Require
+    equal caveats on every vendor's claims.
 
 ## Pass 2: First-60-seconds reader friction and prose hygiene
 
@@ -79,14 +80,14 @@ piece cold:
   third paragraph slows reading and signals insecurity.
 - **Respect the full audience spectrum:** Name concrete mainstream apps over
   vague labels, and check whether pricing or workflow framing ignores readers on
-  free or low-cost tiers.
+  lower-cost tiers.
 - **Make the mental model unmistakable and resolve name collisions:** Flag
   phrasing that implies the wrong mechanism, or product/model names that collide
   with surrounding numbering or headings.
 - **Cut leaked shorthand, drift magnets, and adjacent clashes:** Catch leaked
-  internal drafting labels, volatile vendor rosters sitting on evergreen value
-  claims, repeated check dates that drift on refresh, redundant footnotes right
-  below cards, and adjacent time or cost figures that contradict each other.
+  internal drafting labels, repeated check dates that drift on refresh,
+  volatile vendor lists sitting on evergreen value claims, and adjacent time or
+  cost figures that contradict each other.
 
 ## Output and stopping rule
 
@@ -100,6 +101,8 @@ when applicable), ordered by severity (**Blocker** first, then **Polish**):
   sources, published packages, or live checks), an **unverified claim** (where
   raw logs or live controls were missing — name exactly what to check), or a
   **judgment call** (UX or structural recommendation in Pass 2/3).
+- **Do not pad empty passes:** If a pass finds no material defects or friction,
+  say so in one sentence instead of manufacturing nitpicks.
 - Preserve the author's voice; fix real credibility gaps and comprehension
   blockers instead of rewriting clean prose for style points.
 - **Stopping rule:** Once concrete blockers from the applicable passes are

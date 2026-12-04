@@ -28,11 +28,11 @@ For developers and teams maintaining agent instructions, documentation sites, or
 
 ## Installation
 
-Skills are plain-text playbooks. They install no runtime packages, require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key), and work on free plans too.
+Skills are plain-text playbooks. They install no runtime packages and require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key).
 
-### Option 1: Point-and-click ZIP upload (for example, Claude Web, Desktop, or Cowork — including Free plans)
+### Option 1: Point-and-click ZIP upload (Claude Web, Desktop, or Cowork)
 
-1. In Claude, turn on **Settings → Capabilities → Create and edit files** (code execution and file creation).
+1. In Claude, turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans).
 2. Download the verified `.zip` for the skill you want from the table above (do not unzip it).
 3. Open **Customize → Skills**, click **+** → **+ Create skill** → **Upload a skill**, and upload the `.zip` file.
 4. Start a chat and ask in plain English (for example, `Use the minto skill to tighten this draft`).
@@ -49,7 +49,7 @@ Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-gu
 
 ### Manual folder copy & CLI shortcuts
 
-- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill minto --global`
+- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill minto --global` (installs directly from the repository rather than the checksummed release ZIP)
 - **Manual copy:** Unzip the skill's `.zip` and copy the complete folder (`SKILL.md`, `LICENSE`, `README.md`, and any `references/` or `agents/` subfolders) into your app's skills directory:
   - Claude Code: `~/.claude/skills/` (personal) or `.claude/skills/` (project)
   - Codex / ChatGPT Desktop: `~/.agents/skills/` (personal) or `.agents/skills/` (project)
