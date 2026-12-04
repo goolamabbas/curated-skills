@@ -44,7 +44,7 @@ const skills = [
     category: 'Pre-publish audit',
     hook: 'Catch weak claims and reader friction before you ship.',
     summary:
-      'Audits your guide, README, article, or launch post through two separate outside lenses: a hostile skeptic checking claims against raw evidence and a busy newcomer reading the first 60 seconds.',
+      'Audits your guide, README, article, or launch post through separate outside lenses: a hostile skeptic checking claims against raw evidence, a busy newcomer reading the first 60 seconds, plus an optional Agent Skill pack check.',
     sampleAsk: 'Use the cold-eyes-audit skill on this draft before I publish',
   },
   {
@@ -254,7 +254,7 @@ function shell(
 
 // Parse the maintained Minto before-and-after example as the single source of truth.
 const mintoGuide = fs.readFileSync(path.join(root, 'skills/minto/README.md'), 'utf8');
-const workedBlock = mintoGuide.split('## Before and after\n\n')[1]?.split('\n## Install this skill')[0];
+const workedBlock = mintoGuide.split('## Before and after\n\n')[1]?.split('\n## ')[0];
 if (!workedBlock) throw new Error('Missing Minto Before and after section');
 
 const beforePart = workedBlock.split('### Before\n\n')[1]?.split('\n### After\n\n')[0];
@@ -348,9 +348,9 @@ const homeBody = `
 
 <section class="section" id="example">
   <div class="section-head">
-    <p class="eyebrow">Real run · 29 November 2026</p>
-    <h2>Why a skill beats “make this clearer.”</h2>
-    <p>We ran the same messy workplace email (fictional company details) through a generic prompt and through the <strong>Minto</strong> skill. A plain rewrite tidied sentences and quietly invented an unasked next step; Minto led with the decision, grouped the evidence into two parallel branches, and preserved every caveat.</p>
+    <p class="eyebrow">Single observed run · 29 November 2026 (n = 1)</p>
+    <h2>What a structured playbook changes in one pass.</h2>
+    <p>Here is a realistic workplace email (fictional company details) before and after running the <strong>Minto</strong> skill: it moved the decision to Sentence 1, grouped the evidence into two parallel branches, and kept every caveat intact without inventing unasked next steps.</p>
   </div>
 
   <div class="compare-grid">

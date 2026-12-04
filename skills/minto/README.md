@@ -21,42 +21,9 @@ For quick spelling fixes, summaries, or pure tone tweaks, ask your AI directly. 
 | Develop an idea | A proposed answer and outline, with assumptions and evidence gaps called out. |
 | Request a visual pyramid | An optional visual diagram alongside the same underlying argument analysis. |
 
-## Copyable examples
-
-### Review without rewriting
-
-```text
-Use the minto skill to review this proposal for a nontechnical founder.
-The decision is whether to fund a two-week pilot.
-Identify the main structural issue and explain which paragraphs to move,
-cut, or strengthen. Give recommendations only; do not rewrite it yet.
-
-[paste proposal]
-```
-
-### Improve a complete draft
-
-```text
-Use the minto skill to improve this announcement for existing customers.
-Show the main structural changes, then give me the complete revised version.
-Keep it under 200 words, retain the links, and preserve my conversational voice.
-Do not add unsupported claims.
-
-[paste announcement]
-```
-
-### Develop a raw idea
-
-```text
-Use the minto skill to develop this idea into a short memo:
-We should try a paid pilot before building the full product.
-The reader is my cofounder. Our budget is limited and demand is uncertain.
-Propose an argument and identify what evidence we still need.
-```
-
 ## Before and after
 
-Observed run on **29 November 2026** using the `minto` skill on a realistic workplace email draft (fictional company details).
+Single observed run on **29 November 2026** (`n = 1`) using the `minto` skill on a realistic workplace email draft (fictional company details).
 
 ### Before
 
@@ -83,11 +50,43 @@ I'd love your take on this before Monday—especially whether you're comfortable
 
 - **Recommendation moved to Sentence 1:** Cut chronological throat-clearing (*"Over the past couple of weeks..."*) and heavy hedging (*"I think maybe..."*) so Maya sees the decision immediately.
 - **Two conclusion-led branches instead of a wall of facts:** Grouped the 64 tickets, drop-off rate, and four-day fix together, paired against the $18,000 quote and unverified mobile scope.
-- **Evidence boundaries kept intact:** Unlike a generic rewrite that often overstates estimates or invents next steps, Minto kept Sam's four-day estimate conditional, preserved *"see if conversions improve,"* and tied the closing question directly to Monday's decision.
+- **Evidence boundaries kept intact:** Kept Sam's four-day estimate conditional, preserved *"see if conversions improve,"* invented no unasked next steps, and tied the closing question directly to Monday's decision.
+
+## Copyable examples
+
+### Review without rewriting
+
+```text
+Use the minto skill to review this proposal for a nontechnical founder.
+The decision is whether to fund a two-week pilot.
+Identify the main structural issue and explain which paragraphs to move,
+cut, or strengthen. Give recommendations only; do not rewrite it yet.
+
+[paste draft]
+```
+
+### Tighten an executive email
+
+```text
+Use the minto skill to improve this email for my leadership team.
+Keep my plain voice, keep it under 180 words, and preserve any uncertain numbers
+as conditional. Return the diagnosis and the complete revised email.
+
+[paste draft]
+```
+
+### Shape a raw idea
+
+```text
+Use the minto skill to develop this idea into a short memo:
+We should try a paid pilot before building the full product.
+The reader is my cofounder. Our budget is limited and demand is uncertain.
+Propose an argument and identify what evidence we still need.
+```
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** First turn on **Settings → Capabilities → Create and edit files**, download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
@@ -100,11 +99,11 @@ See the [full installation steps](../../README.md#installation) for manual folde
 
 Tell your AI who is reading the piece, what decision it needs to enable, and any length, voice, or format constraints. Point out which facts are provisional.
 
-Minto checks whether every supporting bullet actually justifies the claim above it and whether sibling points belong at the same level. It uses Situation, Complication, Question only when it clarifies the opener, keeps conditional answers honest, and leaves already-strong drafts mostly intact.
+Minto checks whether every supporting bullet actually justifies the claim above it and whether sibling points belong at the same level. It uses classic Situation → Complication → Question (SCQ) framing only when it clarifies the opener, keeps conditional answers honest, and leaves already-strong drafts mostly intact.
 
 ## What to expect
 
-A concise Markdown diagnosis (main flaw, proposed pyramid, and prioritized edits), followed by the complete revised text whenever you ask for an improvement or rewrite. Visual output is optional; the agent reads [visual guidance](references/visual-output.md) only if you ask for a diagram.
+A concise structured diagnosis (main flaw, proposed pyramid, and prioritized edits), followed by the complete revised text whenever you ask for an improvement or rewrite. Visual output is optional; the agent reads [visual guidance](references/visual-output.md) only if you ask for a diagram.
 
 ## Origin and adaptations
 

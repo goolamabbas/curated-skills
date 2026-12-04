@@ -48,7 +48,7 @@ Assess support by relevance, reliability, scope, and sufficiency. Naming a compa
 
 Include enough evidence for each claim, including material contradictory evidence. Preserve denominators, comparison periods, causal limitations, and other qualifications that affect interpretation. Separate provenance (provided by the user or independently checked) from evidential strength. Explain whether support is sufficient for the stated scope, limited, missing, or contradictory; do not label unverified material as verified.
 
-If research is requested or needed for factual verification, use available research capabilities and cite inspected sources. Otherwise identify precise evidence gaps without silently expanding a structural edit into a research project.
+If the user asks for factual verification (or explicitly authorizes research), use available research capabilities and cite inspected sources. Otherwise identify precise evidence gaps without silently expanding a structural edit into a research project.
 
 ## Deliver an actionable result
 
@@ -56,7 +56,7 @@ Scale the output to the task. By default, deliver concise Markdown containing:
 
 1. **Main diagnosis:** The most consequential structural issue, or a brief confirmation if the structure already works.
 2. **Proposed pyramid:** Reader's question, answer, supporting ideas, and their evidence or gaps. Use a nested outline or compact table; distinguish extracted content from proposed changes.
-3. **Suggested opener:** Exact wording appropriate to the reader. Usually state the answer early; add only the context needed to understand it. Preserve an intentional narrative or case opening when it serves the user's purpose. Check that the opener signals the actual subject. When delivering a full revision of a short draft, fold the opener into the revised text instead of repeating it separately.
+3. **Suggested opener:** Exact wording appropriate to the reader. Usually state the answer early; add only the context needed to understand it. Preserve an intentional narrative or case opening when it serves the user's purpose. Check that the opener signals the actual subject. For short drafts (emails, chat posts, short memos), keep the diagnosis to 2–3 bullets, skip redundant outline tables, fold the opener into the revised text, and present the complete revised draft right away.
 4. **Prioritized changes:** Specific moves, merges, splits, cuts, or additions tied to source locations, with reasons. Preserve necessary context and qualifications. For raw ideas, provide a draft skeleton and evidence needs instead of invented edit locations.
 
 Omit unnecessary sections for a narrow request, and avoid inventing defects when the existing structure is sound. When delivering revised text, make the diagnosed structural improvements visible in the revision; an opener or outline alone does not complete an improvement request.
