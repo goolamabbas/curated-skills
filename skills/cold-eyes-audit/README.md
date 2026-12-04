@@ -1,6 +1,6 @@
 # Cold-Eyes Audit
 
-Pressure-test any public guide, article, README, benchmark write-up, or social announcement before you hit publish. Cold-Eyes Audit reads your draft through two separate outside lenses: a hostile skeptic checking every claim against your raw evidence, and a busy newcomer reading the first 60 seconds with zero insider context.
+Pressure-test any public guide, article, README, benchmark write-up, or social announcement before you hit publish. Cold-Eyes Audit reads your draft through two separate outside lenses: a hostile skeptic checking every claim against your evidence, and a busy newcomer reading the first 60 seconds with zero insider context.
 
 Authors are blind to their own assumptions. Splitting skeptical verification from first-time reader friction catches both kinds of failure without turning plain prose into defensive fine print.
 
@@ -14,30 +14,28 @@ Use Cold-Eyes Audit right before publishing or sharing something you wrote:
 
 For restructuring a messy argument from scratch, use [Minto](../minto/README.md). For analyzing someone else's news story or PR announcement, use [Xray](../xray/README.md). Cold-Eyes Audit is for auditing **your own** draft before real readers see it.
 
-## How the two passes work
+## How the passes work
 
 | Pass | Reader lens | What it catches |
 | --- | --- | --- |
-| **Pass 1: Credibility & Evidence** | Skeptical technical reviewer | Missing live control tests, scraped-HTML traps, summary counts drifting from raw logs, asymmetric vendor skepticism, published SDK type gaps, trimmed payloads drifting from logged artifacts, stale universal negatives, fixtures contradicting live outputs, and hidden confounds (`n = 1`, author grading, unpriced plans). |
-| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, dev jargon in everyday onboarding, missing runnable first-screen calls in developer API guides, repetitive defensive hedging, unclear mental models, colliding names, leaked shorthand (`Card 01`, `Brief 2`), repeated check dates, and clashing numbers. |
-| **Pass 3 (Optional): Agent-Skill Pack** | Coding agent loading the skill | Cross-file rule repetition wasting context, conflicting local-snapshot vs live-doc directives, and boilerplate code examples instead of production client patterns. |
+| **Pass 1: Credibility & Evidence** | Skeptical reviewer | Superiority claims never tested against the real default, numbers that drift from source spreadsheets or logs, one-sided vendor comparisons, stale universal claims that contradict newer sections, and missing limits (`n = 1`, author grading, untested apps) — plus SDK, payload, and live-fixture checks on developer guides. |
+| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, unexplained jargon, defensive over-hedging, unclear mental models, colliding names, leaked internal shorthand, repeated dates that drift, and clashing numbers — plus missing runnable examples on developer API guides. |
 
-Findings are separated into **Blocker** and **Polish**, citing exact quotes and minimal fixes. Once the concrete blockers from both passes are fixed, the skill tells you to stop synthetic auditing and ship to real humans.
+**Optional Pass 3 (Agent-Skill Pack):** When you are auditing an installable Agent Skill (`SKILL.md` and `references/`), the audit also checks cross-file repetition, README-vs-`SKILL.md` contract drift, scannability, and bundled code quality (see [developer & skill checks](references/developer-and-skills.md)).
+
+Findings are separated into **Blocker** and **Polish**, citing exact quotes and minimal fixes. Once the concrete blockers from the applicable passes are fixed, the skill tells you to stop synthetic auditing and ship to real humans.
+
+## Example output (illustrative)
+
+> **Pass 1 Blocker (Verified defect)** — *Draft line 14:* `"Our new onboarding cut setup time by 60%."`
+> - **Why a skeptic bounces:** The attached spreadsheet (`n = 4` internal tests) shows a median drop from 10 to 6 minutes (40%), with no outside users tested.
+> - **Smallest fix:** Change to `"Cut setup time from 10 to 6 minutes across 4 internal runs (not yet tested with outside users)."`
+>
+> **Pass 2 Blocker (Judgment call)** — *Draft line 3:* `"Install the CLI harness and configure your MCP transport before running the prompt."`
+> - **Why a newcomer bounces:** The post is aimed at non-technical founders, who will close the tab on `"CLI harness"` and `"MCP transport"`.
+> - **Smallest fix:** Open with the everyday outcome first and tuck terminal/MCP setup into a separate section for developers.
 
 ## Copyable examples
-
-### Audit a guide or README alongside its raw evidence
-
-```text
-Use the cold-eyes-audit skill to review this draft before I publish it:
-[paste draft or point to files]
-
-Raw evidence and logs to reconcile claims against:
-[paths to summary.json, verification tables, or raw runs]
-
-Keep this pass read-only. Report Pass 1 (Credibility & Evidence) and Pass 2
-(First-60-Seconds Reader Friction) separately, ranked by Blocker vs. Polish.
-```
 
 ### Audit an X Article, newsletter, or launch announcement
 
@@ -50,12 +48,26 @@ Keep my voice intact and suggest minimal fixes only.
 [paste draft]
 ```
 
+### Audit a guide or README alongside its source evidence
+
+```text
+Use the cold-eyes-audit skill to review this draft before I publish it:
+[paste draft or point to files]
+
+Source evidence to reconcile claims against:
+[paste or link your source notes, spreadsheet, benchmark table, or summary.json]
+
+Keep this pass read-only. Report Pass 1 (Credibility & Evidence) and Pass 2
+(First-60-Seconds Reader Friction) separately, ranked by Blocker vs. Polish.
+(Add Pass 3 if you are auditing an Agent Skill pack.)
+```
+
 ### Run only the hostile claim-vs-evidence pass
 
 ```text
 Use the cold-eyes-audit skill (Pass 1 only) to cross-check every number,
-percentage, cost range, and "X of Y" claim in [draft] against [evidence files].
-Flag anything not directly supported by the raw files or missing a live control.
+percentage, cost range, and "X of Y" claim in [draft] against [source files].
+Flag anything not directly supported by the source files or missing a live control.
 ```
 
 ### Run only the first-60-seconds newcomer pass
@@ -68,7 +80,7 @@ hesitate, misunderstand the mechanism, or feel this is not for you.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** First turn on **Settings → Capabilities → Create and edit files**, download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
@@ -79,10 +91,10 @@ See the [full installation steps](../../README.md#installation) for manual folde
 
 ## How to get a sharper result
 
-- **Always run it in a fresh chat (and re-audit after big edits):** Do not ask the same conversation that just wrote or rewrote your draft to audit it. An AI that spent 20 turns writing a piece suffers from the same author blindness humans do: it remembers what it *meant* to say. Opening a brand-new chat—or running an independent second model/harness on the published page—gives you real cold eyes with zero attachment to the draft.
-- **Name the skill explicitly:** While your AI may sometimes pick up `cold-eyes-audit` automatically from its description, saying *"Use the `cold-eyes-audit` skill..."* guarantees it loads the full two-pass playbook across every app and model.
-- **Attach your raw evidence files:** Include `summary.json`, benchmark tables, or test transcripts alongside the draft whenever your piece makes quantitative or comparative claims. Without raw artifacts, Pass 1 marks those claims as unverified rather than rubber-stamping them.
-- **Pairing with other skills (no auto-chaining):** Neither [GitHub Pages Guide](../github-pages-guide/README.md) nor [Minto](../minto/README.md) automatically calls Cold-Eyes Audit — that is intentional, so every skill stands on its own and quick edits stay fast. The cleanest workflow is two separate steps: build or structure the draft in one chat (with `github-pages-guide` or `minto`), then open a **fresh chat** and run `cold-eyes-audit` right before you publish.
+- **Run it in a fresh chat (and re-audit after major rewrites):** An AI that just wrote your draft remembers what it *meant* to say. Opening a brand-new chat—or testing the published page in an independent second model or harness—gives real cold eyes.
+- **Name the skill explicitly:** Saying *"Use the `cold-eyes-audit` skill..."* guarantees the full audit playbook loads reliably across every app and model.
+- **Attach your source evidence:** Include spreadsheets, benchmark tables, or raw logs whenever your piece makes quantitative or comparative claims; without them, Pass 1 marks those numbers unverified rather than rubber-stamping them.
+- **Pair as a separate second step:** Neither [GitHub Pages Guide](../github-pages-guide/README.md) nor [Minto](../minto/README.md) auto-chains into Cold-Eyes Audit, so quick edits stay fast. Build or structure your draft first, then open a fresh chat as above to audit before publishing.
 
 ## Origin and license
 

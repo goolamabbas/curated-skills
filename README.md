@@ -14,7 +14,7 @@ Useful for any founder, analyst, writer, or team member — no coding required.
 | --- | --- | --- | --- |
 | **Minto** | Turn a rambling email, memo, or pitch into a clear top-down argument with supporting proof and flagged assumptions. | [Use Minto](skills/minto/README.md) | [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip) |
 | **Xray** | Look past a news headline by asking what actually changed, who benefits, and what could happen next, without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
-| **Cold-Eyes Audit** | Pressure-test your guide, README, article, or launch post with two separate passes: hostile claim-vs-evidence verification and first-60-seconds reader friction. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
+| **Cold-Eyes Audit** | Pressure-test your guide, README, article, or launch post with separate passes: hostile claim-vs-evidence verification, first-60-seconds reader friction, plus an optional Agent Skill pack check. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
 
 ## Builders & AI agent workflows
 
@@ -45,7 +45,7 @@ Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Dr
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, or `all six skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically.
+Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, or `all six skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
 
 ### Manual folder copy & CLI shortcuts
 

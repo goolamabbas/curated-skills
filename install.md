@@ -6,7 +6,7 @@ Available skills in this repository:
 
 - `minto` — Structure drafts, memos, and proposals around a clear answer and supporting logic.
 - `xray` — Analyze public news for incentives, evidence, competing explanations, and forecasts.
-- `cold-eyes-audit` — Run a two-lens pre-publication audit (hostile claim-vs-evidence check + first-60-seconds reader friction) on any public draft.
+- `cold-eyes-audit` — Run a pre-publication audit (hostile claim-vs-evidence check, first-60-seconds reader friction, plus an optional Agent Skill pack check) on any public draft.
 - `agents-md-author` — Draft, audit, or prune `AGENTS.md` project instructions.
 - `github-pages-guide` — Build or refine educational GitHub Pages sites from repository content.
 - `pplx-decision` — Build, evaluate, or port applications using Perplexity Decisions (`/v1/decisions`).
@@ -52,4 +52,4 @@ Check that the application discovers the installed skill (via its skill list or 
 
 File equality confirms installation, not discovery or runtime execution. Do not run web searches or paid API calls merely to verify installation.
 
-If the current environment has no local filesystem access (such as a web-only chat), state that limitation and point the user to the verified `<skill>.zip` download on [GitHub Releases](https://github.com/goolamabbas/curated-skills/releases/latest) so they can upload it directly in Claude (**Customize → Skills → + Create skill → Upload a skill**).
+If the current environment has no local filesystem access (such as a web-only chat), state that limitation and point the user to the verified `<skill>.zip` download on [GitHub Releases](https://github.com/goolamabbas/curated-skills/releases/latest) so they can upload it directly in Claude (after enabling **Settings → Capabilities → Create and edit files**, open **Customize → Skills → + Create skill → Upload a skill**).

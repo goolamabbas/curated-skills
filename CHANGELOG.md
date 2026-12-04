@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.7
+
+- Address all findings from the three-pass cold-eyes audit of the everyday skills (**`minto`**, **`xray`**, **`cold-eyes-audit`**) and shared onboarding (`audits/2026-12-04-everyday-skills-audit.md`):
+  - **`minto` (`skills/minto/README.md`, `SKILL.md`, `references/visual-output.md`, `site/build.mjs`):** Removed the unshown generic-control claim from the homepage Before & After section (keeping the visible single observed run honest and self-verifying), made `site/build.mjs` section extraction resilient to heading order, moved `## Before and after` above `## Copyable examples`, added the mandatory Claude `Create and edit files` prerequisite, glossed SCQ and replaced `"Markdown diagnosis"` with `"structured diagnosis"`, aligned `SKILL.md` research authorization with `README.md`, tightened short-draft output guidance, and allowed inline diagrams in `visual-output.md`.
+  - **`xray` (`skills/xray/README.md`, `SKILL.md`, `references/strategic-analysis.md`):** Added the mandatory Claude `Create and edit files` prerequisite, added a compact illustrative **Sample output** before `## Copyable examples`, surfaced the paste-full-text URL caveat above prompts, generalized Prompt 4's milestone placeholder, inlined the 89-word `forecasting.md` into `SKILL.md` (retiring the tiny extra file), removed competing-hypotheses duplication from `strategic-analysis.md`, broke up dense `SKILL.md` bullets, and added per-mode shape cues.
+  - **`cold-eyes-audit` (`skills/cold-eyes-audit/README.md`, `SKILL.md`, `references/developer-and-skills.md`, `agents/openai.yaml`):** Fixed `"How the two passes work"` above a 3-row table and synced `"two-pass"` phrasing across `README.md`, `install.md`, `site/build.mjs`, and `openai.yaml`; rewrote the everyday overview table in plain non-coder English (moving Pass 3 to a concise note below); added the mandatory Claude prerequisite and an illustrative **Example output** box; put the X Article/newsletter prompt first; trimmed `SKILL.md` to ~650 words of universal principles by extracting developer/API and broadened general Agent Skill checks into conditional `references/developer-and-skills.md`; and added `judgment call` to Output tags.
+  - **Shared onboarding (`install.md`, `README.md`):** Added the mandatory `Create and edit files` prerequisite to the Claude Web fallback in `install.md:55` and synced the same-repo SHA-256 integrity note in root `README.md:48`.
+
 ## v0.5.6
 
 - Address all findings from the three-pass cold-eyes audit of **`agents-md-author`**, **`github-pages-guide`**, and shared onboarding (`audits/2026-12-04-builder-skills-audit.md`):

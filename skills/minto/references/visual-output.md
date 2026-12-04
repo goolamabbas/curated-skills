@@ -2,7 +2,7 @@
 
 Read this file only when a visual pyramid or HTML deliverable is requested.
 
-Use the format the user requests. For HTML, create a self-contained file named `minto-pyramid-{topic-slug}.html` in the requested output directory or the environment's normal deliverable location. Use the environment's supported link format when sharing it.
+Use the format the user requests. If the user asks for a quick visual pyramid in chat rather than a standalone file, a clean inline text or Mermaid diagram is sufficient. For HTML, create a self-contained file named `minto-pyramid-{topic-slug}.html` in the requested output directory or the environment's normal deliverable location, using the environment's supported link format.
 
 Present the answer above its supporting branches. Keep each branch's evidence directly beneath or inside that branch so the relationship remains clear on narrow screens. Allow multiple supporting items and additional levels when needed. Follow the pyramid with the proposed opener and prioritized changes.
 

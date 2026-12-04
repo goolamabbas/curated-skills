@@ -36,7 +36,18 @@ Convenient timing, anonymous sources, outrage, or similar headlines across outle
 
 Modes guide focus rather than forcing a rigid template. Anything unassessed stays omitted or labeled `NOT ASSESSED`.
 
+## Sample output (illustrative)
+
+> **Input:** Viral headline claiming a major cloud vendor's sudden price change proves it is squeezing out a specific startup rival right before that rival's funding round.
+>
+> - **What materially changed (FACT):** Vendor published a new egress tier taking effect next quarter; no contract terms mention any named rival.
+> - **Who benefits vs. who caused it (INFERENCE):** Larger enterprise accounts on annual commits avoid the hike while high-egress startups pay more; benefiting from a pricing shift does not establish it was targeted at one rival's fundraise.
+> - **Best-supported explanation vs. alternative:** Routine margin recovery aligned with fiscal-year pricing updates is the strongest ordinary explanation. Targeted timing remains an unproven inference unless internal memos or selective contract waivers surface.
+> - **Ratings:** **Verification:** `PARTIALLY VERIFIED` (the price change is real; the motive is unproven) · **Placement:** `NOT ESTABLISHED` (same-day trade coverage traces back to one press release and syndicated rewrites).
+
 ## Copyable examples
+
+Paste the full article text if your AI cannot open URLs or the source is paywalled.
 
 ### Understand a story
 
@@ -69,14 +80,14 @@ Compare the coordination explanation with syndication or a shared source.
 
 ```text
 Use the xray skill in predict mode on this announcement: [URL or full text].
-Focus on what could happen before the next scheduled board meeting on [date].
+Focus on what could happen before [milestone or date, e.g., next earnings call or 90 days].
 Give observable outcomes, deadlines, key conditions, and what would weaken
 the leading explanation. If no defensible forecast follows, say so.
 ```
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** First turn on **Settings → Capabilities → Create and edit files**, download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
@@ -91,7 +102,7 @@ Paste the actual article or announcement (not just a headline), its date if you 
 
 External fact-checking depends on what search or browsing tools your AI has connected. Xray reports access gaps clearly and treats reprints of one source as a single source, not independent confirmation.
 
-For deeper work, the agent loads [strategic guidance](references/strategic-analysis.md) or [forecasting guidance](references/forecasting.md) only when needed.
+For deeper strategic or power-shift analysis, the agent loads [strategic guidance](references/strategic-analysis.md) only when needed.
 
 ## Origin and adaptations
 
