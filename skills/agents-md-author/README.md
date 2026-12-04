@@ -10,7 +10,17 @@ Put recurring working rules, hard project constraints, and essential build or te
 
 You can override these defaults with your own files and boundaries. Keep in mind that naming a custom file does not guarantee an app will auto-load it.
 
+### What a cleanup looks like (illustrative)
+
+| Before (bloated `AGENTS.md`) | Action | After |
+| --- | --- | --- |
+| *"Always use 2-space indentation, double quotes, and sorted imports."* (already enforced by Prettier/ESLint) | **Drop** | Removed—the repo's formatter enforces this automatically. |
+| 60-line step-by-step production deployment runbook pasted inline | **Move** | Moved to `docs/deploy.md`; replaced with a 1-line pointer (*"Before deploying, read `docs/deploy.md`."*). |
+| *"Ask for approval before running any shell command or editing files."* | **Tighten** | *"Run local tests and edits directly; confirm before force-pushes, schema drops, or production deploys."* |
+
 ## Copyable examples
+
+Replace any bracketed placeholders (`[path]`) with your repository's real filenames before pasting.
 
 ### Audit before editing
 
@@ -43,20 +53,21 @@ do not change application code or configuration.
 
 ```text
 Use the agents-md-author skill to review the lessons from this task.
-Put durable working rules in AGENTS.md, operational details in docs/operations.md,
-and unresolved findings in notes/open-issues.md. Apply the relevant documentation changes.
+Put durable working rules in AGENTS.md, operational details in [docs/operations.md],
+and unresolved findings in [notes/open-issues.md]. Apply the relevant documentation changes.
 Keep hypotheses distinct from established lessons and add reading pointers
 only where they help future work.
 ```
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
 
 ```text
 Install the agents-md-author skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
+
+- **Claude Web, Desktop, or Cowork ZIP upload:** Download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill** (with **Settings → Capabilities → Create and edit files** enabled) if you want to review a pasted `AGENTS.md` in Claude Web, or use Cowork / synced Claude Code. To inspect and edit a local repository directly, use a coding agent with local file access above.
 
 See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
 
@@ -68,7 +79,7 @@ For every rule, the skill checks whether it has recurring value, a clear trigger
 
 ## What to expect
 
-Audits return specific keep/merge/move/drop recommendations with reasons. Cleanup runs update the file, verify any referenced commands against project scripts without running destructive or deploy commands, and summarize what moved or changed.
+Audits return specific `keep / merge / move / drop` recommendations with target destinations and concrete reasons. Cleanup runs update the file, verify any referenced commands against project scripts without running destructive or deploy commands, and summarize what moved or changed.
 
 Skip this skill for ordinary prose edits or routine session summaries that do not affect standing instructions.
 
@@ -76,7 +87,7 @@ Skip this skill for ordinary prose edits or routine session summaries that do no
 
 Maintained by Yusuf Goolamabbas as part of this collection. This version emphasizes user-chosen destinations, evidence-backed conventions, conditional reading pointers, and clear completion boundaries.
 
-The skill focuses on `AGENTS.md` rather than application-specific formats like `CLAUDE.md`, and checks the active app's loading rules rather than assuming one tool's behavior.
+The skill authors `AGENTS.md` (flagging conflicts if sibling tool-specific files like `CLAUDE.md` exist) and checks the active app's loading rules rather than assuming one tool's behavior.
 
 ## License
 
