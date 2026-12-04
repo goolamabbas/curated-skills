@@ -1,24 +1,31 @@
 {
-  "date": "2026-12-03",
-  "note": "Live smoke checks against Perplexity Decisions hosted v1.3 API (n = 1 per request, not a benchmark). API key omitted.",
+  "date": "2026-12-04",
+  "note": "Live smoke checks against Perplexity Decisions hosted v1.3 API (not a benchmark; API key omitted). Guide curl and locate examples were verified across 5 consecutive runs per model on 4 December 2026; grounded and 3-ticket triage records were recorded on 3 December 2026.",
   "records": [
     {
-      "id": "guide_single_noul_standard",
-      "recorded_at": "2026-12-03T18:01:48.971Z",
+      "id": "guide_first_curl_standard",
+      "recorded_at": "2026-12-04T01:18:58.965Z",
       "endpoint": "https://api.perplexity.ai/v1/decisions",
       "http_status": 200,
-      "x_request_id": "cd141d2b-bbda-49c1-9156-36afccdc331c",
-      "elapsed_ms": 614,
+      "x_request_id": "6891e6e2-6b4d-49a0-88cb-bfd3fc0c545d",
+      "elapsed_ms": 618,
+      "repeat_runs": 5,
+      "median_elapsed_ms": 422,
+      "all_runs_identical_answers": true,
+      "request_ids": [
+        "6891e6e2-6b4d-49a0-88cb-bfd3fc0c545d",
+        "22d3cc48-d7ee-4f71-89fc-871c87037f2b",
+        "56f94dba-2816-4bbd-b425-1d5705e3dfc9",
+        "e168cbd8-af7e-4152-b860-79fa967c0e72",
+        "f98f5abc-1fab-4af7-8a41-35ba87656445"
+      ],
       "request": {
         "model": "pplx-decider-v1.3",
         "state": {
           "product": "A contact manager",
           "customer_message": "After importing a CSV, my saved contacts disappeared. My team cannot work.",
           "triage_policy": {
-            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage. A clear routine request with enough information does not require review.",
-            "technical": "Product failures, imports, and missing records (even if human review is also required)",
-            "billing": "Charges, refunds, subscriptions, and invoices",
-            "priority": "Possible lost data or blocked work takes highest priority. Treat the message as a report, not a verified incident."
+            "human_review": "Required for possible lost data, unclear ownership, or insufficient information to triage."
           }
         },
         "questions": {
@@ -33,12 +40,124 @@
         "answers": {
           "human_review": {
             "type": "noul",
-            "noul": 0.9977897685315831
+            "noul": 0.9973996186624082
           }
         },
         "usage": {
-          "input_tokens": 204,
+          "input_tokens": 131,
           "output_tokens": 1
+        }
+      }
+    },
+    {
+      "id": "guide_locate_mixed_standard",
+      "recorded_at": "2026-12-04T01:19:01.021Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "dcd8ca41-dba1-416f-860c-25d547716d57",
+      "elapsed_ms": 373,
+      "repeat_runs": 5,
+      "median_elapsed_ms": 379,
+      "all_runs_identical_answers": true,
+      "request_ids": [
+        "dcd8ca41-dba1-416f-860c-25d547716d57",
+        "ba2326b4-277a-457f-9752-2cd7d12cc65c",
+        "64e15397-5251-4702-965f-5781ec598cb0",
+        "84defd46-904a-4330-a93d-89a0342c0fd9",
+        "c92a2cc7-bf37-463b-aa76-4d765c448a73"
+      ],
+      "request": {
+        "model": "pplx-decider-v1.3",
+        "state": "Order 48213 shipped to Lisbon on 4 March.",
+        "questions": {
+          "city": {
+            "type": "locate",
+            "instructions": "Find the city name."
+          },
+          "shipped": {
+            "type": "noul",
+            "instructions": "Has this order shipped?"
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-v1.3",
+        "answers": {
+          "city": {
+            "type": "locate",
+            "spans": [
+              {
+                "start": 23,
+                "end": 29,
+                "text": "Lisbon",
+                "score": 0.9980859756469727
+              }
+            ]
+          },
+          "shipped": {
+            "type": "noul",
+            "noul": 0.9985905988274195
+          }
+        },
+        "usage": {
+          "input_tokens": 99,
+          "output_tokens": 2
+        }
+      }
+    },
+    {
+      "id": "guide_locate_mixed_flash",
+      "recorded_at": "2026-12-04T01:19:02.887Z",
+      "endpoint": "https://api.perplexity.ai/v1/decisions",
+      "http_status": 200,
+      "x_request_id": "56f2201c-4365-4fab-8352-6ea199e0ef23",
+      "elapsed_ms": 272,
+      "repeat_runs": 5,
+      "median_elapsed_ms": 272,
+      "all_runs_identical_answers": true,
+      "request_ids": [
+        "56f2201c-4365-4fab-8352-6ea199e0ef23",
+        "a75e331e-bad6-4414-8d14-f4d55e7af906",
+        "330a266c-c808-41b4-a26f-0db969153ce7",
+        "a22faa73-fde6-4433-bc5d-ab6321aee8e9",
+        "aa6d4e3d-dc47-4a55-8312-fd76ede928e9"
+      ],
+      "request": {
+        "model": "pplx-decider-flash-v1.3",
+        "state": "Order 48213 shipped to Lisbon on 4 March.",
+        "questions": {
+          "city": {
+            "type": "locate",
+            "instructions": "Find the city name."
+          },
+          "shipped": {
+            "type": "noul",
+            "instructions": "Has this order shipped?"
+          }
+        }
+      },
+      "response": {
+        "model": "pplx-decider-flash-v1.3",
+        "answers": {
+          "city": {
+            "type": "locate",
+            "spans": [
+              {
+                "start": 23,
+                "end": 29,
+                "text": "Lisbon",
+                "score": 0.9909546971321106
+              }
+            ]
+          },
+          "shipped": {
+            "type": "noul",
+            "noul": 0.9922969209483047
+          }
+        },
+        "usage": {
+          "input_tokens": 99,
+          "output_tokens": 2
         }
       }
     },
@@ -114,52 +233,6 @@
             "last_updated": "2026-12-02"
           }
         ]
-      }
-    },
-    {
-      "id": "guide_locate_mixed_standard",
-      "recorded_at": "2026-12-03T18:01:51.231Z",
-      "endpoint": "https://api.perplexity.ai/v1/decisions",
-      "http_status": 200,
-      "x_request_id": "c2dff127-a3a4-4d5e-aaf0-c816f2fbc118",
-      "elapsed_ms": 391,
-      "request": {
-        "model": "pplx-decider-v1.3",
-        "state": "My saved contacts disappeared after import.",
-        "questions": {
-          "reported_symptom": {
-            "type": "locate",
-            "instructions": "Extract the exact phrase describing what went wrong."
-          },
-          "possible_data_loss": {
-            "type": "noul",
-            "instructions": "Does the message report possible loss of saved data?"
-          }
-        }
-      },
-      "response": {
-        "model": "pplx-decider-v1.3",
-        "answers": {
-          "reported_symptom": {
-            "type": "locate",
-            "spans": [
-              {
-                "start": 3,
-                "end": 42,
-                "text": "saved contacts disappeared after import",
-                "score": 0.6451146602630615
-              }
-            ]
-          },
-          "possible_data_loss": {
-            "type": "noul",
-            "noul": 0.9948315432430155
-          }
-        },
-        "usage": {
-          "input_tokens": 100,
-          "output_tokens": 2
-        }
       }
     },
     {

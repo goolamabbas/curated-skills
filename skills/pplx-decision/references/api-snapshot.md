@@ -1,6 +1,6 @@
 # Perplexity Decisions API baseline
 
-Baseline checked **3 December 2026** for `pplx-decider-v1.3` and
+Baseline checked **4 December 2026** for `pplx-decider-v1.3` and
 `pplx-decider-flash-v1.3`: models, grouping, pricing, limits, locate, grounding,
 errors, and timing observations. This is a dated documentation baseline backed by
 small live v1.3 smoke checks (not a benchmark or a promise about future releases).
@@ -17,10 +17,10 @@ Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
 
 ## Evidence limits
 
-- Checked against live Perplexity documentation on **3 December 2026**, with
-  9 live smoke calls against `pplx-decider-v1.3` (all primitives, `locate`, and
-  `mode: "web_grounding"`) and `pplx-decider-flash-v1.3` (3-question triage)
-  confirming HTTP 200 contract shapes and `usage.tool_calls_details`
+- Checked against live Perplexity documentation on **4 December 2026**, with
+  live smoke calls against `pplx-decider-v1.3` and `pplx-decider-flash-v1.3`
+  (including 5-run stability checks on the starter `curl` and mixed `locate`
+  examples) confirming HTTP 200 contract shapes and `usage.tool_calls_details`
   ([recorded smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)).
 - Oversized-image behavior, automatic question splitting, high-concurrency rate
   limits, and model quality were not benchmarked on v1.3.
@@ -135,9 +135,11 @@ tuning thresholds.
 | `pplx-decider-flash-v1.3` | `pplx-decider-flash-latest` | 0.01 |
 
 Output tokens are free; there is no request fee. Aliases follow newer models and
-bill at the selected model's rate. Earlier models (`pplx-decider-v1.2`,
-`pplx-decider-flash-v1.2`, and `pplx-decider-v1-27b`, with legacy alias
-`pplx-decider-v1.1-27b`) remain supported without `locate`, and aliases or
+bill at the selected model's rate. Earlier models (`pplx-decider-v1.2`, `pplx-decider-flash-v1.2`, and
+`pplx-decider-v1-27b`, with legacy alias `pplx-decider-v1.1-27b`) remain
+supported without `locate`. Note that v1.2 models group questions differently:
+`pplx-decider-v1.2` lets questions see one another, whereas
+`pplx-decider-flash-v1.2` answers each question independently. Aliases and
 version routing can change over time; neither an alias nor a versioned name
 proves immutable serving identity.
 
@@ -146,11 +148,12 @@ prefixed forms are also accepted. Response `model` echoes the requested name,
 not a resolved serving version. Revalidate after model-routing changes.
 
 Compare complete billed usage and quality rather than token rates alone. Both
-models bill state once per request unless input overflows 256K tokens. Published default
-per-minute token limits are 15 million/minute for Standard and 4 million/minute
-for Flash; the OpenAPI spec also notes rolling per-hour token limits without
-publishing default hourly caps. The organization-wide 10 requests/second limit
-is shared across models. See [evaluation.md](evaluation.md).
+models bill state once per request unless input overflows 256K tokens. Published
+default per-minute token limits are 15 million/minute for Standard and 4
+million/minute for Flash, with a default 10 requests/second cap shared across
+models; organizations can have custom limits, and public docs do not list
+hourly token caps. Inspect `x-ratelimit-limit` on successful responses for your
+organization's actual requests-per-second limit. See [evaluation.md](evaluation.md).
 
 With grounding, retrieval charges are separate from inference. Fetched text and
 search evidence are already included in input usage (repeating per overflow
@@ -185,12 +188,13 @@ workload latency. Perplexity's Decisions guide uses a 30-second client timeout
 in its starter examples, and the
 [ticket-triage cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage/README.md)
 reports 150 to 250 ms for most small requests (590 to 659 input tokens) with
-occasional multi-second responses. In our 3 December 2026 smoke checks on 100 to
+occasional multi-second responses. In our 3–4 December 2026 smoke checks on 99 to
 347 input tokens ([smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),
-ungrounded calls took 0.32 to 0.61 s and a single grounded call (3,270 tokens)
-took 1.87 s. Large inputs, overflow splitting, mixed `locate` requests (hosted
-serving path undocumented; measure latency directly), web retrieval, and load
-can add significant latency. The OpenAPI spec documents a gateway timeout at
+ungrounded calls took 0.27 to 0.62 s and a single grounded call (3,270 tokens)
+took 1.87 s. The API submits a mixed `locate` + decision request as one
+inference call counting `state` once (internal forward-pass count undocumented;
+measure latency directly). Large inputs, overflow splitting, web retrieval, and
+load can add significant latency. The OpenAPI spec documents a gateway timeout at
 about a minute (`504`); increasing the client deadline cannot prevent it.
 
 Measure tail latency on real payload sizes rather than assuming 30 seconds fits

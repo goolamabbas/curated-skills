@@ -104,61 +104,105 @@ is an integration failure, not probability zero.
 Keep application explanations traceable to the rule and evidence used.
 Do not label these explanations as the model's internal reasoning.
 
-## Reference client (HTTP, retries, and rate limit)
+## Reference client (HTTP, retries, deadline, and rate limit)
 
-A small Python client demonstrating a 30-second timeout, `Retry-After` handling,
-bounded retries, a simple rate-limit gate (below the shared 10 RPS org limit),
-and an explicit unavailable-result fallback:
+A small thread-safe Python client that enforces a default 10 RPS throttle on
+every call, respects `Retry-After`, caps total elapsed time with an explicit
+deadline, and returns `None` for the unavailable-result path:
 
 ```python
+import threading
 import time
 import httpx
 
 DECISIONS_URL = "https://api.perplexity.ai/v1/decisions"
 
 
-def call_decisions(
-    payload: dict,
-    api_key: str,
-    *,
-    timeout_s: float = 30.0,
-    max_attempts: int = 3,
-    min_interval_s: float = 0.11,  # stay under 10 RPS per org
-    last_call_at: list[float] | None = None,
-) -> dict | None:
-    """Return parsed JSON on HTTP 200, or None for the unavailable path."""
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-    with httpx.Client(timeout=timeout_s) as client:
-        for attempt in range(max_attempts):
-            if last_call_at is not None:
-                wait = min_interval_s - (time.monotonic() - last_call_at[0])
-                if wait > 0:
-                    time.sleep(wait)
-                last_call_at[0] = time.monotonic()
+class DecisionsClient:
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        timeout_s: float = 30.0,
+        total_deadline_s: float = 45.0,
+        max_attempts: int = 3,
+        min_interval_s: float = 0.11,  # stay under default 10 RPS org limit
+    ) -> None:
+        self.timeout_s = timeout_s
+        self.total_deadline_s = total_deadline_s
+        self.max_attempts = max_attempts
+        self.min_interval_s = min_interval_s
+        self._lock = threading.Lock()
+        self._last_call_at = 0.0
+        self._client = httpx.Client(
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        )
+
+    def close(self) -> None:
+        self._client.close()
+
+    def __enter__(self) -> "DecisionsClient":
+        return self
+
+    def __exit__(self, *args) -> None:
+        self.close()
+
+    def _acquire_slot(self, deadline: float) -> bool:
+        with self._lock:
+            now = time.monotonic()
+            wait = self.min_interval_s - (now - self._last_call_at)
+            if wait > 0:
+                if now + wait >= deadline:
+                    return False
+                time.sleep(wait)
+            self._last_call_at = time.monotonic()
+            return self._last_call_at < deadline
+
+    def decide(self, payload: dict) -> dict | None:
+        """Return parsed JSON on HTTP 200, or None for the unavailable path."""
+        deadline = time.monotonic() + self.total_deadline_s
+        for attempt in range(self.max_attempts):
+            if not self._acquire_slot(deadline):
+                return None
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None
             try:
-                resp = client.post(DECISIONS_URL, headers=headers, json=payload)
+                resp = self._client.post(
+                    DECISIONS_URL,
+                    json=payload,
+                    timeout=min(self.timeout_s, remaining),
+                )
             except httpx.TransportError:
-                if attempt + 1 == max_attempts:
+                delay = min(2.0 ** attempt, 5.0)
+                if attempt + 1 == self.max_attempts or time.monotonic() + delay >= deadline:
                     return None
-                time.sleep(min(2.0 ** attempt, 5.0))
+                time.sleep(delay)
                 continue
             if resp.status_code == 200:
                 return resp.json()
             if resp.status_code in (400, 401, 404, 405, 413):
                 resp.raise_for_status()  # client bug or bad input; do not retry
-            if resp.status_code in (429, 500, 502, 503, 504) and attempt + 1 < max_attempts:
-                retry_after = resp.headers.get("Retry-After")
-                delay = float(retry_after) if retry_after and retry_after.isdigit() else min(2.0 ** attempt, 5.0)
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt + 1 < self.max_attempts:
+                raw = resp.headers.get("Retry-After", "")
+                try:
+                    delay = max(0.0, float(raw))
+                except ValueError:
+                    delay = min(2.0 ** attempt, 5.0)
+                if time.monotonic() + delay >= deadline:
+                    return None
                 time.sleep(delay)
                 continue
             return None
-    return None
+        return None
 ```
 
-On `None` or a missing/wrong-typed answer field, route to the unavailable path
-(never treat a missing answer as probability `0`). Store raw returned
-probabilities alongside verdicts so thresholds can be retuned later without
-re-querying the API.
+Reuse one `DecisionsClient` instance per process (or coordinate throttling
+externally across multiple workers; check `x-ratelimit-limit` on responses for
+your organization's actual RPS cap). On `None` or a missing/wrong-typed answer
+field, route to the unavailable path (never treat a missing answer as
+probability `0`). Store raw returned probabilities alongside verdicts so
+thresholds can be retuned later without re-querying the API.
 
 ## Handle operational failures
 

@@ -2,7 +2,7 @@
 
 Build apps that route, score, rerank, and extract text spans using Perplexity's hosted Decisions API, instead of parsing chat replies. Use this skill with your AI coding assistant to design, implement, evaluate, or migrate an integration.
 
-Covers Perplexity's hosted `/v1/decisions` API (**Decider v1.3** and **Flash v1.3**), checked **3 December 2026** (if upgrading from an earlier version, revalidate thresholds and grouping). Example calls below use real v1.3 responses recorded in [`examples/pplx-decision-smoke/`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json) (`n = 1` per request, not a benchmark). Independent guide adapted by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
+Covers Perplexity's hosted `/v1/decisions` API (**Decider v1.3** and **Flash v1.3**), checked **4 December 2026** (if upgrading from an earlier version, revalidate thresholds and grouping). Example calls below use real v1.3 responses recorded in [`examples/pplx-decision-smoke/`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json) (not a benchmark). Independent guide adapted by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
 
 ## What is a decision model?
 
@@ -36,15 +36,15 @@ curl https://api.perplexity.ai/v1/decisions \
   }'
 ```
 
-Recorded response from `pplx-decider-v1.3` (`204` input tokens, `614 ms`, cost under `$0.00001`; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
+Recorded response from `pplx-decider-v1.3` (`131` input tokens, `422 ms` median across 5 identical runs, cost under `$0.00001`; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
 
 ```json
 {
   "model": "pplx-decider-v1.3",
   "answers": {
-    "human_review": {"type": "noul", "noul": 0.9978}
+    "human_review": {"type": "noul", "noul": 0.9974}
   },
-  "usage": {"input_tokens": 204, "output_tokens": 1}
+  "usage": {"input_tokens": 131, "output_tokens": 1}
 }
 ```
 
@@ -235,7 +235,7 @@ Grounding changes the evidence, cost, and response time of a workflow. A high pr
 <details>
 <summary>How Perplexity's optional grounding compares with Parallel's Decisions API</summary>
 
-Both Perplexity's optional grounding and Parallel's Decisions API share retrieved evidence across the questions in a request, returning request-level sources without per-answer source mapping. Perplexity lets you choose supplied-state-only or `mode: "web_grounding"`, whereas Parallel's only documented mode (`fast`) always runs web retrieval. See the [grounding reference](../../skills/pplx-decision/references/web-grounding.md) and [Parallel documentation](https://docs.parallel.ai/api-reference/decisions/decisions).
+Both Perplexity's optional grounding and Parallel's Decisions API share retrieved evidence across the questions in a request, returning request-level sources without per-answer source mapping for `noul`, `choice`, and `score` (on Perplexity, `locate` spans matched inside search snippets do include a `search_result` index into `search_results`). Perplexity lets you choose supplied-state-only or `mode: "web_grounding"`, whereas Parallel's only documented mode (`fast`) always runs web retrieval. See the [grounding reference](../../skills/pplx-decision/references/web-grounding.md) and [Parallel documentation](https://docs.parallel.ai/api-reference/decisions/decisions).
 
 </details>
 
@@ -291,30 +291,30 @@ Use `locate` when you need exact words from supplied text, such as a product nam
 ```json
 {
   "model": "pplx-decider-v1.3",
-  "state": "My saved contacts disappeared after import.",
+  "state": "Order 48213 shipped to Lisbon on 4 March.",
   "questions": {
-    "reported_symptom": {
+    "city": {
       "type": "locate",
-      "instructions": "Extract the exact phrase describing what went wrong."
+      "instructions": "Find the city name."
     },
-    "possible_data_loss": {
+    "shipped": {
       "type": "noul",
-      "instructions": "Does the message report possible loss of saved data?"
+      "instructions": "Has this order shipped?"
     }
   }
 }
 ```
 
-Recorded response from `pplx-decider-v1.3` (`100` input tokens, `391 ms`; [artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
+Recorded response from `pplx-decider-v1.3` (`99` input tokens, `379 ms` median across 5 identical runs; `pplx-decider-flash-v1.3` also returned `"Lisbon"` at `23..29` in 5 of 5 runs at `272 ms` median; [artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
 
 ```json
 {
   "answers": {
-    "reported_symptom": {
+    "city": {
       "type": "locate",
-      "spans": [{"start": 3, "end": 42, "text": "saved contacts disappeared after import", "score": 0.6451}]
+      "spans": [{"start": 23, "end": 29, "text": "Lisbon", "score": 0.9981}]
     },
-    "possible_data_loss": {"type": "noul", "noul": 0.9948}
+    "shipped": {"type": "noul", "noul": 0.9986}
   }
 }
 ```
