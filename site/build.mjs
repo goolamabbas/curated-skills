@@ -152,8 +152,13 @@ function render(text, source, current) {
       let headLabel = 'Example';
       let buttonLabel = '';
       if (normalized === 'text') {
-        headLabel = 'Prompt to try';
-        buttonLabel = 'Copy prompt';
+        if (codeText.trimStart().startsWith('Install the ')) {
+          headLabel = 'Install prompt';
+          buttonLabel = 'Copy install prompt';
+        } else {
+          headLabel = 'Prompt to try';
+          buttonLabel = 'Copy prompt';
+        }
       } else if (normalized === 'bash' || normalized === 'sh' || normalized === 'shell') {
         headLabel = 'Command';
         buttonLabel = 'Copy command';
@@ -181,6 +186,7 @@ function render(text, source, current) {
       const target = file ? path.posix.normalize(path.posix.join(path.posix.dirname(source), file)) : source;
       let url = docs.has(target) ? relLink(current, pageFor(target)) : relLink(current, target);
       if (fragment) url += '#' + fragment;
+      else if (target === 'README.md' && label.trim() === 'Back to all skills') url += '#skills';
       return `<a href="${esc(url)}">${label}</a>`;
     },
   };
@@ -200,7 +206,8 @@ function shell(
 ) {
   const home = relLink(current, 'index.html');
   const asset = (n) => relLink(current, n);
-  const canonicalUrl = current === 'index.html' ? siteUrl : new URL(current, siteUrl).href;
+  const canonicalPath = current.replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith('/') ? '/' : ''));
+  const canonicalUrl = new URL(canonicalPath, siteUrl).href;
   const pageTitle = current === 'index.html' ? title : `${title} · Curated Skills`;
 
   return `<!doctype html>
@@ -210,6 +217,7 @@ function shell(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(canonicalUrl)}">
   <meta property="og:title" content="${esc(pageTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonicalUrl)}">
@@ -369,24 +377,24 @@ const homeBody = `
   <div class="section-head">
     <p class="eyebrow">Install in under a minute</p>
     <h2>Two easy ways to add a skill.</h2>
-    <p>Skills are plain-text playbooks. They install no software, require no extra account or API key, and work on free plans too.</p>
+    <p>Skills are plain-text playbooks. They install no software, require no extra account or API key to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key), and work on free plans too.</p>
   </div>
 
   <div class="install-grid">
     <div class="install-card">
       <p class="eyebrow">Option 1 · Point-and-click ZIP upload</p>
       <h3>Claude (Web, Desktop, or Cowork) &amp; GUI upload apps</h3>
-      <p class="install-note">Works on Claude Free, Pro, Max, Team, and Enterprise plans (checked 29 November 2026), or any app that accepts single-skill ZIP uploads.</p>
+      <p class="install-note">Works on Claude Free, Pro, Max, Ultra, Team, and Enterprise plans (checked 4 December 2026), or any app that accepts single-skill ZIP uploads.</p>
       <ol>
         <li>In Claude, make sure <strong>Settings → Capabilities → Create and edit files</strong> (code execution and file creation) is turned on.</li>
         <li>Download the verified <code>.zip</code> for the skill you want below. Leave it zipped.</li>
         <li>Open <strong>Customize → Skills</strong>, click <strong>+</strong> → <strong>+ Create skill</strong> → <strong>Upload a skill</strong>, and pick the <code>.zip</code>.</li>
-        <li>Start a chat and ask in plain English. Uploaded skills also work in Cowork and sync to Claude Code.</li>
+        <li>Start a chat and ask in plain English. Uploaded skills also work in Cowork and sync to Claude Code for claude.ai-signed-in sessions.</li>
       </ol>
       <div class="zip-downloads" aria-label="Verified skill ZIP downloads">
         ${zipDownloads}
       </div>
-      <p class="small-note">Verify hashes with <a href="${releaseBase}/SHA256SUMS">SHA256SUMS</a> · ${extLink(`${repo}/releases/latest`, 'View latest release')}</p>
+      <p class="small-note">Verify download integrity with <a href="${releaseBase}/SHA256SUMS">SHA256SUMS</a> (same-repo hashes detect corruption, not independent code signing) · ${extLink(`${repo}/releases/latest`, 'View latest release')}</p>
     </div>
 
     <div class="install-card">
@@ -427,8 +435,8 @@ const homeBody = `
             </tr>
             <tr>
               <td>OpenCode</td>
-              <td><code>~/.config/opencode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code>)</td>
-              <td><code>.opencode/skills/&lt;skill&gt;/</code></td>
+              <td><code>~/.config/opencode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code> and <code>~/.claude/skills/</code>)</td>
+              <td><code>.opencode/skills/&lt;skill&gt;/</code> (also reads <code>.agents/skills/</code> and <code>.claude/skills/</code>)</td>
             </tr>
             <tr>
               <td>Command Code</td>

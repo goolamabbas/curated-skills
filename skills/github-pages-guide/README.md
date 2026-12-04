@@ -13,6 +13,12 @@ Use it for explanatory guides, skill collections, and documentation sites. It pa
 
 Keep small typo or link fixes small. This skill is for educational and documentation sites, not full web apps or a single prescribed visual theme.
 
+### Live sites built with this approach
+
+- [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/) — single-topic persuasive guide with multi-persona proof tabs, pre-selected starter prompts, and progressive disclosure.
+- [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/) — three-layer site separating landing payoff, worked sample output, and dedicated verification evidence.
+- [Curated Skills](https://goolamabbas.github.io/curated-skills/) — multi-audience catalogue grouping everyday and builder skills with per-skill guides derived from maintained Markdown.
+
 ## Copyable examples
 
 ### Explain a repository
@@ -30,7 +36,7 @@ Prepare a local preview for review; do not publish yet.
 Use the github-pages-guide skill to build a site for this skill collection.
 Visitors should understand each skill's purpose, find an example to try,
 and install quickly. Use the individual READMEs as the maintained source.
-Use these sites as visual references: [URLs].
+Optional visual references: [URLs, or remove this line].
 Prepare a local preview first.
 ```
 
@@ -52,12 +58,13 @@ verify the live result, and report the URL and any remaining limitations.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans):** Download [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
 
 ```text
 Install the github-pages-guide skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
+
+- **Claude Web, Desktop, or Cowork ZIP upload:** Download [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill** (with **Settings → Capabilities → Create and edit files** enabled) if you want to plan site structure or draft page copy in Claude Web, or use Cowork / synced Claude Code. To inspect a local repo, run builds, and deploy to GitHub Pages, use a coding agent with local file access above.
 
 See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
 
@@ -69,11 +76,11 @@ Share the repository, who the site is for, and what you want visitors to underst
 
 A site shaped around the reader's journey, with single-source content, working copy controls, and verified links and responsive layouts. Publication runs also check the live GitHub Pages deployment and report the final URL and any remaining limits.
 
-The optional `agents/` metadata provides a display label for apps that support it; other apps simply ignore it. Pairing with [Minto](../minto/README.md) (for major argument restructuring) or [Cold-Eyes Audit](../cold-eyes-audit/README.md) (for a pre-launch beginner-UX and claim-vs-evidence pass) is helpful, but completely optional.
+Pairing with [Minto](../minto/README.md) (for major argument restructuring) or [Cold-Eyes Audit](../cold-eyes-audit/README.md) (for a pre-launch beginner-UX and claim-vs-evidence pass) is helpful, but completely optional.
 
 ## Origin and license
 
-Developed by Yusuf Goolamabbas from building the [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/) sites.
+Developed by Yusuf Goolamabbas from building [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/), [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/), and [Curated Skills](https://goolamabbas.github.io/curated-skills/).
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 

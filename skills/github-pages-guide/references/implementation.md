@@ -1,49 +1,51 @@
 # Implementation and publication notes
 
-Consult the relevant portions when changing links, interactive content, or deployment. A small copy edit does not require every check below.
+Consult the relevant sections when changing links, rendering, interactive controls, installers, or deployment. A small copy edit does not require every check below.
 
-## Links
+## Links and navigation
 
-Resolve relative URLs against each page's actual URL. Classify links using both origin and the site's repository path; another project on the same GitHub Pages domain is not automatically internal. Preserve fragments, download semantics, and non-web links. Avoid duplicating link attributes or labels during rebuilds. Do not force a new tab for downloads or mail links merely because they are links. Standardize external-link accessibility with one pattern (`<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>`) rather than printing `(new tab)` visually. Link generated reference or source subpages back to their parent guide rather than blindly to the site root, and render plain-text files linked from site chrome (such as `LICENSE`) in a styled page where helpful.
+- Resolve relative URLs against each page's actual URL, classifying internal vs. external links using both origin and the repository subpath.
+- Preserve fragments, download semantics, and non-web links; never force a new tab for downloads or mail links.
+- Standardize new-tab external links with `rel="noopener noreferrer"` and one accessible pattern (`<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>`) rather than printing `(new tab)` visually. Avoid duplicating attributes on rebuilds.
+- Link generated reference or source subpages back to their parent guide rather than blindly to the site root.
 
-## Markdown, CSS, and interactive content
+## Markdown, CSS, and interactive controls
 
-- **Avoid paired single tildes in Markdown:** Never put two single `~` characters on the same line (such as `~$5 ... ~$10`), because GFM renders them as `<del>` strikethroughs; write `"about ..."` instead.
-- **Prevent mobile horizontal overflow in grids:** Use `minmax(0, 1fr)` on CSS Grid columns and set `min-width: 0` plus `overflow-wrap: anywhere` on cards and `<pre><code>` blocks so long URLs or copyable install prompts wrap cleanly on phones.
-- **Prevent silent table clipping, `.sr-only` escape, and wide-table overflow on phones:** Never put a blanket `min-width` (such as `min-width: 580px`) on 2-column tables; it passes page-level `documentElement.scrollWidth` checks while silently clipping columns inside multi-column grids and on `390px` phones. Always set `position: relative; max-width: 100%; overflow-x: auto;` on `.table-scroll` (and `overflow-x: clip;` on `body`): without `position: relative`, any `position: absolute` `.sr-only` span on an external link inside a wider scrollable table escapes to `<html>` and silently expands the mobile layout viewport past `390px`. Keep 2-column tables naturally responsive; for 3+ column tables, emit `data-label` attributes on cells and stack rows cleanly on phones (`.stack-mobile`) or verify scroll containers do not clip critical payoff columns.
-- **Bind compact numeric transitions:** Use non-breaking spaces in heading or card units (such as `(6&nbsp;→&nbsp;15)`) so arrows and numbers do not orphan onto separate lines.
-- **Harden custom Markdown renderers and wrapped HTML reports:** When writing a zero-dependency Markdown renderer, always pass callback functions to `String.prototype.replace` (so literal strings like `"$10"` are not corrupted by `$1` backreference syntax), test nested inline emphasis (`**... *italic* ...**`), and test multi-paragraph or indented-sub-bullet `<ol>` lists so numbering does not reset to `1.`. When wrapping saved HTML reports inside site chrome, downgrade duplicate `<h1>` tags, include an inline SVG favicon (avoiding `/favicon.ico` 404s), rewrite relative transcript links, and set `word-break: normal` so mobile table headers do not wrap letter by letter.
-- Copy the complete source block, preserving characters and line breaks; visual wrapping must not alter copied content. Label controls for their actual content: prompt, command, endpoint, configuration, or JSON. Verify success and provide a usable fallback.
-- Give repeated headings unique stable IDs. Direct links into collapsed `<details>` content should reveal it. Preserve native mobile anchor behaviour; do not close a navigation disclosure in a way that shifts the destination unexpectedly.
-- Reserve image dimensions to avoid anchor shifts. Keep visible focus, meaningful link labels, status announcements, and reduced-motion support.
+- **Avoid paired single tildes in Markdown:** Never put two single `~` characters on the same line (GFM renders them as `<del>` strikethroughs); write `"about ..."` instead.
+- **Prevent mobile grid and code overflow:** Use `minmax(0, 1fr)` on CSS Grid columns, and set `min-width: 0` plus `overflow-wrap: anywhere` on cards, `<pre><code>` blocks, and article links (`.article a`) so long URLs wrap cleanly on phones.
+- **Prevent table clipping and `.sr-only` viewport escape:**
+  - Never put a blanket `min-width` on 2-column tables (it clips columns inside grids and on `390px` phones while passing naive page-width checks); keep 2-column tables naturally responsive (`min-width: 0`).
+  - Always set `position: relative; max-width: 100%; overflow-x: auto;` on `.table-scroll` (with `overflow-x: clip;` on `body`). `position: relative` is the primary containing-block fix: without it, `position: absolute` `.sr-only` spans on external links inside wider scrollable tables escape to `<html>` and silently expand mobile viewports past `390px`.
+  - For 3+ column tables, stack rows on phones using `data-label` attributes or verify horizontal scroll containers do not clip key columns.
+- **Keep compact numeric transitions together:** Use `&nbsp;` inside short numeric ranges or transitions so arrows and numbers do not orphan across lines.
+- **Harden custom Markdown renderers and wrapped HTML:**
+  - Always pass a callback function to `String.prototype.replace` when inserting raw text, preventing both `$1` backreference corruption on capture-group regexes and special replacement patterns (`$$`, `$&`, `` $` ``, `$'`) on plain-string replacements.
+  - Test nested inline emphasis (`**... *italic* ...**`) and multi-paragraph or nested `<ol>` lists so numbering never resets to `1.`.
+  - When wrapping saved HTML artifacts in site chrome, downgrade duplicate `<h1>` tags, provide an inline SVG favicon (preventing `/favicon.ico` 404s), rewrite relative links, and set `word-break: normal` on table headers.
+- **Copy controls, anchors, and accessibility:** Copy the complete source text with characters and line breaks intact; label controls for their actual content (prompt, install prompt, command, JSON). Give repeated headings unique stable IDs, reveal collapsed `<details>` on direct anchor jumps, reserve image dimensions, and preserve visible focus and reduced-motion support.
 
 ## Installers, checksums, and security disclosures
 
-- **Pin tagged releases cleanly:** Do not fall back to `/releases/latest/` inside version-pinned installers or prompts that promise a fixed release. When publishing a copyable install prompt for a specific release, embed the expected SHA-256 directly in the prompt or reference a matching `SHA256SUMS` asset for that exact tag.
-- **State the real checksum boundary:** A SHA-256 hosted in the same repository detects download corruption or partial transfers, not repository compromise. State what the checksum does and does not protect against rather than overselling it as independent signing.
-- **Disclose test conditions behind isolation claims:** If an observed security or isolation result (such as `"0 tool calls"`) was measured in an empty clean-room folder or with approval prompts bypassed, state those test conditions plainly rather than implying OS-enforced isolation in live workspaces with inherited MCP servers or tools.
+- **Pin tagged releases cleanly:** Do not fall back to `/releases/latest/` inside installers or prompts that promise a fixed release; reference the exact tag's `SHA256SUMS` or embed the expected SHA-256 directly.
+- **State the real checksum boundary:** A SHA-256 hosted in the same repository verifies download integrity (corruption or partial transfers), not repository compromise or independent code signing. State that boundary plainly.
+- **Disclose test-harness conditions:** Whenever citing a security or isolation measurement, state the exact test conditions (clean-room folder, disabled tools, or bypassed prompts) rather than implying OS-enforced isolation in live workspaces.
 
-## Page identity and sharing
+## Metadata and GitHub Pages deployment
 
-For new pages or changes affecting publication metadata, check descriptive page titles, descriptions, and a working favicon. Use canonical URLs that match the deployed location, including the project base path (for example, `.../` rather than `.../index.html` on the homepage). Where social previews serve the project, check Open Graph and card metadata and any preview image’s public URL. Report only behavior actually checked. Keep these checks proportionate to the change.
+- Check descriptive `<title>`, `<meta name="description">`, favicon, and Open Graph tags on new or updated pages.
+- Emit `<link rel="canonical">` and `og:url` matching the deployed directory path (for example, `.../` rather than `.../index.html` on directory index pages).
+- Respect the repository's existing build and Pages workflow. Account for project-site subpaths and static-hosting constraints (never assume root-relative `/` paths work on project sites). Keep credentials and private source records out of published output.
 
-## GitHub Pages deployment
+## Publication QA checks
 
-Inspect the existing publishing configuration and output directory. Respect the repository's chosen build and deployment method. Account for project-site base paths, custom domains where present, and static-hosting constraints; do not assume a server runtime or that root-relative paths work under a repository subpath. Keep credentials and private source records out of published output.
-
-## Publication checks
-
-Before publication, inspect the diff and run the existing build when the project uses one. Run a lightweight static QA check (locally and in CI when appropriate) asserting:
+Before publishing, inspect the diff, run the project's build, and run lightweight automated checks asserting:
 - `0` broken internal links and fragments, `0` duplicate IDs, and `0` unexpected `<del>` tags in generated HTML.
-- Exactly one `<h1>` per page, `0` raw Markdown leaks (`**`, unparsed links), `0` local filesystem path leaks (`/Users/`, `/home/`), and `0` leaked internal builder shorthand (`Step 01`, `Card 01–04`, `Brief 1–4`, `Phase A/B`) in user-facing copy.
-- `0` competing adjacent links to the same anchor (such as `below` sitting next to `Try this test ↓`), valid assets, canonical URLs, consistent new-tab classification, raw report exclusion from `sitemap.xml`, and version/SHA sync across installers and guides.
-- Where structured evidence files exist (such as `evidence/*/summary.json`), programmatically reconcile published headline counts (`found / declined / missed` and per-source tallies) against those files.
+- Exactly one `<h1>` per page, `0` raw Markdown leaks (`**`, unparsed links), `0` local filesystem path leaks (`/Users/`, `/home/`), and `0` leaked internal drafting shorthand in user-facing copy.
+- `0` competing adjacent links to the same anchor, valid canonical URLs, consistent new-tab handling, and version/checksum parity across installers and guides.
+- When structured evidence files (JSON/CSV) back published summary counts, programmatically reconcile headline numbers against those artifacts.
 
-Verify real rendered output in a headless or real browser at desktop (`1280px`) and mobile (`390px`) widths — not just static builds:
-- Assert `documentElement.scrollWidth <= documentElement.clientWidth`, exact `window.innerWidth === 390` on mobile emulation (catching silent viewport zoom-out from escaped `position: absolute` elements such as `.sr-only` spans inside tables), **and** `el.scrollWidth <= el.clientWidth + 1` on every `.table-scroll` or card container that should not clip.
-- Inspect actual screenshots, click interactive tabs/disclosures/copy buttons, and confirm new-tab links preserve source page scroll position and expanded state.
-- Compare copied/source-derived blocks to the maintained source.
+Verify real rendered pages in headless or real Chrome at desktop (`1280px`) and mobile (`390px`) widths:
+- Assert `documentElement.scrollWidth <= documentElement.clientWidth`, **exact `window.innerWidth === 390`** under mobile emulation (catching silent viewport zoom-out from escaped `position: absolute` elements), and `el.scrollWidth <= el.clientWidth + 1` on containers that should not clip.
+- Inspect screenshots, click interactive tabs/disclosures/copy buttons, and confirm new-tab links preserve source scroll state.
 
-After authorized publication, confirm the correct commit and deployment succeeded. Verify live output matches the tested build and follow the main live navigation. If a browser shows old content, distinguish cached state from a failed deployment; refresh before changing correct source. Stop after bounded checks pass unless new evidence warrants more work.
-
-Report the live or local URL, what changed, verification limits, and whether anything remains unpublished. Explain which existing links need updating; unchanged canonical URLs usually need no updates to existing shared links. Keep a straightforward Git rollback path.
+After authorized publication, confirm the GitHub Pages workflow succeeded for the merged commit and verify the live URL matches the tested build (accounting for CDN cache before blaming source).

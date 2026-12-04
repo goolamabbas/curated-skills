@@ -804,8 +804,8 @@ details summary {
   margin-bottom: 16px;
 }
 
-/* Keep the two-column prompt chooser readable without sideways scrolling. */
-.beginner-guide .table-scroll table:has(th:nth-child(2):last-child) {
+/* Keep two-column tables naturally responsive without sideways scrolling. */
+.table-scroll table:has(th:nth-child(2):last-child) {
   min-width: 0;
   table-layout: fixed;
 }

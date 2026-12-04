@@ -5,7 +5,7 @@ description: Draft, audit, or prune AGENTS.md instructions. Use when creating or
 
 # AGENTS.md Author
 
-This skill focuses on `AGENTS.md`; other application-specific instruction formats are outside its current scope.
+This skill authors `AGENTS.md`. If the repo also has tool-specific instruction files (such as `CLAUDE.md`), inspect them for contradictions or duplication with `AGENTS.md` and flag conflicts, without editing them unless the user puts them in scope.
 
 Standing instructions can repeatedly consume context and influence later work. Keep what
 helps a future agent make a recurring decision; remove noise without discarding useful
@@ -47,8 +47,10 @@ authorized scope. If only an audit was requested, recommend the move without per
 ## Evaluate candidate instructions
 
 **Future value.** Will this help an agent make a recurring decision in this project? Does it
-add something beyond obvious advice or readily available authoritative guidance? A rule may
-be project-specific or learned from one incident and still be valuable.
+add something beyond obvious advice or readily available authoritative guidance? Flag classic
+bloat smells: rules already enforced automatically by linters or formatters, hand-maintained
+directory trees that rot, and generic platitudes like "write clean code." A rule may be
+project-specific or learned from one incident and still be valuable.
 
 **Actionability and evidence.** State the trigger and expected action clearly enough to
 guide behavior. Ground conventions in user intent or inspected project evidence. For a rule
@@ -91,6 +93,9 @@ from established lessons. Neither mode requires finishing an unrelated task firs
 
 ## Verify and report
 
+- **Read-only audit mode:** Return a structured recommendation per rule or section
+  (`keep`, `merge`, `move`, or `drop`), the target destination for any move, and the
+  concrete evidence or reason—without modifying files.
 - Re-read edited files from disk and review the diff for accidental deletions, changed scope,
   broken links, duplication, and conflicts with applicable instructions.
 - Verify changed paths and command guidance against project sources. Run relevant safe checks

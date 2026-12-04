@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.6
+
+- Address all findings from the three-pass cold-eyes audit of **`agents-md-author`**, **`github-pages-guide`**, and shared onboarding (`audits/2026-12-04-builder-skills-audit.md`):
+  - **`agents-md-author` (`skills/agents-md-author/README.md`, `SKILL.md`):** Put the 1-line coding-agent install prompt first, added the mandatory Claude `Create and edit files` prerequisite and local-repo scope to ZIP upload, added an illustrative before-and-after trim table near the top, bracketed example destination paths, added the `keep / merge / move / drop` read-only audit output contract to `SKILL.md`, refined sibling `CLAUDE.md` conflict inspection, and added concrete bloat-smell checks.
+  - **`github-pages-guide` (`skills/github-pages-guide/README.md`, `SKILL.md`, `references/*`, `ATTRIBUTION.md`):** Fixed the stale `"two educational sites"` count to `"three"` (and added `Curated Skills` to `README.md` and `ATTRIBUTION.md`), put coding-agent install first with the mandatory Claude prerequisite on ZIP upload, added a 3-site live showcase near the top, deduplicated cross-file repetition between `SKILL.md` and `references/implementation.md`, broke up dense 115–184-word paragraphs into crisp scannable bullets, generalized repo-specific examples into `project-lessons.md`, and sharpened `.table-scroll` / `String.prototype.replace` technical notes.
+  - **Shared site, CSS & onboarding (`site/build.mjs`, `site/style.css`, `install.md`):** Emitted `<link rel="canonical">` and clean directory URLs (stripping trailing `index.html`) in `site/build.mjs`, made 2-column tables responsive (`min-width: 0`) site-wide in `site/style.css`, synced the homepage `"to install"` API-key qualifier with `README.md`, added Claude's `Ultra` tier (checked 4 December 2026), added a 1-line same-repo SHA-256 integrity disclosure, added `.claude/skills/<skill>` to OpenCode's project-level compatibility note, labelled `Install the ...` code blocks as `Install prompt`, and pointed bottom `Back to all skills` links to `#skills` on the site.
+
 ## v0.5.5
 
 - Incorporate live API verification and DevRel feedback from Andrew Madson (Head of Developer Relations at Perplexity, `audits/2026-12-04-pplx-decision-devrel-andrew-madson.md`):

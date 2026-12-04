@@ -21,7 +21,7 @@ Each skill installs instructions and reference material only. None of these skil
    - For project-only installation, use the current application's project skills folder:
      - Claude Code: `<project>/.claude/skills/<skill>`
      - Codex / ChatGPT Desktop: `<project>/.agents/skills/<skill>`
-     - OpenCode: `<project>/.opencode/skills/<skill>` (or `<project>/.agents/skills/<skill>`)
+     - OpenCode: `<project>/.opencode/skills/<skill>` (also discovers `<project>/.agents/skills/<skill>` and `<project>/.claude/skills/<skill>`)
      - Command Code: `<project>/.commandcode/skills/<skill>` (or `<project>/.agents/skills/<skill>`)
    - For personal (all-projects) installation, consult the current application's documented personal skills directory:
      - Claude Code: `~/.claude/skills/<skill>`
@@ -35,7 +35,7 @@ Each skill installs instructions and reference material only. None of these skil
 
 1. Resolve the latest stable published GitHub release of `goolamabbas/curated-skills` (exclude draft and prerelease entries). Do not silently install a lone `SKILL.md` or an untagged `main` checkout.
 2. Download `<skill>.zip` and `SHA256SUMS` from that release into a temporary directory using `gh release download`, the GitHub Releases API, or ordinary HTTPS (`https://github.com/goolamabbas/curated-skills/releases/latest/download/<skill>.zip` and `.../SHA256SUMS`).
-3. Verify the SHA-256 checksum of `<skill>.zip` against the matching entry in `SHA256SUMS`. Stop and report if an asset is missing, the release is unreachable, or the checksum does not match.
+3. Verify the SHA-256 checksum of `<skill>.zip` against the matching entry in `SHA256SUMS` (same-repo hashes verify download integrity, not independent code signing). Stop and report if an asset is missing, the release is unreachable, or the checksum does not match.
 4. Inspect archive entries before extracting: reject absolute paths, `..` traversal, and symlinks escaping the folder. Confirm the ZIP unpacks a single top-level `<skill>/` folder containing `SKILL.md` and `LICENSE` (plus any bundled `references/` or `agents/` subfolders).
 
 ## Install safely
