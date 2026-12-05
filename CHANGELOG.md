@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.14
+
+- Fold three targeted craft polishes (inspired in part by Paweł Huryn's MIT-licensed `product-engineering` skills) across `cold-eyes-audit`, `minto`, and `agents-md-author`, with explicit attribution in each skill guide and `ATTRIBUTION.md`:
+  - **`cold-eyes-audit` (`SKILL.md`, `README.md`):** Added a real-reader impact requirement before labeling any item a **Blocker** and a two-round stop-patching rule when the same section keeps triggering blockers (inspired by `independent-review`).
+  - **`minto` (`SKILL.md`, `README.md`):** Added an explicit rule to preserve the writer's concrete examples, numbers, and distinctive phrasing when restructuring rough notes, voice memos, or drafts (inspired by `work-humanizer`).
+  - **`agents-md-author` (`SKILL.md`, `README.md`):** Added a five-way post-task root-cause classification (missing rule, unrouted existing rule, missing tool/script, misleading skill advice, or one-off) before adding standing instructions (inspired by `retro`).
+
 ## v0.5.13
 
 - Strengthen `agents-md-author` with four compact, stack-agnostic craft upgrades (inspired in part by Paweł Huryn's MIT-licensed `agent-instructions` skill):

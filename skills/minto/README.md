@@ -111,7 +111,7 @@ Adapted from [Ole Lehmann's Minto skill](https://github.com/olelehmann1337/claud
 
 Based on Barbara Minto's Pyramid Principle ([Minto's concept](https://www.barbaraminto.com/concept)). This is an independent practical adaptation, not an official Minto publication.
 
-This version replaces rigid branch counts and mandatory HTML with flexible structure and optional visuals, preserves justified uncertainty, separates proposed claims from the author's position, and makes rewrite requests end with a complete finished draft.
+This version replaces rigid branch counts and mandatory HTML with flexible structure and optional visuals, preserves justified uncertainty, separates proposed claims from the author's position, preserves the writer's concrete examples and distinctive phrasing when restructuring rough notes or drafts (inspired in part by [Paweł Huryn](https://x.com/PawelHuryn)'s [`work-humanizer` skill](https://github.com/phuryn/product-engineering/tree/main/work-humanizer/skills/work-humanizer), MIT), and makes rewrite requests end with a complete finished draft.
 
 ## License
 

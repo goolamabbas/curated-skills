@@ -99,7 +99,7 @@ See the [full installation steps](../../README.md#installation) for manual folde
 
 ## Origin and license
 
-Distilled by Yusuf Goolamabbas from real-reader reviews, live control tests, and internal plus independent external cold-eyes audits across [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/), [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/), [Curated Skills](https://goolamabbas.github.io/curated-skills/), and adapting those guides into X Articles, newsletters, and messaging posts.
+Distilled by Yusuf Goolamabbas from real-reader reviews, live control tests, and internal plus independent external cold-eyes audits across [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/), [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/), [Curated Skills](https://goolamabbas.github.io/curated-skills/), and adapting those guides into X Articles, newsletters, and messaging posts. The real-reader Blocker impact check and two-round stop-patching rule were inspired in part by [Paweł Huryn](https://x.com/PawelHuryn)'s [`independent-review` skill](https://github.com/phuryn/product-engineering/tree/main/ai-shipping/skills/independent-review) (MIT).
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 

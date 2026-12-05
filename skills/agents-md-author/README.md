@@ -85,7 +85,7 @@ Skip this skill for ordinary prose edits or routine session summaries that do no
 
 ## Origin
 
-An original skill maintained by Yusuf Goolamabbas as part of this collection. It emphasizes user-chosen destinations, evidence-backed conventions, task-moment reading pointers, prose-vs-code discipline, and clear completion boundaries. The prose-vs-code test, task-moment fire-point routing, unbounded review-loop check, and single-source `@AGENTS.md` loading checks were inspired in part by [Paweł Huryn's `agent-instructions` skill](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/agent-instructions) (MIT).
+An original skill maintained by Yusuf Goolamabbas as part of this collection. It emphasizes user-chosen destinations, evidence-backed conventions, task-moment reading pointers, prose-vs-code discipline, and clear completion boundaries. The prose-vs-code test, task-moment fire-point routing, unbounded review-loop check, single-source `@AGENTS.md` loading checks, and post-task root-cause taxonomy were inspired in part by [Paweł Huryn](https://x.com/PawelHuryn)'s [`agent-instructions`](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/agent-instructions) and [`retro`](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/retro) skills (MIT).
 
 The skill authors `AGENTS.md` (flagging conflicts if sibling tool-specific files like `CLAUDE.md` exist) and checks the active app's loading rules rather than assuming one tool's behavior.
 
