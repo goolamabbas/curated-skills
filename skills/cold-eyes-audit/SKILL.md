@@ -31,8 +31,9 @@ the user upfront that a fresh chat (or independent second model/harness) gives
 sharper cold eyes, then audit strictly from what is on the page. Re-audit after
 substantive rewrites so new edits do not introduce fresh contradictions.
 
-Verify external URLs, pricing, or live documentation claims when browsing tools
-are available and the draft makes external factual assertions; otherwise tag
+When the draft makes external factual assertions (external URLs, pricing, plan
+tiers, or live documentation claims), verify them using the strongest web
+search or research tools available in the current environment; otherwise tag
 unchecked external assertions as unverified claims.
 
 ## Pass 1: Hostile credibility and claim-vs-evidence check

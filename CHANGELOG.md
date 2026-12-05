@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.12
+
+- Align `cold-eyes-audit`'s external verification rule with tool-agnostic best-available search:
+  - **`skills/cold-eyes-audit/SKILL.md`:** Tightened the live-verification gate so external factual assertions (URLs, pricing, plan tiers, or live documentation claims) are verified using the strongest web search or research tools available in the current environment while staying standalone and tool-agnostic.
+  - **`skills/cold-eyes-audit/README.md`:** Added one concise bullet under `## How to get a sharper result` pointing readers who audit drafts with external facts to [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) and its [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill).
+
 ## v0.5.11
 
 - Connect `xray` to optional external search tooling without hard-coupling `SKILL.md`:
