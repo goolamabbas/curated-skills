@@ -38,8 +38,10 @@ not mandatory filenames:
 | Duplicated, unsupported, or obsolete material with no remaining value | Remove or omit |
 
 Filenames do not determine content categories. Custom files are not assumed to be automatically
-loaded as instructions. Add a useful pointer from AGENTS.md when appropriate, stating when to
-read it; do not imply that a link guarantees loading.
+loaded as instructions. Add a useful pointer from `AGENTS.md` keyed by the **task moment**
+(what the agent is about to do, the easy-to-miss rule, and which file to open) rather than a
+generic topic heading, and place rules at the fire point of the task where they must change a
+decision; do not imply that a link guarantees loading.
 
 When relocating material, preserve useful content and update relevant links within the
 authorized scope. If only an audit was requested, recommend the move without performing it.
@@ -51,6 +53,12 @@ add something beyond obvious advice or readily available authoritative guidance?
 bloat smells: rules already enforced automatically by linters or formatters, hand-maintained
 directory trees that rot, and generic platitudes like "write clean code." A rule may be
 project-specific or learned from one incident and still be valuable.
+
+**Prose vs. code.** Before writing a prose rule to prevent a recurring mistake, ask whether
+compliance depends on an agent holding that sentence in working memory at a decisive moment.
+If yes, prose will decay: prefer a test, script, schema check, or hook instead, and fix
+confirmed code bugs in code rather than documenting workarounds. Reserve prose for judgment,
+taste, and project boundaries.
 
 **Actionability and evidence.** State the trigger and expected action clearly enough to
 guide behavior. Ground conventions in user intent or inspected project evidence. For a rule
@@ -64,11 +72,12 @@ Prefer outcomes and decision criteria when several approaches are valid. Retain 
 procedures for fragile workflows. Consider the models and environments that will use the
 file before removing guidance as redundant.
 
-**Completion and approval boundaries.** Check whether instructions cause premature stopping
-or repeated approval requests within already authorized work. Recommend a clear completion
-condition and bounded continuation where appropriate. Preserve explicit user approval
-requirements; flag proposed changes to those boundaries for review rather than silently
-relaxing them.
+**Completion and approval boundaries.** Check whether instructions cause premature stopping,
+repeated approval requests within already authorized work, or unbounded review-and-fix loops
+(such as "fix every real issue" or "stop only when bots are green" without a priority threshold
+or round cap). Recommend a clear completion condition, a stopping bar for low-priority findings,
+and bounded continuation where appropriate. Preserve explicit user approval requirements; flag
+proposed changes to those boundaries for review rather than silently relaxing them.
 
 **Maintenance.** Distinguish an intentional standing convention from an observation about
 the current environment. Changeable information is not automatically disposable: keep a
@@ -97,7 +106,12 @@ from established lessons. Neither mode requires finishing an unrelated task firs
   (`keep`, `tighten`, `merge`, `move`, or `drop`), the target destination for any
   move, and the concrete evidence or reason—without modifying files.
 - **Loading check:** Report whether the active app loads the target file and flag any
-  sibling instruction file (such as `CLAUDE.md`) that shadows or overrides it.
+  sibling instruction file (such as `CLAUDE.md`, including framework-generated files)
+  that shadows or overrides it. When both `AGENTS.md` and `CLAUDE.md` must exist,
+  recommend one master file with an import (such as `@AGENTS.md`) instead of two
+  drifting copies. Keep must-follow rules near the top in case a harness truncates long
+  entry files, and suggest verifying loading by asking a fresh session to quote a unique
+  rule only that file holds.
 - Re-read edited files from disk and review the diff for accidental deletions, changed scope,
   broken links, duplication, and conflicts with applicable instructions.
 - Verify changed paths and command guidance against project sources. Run relevant safe checks
