@@ -94,6 +94,7 @@ See the [full installation steps](../../README.md#installation) for manual folde
 - **Run it in a fresh chat (and re-audit after major rewrites):** An AI that just wrote your draft remembers what it *meant* to say. Opening a brand-new chat—or testing the published page in an independent second model or harness—gives real cold eyes.
 - **Name the skill explicitly:** Saying *"Use the `cold-eyes-audit` skill..."* guarantees the full audit playbook loads reliably across every app and model.
 - **Attach your source evidence:** Include spreadsheets, benchmark tables, or raw logs whenever your piece makes quantitative or comparative claims; without them, Pass 1 marks those numbers unverified rather than rubber-stamping them.
+- **Connect live search when your draft cites outside facts:** Most audits need only your draft and attached source files. If your piece cites external URLs, pricing, plan tiers, or live product docs, connecting external search lets Pass 1 verify them directly (see [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) for free search connectors and an [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill)).
 - **Pair as a separate second step:** Neither [GitHub Pages Guide](../github-pages-guide/README.md) nor [Minto](../minto/README.md) auto-chains into Cold-Eyes Audit, so quick edits stay fast. Build or structure your draft first, then open a fresh chat as above to audit before publishing.
 
 ## Origin and license
