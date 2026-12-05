@@ -75,7 +75,7 @@ See the [full installation steps](../../README.md#installation) for manual folde
 
 Name the target file or project, say whether you want recommendations first or direct edits, and list any hard rules that must stay untouched.
 
-For every rule, the skill checks whether it has recurring value, a clear trigger and action, evidence in the repo, and low upkeep cost. It also checks approval rules so agents stop pausing unnecessarily during authorized work while preserving explicit safety gates.
+For every rule, the skill checks whether it has recurring value, whether it belongs in code (a test, script, or hook) rather than prose, whether pointers fire at the right task moment, and whether upkeep cost is justified. It also checks completion and approval rules so agents neither pause unnecessarily during authorized work nor spin in unbounded review-and-fix loops, while preserving explicit safety gates.
 
 ## What to expect
 
@@ -85,7 +85,7 @@ Skip this skill for ordinary prose edits or routine session summaries that do no
 
 ## Origin
 
-An original skill maintained by Yusuf Goolamabbas as part of this collection. It emphasizes user-chosen destinations, evidence-backed conventions, conditional reading pointers, and clear completion boundaries.
+An original skill maintained by Yusuf Goolamabbas as part of this collection. It emphasizes user-chosen destinations, evidence-backed conventions, task-moment reading pointers, prose-vs-code discipline, and clear completion boundaries. The prose-vs-code test, task-moment fire-point routing, unbounded review-loop check, and single-source `@AGENTS.md` loading checks were inspired in part by [Paweł Huryn's `agent-instructions` skill](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/agent-instructions) (MIT).
 
 The skill authors `AGENTS.md` (flagging conflicts if sibling tool-specific files like `CLAUDE.md` exist) and checks the active app's loading rules rather than assuming one tool's behavior.
 

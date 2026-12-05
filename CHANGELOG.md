@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.13
+
+- Strengthen `agents-md-author` with four compact, stack-agnostic craft upgrades (inspired in part by Paweł Huryn's MIT-licensed `agent-instructions` skill):
+  - **Prose vs. code (`skills/agents-md-author/SKILL.md`):** Added an explicit check for rules that depend on working memory at decisive moments, recommending tests, scripts, schema checks, or hooks (and fixing bugs in code rather than documenting workarounds).
+  - **Task-moment routing:** Sharpened pointer guidance so links fire at the task moment where a rule must change a decision rather than under generic topic headings.
+  - **Unbounded review-loop check:** Extended completion-boundary audits to flag rules like "fix every real issue" or "stop only when bots are green" without a priority threshold or round cap.
+  - **Loading and drift checks:** Added single-source `@AGENTS.md` import guidance when `CLAUDE.md` also exists, framework-generated file awareness, top-of-file placement for byte-capped harnesses, and fresh-session quote verification.
+  - **Docs and attribution (`skills/agents-md-author/README.md`, `ATTRIBUTION.md`):** Updated the guide summary and credited Paweł Huryn's MIT-licensed `product-engineering` repository.
+
 ## v0.5.12
 
 - Align `cold-eyes-audit`'s external verification rule with tool-agnostic best-available search:
