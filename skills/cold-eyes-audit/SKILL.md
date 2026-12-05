@@ -96,9 +96,11 @@ piece cold:
 Report findings in clearly labeled sections (**Pass 1: Credibility & Evidence**,
 **Pass 2: First-60-Seconds Reader Friction**, and **Pass 3: Agent-Skill Pack**
 when applicable), ordered by severity (**Blocker** first, then **Polish**). A
-**Blocker** would mislead a reader or stop them from acting as intended; a
-missing policy detail or an unsupported but plausible first-party statement is
-**Polish** unless a headline claim depends on it:
+**Blocker** would mislead a reader or stop them from acting as intended (before
+labeling an item a **Blocker**, state in one plain sentence what actually goes
+wrong for a real reader, not a rare hypothetical edge case); a missing policy
+detail or an unsupported but plausible first-party statement is **Polish**
+unless a headline claim depends on it:
 
 - For each finding, include the exact quote or file location, why a skeptic,
   newcomer, or agent would stumble, and the smallest concrete fix.
@@ -113,4 +115,6 @@ missing policy detail or an unsupported but plausible first-party statement is
 - Preserve the author's voice; fix real credibility gaps and comprehension
   blockers instead of rewriting clean prose for style points.
 - **Stopping rule:** Once concrete blockers from the applicable passes are
-  resolved, stop synthetic auditing and ship to real human readers.
+  resolved, stop synthetic auditing and ship to real human readers. If the same
+  section keeps triggering blockers across two audit rounds, stop patching
+  around it: simplify or cut that claim, or ask the author directly.

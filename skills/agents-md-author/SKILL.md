@@ -87,8 +87,11 @@ source over duplicated details; include a verification trigger when freshness ma
 ## Draft or prune
 
 For initial authoring, derive guidance from the user's requirements and inspected project
-practices. For post-task learning, use observed evidence and distinguish unresolved hypotheses
-from established lessons. Neither mode requires finishing an unrelated task first.
+practices. For post-task learning, use observed evidence, distinguish unresolved hypotheses
+from established lessons, and classify why a mistake happened before editing: missing rule,
+existing rule that did not fire at the right task moment (fix the route), missing tool or
+script, misleading skill advice, or a one-off that warrants no standing rule. Neither mode
+requires finishing an unrelated task first.
 
 - Keep each instruction focused and place it where its scope applies. Use only as many
   sections as help readers find the guidance.
