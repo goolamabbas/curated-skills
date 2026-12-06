@@ -2,7 +2,7 @@
 
 An agent skill for building, evaluating, and migrating applications that use Perplexity Decisions. Use it to identify suitable judgments, implement judgments and text-span extraction, or port a TypeSafe/Jev workflow. It does not provide general Perplexity search or API credentials.
 
-Covers Perplexity's hosted `/v1/decisions` v1.3 API (checked 3 December 2026); if upgrading from an earlier version, revalidate thresholds and request grouping.
+Covers Perplexity's hosted `/v1/decisions` v1.3 API (checked 6 December 2026); if upgrading from an earlier version, revalidate thresholds and request grouping.
 
 ## Install and use
 
