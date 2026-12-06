@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.15
+
+- Incorporate peer review feedback from the TypeSafe/Jev team on `pplx-decision` comparison fairness and testability:
+  - **Symmetric factual voice (`docs/pplx-decision/model-comparison.md`, `guide.md`, `worked-example.md`):** Removed asymmetric `"TypeSafe documents that..."` / `"Jev's documented design"` hedging where Perplexity's documented contract specs were stated as plain facts.
+  - **Long-context fairness (`docs/pplx-decision/model-comparison.md`):** Clarified that long contexts slow down and can lose accuracy on *any* model rather than implying long-context degradation is unique to Jev (noting TypeSafe's 64K/32K default and opt-in `TypeSafe-Danger-Zone-Long-Context: true` 262K header vs. Perplexity's 256K default).
+  - **Concrete "Where to start" tables (`docs/pplx-decision/model-comparison.md`, `guide.md`):** Replaced vague fit criteria with concrete rates, default context/TPM limits, provider-specific primitives (`web_grounding`/`locate` vs. independent parallel fan-out, versioned serving IDs, `Box`), and specific verification checks.
+  - **Benchmarks vs. self-verifiable properties (`docs/pplx-decision/model-comparison.md`, `skills/pplx-decision/references/evaluation.md`):** Separated opaque vendor accuracy benchmarks from trivially testable API behaviors, adding concrete 2–4 call sanity checks for question independence, repeat stability, and option-order sensitivity on either provider.
+
 ## v0.5.14
 
 - Fold three targeted craft polishes (inspired in part by Paweł Huryn's MIT-licensed `product-engineering` skills) across `cold-eyes-audit`, `minto`, and `agents-md-author`, with explicit attribution in each skill guide and `ATTRIBUTION.md`:

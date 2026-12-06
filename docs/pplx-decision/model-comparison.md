@@ -1,20 +1,22 @@
 # Choose between Standard, Flash, and Jev
 
-All three return structured judgments your code can act on directly: a yes/no probability (`noul`), a choice, or a rubric score. **Default recommendation:** start on **Perplexity Standard (`pplx-decider-v1.3`)**; move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set; include **TypeSafe/Jev** if you already use TypeSafe or want to test an alternative provider documenting independent question evaluation.
+All three return structured judgments your code can act on directly: a yes/no probability (`noul`), a choice, or a rubric score. **Within Perplexity**, start on **Standard (`pplx-decider-v1.3`)** and move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set. Compare **TypeSafe/Jev (`jev-1.14.0`)** whenever you want independent parallel question evaluation, explicit serving-version IDs in every response, `Box` image-region detection, or already run on TypeSafe.
 
-Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API, checked **3 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
+Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API, checked **6 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
 
 ## Where to start
 
-| Candidate | Consider it when | What to verify |
+| Candidate | Strongest fit | What to verify on your workload |
 | --- | --- | --- |
-| **Perplexity Standard** (`pplx-decider-v1.3`) | Default starting point: nuanced criteria, costly errors, or several related questions describing one decision. | Quality, latency, and cost on your labelled set. |
-| **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High volumes of clear, repetitive judgments once Standard gives you a baseline. | That it meets the same quality bar without raising human-review volume. |
-| **TypeSafe/Jev** | You already run TypeSafe or want to compare a provider documenting independent question evaluation. | Quality on your task, context limits, and provider-specific score confidence. |
+| **Perplexity Standard** (`pplx-decider-v1.3`) | Default Perplexity starting point: `$0.02/M`, 256K default context, 15M TPM default limit, plus Perplexity-only `mode: "web_grounding"` and `locate` text-span extraction. | Accuracy on hard or ambiguous cases, tail latency, and whether adding or removing questions shifts shared-state answers. |
+| **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High-volume, well-scoped Perplexity workloads at `$0.01/M` (half of Standard) once Standard sets a quality baseline. | That accuracy holds without raising human-review volume, and that traffic fits Flash's lower `4M` TPM default limit. |
+| **TypeSafe/Jev** (`jev-1.14.0`) | Workflows that benefit from independent parallel question evaluation (such as speculative fan-out), versioned serving IDs in every response, `Box` image-region detection, or existing TypeSafe stacks (`$0.042/M`, 64K/32K default or opt-in 262K). | Accuracy on your labelled cases, whether inputs fit default 64K/32K limits (or need the opt-in 262K header), and TypeSafe's midpoint score-confidence baseline. |
 
-### Vendor-reported performance and stability
+### Vendor benchmarks vs. self-verifiable properties
 
-Both vendors publish architectural or benchmark claims worth treating as starting evidence rather than measured quality on your workload. In Perplexity's [12 November 2026 release post](https://www.perplexity.ai/hub/blog/perplexity-decider), Perplexity reported the following head-to-head comparisons against Jev 1.14:
+Separate **vendor-run benchmarks** (which you cannot easily replicate) from **basic API behaviors** you can verify directly on your own inputs in a handful of calls.
+
+In Perplexity's [12 November 2026 release post](https://www.perplexity.ai/hub/blog/perplexity-decider), Perplexity reported the following head-to-head comparisons against Jev 1.14:
 
 | Metric (Perplexity-reported) | Standard v1.3 | Jev 1.14 | Caveat |
 | --- | :---: | :---: | --- |
@@ -22,7 +24,10 @@ Both vendors publish architectural or benchmark claims worth treating as startin
 | Repeat variability on identical inputs | 0% changes | 1.88% changes | Vendor-run serving stability test. |
 | Flips under label or option reordering | 0.27% | 2.69–4.84% | Vendor-run prompt-sensitivity test. |
 
-Likewise, TypeSafe's claim that Jev evaluates questions independently is vendor-documented rather than independently audited here. Treat both vendors' claims with equal skepticism and validate on your own labelled dataset.
+Treat headline accuracy benchmarks as starting evidence only. By contrast, mechanical properties are trivial to check yourself on whichever provider you evaluate:
+
+- **Question independence (2 calls):** Send Question A alone, then send Question A batched with extra unrelated or conflicting questions over the exact same `state`, and compare the returned probabilities.
+- **Repeat & option-order stability (a few calls):** Replay identical requests and permute choice option ordering on a small sample of your own boundary cases.
 
 ## How the requests differ
 
@@ -30,10 +35,10 @@ A **request** is one API call containing state and questions. On Perplexity v1.3
 
 Consider a support ticket asking two questions over the same message and policy: **Does this message require human review?** and **Which team should own it?**
 
-| What happens | Standard and Flash v1.3 | Jev’s documented design |
+| What happens | Standard and Flash v1.3 | Jev (1.13 / 1.14) |
 | --- | --- | --- |
-| What each question reads | Its own instructions and the shared state. | Its own question and the shared state, evaluated independently. |
-| Can adding another question affect the answer? | Slightly. Perplexity notes questions *"can still affect one another a little through the shared `state`"* ([grouping docs](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). | Documented as independent across questions ([TypeSafe state guide](https://docs.typesafe.ai/concepts/state)). |
+| What each question reads | Its own instructions and the shared state ([grouping docs](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). | Its own question and the shared state, evaluated in parallel ([TypeSafe state guide](https://docs.typesafe.ai/concepts/state)). |
+| Can adding another question affect the answer? | Slightly. Perplexity notes questions *"can still affect one another a little through the shared `state`"* ([grouping docs](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). | Evaluated independently across questions ([TypeSafe state guide](https://docs.typesafe.ai/concepts/state)); verify with the 2-call check above if strict isolation matters. |
 | Is one answer passed to the next question? | No. Questions run together in one request, not as sequential steps. | No. Application code combines the answers. |
 
 Perplexity describes state tokens as attending to all questions in the request while each question attends only to state and its own tokens ([architecture post](https://www.perplexity.ai/hub/blog/perplexity-decider)). Keep the question set fixed while tuning thresholds, put shared policy in `state` with complete non-overlapping criteria in each question, and enforce routing rules in application code—never rely on implicit interaction to enforce policy.
@@ -50,9 +55,9 @@ Prices below are USD per million input tokens; all three hosted services current
 | --- | --- | --- |
 | Standard v1.3 | Text and images; state plus each question must fit under 256K tokens (oversized question sets split into groups). | **$0.02/M**; state billed once per request (or per group on overflow). |
 | Flash v1.3 | Text and images; state plus each question must fit under 256K tokens. | **$0.01/M**; state billed once per request (or per group on overflow). |
-| Jev 1.13 / 1.14 | Text and images; 64K per request and 32K for state plus each question by default. | **$0.042/M**; TypeSafe documents that a batched call pays for state once ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). |
+| Jev 1.13 / 1.14 | Text and images; 64K per request and 32K for state plus each question by default (opt-in 262K via header). | **$0.042/M**; state billed once per batched request ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). |
 
-Sources: [Perplexity models, grouping, and pricing](https://docs.perplexity.ai/docs/decisions/decisions#models), [TypeSafe models and limits](https://docs.typesafe.ai/models). Jev offers an opt-in 262K-token long-context mode that TypeSafe notes is slower and less accurate, so evaluate it separately. Perplexity image inputs have additional format, tile-count, and body-size limits; see the [API reference](../../skills/pplx-decision/references/api-snapshot.md#limits-and-images).
+Sources: [Perplexity models, grouping, and pricing](https://docs.perplexity.ai/docs/decisions/decisions#models), [TypeSafe models and limits](https://docs.typesafe.ai/models). Long contexts get slower and can lose accuracy on **any** model; TypeSafe defaults to 64K/32K and makes 262K opt-in via the `TypeSafe-Danger-Zone-Long-Context: true` header with an explicit warning, while Perplexity allows up to 256K by default. Evaluate long-document workloads separately on whichever provider you test. Perplexity image inputs have additional format, tile-count, and body-size limits; see the [API reference](../../skills/pplx-decision/references/api-snapshot.md#limits-and-images).
 
 For **three questions over a 10,000-token state**, state alone costs **$0.0002 on Standard**, **$0.0001 on Flash**, and **$0.00042 on Jev** (state-only arithmetic excluding question tokens, overhead, and retries). Tokenization differs across providers, so compare actual returned `usage.input_tokens`, quality, latency, and human-review workload rather than token rates alone. See the [guide's cost breakdown](guide.md#what-a-small-workflow-might-cost).
 
