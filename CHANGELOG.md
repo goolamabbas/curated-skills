@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.16
+
+- Add live side-by-side `pplx-decider-v1.3` vs. `jev-1.14.0` verification records (`examples/pplx-decision-smoke/pplx-vs-jev-checks.json`) and a reproducible opt-in runner (`scripts/run-decision-smoke.mjs`, documented in `AGENTS.md` for future vendor updates and audits):
+  - **`docs/pplx-decision/model-comparison.md`:** Added a recorded live sanity-check table covering question independence (`+0.19` borderline batch shift on Perplexity vs. `0.00` normal / `+0.02` steering on Jev), 5-run repeat stability (`0.000000` span on Perplexity vs. `0.01`–`0.02` span and 0 flips on Jev), and 3-permutation option-order sensitivity (0 flips on both).
+  - **`docs/pplx-decision/worked-example.md`:** Added live `jev-1.14.0` rows alongside Standard and Flash across all three support tickets, documenting actual billed `input_tokens` (`604`–`609` vs. `342`–`347`), versioned serving IDs (`jev-latest` -> `jev-1.14.0`), and live proof of the 2x score-confidence baseline difference (`0.25` vs. `0.50` on the same urgency distribution).
+
 ## v0.5.15
 
 - Incorporate peer review feedback from the TypeSafe/Jev team on `pplx-decision` comparison fairness and testability:

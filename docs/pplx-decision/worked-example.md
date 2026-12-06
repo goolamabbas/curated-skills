@@ -2,7 +2,7 @@
 
 A support application needs to decide who should handle a message, whether a person must review it, and how urgently to place it in the queue. This walkthrough shows how to design those three judgments with Perplexity Standard, Flash, or TypeSafe/Jev, then use code to turn returned probabilities into safe actions.
 
-Covers Perplexity's hosted **v1.3** API and TypeSafe's **Jev** API, checked **3 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). **Scope note:** All Perplexity Standard and Flash numbers below are **real live v1.3 outputs** recorded on 3 December 2026 (`n = 1` per message/model, not a benchmark; raw requests, responses, and `x-request-id`s are in [`examples/pplx-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)). Starting cutoffs are demonstration rules that still require validation on your own labelled dataset.
+Covers Perplexity's hosted **v1.3** API and TypeSafe's **Jev** API, checked **6 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). **Scope note:** All Perplexity Standard, Flash, and TypeSafe Jev numbers below are **real live outputs** (`n = 1` per message/model, not a benchmark; Perplexity v1.3 records from 3 December 2026 are in [`smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json), and side-by-side `pplx-decider-v1.3` vs. `jev-1.14.0` records from 6 December 2026 are in [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)). Starting cutoffs are demonstration rules that still require validation on your own labelled dataset.
 
 ## Start with the application policy
 
@@ -112,23 +112,27 @@ Apply explicit rules in code:
 
 Under these rules, the missing-contacts ticket goes to **high-priority human review** with **Technical Support as the suggested owner**. The `0.999` team probability never bypasses required human review.
 
-### Live results across all three messages (Standard v1.3 vs Flash v1.3)
+### Live results across all three messages (Standard v1.3, Flash v1.3, and Jev 1.14)
 
-Every number below comes from live calls on 3 December 2026 (`342`–`347` input tokens each; [full JSON with `x-request-id`s](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)). Urgency distributions list `(level 0, level 1, level 2)`.
+Perplexity rows come from live calls on 3 December 2026 (`342`–`347` input tokens each; [`smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)); Jev rows come from live calls on 6 December 2026 sending `"model": "jev-latest"`, which returned `"model": "jev-1.14.0"` (`604`–`609` input tokens each, reflecting Jev's framing tokens on short payloads while still billing `state` once per batch; [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)). Urgency distributions list `(level 0, level 1, level 2)`.
 
 | Message | Model | Live signals | Resulting action |
 | --- | --- | --- | --- |
 | **Invoice:** “Please send the invoice for last month's subscription. Everything is working.” | Standard v1.3 (`457 ms`) | Review **`0.001`**; team **billing (`0.999`)**; urgency `(0.998, 0.001, 0.000)`, score **`0.002`**. | **Auto-route to Billing** (review `< 0.20`, billing `>= 0.85`, level-2 `< 0.50`). |
 | | Flash v1.3 (`371 ms`) | Review **`0.004`**; team **billing (`0.997`)**; urgency `(0.995, 0.004, 0.001)`, score **`0.007`**. | **Auto-route to Billing.** |
+| | Jev 1.14 (`406 ms`) | Review **`0.08`**; team **billing (`1.00`)**; urgency `(1.00, 0.00, 0.00)`, score **`0.00`**. | **Auto-route to Billing.** |
 | **Unclear:** “Something changed after yesterday. Can you fix it?” | Standard v1.3 (`384 ms`) | Review **`0.967`**; team **technical (`0.515`)** vs unclear (`0.481`), `confidence: 0.272`; urgency `(0.046, 0.631, 0.323)`, score **`1.28`**. | **Human review** (review `>= 0.20`; top team probability also well below `0.85`). No high-priority flag. |
 | | Flash v1.3 (`466 ms`) | Review **`0.968`**; team **unclear (`0.609`)** vs technical (`0.386`), `confidence: 0.414`; urgency `(0.060, 0.703, 0.237)`, score **`1.18`**. | **Human review** (both review `>= 0.20` and team `unclear`). No high-priority flag. |
+| | Jev 1.14 (`275 ms`) | Review **`0.91`**; team **unclear (`0.55`)** vs technical (`0.45`), `confidence: 0.33`; urgency `(0.06, 0.38, 0.56)`, score **`1.49`** (`confidence: 0.25`). | **High-priority human review** (review `>= 0.20`, team `unclear`, and level-2 `0.56 >= 0.50`). |
 | **Missing contacts:** “After importing a CSV, my saved contacts disappeared. My team cannot work.” | Standard v1.3 (`404 ms`) | Review **`0.994`**; team **technical (`0.999`)**; urgency `(0.000, 0.001, 0.998)`, score **`2.00`**. | **High-priority human review**, suggested owner **Technical Support**. |
 | | Flash v1.3 (`318 ms`) | Review **`0.740`**; team **technical (`0.997`)**; urgency `(0.001, 0.004, 0.995)`, score **`1.99`**. | **High-priority human review**, suggested owner **Technical Support**. |
+| | Jev 1.14 (`289 ms`) | Review **`0.92`**; team **technical (`1.00`)**; urgency `(0.00, 0.00, 1.00)`, score **`2.00`**. | **High-priority human review**, suggested owner **Technical Support**. |
 
-Notice two practical lessons directly in the live numbers:
+Notice three practical lessons directly in the live numbers:
 
-- On the **unclear** ticket, Standard split almost evenly between `technical (0.515)` and `unclear (0.481)` (`confidence = 0.272`), while flagging `human_review = 0.967`. Gating automatic routes on both `human_review` and minimum team probability (`>= 0.85`) prevents a coin-flip choice from routing automatically.
-- On the **missing contacts** ticket, both models reached the same action, yet Flash assigned `human_review = 0.740` compared with Standard's `0.994`. Different models place probability mass differently—tune thresholds per model against your own labelled set rather than assuming cutoffs transfer.
+- On the **unclear** ticket, Standard split almost evenly between `technical (0.515)` and `unclear (0.481)` (`confidence = 0.272`), while Flash and Jev picked `unclear`. Gating automatic routes on both `human_review` and minimum team probability (`>= 0.85`) prevents a coin-flip choice from routing automatically.
+- On the **unclear** ticket's urgency distribution, Jev put `0.56` on level 2 (triggering the `>= 0.50` high-priority flag) and reported `confidence = 0.25` under TypeSafe's midpoint baseline—whereas Perplexity's mode-distance formula would score that exact same `(0.06, 0.38, 0.56)` distribution as `0.50`.
+- Across the **missing contacts** and **invoice** tickets, all three models reached the same actions while placing probability mass differently (for example, Flash assigned `human_review = 0.740` vs. Standard's `0.994` and Jev's `0.92`, and identical payloads billed `342`–`347` input tokens on Perplexity vs. `604`–`609` on Jev). Always tune thresholds and compare actual returned `usage.input_tokens` per model.
 
 Probability, confidence, and urgency are distinct signals. A `noul` value near `0.5` means uncertainty about yes/no; a middle urgency score can mean moderate disruption or a split between extremes. See [Choose between Standard, Flash, and Jev](model-comparison.md#interpreting-the-answers) for provider confidence formulas.
 

@@ -29,6 +29,16 @@ Treat headline accuracy benchmarks as starting evidence only. By contrast, mecha
 - **Question independence (2 calls):** Send Question A alone, then send Question A batched with extra unrelated or conflicting questions over the exact same `state`, and compare the returned probabilities.
 - **Repeat & option-order stability (a few calls):** Replay identical requests and permute choice option ordering on a small sample of your own boundary cases.
 
+#### Recorded live sanity checks (6 December 2026)
+
+Running those checks live against `pplx-decider-v1.3` and `jev-1.14.0` on our support-triage policy and a borderline mixed ticket (`n = 1` per permutation, `5` repeat runs; small smoke check, not a benchmark; [full JSON artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)) showed:
+
+| Check | `pplx-decider-v1.3` | `jev-1.14.0` | Takeaway |
+| --- | --- | --- | --- |
+| **Question independence** (`human_review` solo vs. 3q normal / 4q steering batch on borderline ticket) | `0.4275` solo vs. `0.6166` (3q) and `0.6212` (4q) (**`+0.19`** shift) | `0.82` solo vs. `0.82` (3q) and `0.84` (4q) (`0.00` normal; `+0.02` steering, within repeat variance) | On borderline cases, shared-state batching on Perplexity can shift probabilities noticeably; Jev stayed isolated (`0.00` shift on both normal batches). |
+| **Repeat stability** (5 identical 3q calls on borderline ticket) | **5/5 bit-identical** (`0.616565`, span `0.000000`) | `0.01` span on `human_review` (`0.83`–`0.84`), `0.02` on `urgency`; 0 decision flips | Both were decision-stable; Jev reports 2-decimal probabilities with small run-to-run jitter. |
+| **Choice option-order sensitivity** (3 permutations of `team` options) | 0 flips (`technical`: `0.8437`–`0.8966`, span `0.053`) | 0 flips (`technical`: `0.95`–`0.97`, span `0.02`) | Neither model flipped its choice under option reordering on this case. |
+
 ## How the requests differ
 
 A **request** is one API call containing state and questions. On Perplexity v1.3, state is processed once per request (splitting into consecutive **groups** only if total input exceeds 256K tokens).
