@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.17
+
+- Replace the blanket `"Require equal caveats on every vendor's claims"` rule in `skills/cold-eyes-audit/SKILL.md` with **Apply symmetric framing, not false equivalence**: flags asymmetric hedging (`"X documents/claims..."`), pinning general phenomena only on the candid vendor who documented them, and false equivalence between opaque vendor benchmarks and cheap, directly testable tool or API behaviors.
+
 ## v0.5.16
 
 - Add live side-by-side `pplx-decider-v1.3` vs. `jev-1.14.0` verification records (`examples/pplx-decision-smoke/pplx-vs-jev-checks.json`) and a reproducible opt-in runner (`scripts/run-decision-smoke.mjs`, documented in `AGENTS.md` for future vendor updates and audits):
