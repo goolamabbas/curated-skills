@@ -144,7 +144,7 @@ Three tickets demonstrate the mechanics; they cannot validate production thresho
 
 ## Which model should you try first?
 
-**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#what-a-small-workflow-might-cost)). Include **TypeSafe/Jev** if you already use TypeSafe or want to benchmark an alternative provider documenting independent question evaluation.
+**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#what-a-small-workflow-might-cost)). Compare **TypeSafe/Jev** whenever you want independent parallel question evaluation, versioned serving IDs in every response, `Box` image-region detection, or already run on TypeSafe.
 
 For optional source-text highlighting, see [the locate example](guide.md#extract-matching-text-with-locate) (uses a separate string `state` because `locate` does not accept this walkthrough’s object `state`).
 

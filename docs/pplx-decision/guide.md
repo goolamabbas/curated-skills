@@ -338,13 +338,13 @@ Your application can highlight the span directly for a reviewer. `end` is exclus
 
 ## Choose a model to evaluate
 
-**Start with Standard (`pplx-decider-v1.3`).** It is Perplexity's recommended default for nuanced criteria, costly errors, and multi-question requests. Move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set at high volume. Include **TypeSafe/Jev** if you already use TypeSafe or want to compare an alternative provider that documents independent question evaluation.
+**Within Perplexity, start with Standard (`pplx-decider-v1.3`)** and move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set at high volume. Compare **TypeSafe/Jev (`jev-1.14.0`)** whenever you want independent parallel question evaluation, versioned serving IDs in every response, `Box` image-region detection, or already run on TypeSafe.
 
-| Candidate | Start here when | What to check |
+| Candidate | Strongest fit | What to verify |
 | --- | --- | --- |
-| **Perplexity Standard** (`pplx-decider-v1.3`) | Default starting point: nuanced judgments, costly errors, or several related questions over shared state. | Quality, latency, and cost on your labelled set. |
-| **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High volumes of clear, repetitive judgments after Standard establishes a baseline. | That it hits the same quality bar without raising review volume. |
-| **TypeSafe/Jev** | You already run TypeSafe or want to test a provider documenting independent question evaluation. | Quality on your task, context limits, and provider-specific score confidence. |
+| **Perplexity Standard** (`pplx-decider-v1.3`) | Default Perplexity starting point: `$0.02/M`, 256K default context, `15M` TPM limit, plus `mode: "web_grounding"` and `locate`. | Accuracy on ambiguous cases, latency, and shared-state batch sensitivity. |
+| **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High-volume, well-scoped Perplexity judgments at `$0.01/M` once Standard sets a baseline. | That quality holds without raising review volume, within Flash's `4M` TPM default limit. |
+| **TypeSafe/Jev** (`jev-1.14.0`) | Independent parallel question evaluation (such as speculative fan-out), versioned serving IDs, `Box` detection, or existing TypeSafe stacks (`$0.042/M`, 64K/32K default or opt-in 262K). | Accuracy on your labelled set, context-limit fit, and TypeSafe's midpoint score-confidence baseline. |
 
 On Perplexity v1.3, each question attends to the shared state and its own tokens, while Perplexity notes questions *"can still affect one another a little through the shared `state`"* ([grouping guidance](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). Keep the question set fixed while tuning thresholds, and re-evaluate whenever you add or remove questions. Read [Choose between Standard, Flash, and Jev](model-comparison.md) for side-by-side limits, vendor-reported stability figures, and answer interpretation.
 
@@ -374,7 +374,7 @@ Compare the **same work**, including how often each model bills supplied state. 
 
 At [Perplexity's web-grounding rates](https://docs.perplexity.ai/docs/getting-started/pricing#web-grounding), each completed search costs $0.001 (including empty results) and each successful URL fetch costs $0.0005. One successful fetch plus three distinct completed searches adds $0.0035 before model input tokens. Read `usage.tool_calls_details` (not returned list length) for billable operation counts; completed retrieval can remain billable if the model request subsequently fails.
 
-**Where does Jev fit?** At TypeSafe's [documented $0.042 per million input tokens](https://docs.typesafe.ai/models), 10,000 billable state tokens cost **$0.00042**—TypeSafe documents that a batched call pays for state once ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). Tokenizers differ across providers, so compare actual returned `usage.input_tokens` alongside quality, latency, and human-review volume. See [Choose between Standard, Flash, and Jev](model-comparison.md#inputs-limits-and-cost) for limits.
+**Where does Jev fit?** At [$0.042 per million input tokens](https://docs.typesafe.ai/models), 10,000 billable state tokens cost **$0.00042**; as on Perplexity, a batched Jev call pays for state once ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). Tokenizers differ across providers, so compare actual returned `usage.input_tokens` alongside quality, latency, and human-review volume. See [Choose between Standard, Flash, and Jev](model-comparison.md#inputs-limits-and-cost) for limits.
 
 <details>
 <summary>How to calculate the model-call subtotal</summary>

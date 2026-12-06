@@ -49,11 +49,17 @@ long inputs and chunk boundaries. An empty result does not prove absence, includ
 for PII. Test classification-only versus mixed locate requests when both are used;
 do not assume adding extraction leaves other judgments unchanged.
 
-Treat all vendor claims—whether Perplexity's benchmark figures in the
-[release blog](https://www.perplexity.ai/hub/blog/perplexity-decider) (LLM-judge
-agreement, mixed locate metrics, repeat-stability figures) or TypeSafe's
-question-independence claims—as attributed starting evidence, not measured
-quality on your workload.
+Separate opaque vendor benchmarks from cheap, directly testable API properties.
+Treat headline benchmark figures—such as Perplexity's
+[release blog](https://www.perplexity.ai/hub/blog/perplexity-decider) LLM-judge
+agreement and mixed-locate numbers—as directional starting evidence rather than
+measured quality on your workload. For mechanical properties that are trivial to
+check directly (question independence across batched calls, repeat-call
+stability, and choice option-order sensitivity), run a small 2–4 call sanity
+check on whichever provider you evaluate instead of relying on prose claims:
+send one question alone versus batched with extra unrelated or conflicting
+questions over identical `state`, and replay or permute options on a few
+boundary cases.
 
 ## Tune policy to consequences
 
