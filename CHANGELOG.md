@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.18
+
+- Synchronize all live Perplexity Decisions v1.3 and TypeSafe/Jev 1.14 smoke checks and baseline dates to **6 December 2026**:
+  - Re-ran all 10 Perplexity v1.3 smoke checks (`examples/pplx-decision-smoke/smoke-results.json`, including 5/5 identical repeats on the starter `curl` and mixed `locate` Standard/Flash examples) and updated `examples/pplx-decision-smoke/README.md`.
+  - Reconciled every displayed latency, token count, and probability in `docs/pplx-decision/guide.md`, `docs/pplx-decision/worked-example.md`, and `skills/pplx-decision/references/api-snapshot.md` directly against the 6 December 2026 live outputs, and aligned baseline check dates across `skills/pplx-decision/{SKILL.md,README.md,references/api-snapshot.md,references/locate.md,references/web-grounding.md}`.
+
 ## v0.5.17
 
 - Replace the blanket `"Require equal caveats on every vendor's claims"` rule in `skills/cold-eyes-audit/SKILL.md` with **Apply symmetric framing, not false equivalence**: flags asymmetric hedging (`"X documents/claims..."`), pinning general phenomena only on the candid vendor who documented them, and false equivalence between opaque vendor benchmarks and cheap, directly testable tool or API behaviors.

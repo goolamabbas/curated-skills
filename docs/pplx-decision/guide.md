@@ -2,7 +2,7 @@
 
 Build apps that route, score, rerank, and extract text spans using Perplexity's hosted Decisions API, instead of parsing chat replies. Use this skill with your AI coding assistant to design, implement, evaluate, or migrate an integration.
 
-Covers Perplexity's hosted `/v1/decisions` API (**Decider v1.3** and **Flash v1.3**), checked **4 December 2026** (if upgrading from an earlier version, revalidate thresholds and grouping). Example calls below use real v1.3 responses recorded in [`examples/pplx-decision-smoke/`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json) (not a benchmark). Independent guide adapted by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
+Covers Perplexity's hosted `/v1/decisions` API (**Decider v1.3** and **Flash v1.3**), checked **6 December 2026** (if upgrading from an earlier version, revalidate thresholds and grouping). Example calls below use real v1.3 responses recorded in [`examples/pplx-decision-smoke/`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json) (not a benchmark). Independent guide adapted by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
 
 ## What is a decision model?
 
@@ -36,7 +36,7 @@ curl https://api.perplexity.ai/v1/decisions \
   }'
 ```
 
-Recorded response from `pplx-decider-v1.3` (`131` input tokens, `422 ms` median across 5 identical runs, cost under `$0.00001`; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
+Recorded response from `pplx-decider-v1.3` (`131` input tokens, `400 ms` median across 5 identical runs, cost under `$0.00001`; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
 
 ```json
 {
@@ -286,7 +286,7 @@ Suppose your application checks whether a software project has published a newer
 }
 ```
 
-Put the entity and key facts early in `state` because they help form the search query. Inspect the returned `search_results` rather than triggering an action from probability alone. Naming an official site helps identify the subject, though it does not restrict retrieval to that domain. In our recorded Standard v1.3 call, this payload returned `noul: 0.999`, 5 `search_results`, `1` billed search in `usage.tool_calls_details`, and `3,270` input tokens (`1.87 s`; [artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)).
+Put the entity and key facts early in `state` because they help form the search query. Inspect the returned `search_results` rather than triggering an action from probability alone. Naming an official site helps identify the subject, though it does not restrict retrieval to that domain. In our recorded Standard v1.3 call, this payload returned `noul: 0.9995`, 5 `search_results`, `1` billed search in `usage.tool_calls_details`, and `4,036` input tokens (`688 ms`; [artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)).
 
 Even when searches return no evidence, the API can still answer from supplied state. See the [grounding reference](../../skills/pplx-decision/references/web-grounding.md) for evidence checks, freshness, SDK typing caveats, and billing.
 
@@ -318,7 +318,7 @@ Use `locate` when you need exact words from supplied text, such as a product nam
 }
 ```
 
-Recorded response from `pplx-decider-v1.3` (`99` input tokens, `379 ms` median across 5 identical runs; `pplx-decider-flash-v1.3` also returned `"Lisbon"` at `23..29` in 5 of 5 runs at `272 ms` median; [artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
+Recorded response from `pplx-decider-v1.3` (`99` input tokens, `354 ms` median across 5 identical runs; `pplx-decider-flash-v1.3` also returned `"Lisbon"` at `23..29` in 5 of 5 runs at `270 ms` median; [artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
 
 ```json
 {
@@ -442,7 +442,7 @@ These references are optional reading for you; the agent loads whichever ones yo
 
 - [Choose between Standard, Flash, and Jev](model-comparison.md): default recommendation, vendor-reported figures, limits, and practitioner checklist.
 - [From a customer message to an actionable support decision](worked-example.md): three-ticket support triage walkthrough with real live Standard and Flash v1.3 responses.
-- [Live smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/README.md): raw requests, responses, and `x-request-id`s from 3 December 2026.
+- [Live smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/README.md): raw requests, responses, and `x-request-id`s from 6 December 2026.
 - [Project opportunities](../../skills/pplx-decision/references/project-opportunities.md): spot high-leverage judgments in an existing codebase.
 - [Text extraction](../../skills/pplx-decision/references/locate.md): exact spans, source offsets, SDK typing caveats, and evaluation.
 - [Web grounding](../../skills/pplx-decision/references/web-grounding.md): evidence paths, freshness, SDK typing caveats, and retrieval billing.

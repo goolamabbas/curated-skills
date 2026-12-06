@@ -1,6 +1,6 @@
 # Extract matching text with locate
 
-Covers Standard and Flash **v1.3**, checked **4 December 2026** against the
+Covers Standard and Flash **v1.3**, checked **6 December 2026** against the
 [Decisions guide](https://docs.perplexity.ai/docs/decisions/decisions#locate)
 and [endpoint](https://docs.perplexity.ai/api-reference/decisions-post).
 A mixed `locate` + `noul` request was verified across 5 runs each on both

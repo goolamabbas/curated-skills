@@ -1,6 +1,6 @@
 # Use web evidence in Decisions
 
-Perplexity v1.3 and Parallel documentation checked **3 December 2026**; a small
+Perplexity v1.3 and Parallel documentation checked **6 December 2026**; a small
 `mode: "web_grounding"` request was smoke-tested live on Standard
 (`pplx-decider-v1.3`; see
 [smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),

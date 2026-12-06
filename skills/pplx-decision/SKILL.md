@@ -14,7 +14,7 @@ Start from the user-visible behavior and identify the semantic judgments
 it requires. Keep deterministic rules and execution in application code.
 Preserve the user's stack and requested scope.
 
-This skill’s baseline is hosted **v1.3**, checked **4 December 2026**. Preserve an
+This skill’s baseline is hosted **v1.3**, checked **6 December 2026**. Preserve an
 explicitly selected model; verify its contract rather than silently upgrading it.
 For an upgrade, revalidate thresholds and request grouping.
 
@@ -40,7 +40,7 @@ mandatory audit.
 
 ## Documentation and baseline
 
-Start from [api-snapshot.md](references/api-snapshot.md) (checked **4 December 2026**).
+Start from [api-snapshot.md](references/api-snapshot.md) (checked **6 December 2026**).
 Fetch live Perplexity documentation when the task depends on current pricing,
 rate limits, or a model newer than v1.3, when the API returns an unexpected `400`,
 or when this baseline is more than 30 days old. Live docs win any conflict:

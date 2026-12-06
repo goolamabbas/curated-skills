@@ -1,6 +1,6 @@
 # Perplexity Decisions API baseline
 
-Baseline checked **4 December 2026** for `pplx-decider-v1.3` and
+Baseline checked **6 December 2026** for `pplx-decider-v1.3` and
 `pplx-decider-flash-v1.3`: models, grouping, pricing, limits, locate, grounding,
 errors, and timing observations. This is a dated documentation baseline backed by
 small live v1.3 smoke checks (not a benchmark or a promise about future releases).
@@ -17,7 +17,7 @@ Sources: [quickstart](https://docs.perplexity.ai/docs/decisions/quickstart.md),
 
 ## Evidence limits
 
-- Checked against live Perplexity documentation on **4 December 2026**, with
+- Checked against live Perplexity documentation on **6 December 2026**, with
   live smoke calls against `pplx-decider-v1.3` and `pplx-decider-flash-v1.3`
   (including 5-run stability checks on the starter `curl` and mixed `locate`
   examples) confirming HTTP 200 contract shapes and `usage.tool_calls_details`
@@ -188,10 +188,10 @@ workload latency. Perplexity's Decisions guide uses a 30-second client timeout
 in its starter examples, and the
 [ticket-triage cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage/README.md)
 reports 150 to 250 ms for most small requests (590 to 659 input tokens) with
-occasional multi-second responses. In our 3–4 December 2026 smoke checks on 99 to
+occasional multi-second responses. In our 6 December 2026 smoke checks on 99 to
 347 input tokens ([smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),
-ungrounded calls took 0.27 to 0.62 s and a single grounded call (3,270 tokens)
-took 1.87 s. The API submits a mixed `locate` + decision request as one
+ungrounded calls took 0.27 to 0.40 s (median) and a single grounded call (4,036
+tokens) took 0.69 s. The API submits a mixed `locate` + decision request as one
 inference call counting `state` once (internal forward-pass count undocumented;
 measure latency directly). Large inputs, overflow splitting, web retrieval, and
 load can add significant latency. The OpenAPI spec documents a gateway timeout at
