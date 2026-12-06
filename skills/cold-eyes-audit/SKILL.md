@@ -61,10 +61,13 @@ under inspection:
   - *Check structured ground truth:* Flag comparative numbers pulled solely
     from scraped page text without verifying structured data, APIs, or live
     state.
-  - *Apply symmetric skepticism:* Flag one-sided comparisons that critique one
-    vendor's benchmarks while accepting another vendor's claims at face value,
-    or that omit published figures cutting against the draft's thesis. Require
-    equal caveats on every vendor's claims.
+  - *Apply symmetric framing, not false equivalence:* Flag comparisons that
+    state one option's specs as plain facts while hedging another's
+    (`"X documents/claims..."`), pin a general phenomenon only on the candid
+    vendor who warned about it, or omit figures cutting against the draft's
+    thesis. Separate opaque vendor benchmarks (which need caveats) from basic
+    tool or API behaviors that are cheap to verify live — test those directly
+    when possible instead of dismissing both sides with blanket skepticism.
 
 ## Pass 2: First-60-seconds reader friction and prose hygiene
 
