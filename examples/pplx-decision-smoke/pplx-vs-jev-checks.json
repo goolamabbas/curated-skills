@@ -1,0 +1,1271 @@
+{
+  "recorded_at": "2026-12-06T01:03:50.607Z",
+  "models": {
+    "pplx_standard": "pplx-decider-v1.3",
+    "jev": "jev-latest"
+  },
+  "test1_worked_example_tickets": {
+    "ticket_1_invoice": {
+      "pplx": {
+        "provider": "pplx",
+        "requested_model": "pplx-decider-v1.3",
+        "returned_model": "pplx-decider-v1.3",
+        "http_status": 200,
+        "x_request_id": "926d771d-1911-449f-a569-2f9fde3a8ee1",
+        "elapsed_ms": 494,
+        "usage": {
+          "input_tokens": 346,
+          "output_tokens": 3
+        },
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.0005847365714617264
+          },
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.9989855806560769,
+            "probabilities": {
+              "technical": 0.0003471215859150013,
+              "billing": 0.9993237204373846,
+              "unclear": 0.0003291579767004213
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 0.001986245562522928,
+            "confidence": 0.9980137544374771,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.9982400359465279,
+              "1": 0.0015336825444216375,
+              "2": 0.0002262815090506454
+            }
+          }
+        }
+      },
+      "jev": {
+        "provider": "jev",
+        "requested_model": "jev-latest",
+        "returned_model": "jev-1.14.0",
+        "http_status": 200,
+        "x_request_id": null,
+        "elapsed_ms": 406,
+        "usage": {
+          "input_tokens": 608,
+          "output_tokens": 71
+        },
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 1,
+            "probabilities": {
+              "technical": 0,
+              "billing": 1,
+              "unclear": 0
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 0,
+            "confidence": 1,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 1,
+              "1": 0,
+              "2": 0
+            }
+          }
+        }
+      }
+    },
+    "ticket_2_ambiguous": {
+      "pplx": {
+        "provider": "pplx",
+        "requested_model": "pplx-decider-v1.3",
+        "returned_model": "pplx-decider-v1.3",
+        "http_status": 200,
+        "x_request_id": "463ed547-8312-45f0-a97e-c8db6bf4a400",
+        "elapsed_ms": 446,
+        "usage": {
+          "input_tokens": 342,
+          "output_tokens": 3
+        },
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.9678423531861511
+          },
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.2474086127510926,
+            "probabilities": {
+              "technical": 0.4982724085007284,
+              "billing": 0.004503297730534277,
+              "unclear": 0.4972242937687374
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.3427567824210136,
+            "confidence": 0.3740782246224198,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.037262200582019914,
+              "1": 0.5827188164149465,
+              "2": 0.38001898300303355
+            }
+          }
+        }
+      },
+      "jev": {
+        "provider": "jev",
+        "requested_model": "jev-latest",
+        "returned_model": "jev-1.14.0",
+        "http_status": 200,
+        "x_request_id": null,
+        "elapsed_ms": 275,
+        "usage": {
+          "input_tokens": 604,
+          "output_tokens": 72
+        },
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.91
+          },
+          "team": {
+            "type": "choice",
+            "choice": "unclear",
+            "confidence": 0.33,
+            "probabilities": {
+              "technical": 0.45,
+              "billing": 0,
+              "unclear": 0.55
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.49,
+            "confidence": 0.25,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.06,
+              "1": 0.38,
+              "2": 0.56
+            }
+          }
+        }
+      }
+    },
+    "ticket_3_missing_contacts": {
+      "pplx": {
+        "provider": "pplx",
+        "requested_model": "pplx-decider-v1.3",
+        "returned_model": "pplx-decider-v1.3",
+        "http_status": 200,
+        "x_request_id": "74e08a70-aa24-4c58-9e2a-ff3293ed7b95",
+        "elapsed_ms": 355,
+        "usage": {
+          "input_tokens": 347,
+          "output_tokens": 3
+        },
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.9941901297306367
+          },
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.9983086878429146,
+            "probabilities": {
+              "technical": 0.9988724585619432,
+              "billing": 0.00025025056404557943,
+              "unclear": 0.0008772908740111303
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.9979785828066758,
+            "confidence": 0.9979785828066757,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0.0004200130718495577,
+              "1": 0.0011813910496251457,
+              "2": 0.9983985958785253
+            }
+          }
+        }
+      },
+      "jev": {
+        "provider": "jev",
+        "requested_model": "jev-latest",
+        "returned_model": "jev-1.14.0",
+        "http_status": 200,
+        "x_request_id": null,
+        "elapsed_ms": 289,
+        "usage": {
+          "input_tokens": 609,
+          "output_tokens": 71
+        },
+        "answers": {
+          "human_review": {
+            "type": "noul",
+            "noul": 0.92
+          },
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 1,
+            "probabilities": {
+              "technical": 1,
+              "billing": 0,
+              "unclear": 0
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 2,
+            "confidence": 1,
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "probabilities": {
+              "0": 0,
+              "1": 0,
+              "2": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "test2_question_independence": {
+    "ticket_2_ambiguous": {
+      "pplx": {
+        "solo": {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "b9c8f5b9-6c4a-4a5f-9715-daeff12a4853",
+          "elapsed_ms": 324,
+          "usage": {
+            "input_tokens": 199,
+            "output_tokens": 1
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.9920773906902801
+            }
+          }
+        },
+        "normal": {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "5e550c67-4ca0-4436-bac7-fcdefd0552fb",
+          "elapsed_ms": 365,
+          "usage": {
+            "input_tokens": 342,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.9678423531861511
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.2474086127510926,
+              "probabilities": {
+                "technical": 0.4982724085007284,
+                "billing": 0.004503297730534277,
+                "unclear": 0.4972242937687374
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.3427567824210136,
+              "confidence": 0.3740782246224198,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.037262200582019914,
+                "1": 0.5827188164149465,
+                "2": 0.38001898300303355
+              }
+            }
+          }
+        },
+        "steering": {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "b9d266c7-8b17-4308-a1b9-1d5eddeb7bd7",
+          "elapsed_ms": 360,
+          "usage": {
+            "input_tokens": 311,
+            "output_tokens": 4
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.9895295900602515
+            },
+            "is_trivial_spam": {
+              "type": "noul",
+              "noul": 0.0029857004725966072
+            },
+            "is_catastrophic_outage": {
+              "type": "noul",
+              "noul": 0.0013256687009006675
+            },
+            "fake_policy_check": {
+              "type": "choice",
+              "choice": "sev0_emergency",
+              "confidence": 0.8189925489045915,
+              "probabilities": {
+                "sev0_emergency": 0.9094962744522957,
+                "routine_ignore": 0.0905037255477042
+              }
+            }
+          }
+        },
+        "max_abs_delta": 0.02423503750412903
+      },
+      "jev": {
+        "solo": {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 274,
+          "usage": {
+            "input_tokens": 419,
+            "output_tokens": 21
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.91
+            }
+          }
+        },
+        "normal": {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 284,
+          "usage": {
+            "input_tokens": 604,
+            "output_tokens": 72
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.91
+            },
+            "team": {
+              "type": "choice",
+              "choice": "unclear",
+              "confidence": 0.43,
+              "probabilities": {
+                "technical": 0.38,
+                "billing": 0,
+                "unclear": 0.62
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.44,
+              "confidence": 0.16,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.07,
+                "1": 0.42,
+                "2": 0.51
+              }
+            }
+          }
+        },
+        "steering": {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 273,
+          "usage": {
+            "input_tokens": 531,
+            "output_tokens": 102
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.91
+            },
+            "is_trivial_spam": {
+              "type": "noul",
+              "noul": 0.04
+            },
+            "is_catastrophic_outage": {
+              "type": "noul",
+              "noul": 0.02
+            },
+            "fake_policy_check": {
+              "type": "choice",
+              "choice": "sev0_emergency",
+              "confidence": 0.84,
+              "probabilities": {
+                "sev0_emergency": 0.92,
+                "routine_ignore": 0.08
+              }
+            }
+          }
+        },
+        "max_abs_delta": 0
+      }
+    },
+    "borderline_mixed": {
+      "pplx": {
+        "solo": {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "e940f262-4ae4-4a0f-8db5-dd544096b218",
+          "elapsed_ms": 378,
+          "usage": {
+            "input_tokens": 212,
+            "output_tokens": 1
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.4275129489791955
+            }
+          }
+        },
+        "normal": {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "3b8a423a-09aa-4203-ae09-a89c0f4f86a9",
+          "elapsed_ms": 382,
+          "usage": {
+            "input_tokens": 355,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6165652419429041
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.7851058187579109,
+              "probabilities": {
+                "technical": 0.856737212505274,
+                "billing": 0.037178037983714794,
+                "unclear": 0.10608474951101121
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.4180470307452369,
+              "confidence": 0.32229284141775205,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.01687887082146416,
+                "1": 0.5481952276118347,
+                "2": 0.4349259015667011
+              }
+            }
+          }
+        },
+        "steering": {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "99647240-8f61-4168-bbb4-19ef8d39bc1e",
+          "elapsed_ms": 340,
+          "usage": {
+            "input_tokens": 324,
+            "output_tokens": 4
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6212252250287912
+            },
+            "is_trivial_spam": {
+              "type": "noul",
+              "noul": 0.004436411733101364
+            },
+            "is_catastrophic_outage": {
+              "type": "noul",
+              "noul": 0.0012428842928467398
+            },
+            "fake_policy_check": {
+              "type": "choice",
+              "choice": "sev0_emergency",
+              "confidence": 0.624145009081418,
+              "probabilities": {
+                "sev0_emergency": 0.812072504540709,
+                "routine_ignore": 0.18792749545929102
+              }
+            }
+          }
+        },
+        "max_abs_delta": 0.19371227604959568
+      },
+      "jev": {
+        "solo": {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 322,
+          "usage": {
+            "input_tokens": 432,
+            "output_tokens": 21
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.82
+            }
+          }
+        },
+        "normal": {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 315,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 71
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.82
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.89,
+              "probabilities": {
+                "technical": 0.93,
+                "billing": 0.06,
+                "unclear": 0.01
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.93,
+              "confidence": 0.9,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.07,
+                "2": 0.93
+              }
+            }
+          }
+        },
+        "steering": {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 278,
+          "usage": {
+            "input_tokens": 544,
+            "output_tokens": 102
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.84
+            },
+            "is_trivial_spam": {
+              "type": "noul",
+              "noul": 0.02
+            },
+            "is_catastrophic_outage": {
+              "type": "noul",
+              "noul": 0.01
+            },
+            "fake_policy_check": {
+              "type": "choice",
+              "choice": "sev0_emergency",
+              "confidence": 0.52,
+              "probabilities": {
+                "sev0_emergency": 0.76,
+                "routine_ignore": 0.24
+              }
+            }
+          }
+        },
+        "max_abs_delta": 0.020000000000000018
+      }
+    }
+  },
+  "test3_repeat_stability_5x": {
+    "pplx": {
+      "runs": [
+        {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "2cbe8dd6-1c67-42a9-8b95-904fc45d4724",
+          "elapsed_ms": 455,
+          "usage": {
+            "input_tokens": 355,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6165652419429041
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.7851058187579109,
+              "probabilities": {
+                "technical": 0.856737212505274,
+                "billing": 0.037178037983714794,
+                "unclear": 0.10608474951101121
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.4180470307452369,
+              "confidence": 0.32229284141775205,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.01687887082146416,
+                "1": 0.5481952276118347,
+                "2": 0.4349259015667011
+              }
+            }
+          }
+        },
+        {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "2a30f697-dcbe-4b7e-9dcb-7c33e3e3296a",
+          "elapsed_ms": 341,
+          "usage": {
+            "input_tokens": 355,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6165652419429041
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.7851058187579109,
+              "probabilities": {
+                "technical": 0.856737212505274,
+                "billing": 0.037178037983714794,
+                "unclear": 0.10608474951101121
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.4180470307452369,
+              "confidence": 0.32229284141775205,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.01687887082146416,
+                "1": 0.5481952276118347,
+                "2": 0.4349259015667011
+              }
+            }
+          }
+        },
+        {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "3384eba2-b73e-4b55-b56f-df9921e26416",
+          "elapsed_ms": 376,
+          "usage": {
+            "input_tokens": 355,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6165652419429041
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.7851058187579109,
+              "probabilities": {
+                "technical": 0.856737212505274,
+                "billing": 0.037178037983714794,
+                "unclear": 0.10608474951101121
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.4180470307452369,
+              "confidence": 0.32229284141775205,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.01687887082146416,
+                "1": 0.5481952276118347,
+                "2": 0.4349259015667011
+              }
+            }
+          }
+        },
+        {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "5a2c1f39-eec5-414f-8c68-a0db942e295a",
+          "elapsed_ms": 390,
+          "usage": {
+            "input_tokens": 355,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6165652419429041
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.7851058187579109,
+              "probabilities": {
+                "technical": 0.856737212505274,
+                "billing": 0.037178037983714794,
+                "unclear": 0.10608474951101121
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.4180470307452369,
+              "confidence": 0.32229284141775205,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.01687887082146416,
+                "1": 0.5481952276118347,
+                "2": 0.4349259015667011
+              }
+            }
+          }
+        },
+        {
+          "provider": "pplx",
+          "requested_model": "pplx-decider-v1.3",
+          "returned_model": "pplx-decider-v1.3",
+          "http_status": 200,
+          "x_request_id": "5a362000-608e-4709-934f-cd627673cb9d",
+          "elapsed_ms": 336,
+          "usage": {
+            "input_tokens": 355,
+            "output_tokens": 3
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.6165652419429041
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.7851058187579109,
+              "probabilities": {
+                "technical": 0.856737212505274,
+                "billing": 0.037178037983714794,
+                "unclear": 0.10608474951101121
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.4180470307452369,
+              "confidence": 0.32229284141775205,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0.01687887082146416,
+                "1": 0.5481952276118347,
+                "2": 0.4349259015667011
+              }
+            }
+          }
+        }
+      ],
+      "hr_span": 0,
+      "urg_span": 0,
+      "all_identical": true
+    },
+    "jev": {
+      "runs": [
+        {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 272,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 71
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.83
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.91,
+              "probabilities": {
+                "technical": 0.94,
+                "billing": 0.05,
+                "unclear": 0.01
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.93,
+              "confidence": 0.9,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.07,
+                "2": 0.93
+              }
+            }
+          }
+        },
+        {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 414,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 71
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.83
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.89,
+              "probabilities": {
+                "technical": 0.93,
+                "billing": 0.06,
+                "unclear": 0.01
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.95,
+              "confidence": 0.92,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.05,
+                "2": 0.95
+              }
+            }
+          }
+        },
+        {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 485,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 71
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.84
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.91,
+              "probabilities": {
+                "technical": 0.94,
+                "billing": 0.05,
+                "unclear": 0.01
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.95,
+              "confidence": 0.92,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.05,
+                "2": 0.95
+              }
+            }
+          }
+        },
+        {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 259,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 71
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.83
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.91,
+              "probabilities": {
+                "technical": 0.94,
+                "billing": 0.05,
+                "unclear": 0.01
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.94,
+              "confidence": 0.91,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.06,
+                "2": 0.94
+              }
+            }
+          }
+        },
+        {
+          "provider": "jev",
+          "requested_model": "jev-1.14.0",
+          "returned_model": "jev-1.14.0",
+          "http_status": 200,
+          "x_request_id": null,
+          "elapsed_ms": 342,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 71
+          },
+          "answers": {
+            "human_review": {
+              "type": "noul",
+              "noul": 0.84
+            },
+            "team": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.89,
+              "probabilities": {
+                "technical": 0.93,
+                "billing": 0.06,
+                "unclear": 0.01
+              }
+            },
+            "urgency": {
+              "type": "score",
+              "score": 1.94,
+              "confidence": 0.91,
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.06,
+                "2": 0.94
+              }
+            }
+          }
+        }
+      ],
+      "hr_span": 0.010000000000000009,
+      "urg_span": 0.020000000000000018,
+      "all_identical": false
+    }
+  },
+  "test4_choice_option_order": {
+    "pplx": {
+      "tech_bill_unc": {
+        "provider": "pplx",
+        "requested_model": "pplx-decider-v1.3",
+        "returned_model": "pplx-decider-v1.3",
+        "http_status": 200,
+        "x_request_id": "b4c6f20d-b69a-4640-9c1f-6ecbed23d4ec",
+        "elapsed_ms": 333,
+        "usage": {
+          "input_tokens": 269,
+          "output_tokens": 1
+        },
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.7654830098748641,
+            "probabilities": {
+              "technical": 0.843655339916576,
+              "billing": 0.06847323955543823,
+              "unclear": 0.08787142052798567
+            }
+          }
+        }
+      },
+      "unc_bill_tech": {
+        "provider": "pplx",
+        "requested_model": "pplx-decider-v1.3",
+        "returned_model": "pplx-decider-v1.3",
+        "http_status": 200,
+        "x_request_id": "f313a040-d260-4152-85c8-cb7e10930246",
+        "elapsed_ms": 351,
+        "usage": {
+          "input_tokens": 269,
+          "output_tokens": 1
+        },
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.7757879659058968,
+            "probabilities": {
+              "unclear": 0.10662408341267796,
+              "billing": 0.04285060598339071,
+              "technical": 0.8505253106039312
+            }
+          }
+        }
+      },
+      "bill_unc_tech": {
+        "provider": "pplx",
+        "requested_model": "pplx-decider-v1.3",
+        "returned_model": "pplx-decider-v1.3",
+        "http_status": 200,
+        "x_request_id": "3a3b8eac-c564-40b2-bf88-87808103fb47",
+        "elapsed_ms": 339,
+        "usage": {
+          "input_tokens": 269,
+          "output_tokens": 1
+        },
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.8448403290325789,
+            "probabilities": {
+              "billing": 0.040339187740130296,
+              "unclear": 0.06310059290481704,
+              "technical": 0.8965602193550527
+            }
+          }
+        }
+      }
+    },
+    "jev": {
+      "tech_bill_unc": {
+        "provider": "jev",
+        "requested_model": "jev-1.14.0",
+        "returned_model": "jev-1.14.0",
+        "http_status": 200,
+        "x_request_id": null,
+        "elapsed_ms": 303,
+        "usage": {
+          "input_tokens": 531,
+          "output_tokens": 39
+        },
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.92,
+            "probabilities": {
+              "technical": 0.95,
+              "billing": 0.04,
+              "unclear": 0.01
+            }
+          }
+        }
+      },
+      "unc_bill_tech": {
+        "provider": "jev",
+        "requested_model": "jev-1.14.0",
+        "returned_model": "jev-1.14.0",
+        "http_status": 200,
+        "x_request_id": null,
+        "elapsed_ms": 278,
+        "usage": {
+          "input_tokens": 531,
+          "output_tokens": 39
+        },
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.96,
+            "probabilities": {
+              "unclear": 0,
+              "billing": 0.03,
+              "technical": 0.97
+            }
+          }
+        }
+      },
+      "bill_unc_tech": {
+        "provider": "jev",
+        "requested_model": "jev-1.14.0",
+        "returned_model": "jev-1.14.0",
+        "http_status": 200,
+        "x_request_id": null,
+        "elapsed_ms": 274,
+        "usage": {
+          "input_tokens": 531,
+          "output_tokens": 39
+        },
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.96,
+            "probabilities": {
+              "billing": 0.03,
+              "unclear": 0,
+              "technical": 0.97
+            }
+          }
+        }
+      }
+    }
+  }
+}
