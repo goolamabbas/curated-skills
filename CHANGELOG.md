@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0
+
+- Add **`gemini-decision`** as the 7th curated skill (3 everyday + 4 builder), covering Google's natively multimodal Gemini Decisions API (`gemini-decision-1`, `v1beta`):
+  - **Installable skill (`skills/gemini-decision/`):** Added `SKILL.md`, `README.md`, `LICENSE`, `agents/openai.yaml`, `references/api-snapshot.md`, and `references/multimodal-and-evaluation.md` covering `input` Content blocks, `true_description`/`false_description` `noul` bounds (`0.01`–`0.99`), alphabetical `choice` key sorting, raw top-probability `confidence`, `low` vs. `medium` resolution budgeting, and HTTP `400` safety-block handling.
+  - **Reader guide & live multimodal fixtures (`docs/gemini-decision/guide.md`, `examples/gemini-decision-smoke/`):** Generated and tested self-contained MIT-licensed fixtures live against `gemini-decision-1` on 8 December 2026: 1-page A4 draft invoice PDF (`low` vs. `medium`), customer-return mug photo + JSON (`low` vs. `medium`), two raw M4A voicemails (zero transcription step), public MP4 video clip, and the 3 shared support-triage tickets + question-independence, repeat-stability, and option-order checks.
+  - **Three-provider comparison (`docs/pplx-decision/{model-comparison.md,guide.md,worked-example.md}`):** Expanded the decision-model comparison and 3-ticket walkthrough to cover Perplexity v1.3, TypeSafe/Jev 1.14, and Gemini Decision 1 side by side with recorded live numbers and all three `confidence` definitions.
+  - **Site, packaging & social card (`site/build.mjs`, `site/og-card.png`, `README.md`, `install.md`, `ATTRIBUTION.md`):** Registered `gemini-decision`, switched the 4 builder cards to a balanced 2x2 grid (`cards-2`), added Python/JavaScript copy buttons, published `gemini-decision` media assets in `_site/skills/gemini-decision/assets/`, and refreshed `site/og-card.png` for all 7 skills.
+
 ## v0.5.18
 
 - Synchronize all live Perplexity Decisions v1.3 and TypeSafe/Jev 1.14 smoke checks and baseline dates to **6 December 2026**:

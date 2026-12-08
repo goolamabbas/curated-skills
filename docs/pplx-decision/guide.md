@@ -253,7 +253,7 @@ Both Perplexity's optional grounding and Parallel's Decisions API share retrieve
 
 ### Instructions vs. criteria
 
-A useful mental model across decision-model APIs (Perplexity Decisions, TypeSafe/Jev, and Parallel Decisions) is the split between `instructions` and `criteria`: **`instructions` frames the question** (what judgment or signal to look for in `state`), while **`criteria` defines the answer space and rubric** (what counts as `true`/`false`, the allowed option keys and their meanings, or the ordered scoring levels).
+A useful mental model across decision-model APIs (Perplexity Decisions, TypeSafe/Jev, Parallel Decisions, and [Google Gemini Decision 1](../gemini-decision/guide.md)) is the split between `instructions` and `criteria`: **`instructions` frames the question** (what judgment or signal to look for in `state`—or `input` on Gemini), while **`criteria` defines the answer space and rubric** (what counts as `true`/`false`—`true_description`/`false_description` on Gemini—the allowed option keys and their meanings, or the ordered scoring levels).
 
 | Type | Role of `instructions` | Role of `criteria` (Perplexity schema) |
 | --- | --- | --- |
@@ -338,7 +338,7 @@ Your application can highlight the span directly for a reviewer. `end` is exclus
 
 ## Choose a model to evaluate
 
-**Within Perplexity, start with Standard (`pplx-decider-v1.3`)** and move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set at high volume. Compare **TypeSafe/Jev (`jev-1.14.0`)** whenever you want independent parallel question evaluation, versioned serving IDs in every response, `Box` image-region detection, or already run on TypeSafe.
+**Within Perplexity, start with Standard (`pplx-decider-v1.3`)** and move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set at high volume. Compare **TypeSafe/Jev (`jev-1.14.0`)** for independent parallel text/image evaluation, versioned serving IDs, or `Box` detection, and see the dedicated [Gemini Decisions guide](../gemini-decision/guide.md) when your workflow needs **native audio, video, or PDF** decisions in one pass.
 
 | Candidate | Strongest fit | What to verify |
 | --- | --- | --- |

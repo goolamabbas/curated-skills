@@ -24,11 +24,12 @@ For developers and teams maintaining agent instructions, documentation sites, or
 | --- | --- | --- | --- |
 | **AGENTS.md Author** | Draft, audit, or prune `AGENTS.md` project rules so coding agents actually follow them. | [Use AGENTS.md Author](skills/agents-md-author/README.md) | [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) |
 | **GitHub Pages Guide** | Turn a repository into a clear, readable educational website on GitHub Pages. | [Use GitHub Pages Guide](skills/github-pages-guide/README.md) | [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip) |
-| **Perplexity Decisions** | Choose between Perplexity Standard, Flash, and TypeSafe/Jev and build apps using structured probability judgments. | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
+| **Perplexity Decisions** | Choose between Perplexity Standard, Flash, TypeSafe/Jev, and Gemini Decision 1 and build apps using Perplexity's Decisions API. | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
+| **Gemini Decisions** | Build multimodal apps using Google's Gemini Decisions API (`gemini-decision-1`) across text, images, audio, video, and PDFs. | [Use Gemini Decisions](docs/gemini-decision/guide.md) | [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip) |
 
 ## Installation
 
-Skills are plain-text playbooks. They install no runtime packages and require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key).
+Skills are plain-text playbooks. They install no runtime packages and require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions or Gemini Decisions from code you build still uses your own API key).
 
 ### Option 1: Point-and-click ZIP upload (Claude Web, Desktop, or Cowork)
 
@@ -45,7 +46,7 @@ Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Dr
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, or `all six skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
+Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, `gemini-decision`, or `all seven skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
 
 ### Manual folder copy & CLI shortcuts
 

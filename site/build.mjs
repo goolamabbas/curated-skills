@@ -75,8 +75,19 @@ const skills = [
     category: 'Decision models',
     hook: 'Turn context into structured judgments.',
     summary:
-      'Build apps that route, score, rerank, and extract text with Perplexity’s Decisions API, and compare Standard, Flash, and TypeSafe/Jev.',
+      'Build apps that route, score, rerank, and extract text with Perplexity’s Decisions API, and compare Perplexity, TypeSafe/Jev, and Gemini Decision 1.',
     sampleAsk: 'Use the pplx-decision skill to assess this project',
+  },
+  {
+    id: 'gemini-decision',
+    group: 'builder',
+    guideSource: 'docs/gemini-decision/guide.md',
+    name: 'Gemini Decisions',
+    category: 'Multimodal decisions',
+    hook: 'Score text, images, audio, video, and PDFs in one pass.',
+    summary:
+      'Build multimodal apps with Google’s Gemini Decisions API (gemini-decision-1) for fast yes/no, choice, and rubric decisions with zero output tokens or separate OCR/ASR.',
+    sampleAsk: 'Use the gemini-decision skill to build a multimodal triage demo',
   },
 ];
 
@@ -94,6 +105,14 @@ const documentationPages = new Map([
   ['docs/pplx-decision/guide.md', 'skills/pplx-decision/index.html'],
   [comparisonSource, 'skills/pplx-decision/model-comparison.html'],
   [workedExampleSource, 'skills/pplx-decision/worked-example.html'],
+  ['docs/gemini-decision/guide.md', 'skills/gemini-decision/index.html'],
+]);
+
+const publishedMedia = new Map([
+  ['examples/gemini-decision-smoke/invoice-draft.pdf', 'skills/gemini-decision/assets/invoice-draft.pdf'],
+  ['examples/gemini-decision-smoke/return-mug.jpg', 'skills/gemini-decision/assets/return-mug.jpg'],
+  ['examples/gemini-decision-smoke/voicemail-routine.m4a', 'skills/gemini-decision/assets/voicemail-routine.m4a'],
+  ['examples/gemini-decision-smoke/voicemail-urgent.m4a', 'skills/gemini-decision/assets/voicemail-urgent.m4a'],
 ]);
 
 const sources = [
@@ -165,9 +184,25 @@ function render(text, source, current) {
       } else if (normalized === 'json') {
         headLabel = 'Example JSON';
         buttonLabel = 'Copy JSON';
+      } else if (normalized === 'python' || normalized === 'py') {
+        headLabel = 'Python';
+        buttonLabel = 'Copy Python';
+      } else if (normalized === 'javascript' || normalized === 'js' || normalized === 'ts' || normalized === 'typescript') {
+        headLabel = 'JavaScript';
+        buttonLabel = 'Copy code';
       }
       const copyBtn = buttonLabel ? `<button class="copy" type="button" data-label="${esc(buttonLabel)}">${esc(buttonLabel)}</button>` : '';
       return `<div class="code-wrap"><div class="code-head"><span>${esc(headLabel)}</span>${copyBtn}</div><pre><code>${esc(codeText)}</code></pre></div>`;
+    },
+    image({ href, text: alt }) {
+      const style = 'display:block;max-width:540px;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:14px 0;';
+      if (/^https?:/.test(href)) {
+        return `<img src="${esc(href)}" alt="${esc(alt || '')}" style="${style}">`;
+      }
+      const target = path.posix.normalize(path.posix.join(path.posix.dirname(source), href));
+      const dest = publishedMedia.get(target) || target;
+      const url = relLink(current, dest);
+      return `<img src="${esc(url)}" alt="${esc(alt || '')}" style="${style}">`;
     },
     link({ href, tokens }) {
       const label = this.parser.parseInline(tokens);
@@ -187,9 +222,11 @@ function render(text, source, current) {
       let url =
         path.posix.basename(target) === 'LICENSE'
           ? relLink(current, 'LICENSE.html')
-          : docs.has(target)
-            ? relLink(current, pageFor(target))
-            : relLink(current, target);
+          : publishedMedia.has(target)
+            ? relLink(current, publishedMedia.get(target))
+            : docs.has(target)
+              ? relLink(current, pageFor(target))
+              : relLink(current, target);
       if (fragment) url += '#' + fragment;
       else if (target === 'README.md' && label.trim() === 'Back to all skills') url += '#skills';
       return `<a href="${esc(url)}">${label}</a>`;
@@ -230,7 +267,7 @@ function shell(
   <meta property="og:image" content="${siteUrl}og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Curated Skills: 6 open-source Agent Skills under MIT">
+  <meta property="og:image:alt" content="Curated Skills: 7 open-source Agent Skills under MIT">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -380,7 +417,7 @@ const homeBody = `
       <h3>Builders &amp; AI agent workflows</h3>
       <p>For developers and teams maintaining agent rules, documentation sites, or decision-model software.</p>
     </div>
-    <div class="cards cards-3">
+    <div class="cards cards-2">
       ${builderCards}
     </div>
   </div>
@@ -391,7 +428,7 @@ const homeBody = `
   <div class="section-head">
     <p class="eyebrow">Install in under a minute</p>
     <h2>Two easy ways to add a skill.</h2>
-    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs such as Perplexity Decisions from code you build still uses your own API key).</p>
+    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs such as Perplexity Decisions or Gemini Decisions from code you build still uses your own API key).</p>
   </div>
 
   <div class="install-grid">
@@ -416,7 +453,7 @@ const homeBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, or <code>all six skills</code>.</p>
+      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, or <code>all seven skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
@@ -627,6 +664,9 @@ write(
 write('LICENSE', fs.readFileSync(path.join(root, 'LICENSE')));
 for (const s of skills) {
   write(`skills/${s.id}/LICENSE`, fs.readFileSync(path.join(root, 'skills', s.id, 'LICENSE')));
+}
+for (const [srcRel, destRel] of publishedMedia.entries()) {
+  write(destRel, fs.readFileSync(path.join(root, srcRel)));
 }
 
 console.log(`Built ${list(out).length} files in _site. Guides and examples derive from maintained Markdown.`);
