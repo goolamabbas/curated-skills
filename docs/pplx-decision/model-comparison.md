@@ -1,8 +1,8 @@
-# Choose between Standard, Flash, and Jev
+# Choose between Perplexity, TypeSafe/Jev, and Gemini Decision 1
 
-All three return structured judgments your code can act on directly: a yes/no probability (`noul`), a choice, or a rubric score. **Within Perplexity**, start on **Standard (`pplx-decider-v1.3`)** and move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set. Compare **TypeSafe/Jev (`jev-1.14.0`)** whenever you want independent parallel question evaluation, explicit serving-version IDs in every response, `Box` image-region detection, or already run on TypeSafe.
+All four models return structured judgments your code can act on directly: a yes/no probability (`noul`), a choice, or a rubric score. **Within Perplexity**, start on **Standard (`pplx-decider-v1.3`)** and move to **Flash (`pplx-decider-flash-v1.3`)** only after it passes your labelled evaluation set. Compare **TypeSafe/Jev (`jev-1.14.0`)** for independent parallel text/image evaluation, explicit serving-version IDs, or `Box` image-region detection, and **Google Gemini Decision 1 (`gemini-decision-1`)** whenever your inputs include **native audio, video, or PDFs**, up to 1,000 strictly isolated questions, or you want a free Google AI Studio prototyping tier (see the dedicated [Gemini Decisions guide](../gemini-decision/guide.md)).
 
-Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API, checked **6 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
+Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API (checked **6 December 2026**) plus Google's hosted **Gemini Decision 1 (`v1beta`)** API (checked **8 December 2026**). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
 
 ## Where to start
 
@@ -10,7 +10,8 @@ Covers Perplexity's hosted **v1.3** API and TypeSafe's hosted **Jev** API, check
 | --- | --- | --- |
 | **Perplexity Standard** (`pplx-decider-v1.3`) | Default Perplexity starting point: `$0.02/M`, 256K default context, 15M TPM default limit, plus Perplexity-only `mode: "web_grounding"` and `locate` text-span extraction. | Accuracy on hard or ambiguous cases, tail latency, and whether adding or removing questions shifts shared-state answers. |
 | **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High-volume, well-scoped Perplexity workloads at `$0.01/M` (half of Standard) once Standard sets a quality baseline. | That accuracy holds without raising human-review volume, and that traffic fits Flash's lower `4M` TPM default limit. |
-| **TypeSafe/Jev** (`jev-1.14.0`) | Workflows that benefit from independent parallel question evaluation (such as speculative fan-out), versioned serving IDs in every response, `Box` image-region detection, or existing TypeSafe stacks (`$0.042/M`, 64K/32K default or opt-in 262K). | Accuracy on your labelled cases, whether inputs fit default 64K/32K limits (or need the opt-in 262K header), and TypeSafe's midpoint score-confidence baseline. |
+| **TypeSafe/Jev** (`jev-1.14.0`) | Independent parallel text/image evaluation (such as speculative fan-out), versioned serving IDs in every response, `Box` image-region detection, or existing TypeSafe stacks (`$0.042/M`, 64K/32K default or opt-in 262K). | Accuracy on your labelled cases, whether inputs fit default 64K/32K limits (or need the opt-in 262K header), and TypeSafe's midpoint score-confidence baseline. |
+| **Gemini Decision 1** (`gemini-decision-1`) | Native **audio, video, PDF**, and image decisions with zero separate OCR/ASR, up to 1,000 strictly isolated questions, alphabetical key-order invariance, and a no-cost AI Studio prototyping tier (`$0.10/M` paid, 256K context; [Gemini guide](../gemini-decision/guide.md)). | `low` vs. `medium` media resolution cost/accuracy, `noul` bounds (`0.01`–`0.99`), raw top-probability `confidence`, and HTTP `400` safety-block handling. |
 
 ### Vendor benchmarks vs. self-verifiable properties
 
@@ -29,15 +30,15 @@ Treat headline accuracy benchmarks as starting evidence only. By contrast, mecha
 - **Question independence (2 calls):** Send Question A alone, then send Question A batched with extra unrelated or conflicting questions over the exact same `state`, and compare the returned probabilities.
 - **Repeat & option-order stability (a few calls):** Replay identical requests and permute choice option ordering on a small sample of your own boundary cases.
 
-#### Recorded live sanity checks (6 December 2026)
+#### Recorded live sanity checks (6–8 December 2026)
 
-Running those checks live against `pplx-decider-v1.3` and `jev-1.14.0` on our support-triage policy and a borderline mixed ticket (`n = 1` per permutation, `5` repeat runs; small smoke check, not a benchmark; [full JSON artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)) showed:
+Running those checks live across `pplx-decider-v1.3` and `jev-1.14.0` (6 December 2026; [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)) plus `gemini-decision-1` (8 December 2026; [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json)) on our support-triage policy and a borderline mixed ticket (`n = 1` per permutation, `5` repeat runs; small smoke check, not a benchmark) showed:
 
-| Check | `pplx-decider-v1.3` | `jev-1.14.0` | Takeaway |
+| Check | `pplx-decider-v1.3` | `jev-1.14.0` | `gemini-decision-1` |
 | --- | --- | --- | --- |
-| **Question independence** (`human_review` solo vs. 3q normal / 4q steering batch on borderline ticket) | `0.4275` solo vs. `0.6166` (3q) and `0.6212` (4q) (**`+0.19`** shift) | `0.82` solo vs. `0.82` (3q) and `0.84` (4q) (`0.00` normal; `+0.02` steering, within repeat variance) | On borderline cases, shared-state batching on Perplexity can shift probabilities noticeably; Jev stayed isolated (`0.00` shift on both normal batches). |
-| **Repeat stability** (5 identical 3q calls on borderline ticket) | **5/5 bit-identical** (`0.616565`, span `0.000000`) | `0.01` span on `human_review` (`0.83`–`0.84`), `0.02` on `urgency`; 0 decision flips | Both were decision-stable; Jev reports 2-decimal probabilities with small run-to-run jitter. |
-| **Choice option-order sensitivity** (3 permutations of `team` options) | 0 flips (`technical`: `0.8437`–`0.8966`, span `0.053`) | 0 flips (`technical`: `0.95`–`0.97`, span `0.02`) | Neither model flipped its choice under option reordering on this case. |
+| **Question independence** (`human_review` solo vs. 3q normal / 4q steering batch) | `0.4275` solo vs. `0.6166` (3q) / `0.6212` (4q) (**`+0.19`** shift) | `0.82` solo vs. `0.82` (3q) / `0.84` (4q) (`0.00` normal; `+0.02` steering) | **`0.927644`** across solo, 3q, and 4q (**`0.000000`** shift, bit-identical) |
+| **Repeat stability** (5 identical 3q calls) | **5/5 identical** (`0.616565`, span `0.000000`) | `0.01` span on `human_review` (`0.83`–`0.84`), `0.02` on `urgency`; 0 flips | **5/5 identical values** (`0.927644`, span `0.000000`) |
+| **Choice option-order sensitivity** (3 permutations of `team`) | 0 flips (`technical`: `0.8437`–`0.8966`, span `0.053`) | 0 flips (`technical`: `0.95`–`0.97`, span `0.02`) | 0 flips, **bit-identical** (`technical`: `0.640272`, span `0.000000` via alphabetical sort) |
 
 ## How the requests differ
 
@@ -66,10 +67,11 @@ Prices below are USD per million input tokens; all three hosted services current
 | Standard v1.3 | Text and images; state plus each question must fit under 256K tokens (oversized question sets split into groups). | **$0.02/M**; state billed once per request (or per group on overflow). |
 | Flash v1.3 | Text and images; state plus each question must fit under 256K tokens. | **$0.01/M**; state billed once per request (or per group on overflow). |
 | Jev 1.13 / 1.14 | Text and images; 64K per request and 32K for state plus each question by default (opt-in 262K via header). | **$0.042/M**; state billed once per batched request ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). |
+| Gemini Decision 1 (`gemini-decision-1`) | Text, images, **audio, video, and PDFs**; 256K (`262,144`) tokens, up to 1,000 isolated questions. | **$0.10/M** (plus no-cost AI Studio prototyping tier); shared `input` billed once, zero OCR/ASR fees ([Gemini docs](https://aistudio.google.com/docs/decisions-api)). |
 
-Sources: [Perplexity models, grouping, and pricing](https://docs.perplexity.ai/docs/decisions/decisions#models), [TypeSafe models and limits](https://docs.typesafe.ai/models). Long contexts get slower and can lose accuracy on **any** model; TypeSafe defaults to 64K/32K and makes 262K opt-in via the `TypeSafe-Danger-Zone-Long-Context: true` header with an explicit warning, while Perplexity allows up to 256K by default. Evaluate long-document workloads separately on whichever provider you test. Perplexity image inputs have additional format, tile-count, and body-size limits; see the [API reference](../../skills/pplx-decision/references/api-snapshot.md#limits-and-images).
+Sources: [Perplexity models, grouping, and pricing](https://docs.perplexity.ai/docs/decisions/decisions#models), [TypeSafe models and limits](https://docs.typesafe.ai/models), and [Gemini Decisions API](https://aistudio.google.com/docs/decisions-api). Long contexts get slower and can lose accuracy on **any** model; TypeSafe defaults to 64K/32K and makes 262K opt-in via the `TypeSafe-Danger-Zone-Long-Context: true` header with an explicit warning, while Perplexity and Gemini allow 256K by default. Evaluate long-document workloads separately on whichever provider you test. Perplexity image inputs have additional format, tile-count, and body-size limits; see the [API reference](../../skills/pplx-decision/references/api-snapshot.md#limits-and-images).
 
-For **three questions over a 10,000-token state**, state alone costs **$0.0002 on Standard**, **$0.0001 on Flash**, and **$0.00042 on Jev** (state-only arithmetic excluding question tokens, overhead, and retries). Tokenization differs across providers, so compare actual returned `usage.input_tokens`, quality, latency, and human-review workload rather than token rates alone. See the [guide's cost breakdown](guide.md#what-a-small-workflow-might-cost).
+For **three questions over a 10,000-token text state**, shared context alone costs **$0.0002 on Standard**, **$0.0001 on Flash**, **$0.00042 on Jev**, and **$0.001 on Gemini Decision 1** (context-only arithmetic excluding question tokens, overhead, and retries; for audio/video/PDF workloads, Gemini avoids separate ASR/OCR charges). Tokenization differs across providers, so compare actual returned `usage.input_tokens`, quality, latency, and human-review workload rather than token rates alone. See the [guide's cost breakdown](guide.md#what-a-small-workflow-might-cost).
 
 **High-volume suitability is not a throughput guarantee:** Perplexity's [published default limits](https://docs.perplexity.ai/docs/decisions/decisions#request-limits) are 4 million tokens per minute for Flash versus 15 million for Standard, with 10 requests per second shared across both. Check your account limits early and request increases before scaling up.
 
@@ -84,7 +86,7 @@ Perplexity also supports [locate text extraction](../../skills/pplx-decision/ref
 - **Yes/no probability (`noul`)** estimates whether the statement is true. Near `0.5` means uncertainty, not medium urgency. `noul` has no separate `confidence` field.
 - **Choice** selects among supplied options. Option coverage matters: a confident choice cannot fix a missing category.
 - **Score** averages over ordered rubric levels. The weighted average can hide split uncertainty between extremes, so inspect the full distribution when it matters.
-- **Confidence** summarizes a distribution; Perplexity describes probabilities as calibrated, but verify calibration on your own labelled data before locking cutoffs. Perplexity and TypeSafe normalize `score` confidence differently, so never transfer cutoffs blindly between them.
+- **Confidence** differs across all three providers—never transfer cutoffs blindly between them: **Gemini Decision 1** sets `confidence` to the raw top-outcome probability (`max(probabilities)`, and `max(noul, 1 - noul)` on `noul`), **Perplexity** normalizes `score` confidence against average distance from the most likely level (no `confidence` on `noul`), and **TypeSafe/Jev** normalizes `score` confidence against distance from the rubric midpoint (no `confidence` on `noul`). Always verify calibration on your own labelled data before locking cutoffs.
 
 The [worked example](worked-example.md#turn-answers-into-application-behavior) connects these signals to application rules. Exact formulas, version identity, and migration checks are in the checklist below.
 

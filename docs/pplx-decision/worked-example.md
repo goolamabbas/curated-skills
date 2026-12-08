@@ -112,21 +112,24 @@ Apply explicit rules in code:
 
 Under these rules, the missing-contacts ticket goes to **high-priority human review** with **Technical Support as the suggested owner**. The `0.999` team probability never bypasses required human review.
 
-### Live results across all three messages (Standard v1.3, Flash v1.3, and Jev 1.14)
+### Live results across all three messages (Standard v1.3, Flash v1.3, Jev 1.14, and Gemini Decision 1)
 
-All rows below come from live calls on **6 December 2026**: Perplexity rows billed `342`–`347` input tokens each ([`smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)), and Jev rows sent `"model": "jev-latest"`, which returned `"model": "jev-1.14.0"` and billed `604`–`609` input tokens each (reflecting Jev's framing tokens on short payloads while still billing `state` once per batch; [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)). Urgency distributions list `(level 0, level 1, level 2)`.
+Perplexity rows (`342`–`347` input tokens; [`smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)) and Jev rows (`jev-latest` -> `jev-1.14.0`, `604`–`609` input tokens; [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)) come from live calls on **6 December 2026**; Gemini Decision 1 rows (`400`–`405` input tokens; [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json)) come from live calls on **8 December 2026**. Urgency distributions list `(level 0, level 1, level 2)`.
 
 | Message | Model | Live signals | Resulting action |
 | --- | --- | --- | --- |
 | **Invoice:** “Please send the invoice for last month's subscription. Everything is working.” | Standard v1.3 (`357 ms`) | Review **`0.001`**; team **billing (`0.999`)**; urgency `(0.998, 0.002, 0.000)`, score **`0.002`**. | **Auto-route to Billing** (review `< 0.20`, billing `>= 0.85`, level-2 `< 0.50`). |
 | | Flash v1.3 (`294 ms`) | Review **`0.003`**; team **billing (`0.998`)**; urgency `(0.995, 0.004, 0.001)`, score **`0.007`**. | **Auto-route to Billing.** |
 | | Jev 1.14 (`406 ms`) | Review **`0.08`**; team **billing (`1.00`)**; urgency `(1.00, 0.00, 0.00)`, score **`0.00`**. | **Auto-route to Billing.** |
+| | Gemini Decision 1 (`375 ms`) | Review **`0.039`**; team **billing (`0.998`)**; urgency `(0.981, 0.016, 0.003)`, score **`0.022`**. | **Auto-route to Billing.** |
 | **Unclear:** “Something changed after yesterday. Can you fix it?” | Standard v1.3 (`340 ms`) | Review **`0.968`**; team **technical (`0.498`)** vs unclear (`0.497`), `confidence: 0.247`; urgency `(0.037, 0.583, 0.380)`, score **`1.34`**. | **Human review** (review `>= 0.20`; top team probability also well below `0.85`). No high-priority flag. |
 | | Flash v1.3 (`288 ms`) | Review **`0.969`**; team **unclear (`0.590`)** vs technical (`0.405`), `confidence: 0.385`; urgency `(0.056, 0.718, 0.226)`, score **`1.17`**. | **Human review** (both review `>= 0.20` and team `unclear`). No high-priority flag. |
 | | Jev 1.14 (`275 ms`) | Review **`0.91`**; team **unclear (`0.55`)** vs technical (`0.45`), `confidence: 0.33`; urgency `(0.06, 0.38, 0.56)`, score **`1.49`** (`confidence: 0.25`). | **High-priority human review** (review `>= 0.20`, team `unclear`, and level-2 `0.56 >= 0.50`). |
+| | Gemini Decision 1 (`394 ms`) | Review **`0.948`**; team **unclear (`0.687`)**, `confidence: 0.687`; urgency `(0.041, 0.212, 0.748)`, score **`1.71`** (`confidence: 0.748`). | **High-priority human review** (review `>= 0.20`, team `unclear`, and level-2 `0.748 >= 0.50`). |
 | **Missing contacts:** “After importing a CSV, my saved contacts disappeared. My team cannot work.” | Standard v1.3 (`342 ms`) | Review **`0.994`**; team **technical (`0.999`)**; urgency `(0.000, 0.001, 0.998)`, score **`2.00`**. | **High-priority human review**, suggested owner **Technical Support**. |
 | | Flash v1.3 (`302 ms`) | Review **`0.713`**; team **technical (`0.998`)**; urgency `(0.001, 0.004, 0.995)`, score **`1.99`**. | **High-priority human review**, suggested owner **Technical Support**. |
 | | Jev 1.14 (`289 ms`) | Review **`0.92`**; team **technical (`1.00`)**; urgency `(0.00, 0.00, 1.00)`, score **`2.00`**. | **High-priority human review**, suggested owner **Technical Support**. |
+| | Gemini Decision 1 (`357 ms`) | Review **`0.974`**; team **technical (`0.998`)**; urgency `(0.000, 0.006, 0.994)`, score **`1.99`**. | **High-priority human review**, suggested owner **Technical Support**. |
 
 Notice three practical lessons directly in the live numbers:
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gemini Decisions"
+  short_description: "Build multimodal Gemini Decisions API apps"

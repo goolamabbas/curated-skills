@@ -11,4 +11,6 @@ Curated and maintained by Yusuf Goolamabbas.
 
 - **Perplexity Decisions:** Adapted by Yusuf Goolamabbas for Perplexity Decisions, inspired by [TypeSafe’s Jev skill](https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md) and [ryana’s Jevify prompt](https://github.com/ryana/jevify/blob/87a9ef3674f111c74bb33cccd3bfa56bd0c4a15c/README.md). The contributed `pplx-decision` adaptation is MIT-licensed. See [its guide](docs/pplx-decision/guide.md#origin-and-license). This is not an official Perplexity or TypeSafe publication.
 
+- **Gemini Decisions:** Authored and maintained by Yusuf Goolamabbas as part of this collection, grounded in Google's official [Gemini Decisions API documentation](https://aistudio.google.com/docs/decisions-api) and live multimodal verification runs. See [its guide](docs/gemini-decision/guide.md#origin-and-license). This is an independent guide, not an official Google publication.
+
 Permissions above apply to these adaptations; they do not assert that all upstream work is MIT-licensed. Attribution does not imply endorsement of the collection.
