@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.1
+
+- Fold five field-tested upgrades into `skills/cold-eyes-audit/` (`SKILL.md` kept tight within its existing word budget, synced with `README.md`):
+  - **Pass 1 (`X -> Y` symmetry & public evidence labels):** Require matching units, denominators, time windows, and execution setups across comparison badges, and verify that every cited public log, transcript, or receipt exists at its public URL and matches its label (`"raw log"` vs. `"verification summary"`).
+  - **Pass 2 (test-artifact framing, rendered/OG parity & post-pivot drift):** Flag headlines, subheads, or tab labels that lead with specific lab benchmarks instead of the universal question class; inspect `<title>`, `og:*`, `og:image`, rendered HTML (for leaked Markdown syntax), and tab wrapping on web pages; and spot-check inner pages, metadata, and starter prompts for fossilized wording after a positioning pivot.
+
 ## v0.7.0
 
 - Add **`exa-decision`** as the 8th curated skill and third sibling in the Decision Models family, covering web-grounded calibrated judgments via Exa Decisions (`POST /search` `decisions` + `outputSchema`, and hosted Exa MCP `web_search_advanced_exa`, powered by TypeSafe's Jev model):
