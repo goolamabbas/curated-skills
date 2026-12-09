@@ -1,20 +1,67 @@
 # Exa Decisions
 
-Build **web-grounded** qualification, screening, and policy-triage workflows that retrieve filtered live web evidence and score up to **100 calibrated yes/no, choice, and rubric questions** in a single search request—at **`$0` extra charge** beyond standard Exa Search pricing.
+Turn web search from raw information retrieval into a **decision primitive**: retrieve filtered live web evidence and score up to **100 calibrated yes/no, choice, and rubric questions** in a single search call—at **`$0` extra charge** beyond standard Exa Search pricing.
 
-Covers Exa Decisions (`POST https://api.exa.ai/search` and hosted Exa MCP `web_search_advanced_exa`, powered by TypeSafe's Jev model), checked **9 December 2026**. Every output, payload size, and cost below comes from live runs recorded in [`examples/exa-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json) (not a benchmark).
+Traditional agentic search grabs web pages, dumps highlights into a generative "System Two" LLM, burns tokens and latency, and hopes the model notices when sources are thin or contradictory. Exa Decisions splits the job cleanly across three layers (**Retrieve → Judge → Act**): **Exa** retrieves and filters live web evidence (`domain`, `date`, `category`, `maxAgeHours`), **TypeSafe's Jev** (a fast, calibrated "System One" model embedded inside Search) evaluates your questions into probabilities or explicit refusals, and **your AI assistant or application code** acts above high confidence, discards clear fails, and re-searches or escalates the uncertain middle band.
+
+You can use it two ways: **power users** ask in plain English inside Claude, ChatGPT, Codex, or OpenCode via hosted Exa MCP with zero JSON required; **builders** call `POST https://api.exa.ai/search` directly and can pair `decisions` with `outputSchema` in one `$0.007` Auto search. Covers Exa Decisions on REST and hosted Exa MCP, checked **9 December 2026**, with live recorded runs in [`examples/exa-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json) (not a benchmark).
 
 **Scope & companion guides:** This guide is unabashedly focused on building with **Exa Decisions** (web-grounded judgment). For neutral comparisons across five search providers plus X—and multi-provider research routing—see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
 
-## Retrieve -> Judge -> Act in one call
+## Five classes of questions this unlocks
 
-Ordinary web search hands your code raw pages and leaves you paying a generative LLM to read and parse them. Exa Decisions couples filtered neural/category web search (`includeDomains`, `startPublishedDate`, `category`, `maxAgeHours`) directly with **Jev** calibrated probabilities (`noul`, `choice`, `score`, plus automatic `refusal`), and lets you pair **`decisions`** with **`outputSchema`** in the exact same `POST /search` call:
+The shift is moving from *"tell me about X"* to *"given live web evidence, classify, score, or qualify X with confidence I can act on"*:
 
-- Need an exact string, URL, date, or dollar figure (with field-level citations)? Put it in **`outputSchema`**.
-- Need a standardized probability your code can threshold, sort, or escalate on? Put it in **`decisions`**.
-- Cost: **`$0` extra** beyond standard Exa Search pricing (`Lite` `$4/1k`, `Auto` `$7/1k`, `Deep` metered), with **$10/month free recurring credits + $10 bonus** on Exa Starter accounts (no card).
+1. **Entity status & classification:** *"Is this company still operating independently, acquired, or shut down?"* or *"Does it sell mainly to businesses rather than consumers?"*
+2. **Qualification & fit scoring:** *"How strongly does this vendor fit our developer-infrastructure ICP (0–3)?"* or *"Is the product actively expanding into enterprise?"*
+3. **Self-checking research loops:** *"How completely do these retrieved pages actually answer my question (0–3)?"* — automatically re-search or widen domains when confidence is low instead of summarizing thin snippets.
+4. **Risk, compliance & hidden-catch signals:** *"Is there any public litigation or regulatory enforcement in the last 3 years?"* or *"Does this travel, license, or tax rule have an exception that changes my decision?"*
+5. **Threshold-gated shortlist filtering:** *"Only surface candidates where fit is high and evidence is complete; flag the uncertain middle band instead of burying me in 20 half-baked links."*
 
-### Your first dual request (`decisions` + `outputSchema` in one `$0.007` call)
+**Why Exa's MCP integration is distinct right now:** Over hosted MCP today, Exa is the only search provider embedding calibrated `noul`/`choice`/`score` judgments plus automatic `refusal` directly inside filtered web Search (`web_search_advanced_exa` with domain, date, category, and freshness filters at `$0` extra over Search). By comparison, Perplexity Context `criteria` scores 1–5 yes/no checks over URLs you already know, and Parallel `web_decisions` runs as a separate standalone decision call rather than coupled to filtered Search or `outputSchema`.
+
+## Try it in 2 minutes: plain-English MCP vs. direct API
+
+### Option A: Plain-English hosted MCP (Claude, ChatGPT, Codex, OpenCode — zero JSON)
+
+Wire the **scoped** hosted Exa MCP URL so you get filters and Decisions without enabling billable Agent tools:
+
+```bash
+https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa
+```
+
+- **Avoid the bare URL and 1-click directory trap:** Bare `https://mcp.exa.ai/mcp` exposes only `web_search_exa` and `web_fetch_exa` (**no `decisions`**). Signed-in 1-click Claude/ChatGPT directory connectors also omit `web_search_advanced_exa` while turning on billable **`agent_run`** by default. Append `&login` to the scoped URL above for OAuth + `$10/month` free credits (add `,agent_tools&login` only if you intentionally want Agent).
+- **Ask in plain English:** You never have to write JSON or `snake_case` keys in chat. Ask *"Screen these four open-source tools for permissive licenses and active maintenance; pass clear matches, rule out clear fails, and flag anything uncertain"* and let your assistant populate `decisions` on `web_search_advanced_exa` (with `highlightsMaxCharacters: 250` to keep context compact—our live Playwright check returned all 3 scores plus highlights in **`5,747` bytes**).
+
+### Option B: Direct REST API (`decisions` + `outputSchema` in one `$0.007` call)
+
+In code, put exact extracted facts (names, URLs, dates, dollar amounts, with per-field grounding citations) in **`outputSchema`**, and put routable judgments in **`decisions`**. Both run together in one `POST https://api.exa.ai/search` (`type: "auto"`) call at **`$0` extra** beyond standard Search pricing (`Lite` `$4/1k`, `Auto` `$7/1k`, `Deep` metered; free Starter accounts include **$10/month recurring credits + $10 bonus**, no card).
+
+Recorded live response for Supabase (`https://supabase.com`) on **9 December 2026** (`2,498 ms`, `8,979` bytes total, **`costDollars.total = $0.007`**; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json)):
+
+```json
+{
+  "costDollars": { "total": 0.007, "search": { "neural": 0.007 } },
+  "output": {
+    "content": {
+      "company_name": "Supabase",
+      "primary_database": "Postgres",
+      "official_website": "https://supabase.com"
+    }
+  },
+  "decisions": {
+    "answers": {
+      "is_open_source": { "type": "noul", "noul": 1 },
+      "status": { "type": "choice", "choice": "operating", "probabilities": { "operating": 1, "acquired": 0, "shut_down": 0 }, "confidence": 1 },
+      "developer_fit": { "type": "score", "score": 3, "probabilities": { "0": 0, "1": 0, "2": 0, "3": 1 }, "confidence": 1 },
+      "evidence_sufficiency": { "type": "score", "score": 2.9, "probabilities": { "0": 0, "1": 0, "2": 0.09, "3": 0.91 }, "confidence": 0.91 }
+    }
+  }
+}
+```
+
+<details>
+<summary>Inspect &amp; copy the full dual-request curl (Supabase, $0.007 live run)</summary>
 
 ```bash
 curl -s -X POST "https://api.exa.ai/search" \
@@ -79,63 +126,9 @@ curl -s -X POST "https://api.exa.ai/search" \
   }'
 ```
 
-Recorded live response on **9 December 2026** (`2,498 ms`, `8,979` bytes total, **`costDollars.total = $0.007`** — zero surcharge for either `outputSchema` or the 4 `decisions` questions; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json)):
-
-```json
-{
-  "costDollars": { "total": 0.007, "search": { "neural": 0.007 } },
-  "output": {
-    "content": {
-      "company_name": "Supabase",
-      "primary_database": "Postgres",
-      "official_website": "https://supabase.com"
-    }
-  },
-  "decisions": {
-    "answers": {
-      "is_open_source": { "type": "noul", "noul": 1 },
-      "status": { "type": "choice", "choice": "operating", "probabilities": { "operating": 1, "acquired": 0, "shut_down": 0 }, "confidence": 1 },
-      "developer_fit": { "type": "score", "score": 3, "probabilities": { "0": 0, "1": 0, "2": 0, "3": 1 }, "confidence": 1 },
-      "evidence_sufficiency": { "type": "score", "score": 2.9, "probabilities": { "0": 0, "1": 0, "2": 0.09, "3": 0.91 }, "confidence": 0.91 }
-    }
-  }
-}
-```
-
-## Install this skill
-
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` if you only want it inside one repository):
-
-```text
-Install the exa-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
-```
-
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files**, download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions workflows without local repository access.
-
-<details>
-<summary>Manual folder copy & CLI options</summary>
-
-- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill exa-decision --global` (installs directly from the repository rather than the checksummed release ZIP).
-- **Manual folder install:** Unzip [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) and copy the complete `exa-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, `references/`, and `agents/`) into your app's skills directory (`~/.claude/skills/`, `~/.agents/skills/`, `~/.config/opencode/skills/`, or `~/.commandcode/skills/`).
-
 </details>
 
-See the [full installation guide](../../README.md#installation) for checksums and troubleshooting.
-
-## Hosted Exa MCP setup (and the 1-click trap)
-
-Exa Decisions is also live on hosted Exa MCP through **`web_search_advanced_exa`**, but you must opt in explicitly:
-
-- **Use this scoped MCP URL (filters + Decisions, without billable Agent tools):**
-
-```text
-https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa
-```
-
-- **Why not bare `https://mcp.exa.ai/mcp` or 1-click directory connectors?** Bare `https://mcp.exa.ai/mcp` exposes only `web_search_exa` and `web_fetch_exa` (**no `decisions`**). Signed-in 1-click Claude/ChatGPT directory connectors also omit `web_search_advanced_exa` while enabling billable **`agent_run`** by default. Append `&login` to the scoped URL above for OAuth + `$10/mo` free credits (only add `,agent_tools&login` if you explicitly want Agent).
-- **Keep MCP context light:** Pass `highlightsMaxCharacters: 250` alongside `decisions`—our live Playwright MCP check returned all 3 calibrated judgments plus source highlights in just **`5,747` bytes** (about 65% smaller than verbose retrieval).
-
-## Live smoke checks & why `evidence_sufficiency` matters
+## Live smoke checks and four engineering rules
 
 | Live check (9 December 2026) | Surface & cost | Key live output | Lesson |
 | --- | --- | --- | --- |
@@ -146,7 +139,7 @@ https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_ex
 ### Four engineering rules that prevent silent bugs
 
 1. **Name the exact domain in `decisionPrompt`:** Always pin the target website (e.g., `https://supabase.com`) so similarly named companies cannot pollute judgments. (`systemPrompt` does not affect decisions.)
-2. **Gate on `evidence_sufficiency` and handle `refusal`:** Add a 0–3 `evidence_sufficiency` score instead of an `"unknown"` choice option, check `answer.type === "refusal"`, and require both high top probability (`>= 0.85`) and adequate evidence (`>= 2.0`) before auto-passing.
+2. **Gate on `evidence_sufficiency` and handle `refusal`:** Add a 0–3 `evidence_sufficiency` score instead of an `"unknown"` choice option, check `answer.type === "refusal"`, and require both high top probability (`>= 0.85`) and adequate evidence (`>= 2.0`) before auto-passing—or trigger a wider re-search when sufficiency is low.
 3. **Know Exa's `confidence` scale:** Live runs returned raw top probability (`0.3333` on a 3-way tie), so a low cutoff like `confidence > 0.30` will not filter out uniform ties.
 4. **Respect `lite`, compliance, and region gates:** Use `type: "auto"` with `maxAgeHours: 0` for fresh reads (`lite` is cache-only and rejects `maxAgeHours`/`subpages`). Exa Decisions works with Zero Data Retention (ZDR), but is currently **not** supported under HIPAA (`400 INVALID_REQUEST_BODY`) or on Exa's EU region endpoint (`400 FEATURE_UNAVAILABLE_IN_REGION`).
 
@@ -161,6 +154,26 @@ https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_ex
 
 Read the full side-by-side comparison in [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](../pplx-decision/model-comparison.md).
 
+## Install this skill
+
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` if you only want it inside one repository):
+
+```text
+Install the exa-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
+```
+
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files**, download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions workflows or run plain-English MCP checks without local repository access.
+
+<details>
+<summary>Manual folder copy & CLI options</summary>
+
+- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill exa-decision --global` (installs directly from the repository rather than the checksummed release ZIP).
+- **Manual folder install:** Unzip [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) and copy the complete `exa-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, `references/`, and `agents/`) into your app's skills directory (`~/.claude/skills/`, `~/.agents/skills/`, `~/.config/opencode/skills/`, or `~/.commandcode/skills/`).
+
+</details>
+
+See the [full installation guide](../../README.md#installation) for checksums and troubleshooting.
+
 ## Copyable examples
 
 Paste one of these prompts into your coding agent or chat assistant (replace bracketed placeholders before sending):
@@ -172,6 +185,15 @@ Use the exa-decision skill to screen [4 companies, tools, or policies] against
 these requirements: [list your 2-3 must-haves in plain English].
 Pass clear high-confidence matches, rule out clear fails, flag anything
 uncertain or thinly documented, and cite the exact official URLs behind each call.
+```
+
+### Run a self-checking policy or risk lookup (re-search when evidence is thin)
+
+```text
+Use the exa-decision skill to check [rule, policy exception, or vendor compliance
+question] using live official sources. Score how completely the retrieved pages
+actually answer the question; if evidence sufficiency is low or uncertain, widen
+the query or domains once before reporting what is confirmed versus unsettled.
 ```
 
 ### Build a dual `POST /search` (`decisions` + `outputSchema`) pipeline
