@@ -181,8 +181,9 @@ Gemini Decision 1, Perplexity Decisions (`v1.3`), and TypeSafe/Jev (`1.14`) shar
 - Choose **Gemini Decision 1 (`$0.10/M`)** when your inputs include **audio, video, or PDFs**, when you want up to **1,000 strictly isolated questions** in one pass, or when you want a **no-cost prototyping tier** in Google AI Studio.
 - Choose **Perplexity Standard/Flash (`$0.02/$0.01/M`)** for lower-cost text/image routing, built-in `mode: "web_grounding"`, or `locate` text-span extraction.
 - Choose **TypeSafe/Jev (`$0.042/M`)** for independent parallel text/image evaluation with explicit versioned serving IDs in every response or `Box` image-region detection.
+- Choose [**Exa Decisions**](../exa-decision/guide.md) (`$0` extra over Search) when judgments must run directly over **live filtered web search** (`includeDomains`, `date`, `category`, `outputSchema`, automatic `refusal`).
 
-Read the full side-by-side comparison (including live question-independence, repeat-stability, and option-order checks across all three providers) in [Choose between Perplexity, TypeSafe/Jev, and Gemini Decision 1](../pplx-decision/model-comparison.md) and the [3-ticket worked example](../pplx-decision/worked-example.md).
+Read the full side-by-side comparison across all four surfaces in [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](../pplx-decision/model-comparison.md) and the [3-ticket worked example](../pplx-decision/worked-example.md).
 
 ## Copyable examples
 

@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-09",
+  "note": "Live smoke checks against Exa Decisions (POST https://api.exa.ai/search and hosted MCP web_search_advanced_exa) recorded on 9 December 2026 (API key omitted; not a benchmark).",
+  "records": {
+    "check1_dual_decisions_and_output_schema": {
+      "recorded_at": "2026-12-09T10:11:54.313Z",
+      "endpoint": "https://api.exa.ai/search",
+      "http_status": 200,
+      "elapsed_ms": 2498,
+      "raw_response_bytes": 8979,
+      "request": {
+        "query": "Supabase (https://supabase.com) open source Postgres platform company",
+        "type": "auto",
+        "numResults": 8,
+        "contents": {
+          "highlights": {
+            "maxCharacters": 250
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "company_name": {
+              "type": "string"
+            },
+            "primary_database": {
+              "type": "string"
+            },
+            "official_website": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "company_name",
+            "primary_database",
+            "official_website"
+          ]
+        },
+        "decisions": {
+          "decisionPrompt": "Answer about Supabase, the developer platform at https://supabase.com. Ignore unrelated entities.",
+          "questions": {
+            "is_open_source": {
+              "type": "noul",
+              "instructions": "Is Supabase built around an open-source Postgres platform?",
+              "criteria": {
+                "true": "Official sources or docs describe Supabase as an open-source Postgres developer platform.",
+                "false": "Supabase is closed-source or not Postgres-based."
+              }
+            },
+            "status": {
+              "type": "choice",
+              "instructions": "What is Supabase's operating status today?",
+              "criteria": {
+                "operating": "Actively operating as an independent company",
+                "acquired": "Acquired by or merged into another company",
+                "shut_down": "Shut down or discontinued"
+              }
+            },
+            "developer_fit": {
+              "type": "score",
+              "instructions": "How strongly does Supabase fit a developer-infrastructure ICP?",
+              "criteria": [
+                "Not a software or developer company",
+                "Software, not aimed at developers",
+                "Partly aimed at developers",
+                "Core developer-infrastructure platform"
+              ]
+            },
+            "evidence_sufficiency": {
+              "type": "score",
+              "instructions": "How complete and authoritative are the retrieved pages for answering these questions?",
+              "criteria": [
+                "No relevant evidence",
+                "Weak or indirect mentions only",
+                "Mostly supported with minor gaps",
+                "Directly confirmed by authoritative sources"
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "requestId": "c48a1d77caab224c7121f9b6d73d82bb",
+        "resolvedSearchType": "",
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "output": {
+          "content": {
+            "primary_database": "Postgres",
+            "company_name": "Supabase",
+            "official_website": "https://supabase.com"
+          },
+          "grounding": [
+            {
+              "field": "primary_database",
+              "citations": [
+                {
+                  "url": "https://supabase.com/",
+                  "title": "Supabase"
+                },
+                {
+                  "url": "https://github.com/supabase/supabase",
+                  "title": "supabase/supabase"
+                },
+                {
+                  "url": "https://supabase.com/solutions/postgres-developers",
+                  "title": "Supabase for Postgres Developers"
+                },
+                {
+                  "url": "https://supabase.com/docs",
+                  "title": "Supabase Docs"
+                }
+              ],
+              "confidence": "high"
+            },
+            {
+              "field": "company_name",
+              "citations": [
+                {
+                  "url": "https://supabase.com/",
+                  "title": "Supabase"
+                },
+                {
+                  "url": "https://linkedin.com/company/supabase",
+                  "title": "supabase"
+                }
+              ],
+              "confidence": "high"
+            },
+            {
+              "field": "official_website",
+              "citations": [
+                {
+                  "url": "https://supabase.com/",
+                  "title": "Supabase"
+                },
+                {
+                  "url": "https://github.com/supabase/supabase",
+                  "title": "supabase/supabase"
+                },
+                {
+                  "url": "https://linkedin.com/company/supabase",
+                  "title": "supabase"
+                }
+              ],
+              "confidence": "high"
+            }
+          ]
+        },
+        "decisions": {
+          "answers": {
+            "is_open_source": {
+              "type": "noul",
+              "noul": 1
+            },
+            "status": {
+              "type": "choice",
+              "choice": "operating",
+              "probabilities": {
+                "operating": 1,
+                "acquired": 0,
+                "shut_down": 0
+              },
+              "confidence": 1
+            },
+            "developer_fit": {
+              "type": "score",
+              "score": 3,
+              "legend": {
+                "0": "Not a software or developer company",
+                "1": "Software, not aimed at developers",
+                "2": "Partly aimed at developers",
+                "3": "Core developer-infrastructure platform"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "3": 1
+              },
+              "confidence": 1
+            },
+            "evidence_sufficiency": {
+              "type": "score",
+              "score": 2.9,
+              "legend": {
+                "0": "No relevant evidence",
+                "1": "Weak or indirect mentions only",
+                "2": "Mostly supported with minor gaps",
+                "3": "Directly confirmed by authoritative sources"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0,
+                "2": 0.09,
+                "3": 0.91
+              },
+              "confidence": 0.91
+            }
+          }
+        },
+        "results": [
+          {
+            "title": "Supabase",
+            "url": "https://supabase.com/"
+          },
+          {
+            "title": "One of the world's fastest-growing open source communities | Supabase",
+            "url": "https://supabase.com/company"
+          },
+          {
+            "title": "supabase/supabase",
+            "url": "https://github.com/supabase/supabase"
+          },
+          {
+            "title": "supabase",
+            "url": "https://linkedin.com/company/supabase"
+          },
+          {
+            "title": "Supabase for Postgres Developers",
+            "url": "https://supabase.com/solutions/postgres-developers"
+          },
+          {
+            "title": "Supabase Open Source Community",
+            "url": "https://supabase.com/open-source"
+          },
+          {
+            "title": "Supabase Docs",
+            "url": "https://supabase.com/docs"
+          },
+          {
+            "title": "Supabase",
+            "url": "https://capitalg.com/portfolio/supabase/"
+          }
+        ]
+      }
+    },
+    "check2_thin_coverage_uncertainty": {
+      "recorded_at": "2026-12-09T10:11:55.515Z",
+      "endpoint": "https://api.exa.ai/search",
+      "http_status": 200,
+      "elapsed_ms": 1195,
+      "raw_response_bytes": 5318,
+      "request": {
+        "query": "Zelquor Photonics Inc zelquor-photonics-nonexistent.example 2026 Series C valuation",
+        "type": "auto",
+        "numResults": 5,
+        "contents": {
+          "highlights": {
+            "maxCharacters": 250
+          }
+        },
+        "decisions": {
+          "decisionPrompt": "Answer strictly about Zelquor Photonics Inc. at https://zelquor-photonics-nonexistent.example. Do not guess from similarly named companies.",
+          "questions": {
+            "raised_series_c": {
+              "type": "noul",
+              "instructions": "Did Zelquor Photonics Inc. raise a Series C round in 2026?"
+            },
+            "status": {
+              "type": "choice",
+              "instructions": "What is Zelquor Photonics Inc.'s operating status?",
+              "criteria": {
+                "operating": "Actively operating",
+                "acquired": "Acquired",
+                "shut_down": "Shut down"
+              }
+            },
+            "evidence_sufficiency": {
+              "type": "score",
+              "instructions": "How much direct evidence do the retrieved pages provide about Zelquor Photonics Inc.?",
+              "criteria": [
+                "No direct evidence about this entity",
+                "Sparse or ambiguous mentions",
+                "Partial coverage",
+                "Clear authoritative coverage"
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "requestId": "7425ceaff19b01cb83432a66998b35b7",
+        "resolvedSearchType": "",
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "decisions": {
+          "answers": {
+            "raised_series_c": {
+              "type": "noul",
+              "noul": 0.495
+            },
+            "status": {
+              "type": "choice",
+              "choice": "operating",
+              "probabilities": {
+                "operating": 0.3333,
+                "acquired": 0.3333,
+                "shut_down": 0.3333
+              },
+              "confidence": 0.3333
+            },
+            "evidence_sufficiency": {
+              "type": "score",
+              "score": 0.02,
+              "legend": {
+                "0": "No direct evidence about this entity",
+                "1": "Sparse or ambiguous mentions",
+                "2": "Partial coverage",
+                "3": "Clear authoritative coverage"
+              },
+              "probabilities": {
+                "0": 0.98,
+                "1": 0.02,
+                "2": 0,
+                "3": 0
+              },
+              "confidence": 0.98
+            }
+          }
+        },
+        "results": [
+          {
+            "title": "Celero Communications Raises $275 Million Series C Following Validation of Industry\u2019s First 2nm Coherent DSP Silicon",
+            "url": "https://www.businesswire.com/news/home/20260908708759/en/Celero-Communications-Raises-%24275-Million-Series-C-Following-Validation-of-Industrys-First-2nm-Coherent-DSP-Silicon",
+            "publishedDate": "2026-09-08T15:00:00.000Z"
+          },
+          {
+            "title": "hyperlight",
+            "url": "https://linkedin.com/company/hyperlight-corporation"
+          },
+          {
+            "title": "Quantum Investment Tracker 2026 | Funding Rounds and Valuations",
+            "url": "https://entangledfuture.com/investment/"
+          },
+          {
+            "title": "Hot Start-ups Tracker - Converge Digest",
+            "url": "https://convergedigest.com/trackers/hot-startups/"
+          },
+          {
+            "title": "Celero Communications Raises $275M | Business | Sep 2026 | Photonics Spectra",
+            "url": "https://www.photonics.com/Articles/Celero-Communications-Raises-275M/a72573",
+            "publishedDate": "2026-09-10T12:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "check3_mcp_compact_playwright": {
+      "recorded_at": "2026-12-09T00:00:00Z",
+      "surface": "hosted Exa MCP (web_search_advanced_exa)",
+      "raw_response_bytes": 5747,
+      "request": {
+        "query": "Playwright browser automation GitHub license maintenance status microsoft/playwright",
+        "type": "auto",
+        "numResults": 8,
+        "enableHighlights": true,
+        "highlightsMaxCharacters": 250,
+        "decisions": {
+          "decisionPrompt": "Answer about Microsoft Playwright (https://playwright.dev / https://github.com/microsoft/playwright). Ignore unrelated tools.",
+          "questions": [
+            "permissive_license (noul)",
+            "maintenance_status (choice)",
+            "evidence_sufficiency (score 0-3)"
+          ]
+        }
+      },
+      "response": {
+        "requestId": "f1c9fdf43ac6d38b8f653296c22e45be",
+        "decisions": {
+          "answers": {
+            "permissive_license": {
+              "type": "noul",
+              "noul": 1
+            },
+            "maintenance_status": {
+              "type": "choice",
+              "choice": "active",
+              "probabilities": {
+                "active": 1,
+                "maintenance_only": 0,
+                "archived": 0
+              },
+              "confidence": 1
+            },
+            "evidence_sufficiency": {
+              "type": "score",
+              "score": 2.97,
+              "probabilities": {
+                "0": 0,
+                "1": 0,
+                "2": 0.03,
+                "3": 0.97
+              },
+              "confidence": 0.97
+            }
+          }
+        }
+      }
+    }
+  }
+}
