@@ -94,10 +94,10 @@ const skills = [
     group: 'decisions',
     guideSource: 'docs/exa-decision/guide.md',
     name: 'Exa Decisions',
-    category: 'Web-grounded decisions',
-    hook: 'Retrieve filtered web evidence and judge in one call.',
+    category: 'Search that judges',
+    hook: 'Search the live web and judge what it found in one call.',
     summary:
-      'Combine Exa Search (domain, date, category, outputSchema) with up to 100 calibrated Jev probability questions at $0 extra charge via REST or hosted Exa MCP.',
+      'Combine Exa Search filters with up to 100 calibrated probability and evidence-sufficiency checks at $0 extra charge—in plain English over Exa MCP or in code via POST /search.',
     sampleAsk: 'Use the exa-decision skill to screen a live shortlist',
   },
 ];
