@@ -11,12 +11,13 @@ Available skills in this repository:
 - `github-pages-guide` — Build or refine educational GitHub Pages sites from repository content.
 - `pplx-decision` — Build, evaluate, or port applications using Perplexity Decisions (`/v1/decisions`).
 - `gemini-decision` — Build and evaluate multimodal decision-model apps using Google's Gemini Decisions API (`gemini-decision-1`).
+- `exa-decision` — Build web-grounded decision workflows using Exa Decisions (`POST /search` `decisions` + `outputSchema` and hosted Exa MCP `web_search_advanced_exa`).
 
 Each skill installs instructions and reference material only. None of these skills install runtime packages, create accounts, store credentials, or run paid API calls.
 
 ## Choose the skill and destination scope
 
-1. Identify which skill(s) the user requested (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, `gemini-decision`, or all seven). If the user did not name a skill, ask which skill they want before downloading.
+1. Identify which skill(s) the user requested (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, `gemini-decision`, `exa-decision`, or all eight). If the user did not name a skill, ask which skill they want before downloading.
 2. Honor the scope requested by the user or project instructions:
    - Treat **"for all my projects"** (or "globally" / "personally") as a personal installation for the **current application** only (do not write into every application on the machine).
    - For project-only installation, use the current application's project skills folder:

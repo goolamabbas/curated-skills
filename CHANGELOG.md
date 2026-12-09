@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.0
+
+- Add **`exa-decision`** as the 8th curated skill and third sibling in the Decision Models family, covering web-grounded calibrated judgments via Exa Decisions (`POST /search` `decisions` + `outputSchema`, and hosted Exa MCP `web_search_advanced_exa`, powered by TypeSafe's Jev model):
+  - **Installable skill (`skills/exa-decision/`):** Added `SKILL.md`, `README.md`, `LICENSE`, `agents/openai.yaml`, `references/api-and-mcp-snapshot.md`, and `references/evaluation-and-thresholding.md` covering Retrieve -> Judge -> Act craft, pairing `decisions` with `outputSchema`, `decisionPrompt` domain disambiguation, `evidence_sufficiency` gating (catching uniform choice ties on nonexistent entities), hosted MCP `?tools=` opt-in (avoiding accidental billable `agent_run`), `highlightsMaxCharacters` payload hygiene, and ZDR/HIPAA/EU gates.
+  - **Reader guide, live smoke checks & runner (`docs/exa-decision/guide.md`, `examples/exa-decision-smoke/`, `scripts/run-exa-smoke.mjs`):** Verified live on 9 December 2026: dual `POST /search` (`auto`, `decisions` + `outputSchema` in one `$0.007` call), nonexistent-entity thin-coverage check (`0.3333` tie + `evidence_sufficiency = 0.02`), and compact hosted MCP Playwright check (`5,747` bytes), with clean cross-links back to [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
+  - **Four-surface comparison & balanced `3 + 2 + 3` homepage (`docs/pplx-decision/{model-comparison.md,guide.md}`, `docs/gemini-decision/guide.md`, `site/build.mjs`, `site/og-card.png`, `README.md`, `install.md`, `ATTRIBUTION.md`, `AGENTS.md`):** Added Exa Decisions to the cross-provider comparison, grouped the 8 skills into **Everyday (3)**, **Agent & site craft (2)**, and **Decision models (3)**, and refreshed `site/og-card.png` for all 8 skills.
+
 ## v0.6.0
 
 - Add **`gemini-decision`** as the 7th curated skill (3 everyday + 4 builder), covering Google's natively multimodal Gemini Decisions API (`gemini-decision-1`, `v1beta`):

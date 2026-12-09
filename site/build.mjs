@@ -49,7 +49,7 @@ const skills = [
   },
   {
     id: 'agents-md-author',
-    group: 'builder',
+    group: 'craft',
     name: 'AGENTS.md Author',
     category: 'Agent instructions',
     hook: 'Keep the rules agents actually follow.',
@@ -59,7 +59,7 @@ const skills = [
   },
   {
     id: 'github-pages-guide',
-    group: 'builder',
+    group: 'craft',
     name: 'GitHub Pages Guide',
     category: 'Documentation sites',
     hook: 'Turn a repo into a readable guide.',
@@ -69,25 +69,36 @@ const skills = [
   },
   {
     id: 'pplx-decision',
-    group: 'builder',
+    group: 'decisions',
     guideSource: 'docs/pplx-decision/guide.md',
     name: 'Perplexity Decisions',
-    category: 'Decision models',
+    category: 'Text, spans & grounding',
     hook: 'Turn context into structured judgments.',
     summary:
-      'Build apps that route, score, rerank, and extract text with Perplexity’s Decisions API, and compare Perplexity, TypeSafe/Jev, and Gemini Decision 1.',
+      'Build apps that route, score, rerank, and extract text spans with Perplexity’s Decisions API, and compare all four decision-model surfaces.',
     sampleAsk: 'Use the pplx-decision skill to assess this project',
   },
   {
     id: 'gemini-decision',
-    group: 'builder',
+    group: 'decisions',
     guideSource: 'docs/gemini-decision/guide.md',
     name: 'Gemini Decisions',
-    category: 'Multimodal decisions',
+    category: 'Native multimodal',
     hook: 'Score text, images, audio, video, and PDFs in one pass.',
     summary:
       'Build multimodal apps with Google’s Gemini Decisions API (gemini-decision-1) for fast yes/no, choice, and rubric decisions with zero output tokens or separate OCR/ASR.',
     sampleAsk: 'Use the gemini-decision skill to build a multimodal triage demo',
+  },
+  {
+    id: 'exa-decision',
+    group: 'decisions',
+    guideSource: 'docs/exa-decision/guide.md',
+    name: 'Exa Decisions',
+    category: 'Web-grounded decisions',
+    hook: 'Retrieve filtered web evidence and judge in one call.',
+    summary:
+      'Combine Exa Search (domain, date, category, outputSchema) with up to 100 calibrated Jev probability questions at $0 extra charge via REST or hosted Exa MCP.',
+    sampleAsk: 'Use the exa-decision skill to screen a live shortlist',
   },
 ];
 
@@ -106,6 +117,7 @@ const documentationPages = new Map([
   [comparisonSource, 'skills/pplx-decision/model-comparison.html'],
   [workedExampleSource, 'skills/pplx-decision/worked-example.html'],
   ['docs/gemini-decision/guide.md', 'skills/gemini-decision/index.html'],
+  ['docs/exa-decision/guide.md', 'skills/exa-decision/index.html'],
 ]);
 
 const publishedMedia = new Map([
@@ -267,7 +279,7 @@ function shell(
   <meta property="og:image" content="${siteUrl}og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Curated Skills: 7 open-source Agent Skills under MIT">
+  <meta property="og:image:alt" content="Curated Skills: 8 open-source Agent Skills under MIT">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -336,7 +348,8 @@ function renderSkillCard(s) {
 }
 
 const everydayCards = details.filter((s) => s.group === 'everyday').map(renderSkillCard).join('\n');
-const builderCards = details.filter((s) => s.group === 'builder').map(renderSkillCard).join('\n');
+const craftCards = details.filter((s) => s.group === 'craft').map(renderSkillCard).join('\n');
+const decisionCards = details.filter((s) => s.group === 'decisions').map(renderSkillCard).join('\n');
 
 const zipDownloads = details
   .map(
@@ -414,11 +427,21 @@ const homeBody = `
 
   <div class="skill-group">
     <div class="group-head">
-      <h3>Builders &amp; AI agent workflows</h3>
-      <p>For developers and teams maintaining agent rules, documentation sites, or decision-model software.</p>
+      <h3>Agent &amp; site craft</h3>
+      <p>For developers and teams maintaining standing agent instructions and educational GitHub Pages sites.</p>
     </div>
     <div class="cards cards-2">
-      ${builderCards}
+      ${craftCards}
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="group-head">
+      <h3>Decision models</h3>
+      <p>Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>
+    </div>
+    <div class="cards cards-3">
+      ${decisionCards}
     </div>
   </div>
 </section>
@@ -428,7 +451,7 @@ const homeBody = `
   <div class="section-head">
     <p class="eyebrow">Install in under a minute</p>
     <h2>Two easy ways to add a skill.</h2>
-    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs such as Perplexity Decisions or Gemini Decisions from code you build still uses your own API key).</p>
+    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs such as Perplexity Decisions, Gemini Decisions, or Exa Decisions from code you build still uses your own API key).</p>
   </div>
 
   <div class="install-grid">
@@ -453,7 +476,7 @@ const homeBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, or <code>all seven skills</code>.</p>
+      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all eight skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
@@ -623,7 +646,7 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   const backPage = parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
   const backLabel = parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
   const description = comparison
-    ? 'Choose between Perplexity Standard, Flash, and TypeSafe Jev by task, input, question handling, and total workflow cost.'
+    ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 1, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
     : example
       ? 'An illustrative support workflow across Standard, Flash, and Jev: define questions, interpret probabilities, and use code to route or review.'
       : undefined;

@@ -13,4 +13,6 @@ Curated and maintained by Yusuf Goolamabbas.
 
 - **Gemini Decisions:** Authored and maintained by Yusuf Goolamabbas as part of this collection, grounded in Google's official [Gemini Decisions API documentation](https://aistudio.google.com/docs/decisions-api) and live multimodal verification runs. See [its guide](docs/gemini-decision/guide.md#origin-and-license). This is an independent guide, not an official Google publication.
 
+- **Exa Decisions:** Authored and maintained by Yusuf Goolamabbas as part of this collection, grounded in Exa's official [Decisions](https://exa.ai/docs/search/decisions) and [MCP](https://exa.ai/docs/reference/exa-mcp) documentation, live verification runs, and operational notes from [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research). See [its guide](docs/exa-decision/guide.md#origin-and-license). This is an independent guide, not an official Exa or TypeSafe publication.
+
 Permissions above apply to these adaptations; they do not assert that all upstream work is MIT-licensed. Attribution does not imply endorsement of the collection.
