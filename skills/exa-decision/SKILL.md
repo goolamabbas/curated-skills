@@ -67,13 +67,15 @@ HIPAA status changes, on unexpected `400` responses, or after 30 days:
   - `choice`: `2–255` options with criteria descriptions; returns `choice`, `probabilities`, and `confidence`.
   - `score`: `2–10` ordered rubric levels (lowest first, indexed from `0`); returns weighted `score`, `legend`, `probabilities`, and `confidence`.
   - `refusal` (automatic): `{ type: "refusal" }` when retrieved pages cannot support an answer (search results still return). Always handle `type === "refusal"` safely in code.
-- **Never trust `choice` alone on thin coverage:** In live checks on a
-  nonexistent entity, Exa returned a `0.3333 / 0.3333 / 0.3333` tie with
-  `choice: "operating"` and `confidence: 0.3333` (raw top probability), while
-  `evidence_sufficiency` scored `0.02 / 3`. Pair a high top-probability cutoff
-  (for example `>= 0.85`) with an explicit `evidence_sufficiency` (0–3) score
-  rather than adding an `"unknown"` option to a `choice` question.
-- **Hosted MCP `?tools=` opt-in and cost safety:**
+- **Never trust `choice` alone on thin coverage (and use self-checking research loops):**
+  In live checks on a nonexistent entity, Exa returned a `0.3333 / 0.3333 / 0.3333`
+  tie with `choice: "operating"` and `confidence: 0.3333` (raw top probability),
+  while `evidence_sufficiency` scored `0.02 / 3`. Pair a high top-probability
+  cutoff (for example `>= 0.85`) with an explicit `evidence_sufficiency` (0–3)
+  score rather than adding an `"unknown"` option to `choice`. When sufficiency
+  is low or mid-band, run a self-checking follow-up (widen domains, relax date
+  filters, or re-search) instead of summarizing thin snippets.
+- **Hosted MCP `?tools=` opt-in, plain-English UX, and cost safety:**
   - Bare `https://mcp.exa.ai/mcp` omits `web_search_advanced_exa` (no
     `decisions`). Signed-in 1-click directory connectors also omit
     `web_search_advanced_exa` while enabling billable `agent_run` by default.
@@ -83,8 +85,10 @@ HIPAA status changes, on unexpected `400` responses, or after 30 days:
     unless explicitly wanted).
   - Never invent `decisions` on `web_search_exa`—it exists only on
     `web_search_advanced_exa` (MCP) and `POST /search` (REST).
-  - Cap `highlightsMaxCharacters` (`200`–`300`) when using `decisions` over MCP
-    to cut context payloads by about 65% while keeping scores intact.
+  - Inside chat/MCP, translate natural-language judgment requests into typed
+    `web_search_advanced_exa` `decisions` automatically so the user never has
+    to write JSON or `snake_case` keys. Cap `highlightsMaxCharacters`
+    (`200`–`300`) to cut context payloads by about 65% while keeping scores intact.
 - **Freshness, `lite` limits, and compliance gates:** Use `maxAgeHours: 0` on
   `auto` for live reads (`lite` serves cached content only and rejects
   `maxAgeHours` and `subpages`). Works with Zero Data Retention (ZDR), but is

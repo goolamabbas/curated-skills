@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.2
+
+- Reorganize `docs/exa-decision/guide.md` around a curiosity-first mental model and add the self-checking research-loop pattern to `skills/exa-decision/SKILL.md`:
+  - **Guide reading order (`docs/exa-decision/guide.md`):** Leads with "search as a decision primitive" (`Retrieve → Judge → Act`, System One Jev vs. System Two LLM), the **five classes of questions** it unlocks (including self-checking research loops), and plain-English hosted MCP usage before the direct API `curl` (tucking the full 60-line dual-request `curl` into a clean `<details>` block while keeping all live 9 December smoke receipts, engineering rules, and 4-surface comparison intact).
+  - **Skill update (`skills/exa-decision/SKILL.md`):** Added the self-checking research-loop pattern (re-search/widen domains on low `evidence_sufficiency`) and reinforced plain-English-to-`decisions` translation for MCP chat sessions (`730` words total).
+
 ## v0.7.1
 
 - Fold five field-tested upgrades into `skills/cold-eyes-audit/` (`SKILL.md` kept tight within its existing word budget, synced with `README.md`):
