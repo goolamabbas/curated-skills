@@ -18,8 +18,8 @@ For restructuring a messy argument from scratch, use [Minto](../minto/README.md)
 
 | Pass | Reader lens | What it catches |
 | --- | --- | --- |
-| **Pass 1: Credibility & Evidence** | Skeptical reviewer | Superiority claims never tested against the real default, numbers that drift from source spreadsheets or logs, one-sided vendor comparisons, stale universal claims that contradict newer sections, and missing limits (`n = 1`, author grading, untested apps) — plus SDK, payload, and live-fixture checks on developer guides. |
-| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, unexplained jargon, defensive over-hedging, unclear mental models, colliding names, leaked internal shorthand, repeated dates that drift, and clashing numbers — plus missing runnable examples on developer API guides. |
+| **Pass 1: Credibility & Evidence** | Skeptical reviewer | Superiority claims never tested against the real default, numbers or `X -> Y` comparisons with mismatched denominators or setups, missing or mislabeled public evidence links, one-sided vendor framing, stale universal negatives, and missing limits (`n = 1`, author grading, untested apps) — plus SDK, payload, and live-fixture checks on developer guides. |
+| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, test-artifact framing in heroes or tabs, unexplained jargon, defensive over-hedging, unclear mental models, colliding names, stale `<title>` / `og:image` share cards or leaked Markdown in rendered HTML, post-pivot cross-page drift, and clashing numbers — plus missing runnable examples on developer API guides. |
 
 **Optional Pass 3 (Agent-Skill Pack):** When you are auditing an installable Agent Skill (`SKILL.md` and `references/`), the audit also checks cross-file repetition, README-vs-`SKILL.md` contract drift, scannability, and bundled code quality (see [developer & skill checks](references/developer-and-skills.md)).
 

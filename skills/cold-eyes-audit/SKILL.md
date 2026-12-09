@@ -41,58 +41,70 @@ unchecked external assertions as unverified claims.
 Read like a sharp, skeptical reviewer looking for the first claim that breaks
 under inspection:
 
-- **Reconcile every number against primary sources:** Check every headline
-  percentage, count, cost range, and `"X of Y"` sentence against the underlying
-  spreadsheets, logs, or tables. Flag underived figures, claims generalized past
-  the exact run or surface where they held, and evidence claims lacking
-  supporting artifacts.
+- **Reconcile numbers, denominators, and public evidence links:** Check every
+  headline percentage, count, cost range, `"X of Y"`, and `X -> Y` badge
+  against underlying tables or logs. Require matching units, denominators, time
+  windows, and setups on both sides of any comparison (never mix a subset or
+  single raw call against a broader count or multi-turn run without naming the
+  difference on the card). Confirm every cited public log, transcript, or JSON
+  receipt exists at its public link and matches its label (use `"raw log"` only
+  when full transcripts from both sides are present; otherwise `"verification
+  summary"`).
 - **Hunt stale universal negatives and quote verbatim:** Flag blanket negative
-  claims (`"never"`, `"without X"`, `"does not support"`) that silently
-  contradict newer sections in the same draft, paraphrased prompts presented as
-  tested wording, and compatibility claimed on untested apps or plans.
+  claims (`"never"`, `"without X"`, `"does not support"`) contradicting newer
+  sections, paraphrased prompts presented as tested wording, and compatibility
+  claimed on untested apps or plans.
 - **Put limits beside the headline claim:** Where a summary draws on `n = 1`,
   author grading, missing ground truth, confounds, or older tested versions,
-  require a brief plain disclosure right next to the summary rather than buried
+  require a brief plain disclosure right beside the summary rather than buried
   in an appendix.
 - **When the draft compares tools or reports tests:**
   - *Demand a live control arm:* Never accept "sounds plausible" claims that a
     built-in default fails. Flag superiority claims not tested live against the
-    default, or control-arm claims whose prompt, model, or output is missing.
+    default, or control-arm claims missing prompt, model, or output.
   - *Check structured ground truth:* Flag comparative numbers pulled solely
     from scraped page text without verifying structured data, APIs, or live
     state.
-  - *Apply symmetric framing, not false equivalence:* Flag comparisons that
-    state one option's specs as plain facts while hedging another's
-    (`"X documents/claims..."`), pin a general phenomenon only on the candid
-    vendor who warned about it, or omit figures cutting against the draft's
-    thesis. Separate opaque vendor benchmarks (which need caveats) from basic
-    tool or API behaviors that are cheap to verify live — test those directly
-    when possible instead of dismissing both sides with blanket skepticism.
+  - *Apply symmetric framing, not false equivalence:* Flag comparisons stating
+    one option's specs as plain facts while hedging another's (`"X
+    documents/claims..."`), pinning a general phenomenon only on the candid
+    vendor who warned about it, or omitting figures cutting against the thesis.
+    Separate opaque vendor benchmarks (which need caveats) from basic tool or
+    API behaviors cheap to verify live—test those directly when possible
+    instead of dismissing both sides with blanket skepticism.
 
 ## Pass 2: First-60-seconds reader friction and prose hygiene
 
 Read like an intelligent first-time reader from the intended audience seeing the
 piece cold:
 
-- **Remove accidental gatekeeping and unasked-for objections:** Flag insider
-  jargon or unexpanded acronyms that act like a "Keep Out" sign for outside
-  readers, a main action or deadline buried below background throat-clearing,
-  redundant phrasing, and arguments answering objections beginners do not hold.
-  When a draft mentions technical tools for a general audience, reframe them by
-  the everyday capability they unlock.
-- **Cut defensive over-hedging:** One clear scope note per page is honest;
-  repeating `"illustrative"`, `"unvalidated"`, or `"not a benchmark"` every
-  third paragraph slows reading and signals insecurity.
-- **Respect the full audience spectrum:** Name concrete mainstream apps over
-  vague labels, and check whether pricing or workflow framing ignores readers on
+- **Remove gatekeeping, test-artifact framing, and buried actions:** Flag
+  insider jargon or unexpanded acronyms that act like a "Keep Out" sign, a main
+  action or deadline buried below throat-clearing, redundant phrasing, and
+  arguments answering objections readers do not hold. Flag **test-artifact
+  framing** where headlines, subheads, or tab labels name specific benchmark
+  examples instead of the universal question class the reader faces (lead with
+  the general capability; place specific tests below as examples). Reframe
+  technical tools for general audiences by the everyday capability they unlock.
+- **Cut defensive over-hedging and respect the full audience:** One clear scope
+  note per page is honest; repeating `"illustrative"` or `"not a benchmark"`
+  every third paragraph signals insecurity. Name concrete mainstream apps over
+  vague labels, and check whether pricing or workflow framing ignores
   lower-cost tiers.
 - **Make the mental model unmistakable and resolve name collisions:** Flag
-  phrasing that implies the wrong mechanism, or product/model names that collide
+  phrasing that implies the wrong mechanism, or product/model names colliding
   with surrounding numbering or headings.
-- **Cut leaked shorthand, drift magnets, and adjacent clashes:** Catch leaked
-  internal drafting labels, repeated check dates that drift on refresh,
-  volatile vendor lists sitting on evergreen value claims, and adjacent time or
-  cost figures that contradict each other.
+- **Inspect what renders and shares (web pages & docs):** Check `<title>`,
+  `og:title`, `og:description`, and `og:image` for stale headlines or promises
+  from earlier drafts, and scan rendered HTML for leaked Markdown syntax
+  (literal `*...*` or backticks in headings/cards) or awkward tab/layout
+  wrapping.
+- **Cut leaked shorthand, drift magnets, and post-pivot cross-page drift:**
+  Catch leaked internal drafting labels, repeated check dates that drift,
+  volatile vendor lists on evergreen claims, adjacent clashing numbers, and
+  **post-pivot drift**—whenever a homepage, README, or hero shifts audience or
+  onboarding order, spot-check inner pages, metadata, and starter prompts for
+  fossilized terminology or reversed setup steps.
 
 ## Output and stopping rule
 
@@ -109,7 +121,7 @@ unless a headline claim depends on it:
   newcomer, or agent would stumble, and the smallest concrete fix.
 - Clearly tag each item as a **verified defect** (confirmed against primary
   sources, published packages, or live checks), an **unverified claim** (where
-  raw logs or live controls were missing — name exactly what to check), or a
+  raw logs or live controls were missing—name exactly what to check), or a
   **judgment call** (UX or structural recommendation in Pass 2/3).
 - **Do not pad empty passes:** If a pass finds no material defects or friction,
   say so in one sentence instead of manufacturing nitpicks. Do not mention
