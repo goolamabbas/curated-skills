@@ -36,7 +36,7 @@ curl https://api.perplexity.ai/v1/decisions \
   }'
 ```
 
-Recorded response from `pplx-decider-v1.3` (`131` input tokens, `400 ms` median across 5 identical runs, cost under `$0.00001`; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
+Recorded response from `pplx-decider-v1.3` (`131` input tokens, `400 ms` median across 5 identical runs, cost under `$0.00001`; excerpt with probabilities rounded to 4 decimals; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
 
 ```json
 {
@@ -318,7 +318,7 @@ Use `locate` when you need exact words from supplied text, such as a product nam
 }
 ```
 
-Recorded response from `pplx-decider-v1.3` (`99` input tokens, `354 ms` median across 5 identical runs; `pplx-decider-flash-v1.3` also returned `"Lisbon"` at `23..29` in 5 of 5 runs at `270 ms` median; [artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
+Recorded response from `pplx-decider-v1.3` (`99` input tokens, `354 ms` median across 5 identical runs; `pplx-decider-flash-v1.3` also returned `"Lisbon"` at `23..29` in 5 of 5 runs at `270 ms` median; excerpt with probabilities rounded to 4 decimals; [artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)):
 
 ```json
 {

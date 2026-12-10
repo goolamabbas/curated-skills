@@ -280,6 +280,22 @@ const BASE_Q = {
   },
 };
 
+// Starter single-question curl from docs/gemini-decision/guide.md
+const starter = await callGemini({
+  model: MODEL,
+  input: 'The blue mug I ordered on Monday arrived cracked on Wednesday.',
+  questions: {
+    is_damaged: {
+      type: 'noul',
+      instructions: 'Did the item arrive damaged?',
+    },
+  },
+});
+out.records.text_starter_curl = starter;
+console.log(
+  `starter_curl               ms=${starter.elapsed_ms} in_tok=${starter.response.usage.total_input_tokens} noul=${starter.response.answers.is_damaged.noul} conf=${starter.response.answers.is_damaged.confidence}`
+);
+
 for (const [tid, msg] of Object.entries(TICKETS)) {
   const input = JSON.stringify({ product: 'A contact manager', customer_message: msg, triage_policy: TRIAGE_POLICY });
   const r = await callGemini({ model: MODEL, input, questions: BASE_Q });
@@ -339,8 +355,17 @@ const reps = [];
 for (let i = 0; i < 5; i++) {
   reps.push(await callGemini({ model: MODEL, input: borderInput, questions: BASE_Q }));
 }
+function canonicalJson(v) {
+  if (Array.isArray(v)) return '[' + v.map(canonicalJson).join(',') + ']';
+  if (v && typeof v === 'object') {
+    return '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canonicalJson(v[k])).join(',') + '}';
+  }
+  return JSON.stringify(v);
+}
 const hrs = reps.map((r) => r.response.answers.human_review.noul);
+const canonicalAnswers = reps.map((r) => canonicalJson(r.response.answers));
 out.records.text_repeat_5x_borderline = {
+  all_identical: canonicalAnswers.every((s) => s === canonicalAnswers[0]),
   hr_span: Math.max(...hrs) - Math.min(...hrs),
   runs: reps,
 };

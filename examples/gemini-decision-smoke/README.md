@@ -2,14 +2,14 @@
 
 Recorded **8 December 2026** against `POST https://generativelanguage.googleapis.com/v1beta/decisions` (`gemini-decision-1`). API credentials are omitted; every fixture in this folder is self-generated and MIT-licensed (with Google's public `ForBiggerBlazes.mp4` referenced by HTTPS URL for video).
 
-These checks verify the documented `v1beta` contract across all five modalities (`text`, `document`/PDF, `image`, `audio`, `video`), `resolution: "low"` vs. `"medium"` token savings, question independence, 5x repeat stability, and alphabetical `choice` key sorting. They are small live checks (`n = 1` per case), not a benchmark.
+These 12 recorded checks verify the documented `v1beta` contract across all five modalities (`text`, `document`/PDF, `image`, `audio`, `video`), `resolution: "low"` vs. `"medium"` token savings, 5x repeat stability, and alphabetical `choice` key sorting. They are small live checks (`n = 1` per case), not a benchmark. Refreshing via `GEMINI_API_KEY=... node scripts/run-gemini-smoke.mjs` also records `text_starter_curl` and `text_independence_borderline` (14 checks total).
 
 ## Fixtures in this folder
 
-- [`invoice-draft.pdf`](invoice-draft.pdf) — 1-page A4 vendor invoice (`214 KB`) with a missing PO number and a red `"DRAFT — DO NOT PAY"` watermark.
-- [`return-mug.jpg`](return-mug.jpg) — Customer-return photo (`248 KB`) showing a cracked cobalt-blue ceramic mug beside an intact cardboard shipping box.
-- [`voicemail-routine.m4a`](voicemail-routine.m4a) — Short calm voicemail (`76 KB`) requesting a November invoice copy.
-- [`voicemail-urgent.m4a`](voicemail-urgent.m4a) — Short urgent voicemail (`76 KB`) reporting a double charge and active account lockout before a 2 PM client demo.
+- [`invoice-draft.pdf`](invoice-draft.pdf) — 1-page A4 vendor invoice (`214 KiB`) with a missing PO number and a red `"DRAFT — DO NOT PAY"` watermark.
+- [`return-mug.jpg`](return-mug.jpg) — Customer-return photo (`248 KiB`) showing a cracked cobalt-blue ceramic mug beside an intact cardboard shipping box.
+- [`voicemail-routine.m4a`](voicemail-routine.m4a) — 12-second calm voicemail (`76 KiB`, `12.07 s`) requesting a November invoice copy.
+- [`voicemail-urgent.m4a`](voicemail-urgent.m4a) — 12-second urgent voicemail (`76 KiB`, `12.04 s`) reporting a double charge and active account lockout before a 2 PM client demo.
 
 ## Summary of recorded live calls (8 December 2026)
 

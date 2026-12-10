@@ -2,7 +2,7 @@
 
 Build applications that make fast, calibrated yes/no, multiple-choice, and rubric-scoring decisions directly across **text, images, audio, video, and PDFs** in a single pass—with zero output tokens and no separate OCR or speech-transcription step.
 
-Covers Google's Gemini Decisions API (**`gemini-decision-1`**, `v1beta`), checked **8 December 2026**. Every output and token count below comes from live calls recorded in [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json) (small smoke checks, not a benchmark). Independent guide authored by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
+Covers Google's Gemini Decisions API (**`gemini-decision-1`**, `v1beta`), checked **8 December 2026**. All four multimodal examples and the cross-provider ticket checks below come from live calls recorded in [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json) (small smoke checks, not a benchmark); the minimal single-question starter `curl` below was run live on 8 December 2026 outside that batch and is included in [`scripts/run-gemini-smoke.mjs`](https://github.com/goolamabbas/curated-skills/blob/main/scripts/run-gemini-smoke.mjs) for future re-runs. Independent guide authored by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
 
 ## Why Gemini Decision 1 stands out
 
@@ -28,7 +28,7 @@ curl https://generativelanguage.googleapis.com/v1beta/decisions \
   }'
 ```
 
-Recorded response from `gemini-decision-1` (`100` text input tokens, `0` output tokens, `568 ms`):
+Live response from `gemini-decision-1` (`100` text input tokens, `0` output tokens, `568 ms`; run on 8 December 2026 outside the 12-record multimodal fixture batch):
 
 ```json
 {
@@ -84,7 +84,7 @@ A 1-page A4 vendor invoice ([`invoice-draft.pdf`](../../examples/gemini-decision
 
 ### 2. Customer return photo + order JSON (`image/jpeg` + `text`)
 
-Pairing a customer photo ([`return-mug.jpg`](../../examples/gemini-decision-smoke/return-mug.jpg), showing a cracked cobalt-blue ceramic mug beside an intact cardboard box) with serialized order JSON (`price_usd: 24`, `days_since_delivery: 2`, `tier: "Gold"`):
+Pairing a customer photo ([`return-mug.jpg`](../../examples/gemini-decision-smoke/return-mug.jpg), showing a cracked cobalt-blue ceramic mug beside an intact cardboard box) with serialized order JSON (`price_usd: 24`, `days_since_delivery: 2`, `customer_tier: "Gold"`):
 
 ![Customer return photo showing a cracked blue ceramic mug next to an intact cardboard shipping box](../../examples/gemini-decision-smoke/return-mug.jpg)
 
