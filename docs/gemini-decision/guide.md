@@ -2,7 +2,7 @@
 
 Build applications that make fast, calibrated yes/no, multiple-choice, and rubric-scoring decisions directly across **text, images, audio, video, and PDFs** in a single pass—with zero output tokens and no separate OCR or speech-transcription step.
 
-Covers Google's Gemini Decisions API (**`gemini-decision-1`**, `v1beta`), checked **8 December 2026**. All four multimodal examples and the cross-provider ticket checks below come from live calls recorded in [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json) (small smoke checks, not a benchmark); the minimal single-question starter `curl` below was run live on 8 December 2026 outside that batch and is included in [`scripts/run-gemini-smoke.mjs`](https://github.com/goolamabbas/curated-skills/blob/main/scripts/run-gemini-smoke.mjs) for future re-runs. Independent guide authored by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
+Covers Google's Gemini Decisions API (**`gemini-decision-1`**, `v1beta`), checked **10 December 2026**. Every output, token count, and latency below comes from live calls recorded in [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json) (14 small smoke checks run over VPN, not a latency or accuracy benchmark). Independent guide authored by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
 
 ## Why Gemini Decision 1 stands out
 
@@ -28,7 +28,7 @@ curl https://generativelanguage.googleapis.com/v1beta/decisions \
   }'
 ```
 
-Live response from `gemini-decision-1` (`100` text input tokens, `0` output tokens, `568 ms`; run on 8 December 2026 outside the 12-record multimodal fixture batch):
+Recorded response from `gemini-decision-1` (`100` text input tokens, `0` output tokens, `441 ms`; `text_starter_curl` in `smoke-results.json`):
 
 ```json
 {
@@ -69,16 +69,16 @@ See the [full installation guide](../../README.md#installation) for checksums an
 
 ## Four live multimodal examples
 
-Every example below ran live against `gemini-decision-1` on **8 December 2026** using self-generated MIT-licensed fixtures committed in [`examples/gemini-decision-smoke/`](https://github.com/goolamabbas/curated-skills/tree/main/examples/gemini-decision-smoke) (plus Google's public `ForBiggerBlazes.mp4` clip for video).
+Every example below ran live against `gemini-decision-1` on **10 December 2026** (over VPN) using self-generated MIT-licensed fixtures committed in [`examples/gemini-decision-smoke/`](https://github.com/goolamabbas/curated-skills/tree/main/examples/gemini-decision-smoke) (plus Google's public `ForBiggerBlazes.mp4` clip for video).
 
 ### 1. PDF invoice triage (`application/pdf` — layout + watermark)
 
-A 1-page A4 vendor invoice ([`invoice-draft.pdf`](../../examples/gemini-decision-smoke/invoice-draft.pdf), `214 KB`) has a blank PO field (`Pending`) and a diagonal red **`DRAFT — DO NOT PAY`** watermark across the page. Four questions (`has_po_number`, `is_draft`, `expense_category`, `payment_readiness`) ran in one pass at both `low` and `medium` resolution:
+A 1-page A4 vendor invoice ([`invoice-draft.pdf`](../../examples/gemini-decision-smoke/invoice-draft.pdf), `214 KiB`) has a blank PO field (`Pending`) and a diagonal red **`DRAFT — DO NOT PAY`** watermark across the page. Four questions (`has_po_number`, `is_draft`, `expense_category`, `payment_readiness`) ran in one pass at both `low` and `medium` resolution:
 
 | Resolution | Tokens (`input_tokens_by_modality`) | Latency | Live outputs |
 | --- | --- | :---: | --- |
-| `low` | `737` text + **`266` image** (`1,003` total) | `792 ms` | `has_po = 0.042`, `is_draft = 0.951`, `cloud_infrastructure (0.990)`, `payment_readiness = 0.029` (Hold, conf `0.974`) |
-| `medium` | `737` text + **`532` image** (`1,269` total) | `662 ms` | `has_po = 0.028`, `is_draft = 0.957`, `cloud_infrastructure (0.996)`, `payment_readiness = 0.028` (Hold, conf `0.974`) |
+| `low` | `737` text + **`266` image** (`1,003` total) | `1,785 ms` | `has_po = 0.042`, `is_draft = 0.951`, `cloud_infrastructure (0.990)`, `payment_readiness = 0.029` (Hold, conf `0.974`) |
+| `medium` | `737` text + **`532` image** (`1,269` total) | `1,146 ms` | `has_po = 0.028`, `is_draft = 0.957`, `cloud_infrastructure (0.996)`, `payment_readiness = 0.028` (Hold, conf `0.974`) |
 
 **Takeaway:** `resolution: "low"` cut PDF page-image tokens in half (`266` vs. `532`) while catching the watermark, missing PO number, and expense category with nearly identical probabilities. Keep default page images enabled whenever stamps, checkboxes, or visual layout cues matter; use `processing.page_options` to restrict layers or page ranges on long PDFs.
 
@@ -144,26 +144,26 @@ result = client.decisions.create(
 
 | Resolution | Tokens (`input_tokens_by_modality`) | Latency | Live outputs |
 | --- | --- | :---: | --- |
-| `low` | `448` text + **`266` image** (`714` total) | `778 ms` | `visible_product_damage = 0.965`, `shipping_box_damaged = 0.058`, `instant_replacement (0.973)`, `severity = 1.990` (conf `0.990`) |
-| `medium` | `448` text + **`540` image** (`988` total) | `768 ms` | `visible_product_damage = 0.945`, `shipping_box_damaged = 0.069`, `instant_replacement (0.960)`, `severity = 1.991` (conf `0.992`) |
+| `low` | `448` text + **`266` image** (`714` total) | `1,811 ms` | `visible_product_damage = 0.965`, `shipping_box_damaged = 0.058`, `instant_replacement (0.973)`, `severity = 1.990` (conf `0.990`) |
+| `medium` | `448` text + **`540` image** (`988` total) | `1,569 ms` | `visible_product_damage = 0.946`, `shipping_box_damaged = 0.066`, `instant_replacement (0.975)`, `severity = 1.989` (conf `0.990`) |
 
 **Takeaway:** At `low` resolution (`266` image tokens), the model separated the cracked mug (`0.965`) from the intact shipping box (`0.058`) and routed cleanly to `instant_replacement`.
 
 ### 3. Raw voicemail audio triage (`audio/m4a` — zero transcription step)
 
-Two short spoken voicemails (`76 KB` each) sent directly as `audio/m4a` without running Whisper or any speech-to-text pipeline:
+Two 12-second spoken voicemails (`76 KiB` each) sent directly as `audio/m4a` without running Whisper or any speech-to-text pipeline:
 
 - Routine invoice callback: [`voicemail-routine.m4a`](../../examples/gemini-decision-smoke/voicemail-routine.m4a)
 - Urgent double charge + account lockout before a 2 PM demo: [`voicemail-urgent.m4a`](../../examples/gemini-decision-smoke/voicemail-urgent.m4a)
 
 | Audio clip | Tokens (`input_tokens_by_modality`) | Latency | Live outputs |
 | --- | --- | :---: | --- |
-| `voicemail-routine.m4a` | `309` text + **`367` audio** (`676` total) | `635 ms` | `requires_immediate_escalation = 0.055`, `department = billing (0.987)`, `caller_urgency = 0.234` (conf `0.784`) |
-| `voicemail-urgent.m4a` | `309` text + **`367` audio** (`676` total) | `657 ms` | `requires_immediate_escalation = 0.970`, `department = billing_and_access (0.949)`, `caller_urgency = 1.944` (conf `0.946`) |
+| `voicemail-routine.m4a` | `309` text + **`367` audio** (`676` total) | `780 ms` | `requires_immediate_escalation = 0.055`, `department = billing (0.987)`, `caller_urgency = 0.234` (conf `0.784`) |
+| `voicemail-urgent.m4a` | `309` text + **`367` audio** (`676` total) | `1,087 ms` | `requires_immediate_escalation = 0.970`, `department = billing_and_access (0.949)`, `caller_urgency = 1.944` (conf `0.946`) |
 
 ### 4. Video clip check (`video/mp4` via public HTTPS URI)
 
-Passing Google's public sample clip (`https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4`, `resolution: "low"`) returned in `2,628 ms` (`307` text + `990` image + `525` audio = `1,822` tokens): `shows_fire = 0.907`, `content_style = promotional_ad (0.986)`, `visual_intensity = 1.802` (conf `0.830`). Notice that video frames bill as `image` tokens and the audio track bills as `audio` tokens.
+Passing Google's public sample clip (`https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4`, `resolution: "low"`) returned in `3,718 ms` (`307` text + `990` image + `525` audio = `1,822` tokens): `shows_fire = 0.925`, `content_style = promotional_ad (0.986)`, `visual_intensity = 1.753` (conf `0.802`). Notice that video frames bill as `image` tokens and the audio track bills as `audio` tokens.
 
 ## Schema & confidence gotchas to remember
 
