@@ -162,7 +162,7 @@ Read the full side-by-side comparison in [Choose between Perplexity, TypeSafe/Je
 Install the exa-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files**, download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions workflows or run plain-English MCP checks without local repository access.
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions workflows or run plain-English MCP checks without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
 
 <details>
 <summary>Manual folder copy & CLI options</summary>
@@ -208,7 +208,8 @@ For each company (name + website URL):
 - Score calibrated judgments with decisions: [is_b2b (noul), status (choice),
   icp_fit (0-3 score), evidence_sufficiency (0-3 score)].
 - Route in code: auto-pass when top probability >= 0.85 and evidence_sufficiency >= 2.0,
-  auto-reject <= 0.15, and send refusals or mid-band cases to human review.
+  auto-reject on noul <= 0.15 or a disqualifying choice/score >= 0.85 (with evidence_sufficiency >= 2.0),
+  and send refusals or mid-band cases to human review.
 
 Verify routing and refusal handling with offline unit tests first. Ask before
 making live API calls (stating expected spend).
@@ -227,6 +228,6 @@ highlight payloads, or unguarded choice ties/refusals. Keep this pass read-only.
 
 Authored and maintained by Yusuf Goolamabbas as part of [Curated Skills](../../README.md), grounded in Exa's official [Decisions](https://exa.ai/docs/search/decisions) and [MCP](https://exa.ai/docs/reference/exa-mcp) documentation, live 9 December 2026 verification runs, and operational notes from [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research). Independent practical guide, not an official Exa or TypeSafe publication.
 
-[MIT](LICENSE). Keep the license notice with copies of this skill.
+[MIT](../../skills/exa-decision/LICENSE). Keep the license notice with copies of this skill.
 
 [Read the agent instructions (SKILL.md)](../../skills/exa-decision/SKILL.md) · [REST & MCP baseline](../../skills/exa-decision/references/api-and-mcp-snapshot.md) · [Thresholding & evaluation](../../skills/exa-decision/references/evaluation-and-thresholding.md) · [Back to all skills](../../README.md)

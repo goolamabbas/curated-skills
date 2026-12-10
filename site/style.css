@@ -854,7 +854,17 @@ details summary {
   }
 
   .nav {
-    gap: 20px;
+    gap: 12px;
+  }
+
+  .nav a,
+  .text-link,
+  .card-links a,
+  .footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
   }
 
   .hero {

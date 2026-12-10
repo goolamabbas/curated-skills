@@ -16,14 +16,21 @@ Useful for any founder, analyst, writer, or team member — no coding required.
 | **Xray** | Look past a news headline by asking what actually changed, who benefits, and what could happen next, without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
 | **Cold-Eyes Audit** | Pressure-test your guide, README, article, or launch post with separate passes: hostile claim-vs-evidence verification, first-60-seconds reader friction, plus an optional Agent Skill pack check. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
 
-## Builders & AI agent workflows
+## Agent & site craft
 
-For developers and teams maintaining agent instructions, documentation sites, or decision-model software.
+For teams maintaining coding-agent instructions and clear educational documentation sites.
 
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **AGENTS.md Author** | Draft, audit, or prune `AGENTS.md` project rules so coding agents actually follow them. | [Use AGENTS.md Author](skills/agents-md-author/README.md) | [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) |
 | **GitHub Pages Guide** | Turn a repository into a clear, readable educational website on GitHub Pages. | [Use GitHub Pages Guide](skills/github-pages-guide/README.md) | [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip) |
+
+## Decision models
+
+For calibrated yes/no, choice, and rubric judgments across text, native media, and live filtered web search.
+
+| Skill | What it helps you do | Guide | Verified ZIP |
+| --- | --- | --- | --- |
 | **Perplexity Decisions** | Compare all four decision-model surfaces and build apps using Perplexity's Decisions API (`noul`, `choice`, `score`, `locate`). | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
 | **Gemini Decisions** | Build multimodal apps using Google's Gemini Decisions API (`gemini-decision-1`) across text, images, audio, video, and PDFs. | [Use Gemini Decisions](docs/gemini-decision/guide.md) | [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip) |
 | **Exa Decisions** | Search the live web and score calibrated answers, confidence, and evidence sufficiency in one call—in plain English over Exa MCP or in code via `POST /search`. | [Use Exa Decisions](docs/exa-decision/guide.md) | [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) |
@@ -55,8 +62,8 @@ Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-gu
 - **Manual copy:** Unzip the skill's `.zip` and copy the complete folder (`SKILL.md`, `LICENSE`, `README.md`, and any `references/` or `agents/` subfolders) into your app's skills directory:
   - Claude Code: `~/.claude/skills/` (personal) or `.claude/skills/` (project)
   - Codex / ChatGPT Desktop: `~/.agents/skills/` (personal) or `.agents/skills/` (project)
-  - OpenCode: `~/.config/opencode/skills/` (also discovers `~/.agents/skills/` and `~/.claude/skills/`)
-  - Command Code: `~/.commandcode/skills/` (also discovers `~/.agents/skills/`)
+  - OpenCode: `~/.config/opencode/skills/` (personal) or `.opencode/skills/` (project; also discovers `.agents/skills/` and `.claude/skills/`)
+  - Command Code: `~/.commandcode/skills/` (personal) or `.commandcode/skills/` (project; also discovers `.agents/skills/`)
 - Back up any existing copy before replacing it. Downloading `SKILL.md` alone is not a complete installation.
 
 ## Usage

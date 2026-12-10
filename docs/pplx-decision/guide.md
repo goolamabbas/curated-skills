@@ -48,7 +48,7 @@ Recorded response from `pplx-decider-v1.3` (`131` input tokens, `400 ms` median 
 }
 ```
 
-Your code compares `answers.human_review.noul` against a cutoff (for instance, `>= 0.20` routes to a person). `noul` answers have no separate `confidence` field; near `0.5` means uncertainty. The [worked example](worked-example.md#turn-answers-into-application-behavior) expands this ticket into three questions (review, team ownership, and urgency) with live Standard and Flash responses across three tickets.
+Your code compares `answers.human_review.noul` against a cutoff (for instance, `>= 0.20` routes to a person). `noul` answers have no separate `confidence` field on Perplexity; near `0.5` means uncertainty. The [worked example](worked-example.md#turn-answers-into-application-behavior) expands this ticket into three questions (review, team ownership, and urgency) with live Standard, Flash, Jev, and Gemini responses across three tickets.
 
 ## Install this skill
 
@@ -58,12 +58,12 @@ Your code compares `answers.human_review.noul` against a cutoff (for instance, `
 Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** Download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill** (with **Settings → Capabilities → Create and edit files** enabled) if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
 
 <details>
 <summary>Manual folder copy & CLI options</summary>
 
-- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill pplx-decision --global` (omit `--global` for one project).
+- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill pplx-decision --global` (omit `--global` for one project; installs directly from the repository rather than the checksummed release ZIP).
 - **Manual folder install:** Unzip [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and copy the entire `pplx-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, `references/`, and `agents/`) into your app's skills folder: `~/.claude/skills/` (Claude Code), `~/.agents/skills/` (Codex / ChatGPT Desktop), `~/.config/opencode/skills/` (OpenCode), or `~/.commandcode/skills/` (Command Code). Back up any previous version and replace the whole folder so old files do not remain.
 - **Verify it loaded:** In a fresh chat, ask: *"Find the installed pplx-decision skill, read its instructions, and tell me which file you loaded. Do not change any files."*
 
@@ -71,7 +71,7 @@ Install the pplx-decision skill for all my projects by following https://raw.git
 
 See the [full installation guide](../../README.md#installation) for checksums and troubleshooting.
 
-The full guide, [Choose between Standard, Flash, and Jev](model-comparison.md), and [worked example](worked-example.md) live on the website outside the skill folder. Installing the skill does not grant API credentials or make live calls on its own: project exploration and offline tests run locally, and live calls use your own `PERPLEXITY_API_KEY`.
+The full guide, [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md), and [worked example](worked-example.md) live on the website outside the skill folder. Installing the skill does not grant API credentials or make live calls on its own: project exploration and offline tests run locally, and live calls use your own `PERPLEXITY_API_KEY`.
 
 ### What this skill helps with
 
@@ -249,7 +249,7 @@ Both Perplexity's optional grounding and Parallel's Decisions API share retrieve
 | `choice` | Single choice | Which team should own this ticket? | The selected option and probabilities across all supplied options. |
 | `score` | Rubric rating | What urgency does the reported disruption justify? | An expected level (probability-weighted average) and probabilities across defined levels. |
 
-**`choice` and `score` answers also include `confidence`, a number from 0 to 1 derived from the probability distribution. It summarizes model certainty, not the probability that the answer is correct.** Perplexity and TypeSafe normalize `score` confidence differently; see [Choose between Standard, Flash, and Jev](model-comparison.md#interpreting-the-answers).
+**`choice` and `score` answers also include `confidence`, a number from 0 to 1 derived from the probability distribution. It summarizes model certainty, not the probability that the answer is correct.** Perplexity and TypeSafe normalize `score` confidence differently; see [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md#interpreting-the-answers).
 
 ### Instructions vs. criteria
 
@@ -346,7 +346,7 @@ Your application can highlight the span directly for a reviewer. `end` is exclus
 | **Perplexity Flash** (`pplx-decider-flash-v1.3`) | High-volume, well-scoped Perplexity judgments at `$0.01/M` once Standard sets a baseline. | That quality holds without raising review volume, within Flash's `4M` TPM default limit. |
 | **TypeSafe/Jev** (`jev-1.14.0`) | Independent parallel question evaluation (such as speculative fan-out), versioned serving IDs, `Box` detection, or existing TypeSafe stacks (`$0.042/M`, 64K/32K default or opt-in 262K). | Accuracy on your labelled set, context-limit fit, and TypeSafe's midpoint score-confidence baseline. |
 
-On Perplexity v1.3, each question attends to the shared state and its own tokens, while Perplexity notes questions *"can still affect one another a little through the shared `state`"* ([grouping guidance](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). Keep the question set fixed while tuning thresholds, and re-evaluate whenever you add or remove questions. Read [Choose between Standard, Flash, and Jev](model-comparison.md) for side-by-side limits, vendor-reported stability figures, and answer interpretation.
+On Perplexity v1.3, each question attends to the shared state and its own tokens, while Perplexity notes questions *"can still affect one another a little through the shared `state`"* ([grouping guidance](https://docs.perplexity.ai/docs/decisions/decisions#grouping-questions)). Keep the question set fixed while tuning thresholds, and re-evaluate whenever you add or remove questions. Read [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md) for side-by-side limits, vendor-reported stability figures, and answer interpretation.
 
 ### Perplexity Decisions and TypeSafe/Jev
 
@@ -374,7 +374,7 @@ Compare the **same work**, including how often each model bills supplied state. 
 
 At [Perplexity's web-grounding rates](https://docs.perplexity.ai/docs/getting-started/pricing#web-grounding), each completed search costs $0.001 (including empty results) and each successful URL fetch costs $0.0005. One successful fetch plus three distinct completed searches adds $0.0035 before model input tokens. Read `usage.tool_calls_details` (not returned list length) for billable operation counts; completed retrieval can remain billable if the model request subsequently fails.
 
-**Where does Jev fit?** At [$0.042 per million input tokens](https://docs.typesafe.ai/models), 10,000 billable state tokens cost **$0.00042**; as on Perplexity, a batched Jev call pays for state once ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). Tokenizers differ across providers, so compare actual returned `usage.input_tokens` alongside quality, latency, and human-review volume. See [Choose between Standard, Flash, and Jev](model-comparison.md#inputs-limits-and-cost) for limits.
+**Where does Jev fit?** At [$0.042 per million input tokens](https://docs.typesafe.ai/models), 10,000 billable state tokens cost **$0.00042**; as on Perplexity, a batched Jev call pays for state once ([parallel-questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md)). Tokenizers differ across providers, so compare actual returned `usage.input_tokens` alongside quality, latency, and human-review volume. See [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md#inputs-limits-and-cost) for limits.
 
 <details>
 <summary>How to calculate the model-call subtotal</summary>
@@ -385,7 +385,7 @@ Multiply each call's returned `usage.input_tokens` by that model's price per mil
 
 ## Walk through a support decision
 
-Follow [From a customer message to an actionable support decision](worked-example.md). It walks through a three-question support workflow (review, team ownership, and urgency) with live Standard v1.3 and Flash v1.3 responses across three tickets, plus application rules and layout differences for Jev.
+Follow [From a customer message to an actionable support decision](worked-example.md). It walks through a three-question support workflow (review, team ownership, and urgency) with live Standard v1.3, Flash v1.3, Jev 1.14, and Gemini Decision 1 responses across three tickets, plus application rules and layout differences.
 
 ## Evaluate before relying on the answers
 
@@ -425,7 +425,7 @@ proposed live-test budget; do not modify files or call model APIs yet.
 
 ### Port a TypeSafe/Jev workflow
 
-Start with [Choose between Standard, Flash, and Jev](model-comparison.md) for the conceptual differences, then use the migration prompt below.
+Start with [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md) for the conceptual differences, then use the migration prompt below.
 
 **Outcome:** A revised integration and offline tests for its application logic. Review the [migration guidance](../../skills/pplx-decision/references/porting-from-typesafe.md#reconsider-grouping-first) before carrying over assumptions about speculative fan-out or score confidence.
 
@@ -440,8 +440,8 @@ and verify the revised application logic with offline tests. Do not deploy.
 
 These references are optional reading for you; the agent loads whichever ones your task needs.
 
-- [Choose between Standard, Flash, and Jev](model-comparison.md): default recommendation, vendor-reported figures, limits, and practitioner checklist.
-- [From a customer message to an actionable support decision](worked-example.md): three-ticket support triage walkthrough with real live Standard and Flash v1.3 responses.
+- [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md): default recommendation, vendor-reported figures, limits, and practitioner checklist.
+- [From a customer message to an actionable support decision](worked-example.md): three-ticket support triage walkthrough with live Standard v1.3, Flash v1.3, Jev 1.14, and Gemini Decision 1 responses.
 - [Live smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/README.md): raw requests, responses, and `x-request-id`s from 6 December 2026.
 - [Project opportunities](../../skills/pplx-decision/references/project-opportunities.md): spot high-leverage judgments in an existing codebase.
 - [Text extraction](../../skills/pplx-decision/references/locate.md): exact spans, source offsets, SDK typing caveats, and evaluation.
@@ -459,4 +459,4 @@ The adaptation covers Perplexity-specific implementation, evaluation, and migrat
 
 [MIT](../../skills/pplx-decision/LICENSE). Keep the license notice with copies of this skill.
 
-[Read the agent instructions (SKILL.md)](../../skills/pplx-decision/SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/)
+[Read the agent instructions (SKILL.md)](../../skills/pplx-decision/SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)

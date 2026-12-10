@@ -57,11 +57,11 @@ Perplexity describes state tokens as attending to all questions in the request w
 
 If state plus all questions exceeds 256K tokens on Perplexity, the API splits questions into consecutive groups and bills state per group (state plus any single question must fit). Leave headroom below 256K and compare grouped vs separate requests only if interaction could change an important action.
 
-See the [same support workflow across all three](worked-example.md#choose-the-request-layout). These descriptions cover the hosted APIs.
+See the [same support workflow across Perplexity, TypeSafe/Jev, and Gemini](worked-example.md#choose-the-request-layout). These descriptions cover the hosted APIs.
 
 ## Inputs, limits, and cost
 
-Prices below are USD per million input tokens; all three hosted services currently have free output tokens.
+Token-billed services below (Perplexity, TypeSafe/Jev, and Gemini) are priced in USD per million input tokens with `$0` output tokens; Exa Decisions is billed per 1,000 searches (`$0` extra beyond Search).
 
 | Hosted option | Inputs and default context | Input rate and shared state |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Perplexity also supports [locate text extraction](../../skills/pplx-decision/ref
 
 ## Interpreting the answers
 
-- **Yes/no probability (`noul`)** estimates whether the statement is true. Near `0.5` means uncertainty, not medium urgency. `noul` has no separate `confidence` field.
+- **Yes/no probability (`noul`)** estimates whether the statement is true. Near `0.5` means uncertainty, not medium urgency. On Perplexity, TypeSafe/Jev, and Exa, `noul` has no separate `confidence` field; Gemini also returns `confidence = max(noul, 1 - noul)`.
 - **Choice** selects among supplied options. Option coverage matters: a confident choice cannot fix a missing category.
 - **Score** averages over ordered rubric levels. The weighted average can hide split uncertainty between extremes, so inspect the full distribution when it matters.
 - **Confidence** differs across providers—never transfer cutoffs blindly between them: **Gemini Decision 1** and **Exa Decisions** (observed live on `choice` and `score`) return raw top-outcome probability (`max(probabilities)`; Gemini also returns `max(noul, 1 - noul)` on `noul`), **Perplexity** normalizes `score` confidence against average distance from the most likely level, and **TypeSafe/Jev** (direct `/v1/systemone`) normalizes `score` confidence against distance from the rubric midpoint. On Exa, pair high top probability with an `evidence_sufficiency` rubric and handle `{ type: "refusal" }`. Always verify calibration on your own labelled data before locking cutoffs.

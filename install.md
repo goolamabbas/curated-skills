@@ -54,4 +54,4 @@ Check that the application discovers the installed skill (via its skill list or 
 
 File equality confirms installation, not discovery or runtime execution. Do not run web searches or paid API calls merely to verify installation.
 
-If the current environment has no local filesystem access (such as a web-only chat), state that limitation and point the user to the verified `<skill>.zip` download on [GitHub Releases](https://github.com/goolamabbas/curated-skills/releases/latest) so they can upload it directly in Claude (after enabling **Settings → Capabilities → Create and edit files**, open **Customize → Skills → + Create skill → Upload a skill**).
+If the current environment has no local filesystem access (such as a web-only chat), state that limitation and point the user to the verified `<skill>.zip` download on [GitHub Releases](https://github.com/goolamabbas/curated-skills/releases/latest) so they can upload it directly in Claude (after enabling **Settings → Capabilities → Create and edit files**, or organization settings on Team/Enterprise plans, open **Customize → Skills → + Create skill → Upload a skill**).

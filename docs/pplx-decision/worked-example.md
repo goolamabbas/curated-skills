@@ -1,8 +1,8 @@
 # From a customer message to an actionable support decision
 
-A support application needs to decide who should handle a message, whether a person must review it, and how urgently to place it in the queue. This walkthrough shows how to design those three judgments with Perplexity Standard, Flash, or TypeSafe/Jev, then use code to turn returned probabilities into safe actions.
+A support application needs to decide who should handle a message, whether a person must review it, and how urgently to place it in the queue. This walkthrough shows how to design those three judgments across Perplexity Standard, Flash, TypeSafe/Jev, and Gemini Decision 1, then use code to turn returned probabilities into safe actions.
 
-Covers Perplexity's hosted **v1.3** API and TypeSafe's **Jev** API, checked **6 December 2026** (if upgrading from an earlier Perplexity version, revalidate thresholds and grouping). **Scope note:** All Perplexity Standard, Flash, and TypeSafe Jev numbers below are **real live outputs recorded on 6 December 2026** (`n = 1` per message/model, not a benchmark; Perplexity v1.3 records are in [`smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json) and side-by-side `pplx-decider-v1.3` vs. `jev-1.14.0` records are in [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)). Starting cutoffs are demonstration rules that still require validation on your own labelled dataset.
+Covers Perplexity's hosted **v1.3** API and TypeSafe's **Jev** API (checked **6 December 2026**) plus Google's **Gemini Decision 1** (`v1beta`, checked **8 December 2026**). **Scope note:** Every number below is a **real live output** (`n = 1` per message/model, not a benchmark; recorded in [`examples/pplx-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json), [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json), and [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json)). Starting cutoffs are demonstration rules that still require validation on your own labelled dataset.
 
 ## Start with the application policy
 
@@ -88,8 +88,9 @@ Rubric levels: **0: Routine request, no reported disruption; 1: Work is impaired
 | **Standard v1.3** (`pplx-decider-v1.3`) | One request with state and all three related questions. | Recommended default; state is billed once per request (`342`–`347` input tokens here). |
 | **Flash v1.3** (`pplx-decider-flash-v1.3`) | Same request body with `model` set to `pplx-decider-flash-v1.3`. | Half the input token rate; compare quality and review volume against Standard. |
 | **TypeSafe/Jev** | One TypeSafe request with text state and three focused questions. | Questions are evaluated independently against shared state ([TypeSafe quickstart](https://docs.typesafe.ai/introduction/quickstart)). |
+| **Gemini Decision 1** (`gemini-decision-1`) | One `v1beta` request with JSON-serialized string `input` and three isolated questions. | Up to 1,000 strictly isolated questions in one pass; `noul` clamped to `0.01`–`0.99` ([Gemini guide](../gemini-decision/guide.md)). |
 
-On Perplexity v1.3, questions share state and Perplexity notes they *"can still affect one another a little through the shared `state`."* Under every provider, application code—not question layout—must enforce that a suggested team cannot bypass required human review. See [Choose between Standard, Flash, and Jev](model-comparison.md#how-the-requests-differ).
+On Perplexity v1.3, questions share state and Perplexity notes they *"can still affect one another a little through the shared `state`."* Under every provider, application code—not question layout—must enforce that a suggested team cannot bypass required human review. See [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md#how-the-requests-differ).
 
 ## Turn answers into application behavior
 
@@ -133,11 +134,11 @@ Perplexity rows (`342`–`347` input tokens; [`smoke-results.json`](https://gith
 
 Notice three practical lessons directly in the live numbers:
 
-- On the **unclear** ticket, Standard split almost evenly between `technical (0.498)` and `unclear (0.497)` (`confidence = 0.247`), while Flash and Jev picked `unclear`. Gating automatic routes on both `human_review` and minimum team probability (`>= 0.85`) prevents a coin-flip choice from routing automatically.
-- On the **unclear** ticket's urgency distribution, Jev put `0.56` on level 2 (triggering the `>= 0.50` high-priority flag) and reported `confidence = 0.25` under TypeSafe's midpoint baseline—whereas Perplexity's mode-distance formula would score that exact same `(0.06, 0.38, 0.56)` distribution as `0.50`.
-- Across the **missing contacts** and **invoice** tickets, all three models reached the same actions while placing probability mass differently (for example, Flash assigned `human_review = 0.713` vs. Standard's `0.994` and Jev's `0.92`, and identical payloads billed `342`–`347` input tokens on Perplexity vs. `604`–`609` on Jev). Always tune thresholds and compare actual returned `usage.input_tokens` per model.
+- On the **unclear** ticket, Standard split almost evenly between `technical (0.498)` and `unclear (0.497)` (`confidence = 0.247`), while Flash, Jev, and Gemini picked `unclear`. Gating automatic routes on both `human_review` and minimum team probability (`>= 0.85`) prevents a coin-flip choice from routing automatically.
+- On the **unclear** ticket's urgency distribution, Jev (`0.56`) and Gemini (`0.748`) put enough mass on level 2 to trigger the `>= 0.50` high-priority flag. Notice how the same signal reports very different `confidence` values across providers: Jev reported `confidence = 0.25` under TypeSafe's midpoint baseline (whereas Perplexity's mode-distance formula would score `(0.06, 0.38, 0.56)` as `0.50`), and Gemini reported raw top probability (`0.748`).
+- Across the **missing contacts** and **invoice** tickets, all four models reached the same actions while placing probability mass differently (for example, Flash assigned `human_review = 0.713` vs. Standard's `0.994`, Jev's `0.92`, and Gemini's `0.974`, and equivalent JSON content billed `342`–`347` input tokens on Perplexity, `400`–`405` on Gemini, and `604`–`609` on Jev). Always tune thresholds and compare actual returned `usage.input_tokens` per model.
 
-Probability, confidence, and urgency are distinct signals. A `noul` value near `0.5` means uncertainty about yes/no; a middle urgency score can mean moderate disruption or a split between extremes. See [Choose between Standard, Flash, and Jev](model-comparison.md#interpreting-the-answers) for provider confidence formulas.
+Probability, confidence, and urgency are distinct signals. A `noul` value near `0.5` means uncertainty about yes/no; a middle urgency score can mean moderate disruption or a split between extremes. See [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md#interpreting-the-answers) for provider confidence formulas.
 
 ## Evaluate the workflow
 
@@ -151,7 +152,7 @@ Three tickets demonstrate the mechanics; they cannot validate production thresho
 
 ## Which model should you try first?
 
-**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#what-a-small-workflow-might-cost)). Compare **TypeSafe/Jev** whenever you want independent parallel question evaluation, versioned serving IDs in every response, `Box` image-region detection, or already run on TypeSafe.
+**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#what-a-small-workflow-might-cost)). Compare **TypeSafe/Jev** for independent parallel evaluation or `Box` image detection, [**Gemini Decision 1**](../gemini-decision/guide.md) when tickets include audio, video, or PDF attachments, or [**Exa Decisions**](../exa-decision/guide.md) when decisions require live filtered web search.
 
 For optional source-text highlighting, see [the locate example](guide.md#extract-matching-text-with-locate) (uses a separate string `state` because `locate` does not accept this walkthrough’s object `state`).
 
@@ -161,4 +162,4 @@ Start with a small UI or CLI that accepts a message, displays suggested ownershi
 
 [Use the filled-in build prompt](guide.md#a-filled-in-example) or [plan an evaluation](guide.md#evaluate-an-existing-workflow).
 
-[Back to the guide](guide.md) · [Choose between Standard, Flash, and Jev](model-comparison.md)
+[Back to the guide](guide.md) · [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md)

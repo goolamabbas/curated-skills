@@ -2,9 +2,21 @@ const copyStatus = document.querySelector('#copy-status');
 
 document.querySelectorAll('button.copy').forEach((button) => {
   const defaultLabel = button.dataset.label || button.textContent;
+  let resetTimer = null;
+  const scheduleReset = (ms) => {
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      button.textContent = defaultLabel;
+      resetTimer = null;
+    }, ms);
+  };
   button.addEventListener('click', async () => {
     const code = button.closest('.code-wrap').querySelector('code');
     const text = code.textContent;
+    if (resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
     button.textContent = 'Copying…';
     try {
       await Promise.race([
@@ -13,9 +25,7 @@ document.querySelectorAll('button.copy').forEach((button) => {
       ]);
       button.textContent = 'Copied';
       if (copyStatus) copyStatus.textContent = 'Copied to clipboard.';
-      setTimeout(() => {
-        button.textContent = defaultLabel;
-      }, 2000);
+      scheduleReset(2000);
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
@@ -26,6 +36,7 @@ document.querySelectorAll('button.copy').forEach((button) => {
         copyStatus.textContent = 'Automatic copying was unavailable. The text is selected; use your copy command.';
       }
       button.textContent = 'Select & copy';
+      scheduleReset(3000);
     }
   });
 });

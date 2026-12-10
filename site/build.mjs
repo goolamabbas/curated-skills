@@ -86,7 +86,7 @@ const skills = [
     category: 'Native multimodal',
     hook: 'Score text, images, audio, video, and PDFs in one pass.',
     summary:
-      'Build multimodal apps with Google’s Gemini Decisions API (gemini-decision-1) for fast yes/no, choice, and rubric decisions with zero output tokens or separate OCR/ASR.',
+      'Build multimodal apps with Google’s Gemini Decisions API (gemini-decision-1) for fast yes/no, choice, and rubric decisions without separate text-extraction or transcription steps.',
     sampleAsk: 'Use the gemini-decision skill to build a multimodal triage demo',
   },
   {
@@ -159,6 +159,21 @@ function isDownloadUrl(href) {
   return /\.(?:zip|tar\.gz|tgz)(?:[?#]|$)/i.test(href) || /\/SHA256SUMS(?:[?#]|$)/.test(href);
 }
 
+const inlineMd = new Marked({ gfm: true });
+
+function decodeEntities(s) {
+  return s
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'");
+}
+
+function stripTags(html) {
+  return decodeEntities(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+}
+
 function render(text, source, current) {
   const toc = [];
   const ids = new Map();
@@ -166,8 +181,7 @@ function render(text, source, current) {
   const renderer = {
     heading({ tokens, depth }) {
       const body = this.parser.parseInline(tokens);
-      const slug = body
-        .replace(/<[^>]+>/g, '')
+      const slug = decodeEntities(body.replace(/<[^>]+>/g, ''))
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s-]/gu, '')
         .trim()
@@ -199,8 +213,11 @@ function render(text, source, current) {
       } else if (normalized === 'python' || normalized === 'py') {
         headLabel = 'Python';
         buttonLabel = 'Copy Python';
-      } else if (normalized === 'javascript' || normalized === 'js' || normalized === 'ts' || normalized === 'typescript') {
+      } else if (normalized === 'javascript' || normalized === 'js') {
         headLabel = 'JavaScript';
+        buttonLabel = 'Copy code';
+      } else if (normalized === 'ts' || normalized === 'typescript') {
+        headLabel = 'TypeScript';
         buttonLabel = 'Copy code';
       }
       const copyBtn = buttonLabel ? `<button class="copy" type="button" data-label="${esc(buttonLabel)}">${esc(buttonLabel)}</button>` : '';
@@ -247,7 +264,7 @@ function render(text, source, current) {
   md.use({ renderer });
   const html = md
     .parse(text)
-    .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Comparison table" tabindex="0"><table>')
+    .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>')
     .replace(/<\/table>/g, '</table></div>');
   return { html, toc };
 }
@@ -256,7 +273,7 @@ function shell(
   title,
   body,
   current = 'index.html',
-  description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, cleaner AGENTS.md rules, GitHub Pages sites, and decision-model apps.'
+  description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, pre-publish audits, cleaner AGENTS.md rules, GitHub Pages sites, and decision-model apps.'
 ) {
   const home = relLink(current, 'index.html');
   const asset = (n) => relLink(current, n);
@@ -604,12 +621,14 @@ for (const s of details) {
          <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="${releaseBase}/${s.id}.zip">Download ${s.id}.zip <span aria-hidden="true">↓</span></a>`;
 
+  const introHtml = inlineMd.parseInline(s.intro);
+  const introPlain = stripTags(introHtml);
   const content = `
 <div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
 <header class="guide-hero">
   <p class="eyebrow">${esc(s.category)}</p>
   <h1>${esc(s.name)}</h1>
-  <p class="lead">${esc(s.intro)}</p>
+  <p class="lead">${introHtml}</p>
   <div class="actions">${heroActions}</div>
 </header>
 <div class="guide-layout">
@@ -626,7 +645,7 @@ for (const s of details) {
   </article>
 </div>`;
 
-  write(current, shell(s.name, content, current, s.intro));
+  write(current, shell(s.name, content, current, introPlain));
 }
 
 // Render supporting pages, SKILL.html files, reference pages, and Attribution with proper parent breadcrumbs.
@@ -648,7 +667,7 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   const description = comparison
     ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 1, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
     : example
-      ? 'An illustrative support workflow across Standard, Flash, and Jev: define questions, interpret probabilities, and use code to route or review.'
+      ? 'An illustrative support workflow across Perplexity Standard, Flash, TypeSafe Jev, and Gemini Decision 1: define questions, interpret probabilities, and use code to route or review.'
       : undefined;
 
   write(
