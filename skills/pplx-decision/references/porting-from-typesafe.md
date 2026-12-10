@@ -52,11 +52,9 @@ generative work that remains.
 
 ## Adapt transport and interpretation
 
-Use `client.decisions.create()` in `perplexityai>=0.44.0` /
-`@perplexity-ai/perplexity_ai>=0.39.0` for plain `noul`/`choice`/`score`
-calls, or a thin HTTP wrapper. As of `0.50.0` (Python) and `0.45.0`
-(TypeScript), generated SDK types omit `mode`, `locate`, and `search_results`,
-so use raw HTTP or explicit casts for grounding and extraction.
+Use `client.decisions.create()` for plain `noul`/`choice`/`score` calls, or raw
+HTTP / explicit casts for `web_grounding` and `locate` (see
+[api-snapshot.md](api-snapshot.md#endpoint-and-request)).
 
 Put complete question meaning in instructions rather than relying on IDs or
 other questions. Keep question order fixed when comparing runs.

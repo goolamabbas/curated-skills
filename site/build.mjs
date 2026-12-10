@@ -397,6 +397,12 @@ const homeBody = `
     <a class="text-link" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
     <a class="text-link" href="#installation">Install in 1 minute <span aria-hidden="true">↓</span></a>
   </div>
+  <div class="audience-jumps" aria-label="Jump by audience">
+    <span class="jump-label">Jump to:</span>
+    <a class="jump-pill" href="#skills-everyday">Everyday writing &amp; reading <span aria-hidden="true">↓</span></a>
+    <a class="jump-pill" href="#skills-craft">Agent &amp; site craft <span aria-hidden="true">↓</span></a>
+    <a class="jump-pill" href="#skills-decisions">Decision models &amp; APIs <span aria-hidden="true">↓</span></a>
+  </div>
 </section>
 
 <section class="section" id="example">
@@ -432,7 +438,7 @@ const homeBody = `
     <p>Every skill stands on its own. Start with the one problem you want your AI to handle better, whether you write memos for a living or ship software with coding agents.</p>
   </div>
 
-  <div class="skill-group">
+  <div class="skill-group" id="skills-everyday">
     <div class="group-head">
       <h3>Everyday writing &amp; critical reading</h3>
       <p>Useful for founders, analysts, managers, and writers. No coding required.</p>
@@ -442,7 +448,7 @@ const homeBody = `
     </div>
   </div>
 
-  <div class="skill-group">
+  <div class="skill-group" id="skills-craft">
     <div class="group-head">
       <h3>Agent &amp; site craft</h3>
       <p>For developers and teams maintaining standing agent instructions and educational GitHub Pages sites.</p>
@@ -452,7 +458,7 @@ const homeBody = `
     </div>
   </div>
 
-  <div class="skill-group">
+  <div class="skill-group" id="skills-decisions">
     <div class="group-head">
       <h3>Decision models</h3>
       <p>Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>

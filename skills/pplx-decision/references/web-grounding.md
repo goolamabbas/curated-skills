@@ -52,12 +52,10 @@ The documented retrieval limits are up to five results per search and a merged s
 
 The returned evidence lists do not report per-query completion. The number of returned URLs is not a search counter.
 
-Prefer raw HTTP for grounded requests until the SDK types catch up. As of
-`perplexityai` `0.50.0` (Python) and `@perplexity-ai/perplexity_ai` `0.45.0`
-(TypeScript), generated SDK types cover only `noul`, `choice`, and `score`,
-with no `mode`, `locate`, or `search_results`. If using the SDK anyway, pass
-`mode` via `extra_body={"mode": "web_grounding"}` (Python) or object spread
-(TypeScript) and cast `search_results` explicitly; recheck on upgrade.
+Prefer raw HTTP for grounded requests until SDK types add `mode` and
+`search_results` ([api-snapshot.md](api-snapshot.md#endpoint-and-request)). If
+using the SDK anyway, pass `mode` via `extra_body={"mode": "web_grounding"}`
+(Python) or object spread (TypeScript) and cast `search_results` explicitly.
 
 ## URL fetching and freshness
 

@@ -8,19 +8,14 @@ when pricing, limits, or models newer than v1.3 matter (see `SKILL.md`).
 Send JSON to `POST https://api.perplexity.ai/v1/decisions` with bearer
 authentication, or use `client.decisions.create()` in the official Python
 (`perplexityai>=0.44.0`) or TypeScript (`@perplexity-ai/perplexity_ai>=0.39.0`)
-SDKs. Note that as of SDK versions `0.50.0` (Python) and `0.45.0` (TypeScript),
-generated types cover only `noul`, `choice`, and `score`—with no `mode`,
-`locate`, or `search_results`. Use raw HTTP (or explicit casts) for `locate`
-and `web_grounding`, and recheck on upgrade. Supply `model`, `state`, and
-named `questions`; consume answers by question ID.
+SDKs (see [api-snapshot.md](api-snapshot.md#endpoint-and-request) for current
+SDK type gaps on `locate`/`web_grounding` and when to use raw HTTP). Supply
+`model`, `state`, and named `questions`; consume answers by question ID.
 
-Require at least one question. Cap grounded requests at 100; a request containing
-`locate` requires string state with no images and has at most 128 total
-questions (100 with `mode: "web_grounding"`, where a page URL `state` returns
-`400`). Other ungrounded requests have no universal question-count cap stated in
-the checked documentation; enforce context and body limits. Omit undocumented
-fields such as `temperature`. See [locate.md](locate.md) before building
-extraction.
+Require at least one question, enforce request caps and context/body limits
+from [api-snapshot.md](api-snapshot.md#limits-and-images), and omit
+undocumented fields such as `temperature`. See [locate.md](locate.md) before
+building extraction.
 
 For public web evidence, choose the retrieval path using
 [web-grounding.md](web-grounding.md). Keep evidence sufficiency separate from
@@ -70,11 +65,10 @@ Consider Flash for clear, repetitive judgments at volume when it meets the same
 application quality target. Compare complete billed usage and review workload;
 a lower token rate does not establish a cheaper useful outcome.
 
-Per `SKILL.md`, both v1.3 models evaluate a request's questions over shared
-state (Perplexity notes questions can affect one another "a little" through
-state). Give every question complete meaning, put shared evidence and policy in
-state, keep the question set fixed while tuning, and do not treat grouped
-questions as sequential steps.
+Give every question complete meaning, put shared evidence and policy in
+state, keep the question set fixed while tuning, and never treat grouped
+questions as sequential steps (see [api-snapshot.md](api-snapshot.md#grouping-models-and-billing)
+for v1.3 shared-state interaction and overflow splitting).
 
 Prefer a selected versioned name for evaluated deployments. Use an alias when
 automatic upgrades are intentional and evaluated. Retired versions can also
@@ -247,10 +241,8 @@ a gateway timeout.
 Connection-establishment and connection-pool timeouts need handling according to
 their cause and the overall retry budget.
 
-Check status before parsing JSON; 404/405 may be empty and 504 may be HTML.
-Branch on HTTP status. Read `error.message` for diagnosis and tolerate both
-`invalid_request` and `invalid_request_error`; do not dispatch on one `type`
-spelling, exact message wording, or the inconsistently typed `error.code`.
+Check HTTP status before parsing JSON (`404`/`405` may be empty; `504` may be
+HTML) and follow the error-parsing rules in [api-snapshot.md](api-snapshot.md#errors-and-headers).
 Use the project's timeout policy and the
 [timeout starting values](api-snapshot.md#timeout-starting-values), then adjust
 from measured workload behavior; 30 seconds may not suffice for large, split, or
