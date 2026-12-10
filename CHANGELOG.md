@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.1
+
+- **Homepage audience jump links (`site/build.mjs`, `site/style.css`):** Added a subtle `"Jump to:"` pill bar in the hero (`Everyday writing & reading ↓`, `Agent & site craft ↓`, `Decision models & APIs ↓`) wired to semantic group anchors (`#skills-everyday`, `#skills-craft`, `#skills-decisions`), with `>= 44px` mobile tap targets so builders can skip straight to craft or decision-model skills without disturbing the everyday Minto before-and-after flow.
+- **Selective skill deduplication (`skills/agents-md-author/`, `skills/pplx-decision/`):**
+  - Trimmed `skills/agents-md-author/SKILL.md` from `1,297` to `994` words (`-23%`) by collapsing 3–4× repeated statements while preserving every distinct rule, destination table, prose-vs-code test, fire-point routing, root-cause taxonomy, pasted-text fallback, and observable loader check.
+  - Deduplicated repeated SDK-typing, grouping, and error-parsing paragraphs across `skills/pplx-decision/references/{implementation,locate,porting-from-typesafe,web-grounding}.md` to point to `api-snapshot.md` as the single canonical source.
+
 ## v0.8.0
 
 Full-collection quality, standalone ZIP portability, and site-engineering upgrade addressing the 10 December 2026 Antigravity whole-repo cold-eyes audit:

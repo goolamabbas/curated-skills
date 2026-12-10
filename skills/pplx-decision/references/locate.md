@@ -8,11 +8,8 @@ Standard (`pplx-decider-v1.3`) and Flash (`pplx-decider-flash-v1.3`; see
 [smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)).
 Long-input extraction, grounding offsets, and quality benchmarks were not run.
 
-**SDK note:** As of `perplexityai` `0.50.0` (Python) and
-`@perplexity-ai/perplexity_ai` `0.45.0` (TypeScript), generated SDK types cover
-only `noul`, `choice`, and `score`—not `locate`, `mode`, or `search_results`.
-Use raw HTTP for `locate` requests, or cast explicitly, and recheck on SDK
-upgrades.
+**SDK note:** Use raw HTTP (or explicit casts) for `locate` until SDK types add
+extraction support; see [api-snapshot.md](api-snapshot.md#endpoint-and-request).
 
 ## Choose extraction deliberately
 
