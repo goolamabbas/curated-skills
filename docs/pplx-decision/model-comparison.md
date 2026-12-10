@@ -2,7 +2,7 @@
 
 All four decision surfaces return structured probabilities your code can act on directly (`noul`, `choice`, `score`). Pick by **input modality and retrieval needs**: **Perplexity Standard/Flash (`v1.3`)** for low-cost supplied text/image judgments, `locate` spans, or optional web grounding; **TypeSafe/Jev (`1.14`)** for independent parallel text/image evaluation, versioned serving IDs, or `Box` detection; **Google Gemini Decision 1 (`gemini-decision-1`)** for **native audio, video, and PDF** inputs or up to 1,000 isolated questions ([Gemini guide](../gemini-decision/guide.md)); and **Exa Decisions** (powered by Jev inside Exa Search) when every decision must be grounded in **live filtered web search** (`domain`, `date`, `category`, `maxAgeHours`, `outputSchema`) in one call ([Exa guide](../exa-decision/guide.md)).
 
-Covers Perplexity **v1.3** and TypeSafe **Jev** (checked **6 December 2026**), Google **Gemini Decision 1 (`v1beta`)** (checked **8 December 2026**), and **Exa Decisions** (checked **9 December 2026**). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
+Covers Perplexity **v1.3** and TypeSafe **Jev** (checked **6 December 2026**), Google **Gemini Decision 1 (`v1beta`)** (checked **10 December 2026**), and **Exa Decisions** (checked **9 December 2026**). No independent multi-model benchmark was run for this guide; evaluate candidates and thresholds on your own labelled cases.
 
 ## Where to start
 
@@ -31,13 +31,13 @@ Treat headline accuracy benchmarks as starting evidence only. By contrast, mecha
 - **Question independence (2 calls):** Send Question A alone, then send Question A batched with extra unrelated or conflicting questions over the exact same `state`, and compare the returned probabilities.
 - **Repeat & option-order stability (a few calls):** Replay identical requests and permute choice option ordering on a small sample of your own boundary cases.
 
-#### Recorded live sanity checks (6–8 December 2026)
+#### Recorded live sanity checks (6–10 December 2026)
 
-Running those checks live across `pplx-decider-v1.3` and `jev-1.14.0` (6 December 2026; [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)) plus `gemini-decision-1` (8 December 2026; repeat stability and option-order checks recorded in [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json), and question independence observed in a separate 8 December live check—now also built into [`scripts/run-gemini-smoke.mjs`](https://github.com/goolamabbas/curated-skills/blob/main/scripts/run-gemini-smoke.mjs)) on our support-triage policy and a borderline mixed ticket (`n = 1` per permutation, `5` repeat runs; small smoke check, not a benchmark) showed:
+Running those checks live across `pplx-decider-v1.3` and `jev-1.14.0` (6 December 2026; [`pplx-vs-jev-checks.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/pplx-vs-jev-checks.json)) plus `gemini-decision-1` (10 December 2026; [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json)) on our support-triage policy and a borderline mixed ticket (`n = 1` per permutation, `5` repeat runs; small smoke check, not a benchmark) showed:
 
 | Check | `pplx-decider-v1.3` | `jev-1.14.0` | `gemini-decision-1` |
 | --- | --- | --- | --- |
-| **Question independence** (`human_review` solo vs. 3q normal / 4q steering batch) | `0.4275` solo vs. `0.6166` (3q) / `0.6212` (4q) (**`+0.19`** shift) | `0.82` solo vs. `0.82` (3q) / `0.84` (4q) (`0.00` normal; `+0.02` steering, within its `0.01`–`0.02` repeat jitter) | **`0.927644`** across solo, 3q, and 4q (**`0.000000`** shift, observed live 8 Dec; not yet in `smoke-results.json`) |
+| **Question independence** (`human_review` solo vs. 3q normal / 4q steering batch) | `0.4275` solo vs. `0.6166` (3q) / `0.6212` (4q) (**`+0.19`** shift) | `0.82` solo vs. `0.82` (3q) / `0.84` (4q) (`0.00` normal; `+0.02` steering, within its `0.01`–`0.02` repeat jitter) | **`0.927644`** across solo, 3q, and 4q (**`0.000000`** shift, bit-identical) |
 | **Repeat stability** (5 identical 3q calls) | **5/5 identical** (`0.616565`, span `0.000000`) | `0.01` span on `human_review` (`0.83`–`0.84`), `0.02` on `urgency`; 0 flips | **5/5 identical values** (`0.927644`, span `0.000000`) |
 | **Choice option-order sensitivity** (3 permutations of `team`) | 0 flips (`technical`: `0.8437`–`0.8966`, span `0.053`) | 0 flips (`technical`: `0.95`–`0.97`, span `0.02`) | 0 flips, **bit-identical** (`technical`: `0.640272`, span `0.000000` via alphabetical sort) |
 
