@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-// Static QA check for the built site in _site/ and skill catalogue parity.
+// Static QA check for the built site in _site/, raw repo Markdown links, and skill catalogue parity.
 //
 // Verifies:
 //   1. Zero <del> tags in built HTML pages (catches GFM paired single-tilde ~...~ strikethroughs).
-//   2. Zero broken internal links or #fragment anchors across built HTML pages.
-//   3. Every HTML page defines <link rel="canonical">, og:image, and twitter:card.
-//   4. Zero raw extensionless LICENSE links on rendered HTML pages (use LICENSE.html).
-//   5. Every skill directory under skills/ is referenced in site/build.mjs, README.md, and install.md.
+//   2. Zero broken internal <a href> links, #fragment anchors, or <img src> assets across built HTML pages.
+//   3. Zero duplicate id="..." attributes within any built HTML page.
+//   4. Zero leaked raw Markdown (**bold**, `code`, ](url)) in hero <p class="lead"> or <meta ... description>.
+//   5. Every HTML page defines <link rel="canonical">, og:image, and twitter:card.
+//   6. Zero raw extensionless LICENSE links on rendered HTML pages (use LICENSE.html).
+//   7. Raw repository Markdown relative links in README.md, install.md, and docs/**/*.md resolve on GitHub.com.
+//   8. Every skill directory under skills/ is properly registered in site/build.mjs, README.md, install.md, and ATTRIBUTION.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,11 +23,11 @@ if (!fs.existsSync(siteDir)) {
   process.exit(1);
 }
 
-function walkHtml(dir, out = []) {
+function walkFiles(dir, predicate, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkHtml(full, out);
-    else if (entry.isFile() && entry.name.endsWith('.html')) out.push(full);
+    if (entry.isDirectory()) walkFiles(full, predicate, out);
+    else if (entry.isFile() && predicate(entry.name)) out.push(full);
   }
   return out;
 }
@@ -45,24 +48,39 @@ function extractAttrs(tag) {
   return attrs;
 }
 
-const htmlFiles = walkHtml(siteDir).sort();
+function hasLeakedMarkdown(text) {
+  return /\*\*[^*\n]+\*\*|`[^`\n]+`|\]\([^)\n]+\)/.test(text);
+}
+
+const htmlFiles = walkFiles(siteDir, (n) => n.endsWith('.html')).sort();
 const parsed = new Map();
 
 for (const file of htmlFiles) {
   const raw = fs.readFileSync(file, 'utf8');
   const html = stripCodeAndStyle(raw);
   const ids = new Set();
+  const duplicateIds = [];
   const links = [];
+  const images = [];
+  const leads = [];
   const metas = {};
   let canonical = null;
   let delCount = 0;
 
+  for (const m of html.matchAll(/<p\s+class="lead"[^>]*>([\s\S]*?)<\/p>/gi)) {
+    leads.push(m[1].replace(/<[^>]+>/g, ''));
+  }
+
   for (const m of html.matchAll(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g)) {
     const tagName = m[1].toLowerCase();
     const attrs = extractAttrs(m[2]);
-    if (attrs.id) ids.add(attrs.id);
+    if (attrs.id) {
+      if (ids.has(attrs.id)) duplicateIds.push(attrs.id);
+      ids.add(attrs.id);
+    }
     if (tagName === 'del') delCount += 1;
     if (tagName === 'a' && attrs.href !== undefined) links.push(attrs.href);
+    if (tagName === 'img' && attrs.src !== undefined) images.push(attrs.src);
     if (tagName === 'meta') {
       const key = attrs.property || attrs.name;
       if (key) metas[key] = attrs.content ?? '';
@@ -72,11 +90,12 @@ for (const file of htmlFiles) {
     }
   }
 
-  parsed.set(file, { ids, links, metas, canonical, delCount });
+  parsed.set(file, { ids, duplicateIds, links, images, leads, metas, canonical, delCount });
 }
 
 const errors = [];
 let internalLinksChecked = 0;
+let imagesChecked = 0;
 
 for (const [file, info] of parsed.entries()) {
   const rel = path.relative(siteDir, file).split(path.sep).join('/');
@@ -86,6 +105,20 @@ for (const [file, info] of parsed.entries()) {
       `${rel}: found ${info.delCount} <del> tag(s) — check for paired single tildes (~...~) in Markdown and replace with "about ..."`
     );
   }
+  for (const dup of info.duplicateIds) {
+    errors.push(`${rel}: duplicate id="${dup}"`);
+  }
+  for (const leadText of info.leads) {
+    if (hasLeakedMarkdown(leadText)) {
+      errors.push(`${rel}: leaked raw Markdown inside <p class="lead">: "${leadText.slice(0, 90)}"`);
+    }
+  }
+  for (const metaKey of ['description', 'og:description', 'twitter:description']) {
+    const val = info.metas[metaKey];
+    if (val && hasLeakedMarkdown(val)) {
+      errors.push(`${rel}: leaked raw Markdown inside meta[${metaKey}]: "${val.slice(0, 90)}"`);
+    }
+  }
   if (!info.canonical) {
     errors.push(`${rel}: missing <link rel="canonical">`);
   }
@@ -94,6 +127,16 @@ for (const [file, info] of parsed.entries()) {
   }
   if (info.metas['twitter:card'] !== 'summary_large_image') {
     errors.push(`${rel}: unexpected twitter:card (${info.metas['twitter:card'] || 'missing'})`);
+  }
+
+  for (const src of info.images) {
+    if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')) continue;
+    imagesChecked += 1;
+    const cleanSrc = src.split(/[?#]/)[0];
+    const target = path.resolve(path.dirname(file), decodeURIComponent(cleanSrc));
+    if (!fs.existsSync(target)) {
+      errors.push(`${rel}: broken <img src="${src}">`);
+    }
   }
 
   for (const href of info.links) {
@@ -135,24 +178,65 @@ if (!fs.existsSync(path.join(siteDir, 'og-card.png'))) {
   errors.push('_site/og-card.png is missing');
 }
 
-// Skill-catalogue parity check across skills/, site/build.mjs, README.md, and install.md
+// Raw-repo Markdown relative link check (README.md, install.md, docs/**/*.md)
+function stripFencedCode(md) {
+  return md.replace(/```[\s\S]*?```/g, '');
+}
+
+const repoMdFiles = [
+  path.join(repoRoot, 'README.md'),
+  path.join(repoRoot, 'install.md'),
+  ...walkFiles(path.join(repoRoot, 'docs'), (n) => n.endsWith('.md')).sort(),
+];
+let repoLinksChecked = 0;
+
+for (const mdFile of repoMdFiles) {
+  const relMd = path.relative(repoRoot, mdFile).split(path.sep).join('/');
+  const text = stripFencedCode(fs.readFileSync(mdFile, 'utf8'));
+  for (const m of text.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+    const href = m[1];
+    if (
+      href.startsWith('http://') ||
+      href.startsWith('https://') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('#')
+    ) {
+      continue;
+    }
+    repoLinksChecked += 1;
+    const targetPath = href.split('#')[0];
+    if (!targetPath) continue;
+    const resolved = path.resolve(path.dirname(mdFile), decodeURIComponent(targetPath));
+    if (!fs.existsSync(resolved)) {
+      errors.push(`${relMd}: broken raw-repo relative link "${href}"`);
+    }
+  }
+}
+
+// Skill-catalogue parity check across skills/, site/build.mjs, README.md, install.md, and ATTRIBUTION.md
 const skillDirs = fs
   .readdirSync(path.join(repoRoot, 'skills'), { withFileTypes: true })
   .filter((e) => e.isDirectory())
   .map((e) => e.name)
   .sort();
 
-const catalogueSources = [
-  ['site/build.mjs', fs.readFileSync(path.join(repoRoot, 'site/build.mjs'), 'utf8')],
-  ['README.md', fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8')],
-  ['install.md', fs.readFileSync(path.join(repoRoot, 'install.md'), 'utf8')],
-];
+const buildSrc = fs.readFileSync(path.join(repoRoot, 'site/build.mjs'), 'utf8');
+const readmeSrc = fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8');
+const installSrc = fs.readFileSync(path.join(repoRoot, 'install.md'), 'utf8');
+const attributionSrc = fs.readFileSync(path.join(repoRoot, 'ATTRIBUTION.md'), 'utf8');
 
 for (const skill of skillDirs) {
-  for (const [label, content] of catalogueSources) {
-    if (!content.includes(skill)) {
-      errors.push(`skill "${skill}" is missing from ${label}`);
-    }
+  if (!new RegExp(`\\bid:\\s*['"]${skill}['"]`).test(buildSrc)) {
+    errors.push(`skill "${skill}" is not registered in site/build.mjs skills[]`);
+  }
+  if (!readmeSrc.includes(`releases/latest/download/${skill}.zip`)) {
+    errors.push(`skill "${skill}" ZIP download link is missing from README.md`);
+  }
+  if (!installSrc.includes(`\`${skill}\``)) {
+    errors.push(`skill "${skill}" is missing from install.md`);
+  }
+  if (!attributionSrc.includes(`\`skills/${skill}/\``) && !attributionSrc.includes(`**${skill}**`) && !attributionSrc.toLowerCase().includes(skill)) {
+    errors.push(`skill "${skill}" is missing from ATTRIBUTION.md`);
   }
 }
 
@@ -163,5 +247,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Site QA passed: ${htmlFiles.length} HTML files, ${internalLinksChecked} internal links, 0 <del> tags, 0 meta/license issues, ${skillDirs.length} skills registered.`
+  `Site QA passed: ${htmlFiles.length} HTML files, ${internalLinksChecked} internal links, ${imagesChecked} images, ${repoLinksChecked} raw-repo links, 0 <del>/duplicate-id/leaked-markdown issues, ${skillDirs.length} skills registered.`
 );

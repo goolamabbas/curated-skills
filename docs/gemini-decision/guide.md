@@ -54,7 +54,7 @@ Notice two Gemini-specific details immediately: the context field is **`input`**
 Install the gemini-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files**, download [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
 
 <details>
 <summary>Manual folder copy & CLI options</summary>
@@ -174,9 +174,9 @@ Passing Google's public sample clip (`https://storage.googleapis.com/generativea
 5. **Fail closed on safety blocks:** Input safety filters return HTTP `400` (`safety`, `image_safety`, `content_blocked`, etc.) instead of `answers`. Route blocked or missing answers to human review—never coerce them to `0`.
 6. **Current API limitations (`v1beta`):** Media is not allowed inside `instructions`; YouTube URLs, `gs://` URIs, context caching, and the Batch API are not supported.
 
-## How Gemini compares with Perplexity and TypeSafe/Jev
+## How Gemini compares across all four decision surfaces
 
-Gemini Decision 1, Perplexity Decisions (`v1.3`), and TypeSafe/Jev (`1.14`) share the same `instructions` vs. `criteria` design pattern (`noul`, `choice`, `score`), with different strengths:
+Gemini Decision 1, Perplexity Decisions (`v1.3`), TypeSafe/Jev (`1.14`), and Exa Decisions share the same `instructions` vs. `criteria` design pattern (`noul`, `choice`, `score`), with different strengths:
 
 - Choose **Gemini Decision 1 (`$0.10/M`)** when your inputs include **audio, video, or PDFs**, when you want up to **1,000 strictly isolated questions** in one pass, or when you want a **no-cost prototyping tier** in Google AI Studio.
 - Choose **Perplexity Standard/Flash (`$0.02/$0.01/M`)** for lower-cost text/image routing, built-in `mode: "web_grounding"`, or `locate` text-span extraction.
@@ -194,7 +194,7 @@ Paste one of these prompts into your coding agent with your repository open. Rep
 ```text
 Use the gemini-decision skill to build a small multimodal triage demo in a new
 folder called gemini-intake-demo. Recommend a simple Python or TypeScript stack
-using google-genai (>= 3.2) / @google/genai with api_version="v1beta".
+using google-genai (>= 3.2, api_version="v1beta") or @google/genai (apiVersion: "v1beta").
 
 Inputs: [e.g., vendor invoice PDFs or customer return photos + order JSON or support voicemails].
 Questions:
@@ -237,6 +237,6 @@ for noul. Do not run live calls until I confirm the budget.
 
 Authored and maintained by Yusuf Goolamabbas as part of [Curated Skills](../../README.md), grounded in Google's official [Gemini Decisions API documentation](https://aistudio.google.com/docs/decisions-api) and live multimodal verification runs. Independent practical guide, not an official Google publication.
 
-[MIT](LICENSE). Keep the license notice with copies of this skill.
+[MIT](../../skills/gemini-decision/LICENSE). Keep the license notice with copies of this skill.
 
 [Read the agent instructions (SKILL.md)](../../skills/gemini-decision/SKILL.md) · [API baseline snapshot](../../skills/gemini-decision/references/api-snapshot.md) · [Multimodal & evaluation guide](../../skills/gemini-decision/references/multimodal-and-evaluation.md) · [Back to all skills](../../README.md)
