@@ -150,16 +150,18 @@ class DecisionsClient:
     def _acquire_slot(self, deadline: float) -> bool:
         with self._lock:
             now = time.monotonic()
-            wait = self.min_interval_s - (now - self._last_call_at)
-            if wait > 0:
-                if now + wait >= deadline:
-                    return False
-                time.sleep(wait)
-            self._last_call_at = time.monotonic()
-            return self._last_call_at < deadline
+            slot = max(now, self._last_call_at + self.min_interval_s)
+            if slot >= deadline:
+                return False
+            self._last_call_at = slot
+        wait = slot - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        return time.monotonic() < deadline
 
-    def decide(self, payload: dict) -> dict | None:
-        """Return parsed JSON on HTTP 200, or None for the unavailable path."""
+    def decide(self, payload: dict, *, retry_grounded_timeouts: bool = False) -> dict | None:
+        """Return parsed JSON on HTTP 200 (with x-request-id logged), or None on failure."""
+        is_grounded = payload.get("mode") == "web_grounding"
         deadline = time.monotonic() + self.total_deadline_s
         for attempt in range(self.max_attempts):
             if not self._acquire_slot(deadline):
@@ -173,16 +175,33 @@ class DecisionsClient:
                     json=payload,
                     timeout=min(self.timeout_s, remaining),
                 )
+            except httpx.ReadTimeout:
+                if is_grounded and not retry_grounded_timeouts:
+                    return None  # avoid double-billing completed grounded searches
+                delay = min(2.0 ** attempt, 5.0)
+                if attempt + 1 == self.max_attempts or time.monotonic() + delay >= deadline:
+                    return None
+                time.sleep(delay)
+                continue
             except httpx.TransportError:
                 delay = min(2.0 ** attempt, 5.0)
                 if attempt + 1 == self.max_attempts or time.monotonic() + delay >= deadline:
                     return None
                 time.sleep(delay)
                 continue
+            req_id = resp.headers.get("x-request-id")
             if resp.status_code == 200:
-                return resp.json()
-            if resp.status_code in (400, 401, 404, 405, 413):
-                resp.raise_for_status()  # client bug or bad input; do not retry
+                try:
+                    data = resp.json()
+                except ValueError:
+                    return None
+                if isinstance(data, dict) and req_id:
+                    data.setdefault("_request_id", req_id)
+                return data
+            if 400 <= resp.status_code < 500 and resp.status_code != 429:
+                resp.raise_for_status()  # client/auth/size bug; do not retry
+            if resp.status_code == 504 and is_grounded and not retry_grounded_timeouts:
+                return None  # avoid double-billing completed grounded searches
             if resp.status_code in (429, 500, 502, 503, 504) and attempt + 1 < self.max_attempts:
                 raw = resp.headers.get("Retry-After", "")
                 try:

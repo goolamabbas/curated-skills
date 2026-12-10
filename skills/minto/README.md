@@ -86,14 +86,14 @@ Propose an argument and identify what evidence we still need.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files**, download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
+See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 
 ## How to get a better result
 
@@ -103,7 +103,7 @@ Minto checks whether every supporting bullet actually justifies the claim above 
 
 ## What to expect
 
-A concise structured diagnosis (main flaw, proposed pyramid, and prioritized edits), followed by the complete revised text whenever you ask for an improvement or rewrite. Visual output is optional; the agent reads [visual guidance](references/visual-output.md) only if you ask for a diagram.
+A concise structured diagnosis (main flaw, proposed pyramid, suggested opener, and prioritized edits), followed by the complete revised text whenever you ask for an improvement or rewrite. Visual output is optional; the agent reads [visual guidance](references/visual-output.md) only if you ask for a diagram.
 
 ## Origin and adaptations
 
@@ -117,4 +117,4 @@ This version replaces rigid branch counts and mandatory HTML with flexible struc
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](../../README.md)
+[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)

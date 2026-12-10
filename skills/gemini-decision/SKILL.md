@@ -7,7 +7,8 @@ description: >-
   images, audio, video, and PDFs. Use for multimodal decision routing, content
   grading, policy checks, and tool/model selection on Gemini; not for generative
   prose, open-ended JSON extraction (use Interactions / Structured Outputs),
-  Perplexity `locate`/`web_grounding` (use `pplx-decision`), or TypeSafe `Box`.
+  Perplexity `locate`/`web_grounding` (use `pplx-decision`), live filtered web
+  search decisions (use `exa-decision`), or TypeSafe `Box`.
 ---
 
 # Build with Gemini Decisions
@@ -22,9 +23,15 @@ relying on pricing, rate limits, or newer model versions.
 
 ## Choose the relevant guidance
 
-- Start from [api-snapshot.md](references/api-snapshot.md) for the exact
-  `v1beta` REST and SDK (`google-genai >= 3.2` / `@google/genai`) contract,
-  supported MIME types, limits, safety-block codes, and pricing.
+- Start from [api-snapshot.md](references/api-snapshot.md) (checked **8 December
+  2026**) for the exact `v1beta` REST and SDK contract, MIME types, limits,
+  safety-block codes, and pricing. Fetch live Google AI Studio docs
+  (`https://aistudio.google.com/docs/decisions-api`,
+  `https://aistudio.google.com/docs/models/gemini-decision-1`,
+  `https://aistudio.google.com/docs/pricing#gemini-decision`,
+  `https://aistudio.google.com/docs/rate-limits#gemini-decision`) when pricing,
+  rate limits, SDK versions, or newer models matter, on unexpected `400`
+  responses, or after 30 days. Live docs win any conflict.
 - Read [multimodal-and-evaluation.md](references/multimodal-and-evaluation.md)
   when handling PDFs, images, audio, or video (resolution tuning, Files API,
   modality token budgeting), or designing live evaluations and threshold rules.
@@ -32,25 +39,12 @@ relying on pricing, rate limits, or newer model versions.
 Load only what the task needs. Do not run a broad repo audit for a concrete
 integration request.
 
-## Documentation and baseline
-
-Start from [api-snapshot.md](references/api-snapshot.md) (checked **8 December
-2026**). Fetch live Google AI Studio docs when the task depends on current
-pricing, rate limits, SDK changes, or a model newer than `gemini-decision-1`,
-when the API returns an unexpected `400`, or when this baseline is more than 30
-days old. Live docs win any conflict:
-
-- Decisions API guide: https://aistudio.google.com/docs/decisions-api
-- Model page: https://aistudio.google.com/docs/models/gemini-decision-1
-- Pricing: https://aistudio.google.com/docs/pricing#gemini-decision
-- Rate limits: https://aistudio.google.com/docs/rate-limits#gemini-decision
-
 ## Preserve the important distinctions
 
 - **Field names and SDK version:** The context field is **`input`** (string,
   `Content`, or `Content[]` using Interactions API content blocks), not `state`.
-  Requires `google-genai >= 3.2` (Python) or `@google/genai` (JS) with
-  `api_version: "v1beta"`, or raw REST
+  Requires `google-genai >= 3.2` (Python, `api_version="v1beta"`) or
+  `@google/genai` (JS, `apiVersion: "v1beta"`), or raw REST
   `POST https://generativelanguage.googleapis.com/v1beta/decisions` with
   `x-goog-api-key`. Serialize structured JSON objects or arrays to text strings,
   and include explicit spaces or newlines between adjacent text blocks (the API

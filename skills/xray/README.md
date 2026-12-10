@@ -87,14 +87,14 @@ the leading explanation. If no defensible forecast follows, say so.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files**, download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
 Install the xray skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
+See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 
 ## Pair Xray with stronger search (optional)
 
@@ -120,4 +120,4 @@ This adaptation separates factual verification from placement, beneficiaries fro
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](../../README.md)
+[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)

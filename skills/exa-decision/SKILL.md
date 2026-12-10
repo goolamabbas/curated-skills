@@ -7,8 +7,9 @@ description: >-
   Use for live web-evidence qualification, KYB/KYC checks, policy triage, and
   shortlist screening where filtered search and calibrated judgments belong in
   one call; not for general multi-provider web research (use
-  `multi-provider-research`), supplied-state-only text/image apps (use
-  `pplx-decision`), or native audio/video/PDF apps (use `gemini-decision`).
+  `multi-provider-research`), supplied-state text/image apps, `locate` spans,
+  or Perplexity `web_grounding` (use `pplx-decision`), or native
+  audio/video/PDF apps (use `gemini-decision`).
 ---
 
 # Build with Exa Decisions
@@ -24,28 +25,22 @@ docs when pricing, compliance/region availability, or SDK fields matter.
 
 ## Choose the relevant guidance
 
-- Start from [api-and-mcp-snapshot.md](references/api-and-mcp-snapshot.md) for
-  exact REST `POST /search` and MCP `web_search_advanced_exa` schemas, limits,
-  pricing, hosted MCP `?tools=` setup, and compliance/region error codes.
+- Start from [api-and-mcp-snapshot.md](references/api-and-mcp-snapshot.md)
+  (checked **9 December 2026**) for REST `POST /search` (`contents.highlights`,
+  `outputSchema`, `decisions`) and MCP `web_search_advanced_exa` schemas,
+  limits, pricing, hosted MCP `?tools=` setup, error/retry rules, and
+  compliance/region codes. Fetch live Exa docs (`https://exa.ai/docs/search/decisions`,
+  `https://exa.ai/docs/reference/exa-mcp`, `https://exa.ai/pricing`) when
+  Enterprise/EU/HIPAA status changes, on unexpected `400` responses, or after 30 days.
 - Read [evaluation-and-thresholding.md](references/evaluation-and-thresholding.md)
-  for threshold bands, the `evidence_sufficiency` pattern, combining
-  `decisions` with `outputSchema`, Exa Snapshot (`snapshotAsOf`) backtesting,
-  and plain-English chat UX rules.
+  for per-type threshold bands (`noul` vs. `choice`/`score`), the
+  `evidence_sufficiency` pattern, combining `decisions` with `outputSchema`,
+  Exa Snapshot (`snapshotAsOf`) backtesting, and plain-English chat UX rules.
 
 For neutral multi-provider web research across Exa, Parallel, Keenable, Octen,
 Perplexity, and X, point the user to
 [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/)
 and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
-
-## Documentation and baseline
-
-Start from [api-and-mcp-snapshot.md](references/api-and-mcp-snapshot.md)
-(checked **9 December 2026**). Fetch live Exa docs when Enterprise, EU, or
-HIPAA status changes, on unexpected `400` responses, or after 30 days:
-
-- Decisions guide: https://exa.ai/docs/search/decisions
-- Exa MCP reference: https://exa.ai/docs/reference/exa-mcp
-- Pricing: https://exa.ai/pricing
 
 ## Preserve the important distinctions
 
@@ -88,7 +83,8 @@ HIPAA status changes, on unexpected `400` responses, or after 30 days:
   - Inside chat/MCP, translate natural-language judgment requests into typed
     `web_search_advanced_exa` `decisions` automatically so the user never has
     to write JSON or `snake_case` keys. Cap `highlightsMaxCharacters`
-    (`200`–`300`) to cut context payloads by about 65% while keeping scores intact.
+    (`200`–`300`) on MCP—or `contents.highlights.maxCharacters` on REST—to keep
+    context payloads compact while keeping scores intact.
 - **Freshness, `lite` limits, and compliance gates:** Use `maxAgeHours: 0` on
   `auto` for live reads (`lite` serves cached content only and rejects
   `maxAgeHours` and `subpages`). Works with Zero Data Retention (ZDR), but is

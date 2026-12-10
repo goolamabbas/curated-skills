@@ -18,11 +18,11 @@ Assess **who benefits, what actually changed, and what may happen next**, within
 
 Select depth from the question and evidence rather than forcing a fixed report template. Omit unassessed areas or mark them `NOT ASSESSED`; never invent conclusions to fill gaps.
 
-Read [references/strategic-analysis.md](references/strategic-analysis.md) only when strategic interaction (game-theory framing, signal credibility) or multi-lever power shifts could materially change the assessment. Quick takes, placement checks, and `predict` requests need only this file.
+Read [references/strategic-analysis.md](references/strategic-analysis.md) only when strategic interaction (game-theory framing, signal credibility) or multi-lever power shifts could materially change the assessment. Quick takes and routine placement checks need only this file; load it for `predict` when multi-actor counter-moves matter.
 
 ## Establish the evidence
 
-- **Pin dates first:** Establish the current date and state the assessment's as-of date. Distinguish event date from publication and update dates. Resolve routine gaps from context; ask only if ambiguity would change which story you analyze.
+- **Pin dates first:** Establish the current date and state the assessment's as-of date (if no current clock is available in the environment, anchor to the latest dated source and state that explicitly). Distinguish event date from publication and update dates. Resolve routine gaps from context; ask only if ambiguity would change which story you analyze.
 - **Read the primary piece:** Read the supplied text or fetch the actual article using the strongest web search or research tools available in the current environment, honoring any browsing or source restrictions the user set. Do not assume specific tool names or access from this skill.
 - **Prefer primary records:** Look for primary filings, official texts, and independent reporting. A statement proves what its issuer said, not that the claim is true; reprints of one source are not independent corroboration.
 - **Disclose access limits:** If browsing is unavailable, prohibited, or fails, analyze supplied text provisionally and state the gap plainly. A headline alone supports questions and conditional scenarios, not a confident hidden-motive verdict.

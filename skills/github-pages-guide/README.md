@@ -64,9 +64,9 @@ verify the live result, and report the URL and any remaining limitations.
 Install the github-pages-guide skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** Download [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill** (with **Settings → Capabilities → Create and edit files** enabled) if you want to plan site structure or draft page copy in Claude Web, or use Cowork / synced Claude Code. To inspect a local repo, run builds, and deploy to GitHub Pages, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to plan site structure or draft page copy in Claude Web, or use Cowork / synced Claude Code. To inspect a local repo, run builds, and deploy to GitHub Pages, use a coding agent with local file access above.
 
-See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
+See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 
 ## What to provide
 
@@ -74,9 +74,9 @@ Share the repository, who the site is for, and what you want visitors to underst
 
 ## What to expect
 
-A site shaped around the reader's journey, with single-source content, working copy controls, and verified links and responsive layouts. Publication runs also check the live GitHub Pages deployment and report the final URL and any remaining limits.
+A site shaped around the reader's journey, with single-source content, working copy controls, and verified links and responsive layouts (loaded conditionally from [implementation notes](references/implementation.md) and [project lessons](references/project-lessons.md) when needed). Publication runs also check the live GitHub Pages deployment and report the final URL and any remaining limits.
 
-Pairing with [Minto](../minto/README.md) (for major argument restructuring) or [Cold-Eyes Audit](../cold-eyes-audit/README.md) (for a pre-launch beginner-UX and claim-vs-evidence pass) is helpful, but completely optional.
+Pairing with [Minto](https://goolamabbas.github.io/curated-skills/skills/minto/index.html) (for major argument restructuring) or [Cold-Eyes Audit](https://goolamabbas.github.io/curated-skills/skills/cold-eyes-audit/index.html) (for a pre-launch beginner-UX and claim-vs-evidence pass) is helpful, but completely optional.
 
 ## Origin and license
 
@@ -84,4 +84,4 @@ Developed by Yusuf Goolamabbas from building [Separate Intelligence and Search](
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](../../README.md)
+[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)

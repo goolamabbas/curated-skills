@@ -12,16 +12,16 @@ Use Cold-Eyes Audit right before publishing or sharing something you wrote:
 - A benchmark write-up, case study, or "why X beats the default" essay.
 - An X Article, newsletter issue, or Telegram, WhatsApp, or Slack launch post.
 
-For restructuring a messy argument from scratch, use [Minto](../minto/README.md). For analyzing someone else's news story or PR announcement, use [Xray](../xray/README.md). Cold-Eyes Audit is for auditing **your own** draft before real readers see it.
+For restructuring a messy argument from scratch, use [Minto](https://goolamabbas.github.io/curated-skills/skills/minto/index.html). For analyzing someone else's news story or PR announcement, use [Xray](https://goolamabbas.github.io/curated-skills/skills/xray/index.html). Cold-Eyes Audit is for auditing **your own** draft before real readers see it.
 
 ## How the passes work
 
 | Pass | Reader lens | What it catches |
 | --- | --- | --- |
-| **Pass 1: Credibility & Evidence** | Skeptical reviewer | Superiority claims never tested against the real default, numbers or `X -> Y` comparisons with mismatched denominators or setups, missing or mislabeled public evidence links, one-sided vendor framing, stale universal negatives, and missing limits (`n = 1`, author grading, untested apps) — plus SDK, payload, and live-fixture checks on developer guides. |
+| **Pass 1: Credibility & Evidence** | Skeptical reviewer | Superiority claims never tested against the real default, numbers or before/after comparisons with mismatched denominators or setups, missing or mislabeled public evidence links, one-sided vendor framing, stale universal negatives, and missing limits (`n = 1`, author grading, untested apps) — plus SDK, payload, and live-fixture checks on developer guides. |
 | **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, test-artifact framing in heroes or tabs, unexplained jargon, defensive over-hedging, unclear mental models, colliding names, stale `<title>` / `og:image` share cards or leaked Markdown in rendered HTML, post-pivot cross-page drift, and clashing numbers — plus missing runnable examples on developer API guides. |
 
-**Optional Pass 3 (Agent-Skill Pack):** When you are auditing an installable Agent Skill (`SKILL.md` and `references/`), the audit also checks cross-file repetition, README-vs-`SKILL.md` contract drift, scannability, and bundled code quality (see [developer & skill checks](references/developer-and-skills.md)).
+**Pass 3 (Agent-Skill Pack — runs automatically when auditing a `SKILL.md`):** Checks cross-file repetition, README-vs-`SKILL.md` contract drift, scannability, standalone portability, and bundled code quality (see [developer & skill checks](references/developer-and-skills.md)).
 
 Findings are separated into **Blocker** and **Polish**, citing exact quotes and minimal fixes. Once the concrete blockers from the applicable passes are fixed, the skill tells you to stop synthetic auditing and ship to real humans.
 
@@ -80,22 +80,22 @@ hesitate, misunderstand the mechanism, or feel this is not for you.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files**, download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
 
 ```text
 Install the cold-eyes-audit skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
+See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 
 ## How to get a sharper result
 
-- **Run it in a fresh chat (and re-audit after major rewrites):** An AI that just wrote your draft remembers what it *meant* to say. Opening a brand-new chat—or testing the published page in an independent second model or harness—gives real cold eyes.
-- **Name the skill explicitly:** Saying *"Use the `cold-eyes-audit` skill..."* guarantees the full audit playbook loads reliably across every app and model.
+- **Run it in a fresh chat (and re-audit after major rewrites):** An AI that just wrote your draft remembers what it *meant* to say. Opening a brand-new chat—or testing the published page in an independent second model or app—gives real cold eyes.
+- **Name the skill explicitly:** Saying *"Use the `cold-eyes-audit` skill..."* helps the full audit playbook load reliably across apps and models.
 - **Attach your source evidence:** Include spreadsheets, benchmark tables, or raw logs whenever your piece makes quantitative or comparative claims; without them, Pass 1 marks those numbers unverified rather than rubber-stamping them.
 - **Connect live search when your draft cites outside facts:** Most audits need only your draft and attached source files. If your piece cites external URLs, pricing, plan tiers, or live product docs, connecting external search lets Pass 1 verify them directly (see [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) for free search connectors and an [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill)).
-- **Pair as a separate second step:** Neither [GitHub Pages Guide](../github-pages-guide/README.md) nor [Minto](../minto/README.md) auto-chains into Cold-Eyes Audit, so quick edits stay fast. Build or structure your draft first, then open a fresh chat as above to audit before publishing.
+- **Pair as a separate second step:** Neither [GitHub Pages Guide](https://goolamabbas.github.io/curated-skills/skills/github-pages-guide/index.html) nor [Minto](https://goolamabbas.github.io/curated-skills/skills/minto/index.html) auto-chains into Cold-Eyes Audit, so quick edits stay fast. Build or structure your draft first, then open a fresh chat as above to audit before publishing.
 
 ## Origin and license
 
@@ -103,4 +103,4 @@ Distilled by Yusuf Goolamabbas from real-reader reviews, live control tests, and
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](../../README.md)
+[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)

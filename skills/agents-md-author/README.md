@@ -67,9 +67,9 @@ only where they help future work.
 Install the agents-md-author skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** Download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) and upload it in **Customize → Skills → + Create skill → Upload a skill** (with **Settings → Capabilities → Create and edit files** enabled) if you want to review a pasted `AGENTS.md` in Claude Web, or use Cowork / synced Claude Code. To inspect and edit a local repository directly, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to review a pasted `AGENTS.md` in Claude Web, or use Cowork / synced Claude Code. To inspect and edit a local repository directly, use a coding agent with local file access above.
 
-See the [full installation steps](../../README.md#installation) for manual folder paths and CLI commands.
+See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 
 ## How to get a better result
 
@@ -93,4 +93,4 @@ The skill authors `AGENTS.md` (flagging conflicts if sibling tool-specific files
 
 [MIT](LICENSE). Keep the license notice with copies of this skill.
 
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](../../README.md)
+[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)

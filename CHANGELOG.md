@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.8.0
+
+Full-collection quality, standalone ZIP portability, and site-engineering upgrade addressing the 10 December 2026 Antigravity whole-repo cold-eyes audit:
+
+- **All 8 skills — standalone ZIP portability & onboarding parity:** Replaced all 16 escaping `../` and `../../` relative links across 5 skill `README.md` files (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`) with canonical site URLs (self-contained in standalone ZIPs and automatically rewritten to relative same-tab links on GitHub Pages); aligned Claude Team/Enterprise organization-settings caveats across all 8 skills.
+- **Decision skills (`exa-decision`, `gemini-decision`, `pplx-decision`):**
+  - `exa-decision`: Replaced unreachable `<= 0.15` auto-reject threshold on `choice`/`score` with per-type bands, documented REST `contents.highlights.maxCharacters` + `outputSchema` request/response contracts, added `401`/`403`/`429`/`5xx`/fail-closed operational rules, removed the unrecorded `"65%"` / `"23 KB"` MCP baseline claim, and deduplicated doc-refresh guidance.
+  - `gemini-decision`: Split non-retryable HTTP `401`/`402`/`403` from retryable `429`/`5xx`, fixed JS `@google/genai` `apiVersion: "v1beta"` option casing in `SKILL.md`, updated audio fixture clip duration (`12-second clips`), added `exa-decision` exclusion, and updated `README.md` to the 4-surface comparison.
+  - `pplx-decision`: Fixed Python `DecisionsClient` (`_acquire_slot()` sleeps outside `self._lock`, `ReadTimeout`/`504` retries gated on non-grounded calls to avoid double-billing, guarded `resp.json()`, raises on unexpected `4xx`, captures `x-request-id`), added explicit live-call spend guard and symmetric sibling exclusions to `SKILL.md`, and separated 5-run medians from single-run latencies in `references/api-snapshot.md`.
+- **Everyday & craft skills (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`):**
+  - Resolved 4 instruction conflicts (`minto` short-draft rewrite shortcut vs. review-only scope; `xray` `predict` access to `references/strategic-analysis.md` + offline date fallback; `agents-md-author` observable loader check + pasted-text fallback + negative trigger clause; `github-pages-guide` download vs. jump arrow separation + browser-skip/non-disk fallback + negative trigger clause).
+  - De-overfitted `cold-eyes-audit` (`model/harness` -> `model or app`, split 84–97w bullets, clarified `verified defect` across Passes 1–3, aligned Pass 3 auto-trigger wording, trimmed `agents/openai.yaml` `short_description` to `59` chars).
+- **Site, QA, CI & evidence reconciliation (landed in PRs #31–#32 and hardened here):** Fixed raw Markdown leaking in guide hero subtitles/meta tags, cleaned HTML-entity heading slugs (`-amp-`/`39`), fixed GitHub 404 `[MIT](LICENSE)` links, reconciled smoke fixture citations and latencies, upgraded workflows to Node 24 actions, and hardened both `scripts/check-site.mjs` and `scripts/package-skills.py` to enforce standalone skill-folder link containment, metadata/YAML validity, image/anchor/duplicate-ID checks, and zero leaked Markdown.
+
 ## v0.7.2
 
 - Reorganize `docs/exa-decision/guide.md` around a curiosity-first mental model and add the self-checking research-loop pattern to `skills/exa-decision/SKILL.md`:

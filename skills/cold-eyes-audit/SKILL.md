@@ -27,7 +27,7 @@ or an Agent Skill check. Keep edits read-only unless the user asks you to apply
 fixes.
 
 If you helped write or revise the draft earlier in the same conversation, warn
-the user upfront that a fresh chat (or independent second model/harness) gives
+the user upfront that a fresh chat (or an independent second model or app) gives
 sharper cold eyes, then audit strictly from what is on the page. Re-audit after
 substantive rewrites so new edits do not introduce fresh contradictions.
 
@@ -41,15 +41,16 @@ unchecked external assertions as unverified claims.
 Read like a sharp, skeptical reviewer looking for the first claim that breaks
 under inspection:
 
-- **Reconcile numbers, denominators, and public evidence links:** Check every
-  headline percentage, count, cost range, `"X of Y"`, and `X -> Y` badge
-  against underlying tables or logs. Require matching units, denominators, time
-  windows, and setups on both sides of any comparison (never mix a subset or
-  single raw call against a broader count or multi-turn run without naming the
-  difference on the card). Confirm every cited public log, transcript, or JSON
-  receipt exists at its public link and matches its label (use `"raw log"` only
-  when full transcripts from both sides are present; otherwise `"verification
-  summary"`).
+- **Reconcile numbers and comparison symmetry:** Check every headline
+  percentage, count, cost range, `"X of Y"`, and before/after figure against
+  underlying tables or source records. Require matching units, denominators,
+  time windows, and setups on both sides of any comparison (never compare a
+  subset or single run against a broader total without stating the difference
+  beside the figure).
+- **Verify cited evidence links and labels:** Confirm every cited public log,
+  transcript, spreadsheet, or JSON artifact exists at its linked URL and
+  matches its label (call it a `"raw log"` only when complete unedited outputs
+  are present; otherwise label it a `"verification summary"`).
 - **Hunt stale universal negatives and quote verbatim:** Flag blanket negative
   claims (`"never"`, `"without X"`, `"does not support"`) contradicting newer
   sections, paraphrased prompts presented as tested wording, and compatibility
@@ -78,14 +79,14 @@ under inspection:
 Read like an intelligent first-time reader from the intended audience seeing the
 piece cold:
 
-- **Remove gatekeeping, test-artifact framing, and buried actions:** Flag
-  insider jargon or unexpanded acronyms that act like a "Keep Out" sign, a main
-  action or deadline buried below throat-clearing, redundant phrasing, and
-  arguments answering objections readers do not hold. Flag **test-artifact
-  framing** where headlines, subheads, or tab labels name specific benchmark
-  examples instead of the universal question class the reader faces (lead with
-  the general capability; place specific tests below as examples). Reframe
-  technical tools for general audiences by the everyday capability they unlock.
+- **Remove gatekeeping and buried actions:** Flag insider jargon or unexpanded
+  acronyms that act like a "Keep Out" sign, a main action or deadline buried
+  below throat-clearing, redundant phrasing, and arguments answering objections
+  readers do not hold. Reframe technical tools for general audiences by the
+  everyday capability they unlock.
+- **Avoid test-artifact framing:** Flag headlines or section labels named after
+  specific test cases instead of the universal question the reader actually
+  faces—lead with the general capability and put specific test examples below.
 - **Cut defensive over-hedging and respect the full audience:** One clear scope
   note per page is honest; repeating `"illustrative"` or `"not a benchmark"`
   every third paragraph signals insecurity. Name concrete mainstream apps over
@@ -110,19 +111,21 @@ piece cold:
 
 Report findings in clearly labeled sections (**Pass 1: Credibility & Evidence**,
 **Pass 2: First-60-Seconds Reader Friction**, and **Pass 3: Agent-Skill Pack**
-when applicable), ordered by severity (**Blocker** first, then **Polish**). A
-**Blocker** would mislead a reader or stop them from acting as intended (before
-labeling an item a **Blocker**, state in one plain sentence what actually goes
-wrong for a real reader, not a rare hypothetical edge case); a missing policy
-detail or an unsupported but plausible first-party statement is **Polish**
-unless a headline claim depends on it:
+when applicable), ordered by severity (**Blocker** first, then **Polish**):
 
-- For each finding, include the exact quote or file location, why a skeptic,
-  newcomer, or agent would stumble, and the smallest concrete fix.
-- Clearly tag each item as a **verified defect** (confirmed against primary
-  sources, published packages, or live checks), an **unverified claim** (where
-  raw logs or live controls were missing—name exactly what to check), or a
-  **judgment call** (UX or structural recommendation in Pass 2/3).
+- **Blocker vs. Polish:** A **Blocker** would mislead a reader or stop them
+  from acting as intended—before marking an item a **Blocker**, state in one
+  plain sentence what actually goes wrong for a real reader (not a rare
+  hypothetical). A missing policy detail or plausible minor omission is
+  **Polish** unless a headline claim depends on it.
+- **Evidence & fix:** For each finding, cite the exact quote or file location,
+  explain why a skeptic, newcomer, or agent would stumble, and propose the
+  smallest concrete fix.
+- **Epistemic tags:** Tag each item as a **verified defect** (any objective
+  Pass 1, Pass 2, or Pass 3 defect confirmed against primary sources, rendered
+  output, or files), an **unverified claim** (missing source evidence or live
+  control—name what to check), or a **judgment call** (subjective UX or
+  structural recommendation).
 - **Do not pad empty passes:** If a pass finds no material defects or friction,
   say so in one sentence instead of manufacturing nitpicks. Do not mention
   passes or checks that do not apply to this draft, and do not itemize details

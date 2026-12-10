@@ -12,7 +12,7 @@ Consult the relevant sections when changing links, rendering, interactive contro
 ## Markdown, CSS, and interactive controls
 
 - **Avoid paired single tildes in Markdown:** Never put two single `~` characters on the same line (GFM renders them as `<del>` strikethroughs); write `"about ..."` instead.
-- **Prevent mobile grid and code overflow:** Use `minmax(0, 1fr)` on CSS Grid columns, and set `min-width: 0` plus `overflow-wrap: anywhere` on cards, `<pre><code>` blocks, and article links (`.article a`) so long URLs wrap cleanly on phones.
+- **Prevent mobile grid and code overflow:** Use `minmax(0, 1fr)` on CSS Grid columns, and set `min-width: 0` plus `overflow-wrap: anywhere` on cards, `<pre><code>` blocks, and article body links (such as `.article a`) so long URLs wrap cleanly on phones.
 - **Prevent table clipping and screen-reader-span viewport escape:**
   - Never put a blanket `min-width` on 2-column tables (it clips columns inside grids and on `390px` phones while passing naive page-width checks); keep 2-column tables naturally responsive (`min-width: 0`).
   - Always set `position: relative; max-width: 100%; overflow-x: auto;` on horizontal table scroll wrappers (such as `.table-scroll`, with `overflow-x: clip;` on `body`). `position: relative` is the primary containing-block fix: without it, `position: absolute` screen-reader spans (such as `.sr-only`) on external links inside wider scrolled tables escape to `<html>` and silently expand mobile viewports past `390px`.
@@ -45,7 +45,7 @@ Before publishing, inspect the diff, run the project's build, and run lightweigh
 - `0` competing adjacent links to the same anchor, valid canonical URLs, consistent new-tab handling, and version/checksum parity across installers and guides.
 - When structured evidence files (JSON/CSV) back published summary counts, programmatically reconcile headline numbers against those artifacts.
 
-Verify real rendered pages in headless or real Chrome at desktop (`1280px`) and mobile (`390px`) widths:
+Verify real rendered pages in headless or real Chrome at desktop (`1280px`) and mobile (`390px`) widths (or report browser QA as skipped if no browser is available in the environment):
 - Assert `documentElement.scrollWidth <= documentElement.clientWidth`, **exact `window.innerWidth === 390`** under mobile emulation (catching silent viewport zoom-out from escaped `position: absolute` elements), and `el.scrollWidth <= el.clientWidth + 1` on containers that should not clip.
 - Inspect screenshots, click interactive tabs/disclosures/copy buttons, and confirm new-tab links preserve source scroll state.
 
