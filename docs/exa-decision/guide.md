@@ -37,7 +37,7 @@ https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_ex
 
 In code, put exact extracted facts (names, URLs, dates, dollar amounts, with per-field grounding citations) in **`outputSchema`**, and put routable judgments in **`decisions`**. Both run together in one `POST https://api.exa.ai/search` (`type: "auto"`) call at **`$0` extra** beyond standard Search pricing (`Lite` `$4/1k`, `Auto` `$7/1k`, `Deep` metered; free Starter accounts include **$10/month recurring credits + $10 bonus**, no card).
 
-Recorded live response for Supabase (`https://supabase.com`) on **9 December 2026** (`2,498 ms`, `8,979` bytes total, **`costDollars.total = $0.007`**; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json)):
+Recorded live response for Supabase (`https://supabase.com`) on **9 December 2026** (`2,498 ms`, `8,979` bytes total, **`costDollars.total = $0.007`**; excerpt below with `results` and `grounding` omitted; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json)):
 
 ```json
 {
@@ -132,7 +132,7 @@ curl -s -X POST "https://api.exa.ai/search" \
 
 | Live check (9 December 2026) | Surface & cost | Key live output | Lesson |
 | --- | --- | --- | --- |
-| **Dual extraction + judgment** (`Supabase`) | REST `POST /search` (`auto`, `$0.007`, `2.50 s`, `8.9 KB`) | `output`: Supabase / Postgres / URL + citations; `is_open_source = 1`, `operating = 1`, `fit = 3.0`, `evidence_sufficiency = 2.9` | Combine `outputSchema` (exact facts) + `decisions` (routable scores) in one `$0.007` call. |
+| **Dual extraction + judgment** (`Supabase`) | REST `POST /search` (`auto`, `$0.007`, `2.50 s`, `9.0 KB`) | `output`: Supabase / Postgres / URL + citations; `is_open_source = 1`, `operating = 1`, `fit = 3.0`, `evidence_sufficiency = 2.9` | Combine `outputSchema` (exact facts) + `decisions` (routable scores) in one `$0.007` call. |
 | **Nonexistent entity** (`Zelquor Photonics`) | REST `POST /search` (`auto`, `$0.007`, `1.20 s`, `5.3 KB`) | `raised_series_c = 0.495`, `status = operating` (`0.3333` 3-way tie, `conf = 0.3333`), **`evidence_sufficiency = 0.02`** (`level 0: 0.98`) | Never trust `choice` without gating on both top probability (`>= 0.85`) and `evidence_sufficiency`. |
 | **Compact MCP shortlist** (`microsoft/playwright`) | Hosted MCP `web_search_advanced_exa` (`highlightsMaxCharacters: 250`, **`5.7 KB`**) | `permissive_license = 1`, `maintenance_status = active (1.0)`, `evidence_sufficiency = 2.97` | Capping highlight length keeps agent context compact without hurting scores. |
 
@@ -147,7 +147,7 @@ curl -s -X POST "https://api.exa.ai/search" \
 
 | Surface | Input strength | Pricing & key extra |
 | --- | --- | --- |
-| **Exa Decisions** *(this guide)* | Live filtered web search (`domain`, `date`, `category`, `maxAgeHours`, up to 20 pages) + up to 100 Jev questions | **`$0` extra** over Search (`$4–$7/1k`, `$10/mo` free credits); pairs with `outputSchema`; automatic `refusal` |
+| **Exa Decisions** *(this guide)* | Live filtered web search (`domain`, `date`, `category`, `maxAgeHours`, up to 20 pages) + up to 100 Jev questions | **`$0` extra** over Search (`$4–$7/1k` for up to 10 results; extra results billed at Search rates; `$10/mo` free credits); pairs with `outputSchema`; automatic `refusal` |
 | [**Perplexity Decisions**](../pplx-decision/guide.md) | Supplied text/images + optional `mode: "web_grounding"` + `locate` text spans | `$0.01–$0.02/M` input tokens (`$0` output); 256K context |
 | [**Gemini Decisions**](../gemini-decision/guide.md) | Native **text, images, audio, video, and PDFs** + up to 1,000 isolated questions | `$0.10/M` input tokens (`$0` output) + free AI Studio tier; zero ASR/OCR fees |
 | **TypeSafe/Jev (direct)** | Supplied text/images + independent parallel fan-out + `Box` image detection | `$0.042/M` input tokens (`$0` output); explicit versioned serving IDs |
