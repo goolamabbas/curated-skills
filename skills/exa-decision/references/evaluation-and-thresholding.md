@@ -9,11 +9,18 @@ chat prompts for Exa MCP.
 Because Exa Decisions judges live web highlights, a clean answer requires both
 a decisive judgment **and** sufficient retrieved evidence:
 
-1. **Use three decision bands rather than one hard cutoff:**
-   - **Auto-pass:** top probability `>= 0.85` (and `evidence_sufficiency >= 2.0`).
-   - **Auto-reject:** probability `<= 0.15` (and `evidence_sufficiency >= 2.0`).
-   - **Escalate / investigate:** `0.15 < p < 0.85`, low `evidence_sufficiency`, or
-     `answer.type === "refusal"`.
+1. **Use three decision bands tailored to the question type (always gated on `evidence_sufficiency >= 2.0`):**
+   - **For `noul` (yes/no):** Auto-pass when `noul >= 0.85`; auto-reject when
+     `noul <= 0.15`; escalate `0.15 < noul < 0.85`.
+   - **For `choice` and `score`:** Top probability cannot mathematically fall
+     below `1/k` (`0.333` on 3 options, `0.25` on 4 levels), so never write an
+     auto-reject check on top probability `<= 0.15`. Instead, auto-pass when a
+     qualifying option or top rubric band has `p >= 0.85` (or expected `score`
+     clears your pass bar), auto-reject when a disqualifying option or bottom
+     rubric band has `p >= 0.85` (or expected `score` falls below your reject
+     bar), and escalate ties or mid-band splits.
+   - **Always escalate / fail closed** when `evidence_sufficiency < 2.0`, when
+     `answer.type === "refusal"`, or when an expected question key is missing.
 2. **Add an explicit `evidence_sufficiency` score (0–3) instead of an `"unknown"` choice option:**
    In our 9 December 2026 live check on a nonexistent company (`Zelquor Photonics`),
    `choice` returned a uniform `0.3333 / 0.3333 / 0.3333` tie with

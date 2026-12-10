@@ -2,10 +2,13 @@
 name: pplx-decision
 description: >-
   Build, port, evaluate, or explore applications using Perplexity Decisions
-  (/v1/decisions, pplx-decider models) for probabilistic yes/no, choice, and
-  rubric judgments and text-span extraction. Use for Perplexity decision-model integrations, project-fit
-  assessments, and TypeSafe/Jev-to-Perplexity migrations; not general Perplexity
-  search or TypeSafe-only work.
+  (`/v1/decisions`, `pplx-decider` models) for calibrated yes/no (`noul`),
+  multiple-choice (`choice`), rubric (`score`), `locate` text-span extraction,
+  and optional `web_grounding`. Use for Perplexity decision-model integrations,
+  project-fit assessments, and TypeSafe/Jev-to-Perplexity migrations; not for
+  native audio/video/PDF decisions (use `gemini-decision`), live filtered web
+  search decisions (use `exa-decision`), general Perplexity search, or
+  TypeSafe-only work.
 ---
 
 # Build with Perplexity Decisions
@@ -91,6 +94,7 @@ For exploration, deliver grounded opportunities and a decisive next experiment.
 For implementation, complete the requested integration and verify affected
 behavior within the available environment.
 
-State what was inspected, implemented, and tested. Distinguish live API results
-from mocked tests and unmeasured proposals. Respect the user's requested review
-or deployment boundary.
+Verify request schemas, thresholds, and error handling with offline unit tests
+first. Ask before making live paid API calls (stating expected spend) or
+deploying. State what was inspected, implemented, and tested, distinguishing
+live API results from mocked tests and unmeasured proposals.

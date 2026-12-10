@@ -18,7 +18,7 @@ Read this reference when building with PDFs, images, audio, or video on
   pages. Keep `"page_image"` enabled whenever watermarks, handwriting, charts,
   or layout cues affect the decision.
 - **Audio without transcription:** Send compressed audio (`audio/m4a`,
-  `audio/mp3`, `audio/opus`, or `audio/wav`) directly. Short 8–10 second clips
+  `audio/mp3`, `audio/opus`, or `audio/wav`) directly. Our 12-second clips
   billed `367` audio tokens and answered in about `650 ms` live, capturing both
   spoken words and delivery cues without a separate ASR call.
 - **Reusable or large files (> 15 MB URL / large local binaries):** Upload once

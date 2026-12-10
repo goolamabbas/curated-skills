@@ -12,7 +12,7 @@ Covers Perplexity's hosted `/v1/decisions` v1.3 API (checked 6 December 2026); i
 Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files**, download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
 
 For manual installation, copy the entire `pplx-decision/` folder (`SKILL.md`, this `README.md`, `LICENSE`, `references/`, and `agents/`) into your application's skills directory, backing up any previous version before replacing it so obsolete files do not remain. The full reader guide, model comparison, and worked example live on the website, outside the installable skill.
 
@@ -29,7 +29,7 @@ live API calls yet.
 ## Guides and examples
 
 - [Full guide and copyable prompts](https://goolamabbas.github.io/curated-skills/skills/pplx-decision/index.html)
-- [Choose between Standard, Flash, and Jev](https://goolamabbas.github.io/curated-skills/skills/pplx-decision/model-comparison.html)
+- [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](https://goolamabbas.github.io/curated-skills/skills/pplx-decision/model-comparison.html)
 - [Support decision worked example](https://goolamabbas.github.io/curated-skills/skills/pplx-decision/worked-example.html)
 
 ## Origin and license

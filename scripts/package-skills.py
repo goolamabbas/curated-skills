@@ -6,7 +6,9 @@ from __future__ import annotations
 import hashlib
 import pathlib
 import re
+import stat
 import sys
+import urllib.parse
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,22 +18,57 @@ FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 SKIP_NAMES = {".DS_Store", "Thumbs.db"}
 
 
-def check_frontmatter_name(skill_dir: pathlib.Path) -> None:
+def check_skill_metadata(skill_dir: pathlib.Path) -> None:
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.is_file():
         raise SystemExit(f"Missing SKILL.md in {skill_dir}")
     if not (skill_dir / "LICENSE").is_file():
         raise SystemExit(f"Missing LICENSE in {skill_dir}")
+
     text = skill_md.read_text(encoding="utf-8")
     match = re.search(r"^---\n([\s\S]*?)\n---\n", text)
     if not match:
         raise SystemExit(f"Missing YAML frontmatter in {skill_md}")
-    name_match = re.search(r"^name:\s*([^\s#]+)\s*$", match.group(1), re.MULTILINE)
+    fm = match.group(1)
+
+    name_match = re.search(r'^name:\s*["\']?([^"\'\s#]+)["\']?\s*$', fm, re.MULTILINE)
     if not name_match or name_match.group(1) != skill_dir.name:
         found = name_match.group(1) if name_match else "<missing>"
         raise SystemExit(
             f"Frontmatter name mismatch in {skill_md}: expected {skill_dir.name!r}, got {found!r}"
         )
+
+    desc_match = re.search(r"^description:\s*(.+)$", fm, re.MULTILINE)
+    if not desc_match or not desc_match.group(1).strip():
+        raise SystemExit(f"Missing or empty frontmatter description in {skill_md}")
+
+    openai_yaml = skill_dir / "agents" / "openai.yaml"
+    if not openai_yaml.is_file():
+        raise SystemExit(f"Missing agents/openai.yaml in {skill_dir}")
+    yaml_text = openai_yaml.read_text(encoding="utf-8")
+    for required_key in ("display_name:", "short_description:"):
+        if required_key not in yaml_text:
+            raise SystemExit(f"Missing {required_key} in {openai_yaml}")
+
+    skill_root = skill_dir.resolve()
+    for md_file in sorted(skill_dir.rglob("*.md")):
+        body = re.sub(r"```[\s\S]*?```", "", md_file.read_text(encoding="utf-8"))
+        for m in re.finditer(r'!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)', body):
+            href = m.group(1)
+            if href.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            target_part = href.split("#", 1)[0]
+            if not target_part:
+                continue
+            resolved = (md_file.parent / urllib.parse.unquote(target_part)).resolve()
+            if resolved != skill_root and skill_root not in resolved.parents:
+                raise SystemExit(
+                    f"Standalone ZIP link escapes skill directory in {md_file.relative_to(ROOT)}: {href!r}"
+                )
+            if not resolved.exists():
+                raise SystemExit(
+                    f"Broken relative link in {md_file.relative_to(ROOT)}: {href!r}"
+                )
 
 
 def collect_files(skill_dir: pathlib.Path) -> list[pathlib.Path]:
@@ -53,7 +90,8 @@ def build_zip(skill_dir: pathlib.Path, zip_path: pathlib.Path) -> str:
             arcname = f"{skill_dir.name}/{file_path.relative_to(skill_dir).as_posix()}"
             info = zipfile.ZipInfo(arcname, date_time=FIXED_ZIP_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
+            mode = 0o755 if (file_path.stat().st_mode & stat.S_IXUSR) else 0o644
+            info.external_attr = mode << 16
             zf.writestr(info, file_path.read_bytes())
     digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
     return digest
@@ -73,7 +111,7 @@ def main() -> int:
 
     checksum_lines: list[str] = []
     for skill_dir in skill_dirs:
-        check_frontmatter_name(skill_dir)
+        check_skill_metadata(skill_dir)
         zip_name = f"{skill_dir.name}.zip"
         zip_path = OUT_DIR / zip_name
         digest = build_zip(skill_dir, zip_path)

@@ -53,7 +53,11 @@ Always set the exact MIME type (`application/octet-stream` is rejected).
 - **Context window:** `262,144` tokens across shared `input` and all questions.
 - **Questions per request:** `1` to `1,000` (each scored independently; shared `input` billed once).
 - **Option keys:** `1` to `128` chars (max `512` UTF-8 bytes; internal ASCII spaces allowed; no leading/trailing spaces or control chars).
-- **Payload limits:** Inline base64 up to `100 MB` (`50 MB` for PDFs); external public/signed HTTPS URLs up to `15 MB`; larger or reusable media via Google Files API (`file.uri`).
+- **PDF processing options:** Optional `processing.page_options` accepts `{"content_layers": ["page_text", "page_image"], "page_ranges": ["1-3"]}` (verify exact syntax in live docs when restricting layers or pages).
+- **Payload limits:** Inline base64 up to `100 MB` (`50 MB` for PDFs); external public/signed HTTPS URLs up to `15 MB`; larger or reusable media via Google Files API (`file.uri`; uploaded files expire automatically—check current retention limits in live docs).
 - **Unsupported:** Media inside `instructions`, YouTube URLs, `gs://` URIs, conversation/tool/thought blocks, context caching, Batch API, and Flex/Priority tiers.
 - **Pricing (checked 8 December 2026):** **$0.10 per 1M input tokens**, **$0 output tokens** (zero separate OCR or audio-transcription charges), plus a no-cost prototyping tier in Google AI Studio. Video frames and PDF page images count as `image` tokens; extracted PDF text counts as `text` tokens; video soundtracks count as `audio` tokens.
-- **Safety and validation errors:** HTTP `400` returns `{ "error": { "code", "message" } }`; safety-block codes include `safety`, `prohibited_content`, `blocklist`, `image_safety`, and `content_blocked`. Also handle `402` (`payment_required`), `429` (rate limit), and `5xx` with bounded retry/backoff and fail-closed routing.
+- **Safety, auth, and retryable errors:**
+  - `400` returns `{ "error": { "code", "message" } }`; safety-block codes include `safety`, `prohibited_content`, `blocklist`, `image_safety`, and `content_blocked`. Do not retry unchanged; fail closed to human review.
+  - `401`, `402` (`payment_required`), and `403`: auth, billing, or permission errors—fail closed immediately without retry.
+  - `429` (rate limit), `5xx`, and transient network timeouts: use bounded exponential backoff within a deadline and fail closed if retries exhaust.

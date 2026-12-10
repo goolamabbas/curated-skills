@@ -1,6 +1,6 @@
 ---
 name: agents-md-author
-description: Draft, audit, or prune AGENTS.md instructions. Use when creating or revising these files, or evaluating task lessons for inclusion in them.
+description: Draft, audit, or prune AGENTS.md instructions. Use when creating or revising these files, or evaluating task lessons for inclusion in them; skip ordinary prose edits or routine session summaries.
 ---
 
 # AGENTS.md Author
@@ -19,6 +19,8 @@ project knowledge. Do not assume a particular harness's loading or precedence be
   they matter; do not assume all parent or nested files apply to the target.
 - Inspect enough project evidence to support the proposed instructions: existing documentation,
   configuration, scripts, and explicit user requirements. Do not invent commands or conventions.
+  When working from pasted text without local repository access, audit the supplied text directly
+  and note any commands or sibling files you could not verify on disk.
 - Preserve explicit user requirements. Resolve conflicts using applicable instruction priority
   and evidence; ask only when a material ambiguity remains. Do not silently treat a conflicting
   preference as stale or edit unrelated preference files.
@@ -108,13 +110,14 @@ requires finishing an unrelated task first.
 - **Read-only audit mode:** Return a structured recommendation per rule or section
   (`keep`, `tighten`, `merge`, `move`, or `drop`), the target destination for any
   move, and the concrete evidence or reason—without modifying files.
-- **Loading check:** Report whether the active app loads the target file and flag any
-  sibling instruction file (such as `CLAUDE.md`, including framework-generated files)
-  that shadows or overrides it. When both `AGENTS.md` and `CLAUDE.md` must exist,
-  recommend one master file with an import (such as `@AGENTS.md`) instead of two
-  drifting copies. Keep must-follow rules near the top in case a harness truncates long
-  entry files, and suggest verifying loading by asking a fresh session to quote a unique
-  rule only that file holds.
+- **Loading check:** Report whether the active app loads the target file if observable
+  in the current environment (otherwise state it was not directly verified and suggest
+  the fresh-session quote check below), and flag any visible sibling instruction file
+  (such as `CLAUDE.md`, including framework-generated files) that shadows or overrides
+  it. When both `AGENTS.md` and `CLAUDE.md` must exist, recommend one master file with
+  an import (such as `@AGENTS.md`) instead of two drifting copies. Keep must-follow
+  rules near the top in case an app truncates long entry files, and suggest verifying
+  loading by asking a fresh session to quote a unique rule only that file holds.
 - Re-read edited files from disk and review the diff for accidental deletions, changed scope,
   broken links, duplication, and conflicts with applicable instructions.
 - Verify changed paths and command guidance against project sources. Run relevant safe checks

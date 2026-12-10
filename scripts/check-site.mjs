@@ -213,6 +213,37 @@ for (const mdFile of repoMdFiles) {
   }
 }
 
+// Standalone skill-folder Markdown link check: no link inside skills/<name>/ may escape outside its folder
+let skillLinksChecked = 0;
+for (const entry of fs.readdirSync(path.join(repoRoot, 'skills'), { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const skillRoot = path.resolve(repoRoot, 'skills', entry.name);
+  for (const mdFile of walkFiles(skillRoot, (n) => n.endsWith('.md')).sort()) {
+    const relMd = path.relative(repoRoot, mdFile).split(path.sep).join('/');
+    const text = stripFencedCode(fs.readFileSync(mdFile, 'utf8'));
+    for (const m of text.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      const href = m[1];
+      if (
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('#')
+      ) {
+        continue;
+      }
+      skillLinksChecked += 1;
+      const targetPath = href.split('#')[0];
+      if (!targetPath) continue;
+      const resolved = path.resolve(path.dirname(mdFile), decodeURIComponent(targetPath));
+      if (!resolved.startsWith(skillRoot + path.sep) && resolved !== skillRoot) {
+        errors.push(`${relMd}: standalone ZIP link escapes skill folder ("${href}")`);
+      } else if (!fs.existsSync(resolved)) {
+        errors.push(`${relMd}: broken standalone skill link "${href}"`);
+      }
+    }
+  }
+}
+
 // Skill-catalogue parity check across skills/, site/build.mjs, README.md, install.md, and ATTRIBUTION.md
 const skillDirs = fs
   .readdirSync(path.join(repoRoot, 'skills'), { withFileTypes: true })
@@ -247,5 +278,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Site QA passed: ${htmlFiles.length} HTML files, ${internalLinksChecked} internal links, ${imagesChecked} images, ${repoLinksChecked} raw-repo links, 0 <del>/duplicate-id/leaked-markdown issues, ${skillDirs.length} skills registered.`
+  `Site QA passed: ${htmlFiles.length} HTML files, ${internalLinksChecked} internal links, ${imagesChecked} images, ${repoLinksChecked} raw-repo links, ${skillLinksChecked} standalone skill links, 0 <del>/duplicate-id/leaked-markdown issues, ${skillDirs.length} skills registered.`
 );

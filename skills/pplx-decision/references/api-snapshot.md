@@ -95,7 +95,7 @@ for its baseline; see [porting-from-typesafe.md](porting-from-typesafe.md).
 | Levels per score | 1–10; one level always scores zero |
 | Input | State, its images, and each individual question must fit under 256K tokens; both v1.3 models split questions that do not fit together |
 | Request body | 32 MiB |
-| Images | Up to 8 per question; PNG, JPEG, or WebP data URLs; none with locate |
+| Images | Up to 8 images per request inside `state` (Perplexity docs phrase this as "up to 8 per question"); PNG, JPEG, or WebP data URLs; none with `locate` |
 | Image size | Decisions guide specifies at most 2,048 tiles of 32 × 32 pixels (e.g., 1440 × 1440 and 2048 × 1024 fit; 1600 × 1310 returns 504); see the uncertainty below |
 | Request rate | 10 requests/second per organization, shared across both models; an additional token limit applies to large bursts |
 
@@ -188,10 +188,12 @@ workload latency. Perplexity's Decisions guide uses a 30-second client timeout
 in its starter examples, and the
 [ticket-triage cookbook](https://docs.perplexity.ai/docs/cookbook/examples/decisions-api-ticket-triage/README.md)
 reports 150 to 250 ms for most small requests (590 to 659 input tokens) with
-occasional multi-second responses. In our 6 December 2026 smoke checks on 99 to
-347 input tokens ([smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),
-ungrounded calls took 0.27 to 0.40 s (median) and a single grounded call (4,036
-tokens) took 0.69 s. The API submits a mixed `locate` + decision request as one
+occasional multi-second responses. In our 6 December 2026 smoke checks
+([smoke artifacts](https://github.com/goolamabbas/curated-skills/blob/main/examples/pplx-decision-smoke/smoke-results.json)),
+5-run ungrounded medians on 99 to 131 input tokens were 0.27 to 0.40 s (single-run
+342 to 347 token triage calls took 0.29 to 0.36 s in `smoke-results.json`, and
+0.36 to 0.49 s in the simultaneous `pplx-vs-jev-checks.json` run) and a single
+grounded call (4,036 tokens) took 0.69 s. The API submits a mixed `locate` + decision request as one
 inference call counting `state` once (internal forward-pass count undocumented;
 measure latency directly). Large inputs, overflow splitting, web retrieval, and
 load can add significant latency. The OpenAPI spec documents a gateway timeout at
