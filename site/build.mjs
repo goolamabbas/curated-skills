@@ -34,7 +34,7 @@ const skills = [
     category: 'Critical reading',
     hook: 'Look past the headline.',
     summary:
-      'Examines a news story or announcement by asking what actually changed, who benefits, and what could happen next, separating evidence from narrative without assuming a conspiracy.',
+      'Separates benefiting from causing and truth from placement—asking what actually changed, who benefits, and what could happen next without assuming a conspiracy.',
     sampleAsk: 'Use the xray skill on this announcement',
   },
   {
@@ -42,9 +42,9 @@ const skills = [
     group: 'everyday',
     name: 'Cold-Eyes Audit',
     category: 'Pre-publish audit',
-    hook: 'Catch weak claims and reader friction before you ship.',
+    hook: 'Never audit your own draft in the same AI chat.',
     summary:
-      'Audits your guide, README, article, or launch post through separate outside lenses: a hostile skeptic checking claims against raw evidence, a busy newcomer reading the first 60 seconds, plus an optional Agent Skill pack check.',
+      'Pressure-tests your guide, README, article, or launch post in a fresh chat through separate outside lenses: a hostile skeptic checking claims against raw evidence, a busy newcomer reading the first 60 seconds, plus an optional Agent Skill pack check.',
     sampleAsk: 'Use the cold-eyes-audit skill on this draft before I publish',
   },
   {
@@ -54,7 +54,7 @@ const skills = [
     category: 'Agent instructions',
     hook: 'Keep the rules agents actually follow.',
     summary:
-      'Drafts, audits, and trims AGENTS.md project files so coding agents keep the rules that matter instead of drowning in bloated or conflicting notes.',
+      'Stops AGENTS.md files from bloating into 400 lines of pasted runbooks and linter rules agents ignore—applying three pruning rules: code beats prose, pointers at the right moment, and clear safety gates.',
     sampleAsk: 'Use the agents-md-author skill to audit AGENTS.md',
   },
   {
@@ -322,6 +322,7 @@ function shell(
       <nav aria-label="Footer">
         <a href="${asset('ATTRIBUTION.html')}">Attribution</a>
         <a href="${asset('LICENSE.html')}">MIT license</a>
+        ${extLink('https://goolamabbas.substack.com/', 'Substack')}
         ${extLink(repo, 'GitHub repository')}
       </nav>
     </footer>
@@ -391,7 +392,7 @@ const homeBody = `
 <section class="hero">
   <p class="eyebrow">Curated skills by Yusuf Goolamabbas</p>
   <h1>Give your AI<br><em>sharper habits.</em></h1>
-  <p class="lead">Load a tested playbook into your AI once for structured writing, sharper news analysis, pre-publish audits, and cleaner software workflows—just by asking in plain English. Open-source (MIT) and under a minute to add in Claude, Codex, OpenCode, Command Code, or any Agent Skills app.</p>
+  <p class="lead">Most “prompt libraries” break the moment you need them—you copy a long prompt out of a notes app, forget the one guardrail that keeps AI from inventing numbers, and lose everything when you switch apps. An Agent Skill is a small folder of plain-text instructions (no executable code, no tracking, no extra account) that loads once and travels across Claude, Codex, OpenCode, Command Code, Google Antigravity, Grok Build (formerly Cursor), and any Agent Skills app.</p>
   <div class="actions">
     <a class="button" href="#example">See a before &amp; after <span aria-hidden="true">↓</span></a>
     <a class="text-link" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
@@ -461,7 +462,7 @@ const homeBody = `
   <div class="skill-group" id="skills-decisions">
     <div class="group-head">
       <h3>Decision models</h3>
-      <p>Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>
+      <p>Stop asking prose generators for brittle JSON when you just need a calibrated score. Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>
     </div>
     <div class="cards cards-3">
       ${decisionCards}
@@ -497,7 +498,7 @@ const homeBody = `
     <div class="install-card">
       <p class="eyebrow">Option 2 · Paste one prompt</p>
       <h3>Any app or agent with local file access</h3>
-      <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
+      <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
       <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all eight skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
@@ -540,10 +541,15 @@ const homeBody = `
               <td><code>~/.commandcode/skills/&lt;skill&gt;/</code> (also reads <code>~/.agents/skills/</code>)</td>
               <td><code>.commandcode/skills/&lt;skill&gt;/</code></td>
             </tr>
+            <tr>
+              <td>Google Antigravity</td>
+              <td><code>~/.gemini/config/skills/&lt;skill&gt;/</code></td>
+              <td><code>.agents/skills/&lt;skill&gt;/</code></td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p class="small-note"><strong>Note on Command Code CLI:</strong> <code>cmd skills add</code> installs directly from the repository rather than the checksummed release ZIP. <strong>Using Cursor, Droid, Windsurf, or another Agent Skills app?</strong> Copy the unzipped skill folder into that app's skills directory. <strong>Using ChatGPT on the web?</strong> Web skill upload availability varies by plan tier; standalone local skill folders load in ChatGPT Desktop and Codex.</p>
+      <p class="small-note"><strong>Note on Command Code CLI:</strong> <code>cmd skills add</code> installs directly from the repository rather than the checksummed release ZIP. <strong>Using Grok Build (formerly Cursor), Droid, Windsurf, or another Agent Skills app?</strong> Copy the unzipped skill folder into that app's skills directory. <strong>Using ChatGPT on the web?</strong> Web skill upload availability varies by plan tier; standalone local skill folders load in ChatGPT Desktop and Codex.</p>
     </div>
   </details>
 </section>

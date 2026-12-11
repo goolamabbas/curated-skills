@@ -52,19 +52,19 @@ Your code compares `answers.human_review.noul` against a cutoff (for instance, `
 
 ## Install this skill
 
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` if you only want it inside one repository):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt (omit `for all my projects` if you only want it inside one repository):
 
 ```text
 Install the pplx-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to explore designs or draft standalone code without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
 
 <details>
 <summary>Manual folder copy & CLI options</summary>
 
 - **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill pplx-decision --global` (omit `--global` for one project; installs directly from the repository rather than the checksummed release ZIP).
-- **Manual folder install:** Unzip [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and copy the entire `pplx-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, `references/`, and `agents/`) into your app's skills folder: `~/.claude/skills/` (Claude Code), `~/.agents/skills/` (Codex / ChatGPT Desktop), `~/.config/opencode/skills/` (OpenCode), or `~/.commandcode/skills/` (Command Code). Back up any previous version and replace the whole folder so old files do not remain.
+- **Manual folder install:** Unzip [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) and copy the entire `pplx-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, `references/`, and `agents/`) into your app's skills folder: `~/.claude/skills/` (Claude Code), `~/.agents/skills/` (Codex / ChatGPT Desktop), `~/.config/opencode/skills/` (OpenCode), `~/.commandcode/skills/` (Command Code), or `~/.gemini/config/skills/` (Google Antigravity). Back up any previous version and replace the whole folder so old files do not remain.
 - **Verify it loaded:** In a fresh chat, ask: *"Find the installed pplx-decision skill, read its instructions, and tell me which file you loaded. Do not change any files."*
 
 </details>
@@ -356,7 +356,7 @@ On Perplexity v1.3, each question attends to the shared state and its own tokens
 
 ### Where this skill fits
 
-Your **coding agent** (Claude Code, Codex, OpenCode, Cursor, Droid, etc.) reads your repository and writes or tests code. The **`pplx-decision` skill** gives that agent Perplexity-specific design, implementation, evaluation, and migration guidance. At runtime, your application calls the **decision model API** directly.
+Your **coding agent** (Claude Code, Codex, OpenCode, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.) reads your repository and writes or tests code. The **`pplx-decision` skill** gives that agent Perplexity-specific design, implementation, evaluation, and migration guidance. At runtime, your application calls the **decision model API** directly.
 
 ### What a small workflow might cost
 

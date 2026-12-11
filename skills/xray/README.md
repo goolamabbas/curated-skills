@@ -1,8 +1,8 @@
 # Xray
 
-Look past a news headline by asking what actually changed, who benefits, and what could happen next. Xray separates a persuasive narrative from the evidence supporting it, without assuming a conspiracy.
+Look past a news headline by asking what actually changed, who benefits, and what could happen next—anchored on two rules that keep analysis honest: **benefiting is not causing**, and **truth is separate from placement**.
 
-Sometimes the best explanation is an ordinary business move, an honest mistake, or a story that simply lacks enough proof to judge yet. Xray compares competing explanations so you can make up your own mind.
+Xray separates a persuasive narrative from the evidence supporting it without assuming a conspiracy. Sometimes the best explanation is an ordinary business move, an honest mistake, or a story that simply lacks enough proof to judge yet. Xray compares competing explanations so you can make up your own mind.
 
 ## When to use it
 
@@ -87,8 +87,8 @@ the leading explanation. If no defensible forecast follows, say so.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt:
 
 ```text
 Install the xray skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
@@ -100,7 +100,7 @@ See the [full installation steps](https://goolamabbas.github.io/curated-skills/#
 
 Xray works on pasted text alone (great for `quick take` mode), and gets noticeably sharper when your AI can search primary filings, official statements, and independent reporting on its own.
 
-Built-in chat search handles basic lookups, while external search connectors (such as Parallel, Exa, or Keenable via MCP) often surface primary records and independent coverage that built-in search misses. For free 30-second connector setups across Claude, ChatGPT, and MCP apps (plus an [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill) that helps your assistant pick search providers automatically), see the companion guide [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/).
+Built-in chat search handles basic lookups, while external search connectors (such as Parallel, Exa, or Keenable via hosted MCP) often surface primary records and independent coverage that built-in search misses. For 5-minute hosted MCP setups across Claude, Codex, OpenCode, Command Code, and other MCP apps (plus the optional [multi-provider-research skill](https://github.com/goolamabbas/multi-provider-research) that helps your assistant pick search providers automatically), see the companion guide [Keep Your AI. Upgrade How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/).
 
 ## How to get a sharper result
 

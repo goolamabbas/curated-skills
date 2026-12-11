@@ -58,13 +58,13 @@ verify the live result, and report the URL and any remaining limitations.
 
 ## Install this skill
 
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
 
 ```text
 Install the github-pages-guide skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to plan site structure or draft page copy in Claude Web, or use Cowork / synced Claude Code. To inspect a local repo, run builds, and deploy to GitHub Pages, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to plan site structure or draft page copy in Claude Web, or use Cowork / synced Claude Code. To inspect a local repo, run builds, and deploy to GitHub Pages, use a coding agent with local file access above.
 
 See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 
