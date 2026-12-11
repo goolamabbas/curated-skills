@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.8.2
+
+- **Sharper hero & per-skill hooks (`README.md`, `site/build.mjs`, `skills/{cold-eyes-audit,xray,agents-md-author}/README.md`):**
+  - Replaced the catalogue and homepage openers with the plain-English "why prompt libraries break → portable plain-text Agent Skills" framing, and led the Decision Models track with *"Stop asking prose generators for brittle JSON when you just need a calibrated score."*
+  - Elevated the fresh-chat blind-spot insight to the top of `cold-eyes-audit`, surfaced **benefiting is not causing** and **truth is separate from placement** in `xray`'s opener and card, and opened `agents-md-author` with the 1-month bloat pattern plus its three pruning rules.
+- **Cross-repo freshness, app onboarding parity & Substack link (`README.md`, `install.md`, `site/build.mjs`, all 8 `skills/*/README.md`, all 3 `docs/*/guide.md`):**
+  - Updated companion-guide links in `xray` and `cold-eyes-audit` to **`Keep Your AI. Upgrade How It Searches.`** with 5-minute hosted MCP setup wording and direct `multi-provider-research` links.
+  - Harmonized supported app lists and manual folder tables across the repo to use `Grok Build (formerly Cursor)`, add `Google Antigravity` (`~/.gemini/config/skills/` personal, `.agents/skills/` project), and align Claude's custom-skill-upload plan-tier caveat across every install block.
+  - Added a `Substack` link (`https://goolamabbas.substack.com/`) to the site footer and README intro.
+
 ## v0.8.1
 
 - **Homepage audience jump links (`site/build.mjs`, `site/style.css`):** Added a subtle `"Jump to:"` pill bar in the hero (`Everyday writing & reading ↓`, `Agent & site craft ↓`, `Decision models & APIs ↓`) wired to semantic group anchors (`#skills-everyday`, `#skills-craft`, `#skills-decisions`), with `>= 44px` mobile tap targets so builders can skip straight to craft or decision-model skills without disturbing the everyday Minto before-and-after flow.
