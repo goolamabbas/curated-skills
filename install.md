@@ -25,11 +25,13 @@ Each skill installs instructions and reference material only. None of these skil
      - Codex / ChatGPT Desktop: `<project>/.agents/skills/<skill>`
      - OpenCode: `<project>/.opencode/skills/<skill>` (also discovers `<project>/.agents/skills/<skill>` and `<project>/.claude/skills/<skill>`)
      - Command Code: `<project>/.commandcode/skills/<skill>` (or `<project>/.agents/skills/<skill>`)
+     - Google Antigravity: `<project>/.agents/skills/<skill>`
    - For personal (all-projects) installation, consult the current application's documented personal skills directory:
      - Claude Code: `~/.claude/skills/<skill>`
      - Codex / ChatGPT Desktop: `~/.agents/skills/<skill>`
      - OpenCode: `~/.config/opencode/skills/<skill>` (also discovers `~/.agents/skills/<skill>` and `~/.claude/skills/<skill>`)
      - Command Code: `~/.commandcode/skills/<skill>` (also discovers `~/.agents/skills/<skill>`)
+     - Google Antigravity: `~/.gemini/config/skills/<skill>`
    - If scope is unspecified inside an open project, prefer project scope and state that choice clearly (or ask if the user asked for an everyday writing/reading skill like `minto`, `xray`, or `cold-eyes-audit` where personal scope may be preferred). If no project is open, install personally or confirm first.
 3. If a sandbox blocks writes to the chosen directory, request permission for that specific path using the application's normal prompt. Do not disable sandbox protections, switch scope silently, or alter global settings to work around a blocked write.
 
@@ -54,4 +56,4 @@ Check that the application discovers the installed skill (via its skill list or 
 
 File equality confirms installation, not discovery or runtime execution. Do not run web searches or paid API calls merely to verify installation.
 
-If the current environment has no local filesystem access (such as a web-only chat), state that limitation and point the user to the verified `<skill>.zip` download on [GitHub Releases](https://github.com/goolamabbas/curated-skills/releases/latest) so they can upload it directly in Claude (after enabling **Settings → Capabilities → Create and edit files**, or organization settings on Team/Enterprise plans, open **Customize → Skills → + Create skill → Upload a skill**).
+If the current environment has no local filesystem access (such as a web-only chat), state that limitation and point the user to the verified `<skill>.zip` download on [GitHub Releases](https://github.com/goolamabbas/curated-skills/releases/latest) so they can upload it directly in Claude on plans that support custom skill uploads (check Anthropic's current plan availability; after enabling **Settings → Capabilities → Create and edit files**, or organization settings on Team/Enterprise plans, open **Customize → Skills → + Create skill → Upload a skill**).

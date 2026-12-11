@@ -6,13 +6,13 @@ Covers Exa Decisions on REST (`POST /search`) and hosted Exa MCP, checked **9 De
 
 ## Install and use
 
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current project):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current project):
 
 ```text
 Install the exa-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions schemas or use hosted Exa MCP without local repository access. To edit an existing codebase, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions schemas or use hosted Exa MCP without local repository access. To edit an existing codebase, use a coding agent with local file access above.
 
 For manual installation, copy the complete `exa-decision/` folder (`SKILL.md`, this `README.md`, `LICENSE`, `references/`, and `agents/`) into your application's skills directory, backing up any previous version before replacing it. [SKILL.md](SKILL.md) holds the agent's operating instructions and loads files under `references/` as needed.
 

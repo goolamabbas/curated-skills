@@ -1,8 +1,12 @@
 # AGENTS.md Author
 
-Draft, audit, or trim an `AGENTS.md` file so your coding agent has concise, durable project rules it actually follows.
+Most `AGENTS.md` files stop working after a month—bloating into 400 lines of pasted runbooks, one-off notes, and Prettier rules that coding agents start ignoring. Draft, audit, or prune your project instructions so agents actually follow the rules that matter.
 
-Many coding agents read `AGENTS.md` at the start of a session to learn a repo's build commands, boundaries, and conventions. When that file bloats with one-off notes or contradictory rules, agents waste context and start ignoring the parts that matter. Use this skill to start a clean `AGENTS.md`, prune an overgrown one, or decide whether a lesson from recent work belongs in standing instructions.
+Many coding agents read `AGENTS.md` at the start of a session to learn a repo's build commands, boundaries, and conventions. Use this skill to start a clean `AGENTS.md`, prune an overgrown one, or sort lessons from recent work into the right home using three pruning rules:
+
+1. **Code beats prose:** Drop style rules already enforced by a linter, formatter, or automated test.
+2. **Pointers at the right moment:** Move long runbooks into normal docs behind a one-line pointer saying when to read them.
+3. **Clear safety gates over constant nagging:** Let agents run routine local edits and tests directly, and gate only high-impact actions like force-pushes, schema drops, or production deploys.
 
 ## What belongs where?
 
@@ -61,13 +65,13 @@ only where they help future work.
 
 ## Install this skill
 
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
+- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
 
 ```text
 Install the agents-md-author skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to review a pasted `AGENTS.md` in Claude Web, or use Cowork / synced Claude Code. To inspect and edit a local repository directly, use a coding agent with local file access above.
+- **Claude Web, Desktop, or Cowork ZIP upload:** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to review a pasted `AGENTS.md` in Claude Web, or use Cowork / synced Claude Code. To inspect and edit a local repository directly, use a coding agent with local file access above.
 
 See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
 

@@ -2,9 +2,9 @@
 
 Practical AI skill playbooks selected, adapted, and maintained by Yusuf Goolamabbas.
 
-A skill loads a tested playbook into your AI once, so you get structured arguments, sharper news analysis, and cleaner software workflows just by asking in plain English. Every skill stands on its own; install only the ones you want.
+Most "prompt libraries" break the moment you need them — you copy a 300-word prompt out of a notes app, forget the one guardrail that keeps AI from inventing numbers, and lose everything when you switch apps. An Agent Skill is a small folder of plain-text instructions — no executable code, no tracking, no extra account — that loads once and travels across every AI app you use. Every skill stands on its own; install only the ones you want.
 
-Browse the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for before-and-after examples, guided walkthroughs, and step-by-step setup.
+Browse the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for before-and-after examples, guided walkthroughs, and step-by-step setup, or follow new playbooks and workflow notes on [Substack](https://goolamabbas.substack.com/).
 
 ## Everyday writing & critical reading
 
@@ -13,8 +13,8 @@ Useful for any founder, analyst, writer, or team member — no coding required.
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **Minto** | Turn a rambling email, memo, or pitch into a clear top-down argument with supporting proof and flagged assumptions. | [Use Minto](skills/minto/README.md) | [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip) |
-| **Xray** | Look past a news headline by asking what actually changed, who benefits, and what could happen next, without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
-| **Cold-Eyes Audit** | Pressure-test your guide, README, article, or launch post with separate passes: hostile claim-vs-evidence verification, first-60-seconds reader friction, plus an optional Agent Skill pack check. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
+| **Xray** | Look past a news headline by separating **benefiting from causing** and **truth from placement** — asking what actually changed, who benefits, and what could happen next without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
+| **Cold-Eyes Audit** | Never audit your own draft in the same AI chat. Pressure-test your guide, README, article, or launch post in a fresh chat through separate passes: hostile claim-vs-evidence verification, first-60-seconds reader friction, plus an optional Agent Skill pack check. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
 
 ## Agent & site craft
 
@@ -27,7 +27,7 @@ For teams maintaining coding-agent instructions and clear educational documentat
 
 ## Decision models
 
-For calibrated yes/no, choice, and rubric judgments across text, native media, and live filtered web search.
+Stop asking prose generators for brittle JSON when you just need a calibrated score. Three sibling playbooks for yes/no, choice, and rubric judgments across supplied text, native media, and live filtered web search.
 
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
@@ -41,6 +41,8 @@ Skills are plain-text playbooks. They install no runtime packages and require no
 
 ### Option 1: Point-and-click ZIP upload (Claude Web, Desktop, or Cowork)
 
+Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability), or any app that accepts single-skill ZIP uploads.
+
 1. In Claude, turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans).
 2. Download the verified `.zip` for the skill you want from the table above (do not unzip it).
 3. Open **Customize → Skills**, click **+** → **+ Create skill** → **Upload a skill**, and upload the `.zip` file.
@@ -48,7 +50,7 @@ Skills are plain-text playbooks. They install no runtime packages and require no
 
 ### Option 2: Paste a 1-line install prompt (any app or agent with local file access)
 
-Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, and any other app that supports Agent Skills:
+Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other app that supports Agent Skills:
 
 ```text
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
@@ -64,6 +66,7 @@ Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-gu
   - Codex / ChatGPT Desktop: `~/.agents/skills/` (personal) or `.agents/skills/` (project)
   - OpenCode: `~/.config/opencode/skills/` (personal) or `.opencode/skills/` (project; also discovers `.agents/skills/` and `.claude/skills/`)
   - Command Code: `~/.commandcode/skills/` (personal) or `.commandcode/skills/` (project; also discovers `.agents/skills/`)
+  - Google Antigravity: `~/.gemini/config/skills/` (personal) or `.agents/skills/` (project)
 - Back up any existing copy before replacing it. Downloading `SKILL.md` alone is not a complete installation.
 
 ## Usage

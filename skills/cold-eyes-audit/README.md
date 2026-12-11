@@ -1,8 +1,8 @@
 # Cold-Eyes Audit
 
-Pressure-test any public guide, article, README, benchmark write-up, or social announcement before you hit publish. Cold-Eyes Audit reads your draft through two separate outside lenses: a hostile skeptic checking every claim against your evidence, and a busy newcomer reading the first 60 seconds with zero insider context.
+Never audit your own draft in the same AI chat—an AI that just drafted your piece remembers what you meant to say, so it shares your exact blind spots. Cold-Eyes Audit pressure-tests any public guide, article, README, benchmark write-up, or social announcement in a fresh chat through two separate outside lenses: a hostile skeptic checking every claim against your evidence, and a busy newcomer reading the first 60 seconds with zero insider context.
 
-Authors are blind to their own assumptions. Splitting skeptical verification from first-time reader friction catches both kinds of failure without turning plain prose into defensive fine print.
+Splitting skeptical verification from first-time reader friction catches both kinds of failure without turning plain prose into defensive fine print.
 
 ## When to use it
 
@@ -80,8 +80,8 @@ hesitate, misunderstand the mechanism, or feel this is not for you.
 
 ## Install this skill
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, etc.): Paste this prompt:
+- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
+- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt:
 
 ```text
 Install the cold-eyes-audit skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
@@ -94,7 +94,7 @@ See the [full installation steps](https://goolamabbas.github.io/curated-skills/#
 - **Run it in a fresh chat (and re-audit after major rewrites):** An AI that just wrote your draft remembers what it *meant* to say. Opening a brand-new chat—or testing the published page in an independent second model or app—gives real cold eyes.
 - **Name the skill explicitly:** Saying *"Use the `cold-eyes-audit` skill..."* helps the full audit playbook load reliably across apps and models.
 - **Attach your source evidence:** Include spreadsheets, benchmark tables, or raw logs whenever your piece makes quantitative or comparative claims; without them, Pass 1 marks those numbers unverified rather than rubber-stamping them.
-- **Connect live search when your draft cites outside facts:** Most audits need only your draft and attached source files. If your piece cites external URLs, pricing, plan tiers, or live product docs, connecting external search lets Pass 1 verify them directly (see [Choose Your AI. Choose How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) for free search connectors and an [optional research-routing skill](https://goolamabbas.github.io/separate-intelligence-and-search/#optional-skill)).
+- **Connect live search when your draft cites outside facts:** Most audits need only your draft and attached source files. If your piece cites external URLs, pricing, plan tiers, or live product docs, connecting hosted MCP search lets Pass 1 verify them directly (see [Keep Your AI. Upgrade How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) for 5-minute hosted MCP setups and the optional [multi-provider-research skill](https://github.com/goolamabbas/multi-provider-research)).
 - **Pair as a separate second step:** Neither [GitHub Pages Guide](https://goolamabbas.github.io/curated-skills/skills/github-pages-guide/index.html) nor [Minto](https://goolamabbas.github.io/curated-skills/skills/minto/index.html) auto-chains into Cold-Eyes Audit, so quick edits stay fast. Build or structure your draft first, then open a fresh chat as above to audit before publishing.
 
 ## Origin and license
