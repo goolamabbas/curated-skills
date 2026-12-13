@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.8.3
+
+- **`agents-md-author` cross-layer deduplication (`skills/agents-md-author/SKILL.md`):** Extended `Future value & bloat smells` to flag dated model-specific workarounds and rules already guaranteed by user-global or harness-native defaults across every harness working in a repo—while explicitly warning not to drop a shared rule just because one harness covers it natively.
+- **Cross-harness `AGENTS.md` audit (`AGENTS.md`):** Added concrete editorial guardrails (avoiding insider slang like `"receipts"` and reserving `"interactive"` for input-driven features), added a concise `Independent judgment` rule, clarified `docs/*/guide.md` (`guideSource`) routing, pruned stale check/packaging inventories already enforced and explained by scripts, and noted that `scripts/run-decision-smoke.mjs` refreshes only the Jev comparison (`examples/pplx-decision-smoke/README.md` covers the remaining Perplexity examples).
+
 ## v0.8.2
 
 - **Sharper hero & per-skill hooks (`README.md`, `site/build.mjs`, `skills/{cold-eyes-audit,xray,agents-md-author}/README.md`):**
