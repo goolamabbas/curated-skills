@@ -2,6 +2,8 @@
 
 Recorded **9 December 2026** against `POST https://api.exa.ai/search` (`type: "auto"`) and hosted Exa MCP (`web_search_advanced_exa`). These calls illustrate the response format, reported cost and one uncertain result. They do not establish accuracy or score stability across excerpt lengths.
 
+See the [Supabase request and response](supabase.md) for a worked REST example.
+
 ## Summary of recorded calls (9 December 2026)
 
 | Check | Surface | Latency | Payload / Cost | Key live output |
