@@ -36,11 +36,11 @@ test('reject missing or invalid observations before saving', () => {
   }
 });
 
-test('guide request and dated excerpt agree with the recorded Supabase call', () => {
-  const guide = readFileSync(new URL('../docs/exa-decision/guide.md', import.meta.url), 'utf8');
-  const request = JSON.parse(guide.match(/-d '([\s\S]+?)'\n/)[1]);
+test('developer reference request and dated excerpt agree with the recorded Supabase call', () => {
+  const reference = readFileSync(new URL('../examples/exa-decision-smoke/supabase.md', import.meta.url), 'utf8');
+  const request = JSON.parse(reference.match(/-d '([\s\S]+?)'\n/)[1]);
   assert.deepEqual(request, dual.request);
-  const excerpts = [...guide.matchAll(/```json\n([\s\S]+?)\n```/g)].map(m => JSON.parse(m[1]));
+  const excerpts = [...reference.matchAll(/```json\n([\s\S]+?)\n```/g)].map(m => JSON.parse(m[1]));
   const excerpt = excerpts.find(x => x.decisions);
   assert.deepEqual(excerpt.output.content, dual.response.output.content);
   assert.deepEqual(excerpt.costDollars, dual.response.costDollars);

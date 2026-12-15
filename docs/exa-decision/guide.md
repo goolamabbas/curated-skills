@@ -56,7 +56,24 @@ settle each question. Which venues should I call, and what should I ask?
 
 **Ask one question per requirement.** “Is this venue suitable?” mixes several judgments. Ask separately whether the operator describes a step-free route to that room and whether it offers Saturday hire. A weekend rate still leaves availability on your date open.
 
-**Keep what you’ve learned.** Our first Russell Room search found weekend hire terms. When we searched specifically for access, those terms disappeared from the excerpts. A good assistant keeps the earlier finding and its source while it fills the gap.
+### Did the venue change its mind?
+
+We asked the same question twice about Conway Hall’s Russell Room. **Does the page offer this room for hire on Saturdays?** We counted an explicit weekend hire option as a yes.
+
+Both searches began with “Conway Hall London Russell Room”. Only the search terms that followed changed.
+
+| Search terms we added | Probability of “yes” and the evidence |
+| --- | --- |
+| hire hours Saturday capacity catering entrance access steps lift restrictions | **99%** — The room page listed “Weekends / Bank Holidays” under hire options. |
+| entrance access steps lift restrictions | **49.5%** — The excerpt still described the ramp but left out the weekend option. |
+
+If your assistant suddenly sounded unsure about Saturdays, you might ask, “Did you find something that contradicts the first answer?”
+
+It hadn’t. **The search terms help determine which words come back. The question tells Exa what to judge from those words.** When a follow-up leaves out something you’ve already verified, keep the original passage and its link.
+
+Here’s the answer I’d want from my assistant.
+
+> The [Russell Room page](https://www.conwayhall.org.uk/russellroom/) lists weekend hire and describes a shallow ramp. I’d ask the venue whether your particular Saturday is free.
 
 ## How to act on an answer
 
@@ -69,7 +86,7 @@ Exa uses TypeSafe’s Jev model to evaluate highlights from the top results. Eac
 <details>
 <summary>How we checked the room examples</summary>
 
-These four examples come from a 12-room comparison. For each example we used Exa’s Auto search through its REST API, limited the search to the operator’s domain and requested seven results. We named the exact page in the instructions and asked the same access question alongside other checks. We counted an explicit wheelchair ramp as support and a stairs-only route as evidence against. A general claim about the building left the room’s route unresolved.
+The four rooms featured here come from a 12-room comparison. For each example we used Exa’s Auto search through its REST API, limited the search to the operator’s domain and requested seven results. We named the exact page in the instructions and asked the same access question alongside other checks. We counted an explicit wheelchair ramp as support and a stairs-only route as evidence against. A general claim about the building left the room’s route unresolved.
 
 We compared the answers with the source pages and with ordinary search results read by two AI assistants. The examples illustrate how to interpret an answer. The comparison didn’t establish that adding judgments saves time or money.
 
@@ -151,115 +168,21 @@ See [evaluation and routing](../../skills/exa-decision/references/evaluation-and
 
 </details>
 
+<span id="what-the-recorded-checks-show"></span>
+<span id="live-smoke-checks-and-four-engineering-rules"></span>
+
 <details>
-<summary>Combine extraction and judgment in one REST request</summary>
+<summary>What if Exa names a winner in a three-way tie?</summary>
 
-Use `outputSchema` for exact fields and `decisions` for judgments. The citations in `output.grounding` apply to extracted fields. Verify each judgment against its own evidence.
+We invented a company called Zelquor Photonics and asked Exa to choose its status. In the [9 December 2026 result](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json), it returned **operating**. Imagine copying that straight into a supplier list.
 
-The command below reproduces the **request** used for Supabase on 9 December 2026. It runs a paid search. Supply `EXA_API_KEY` securely in the environment. The 250-character highlight setting is a request for shorter excerpts. Returned lengths and scores can vary.
+Look at the probabilities behind the label. Operating, acquired and shut down each got **33.33%**. We hadn’t offered “insufficient evidence” as a choice.
 
-```bash
-curl -s -X POST "https://api.exa.ai/search" \
-  -H "Content-Type: application/json" \
-  -H "x-api-key: $EXA_API_KEY" \
-  -d '{
-    "query": "Supabase (https://supabase.com) open source Postgres platform company",
-    "type": "auto",
-    "numResults": 8,
-    "contents": { "highlights": { "maxCharacters": 250 } },
-    "outputSchema": {
-      "type": "object",
-      "properties": {
-        "company_name": { "type": "string" },
-        "primary_database": { "type": "string" },
-        "official_website": { "type": "string" }
-      },
-      "required": ["company_name", "primary_database", "official_website"]
-    },
-    "decisions": {
-      "decisionPrompt": "Answer about Supabase, the developer platform at https://supabase.com. Ignore unrelated entities.",
-      "questions": {
-        "is_open_source": {
-          "type": "noul",
-          "instructions": "Is Supabase built around an open-source Postgres platform?",
-          "criteria": {
-            "true": "Official sources or docs describe Supabase as an open-source Postgres developer platform.",
-            "false": "Supabase is closed-source or not Postgres-based."
-          }
-        },
-        "status": {
-          "type": "choice",
-          "instructions": "What is Supabase\u0027s operating status today?",
-          "criteria": {
-            "operating": "Actively operating as an independent company",
-            "acquired": "Acquired by or merged into another company",
-            "shut_down": "Shut down or discontinued"
-          }
-        },
-        "developer_fit": {
-          "type": "score",
-          "instructions": "How strongly does Supabase fit a developer-infrastructure ICP?",
-          "criteria": [
-            "Not a software or developer company",
-            "Software, not aimed at developers",
-            "Partly aimed at developers",
-            "Core developer-infrastructure platform"
-          ]
-        },
-        "evidence_sufficiency": {
-          "type": "score",
-          "instructions": "How complete and authoritative are the retrieved pages for answering these questions?",
-          "criteria": [
-            "No relevant evidence",
-            "Weak or indirect mentions only",
-            "Mostly supported with minor gaps",
-            "Directly confirmed by authoritative sources"
-          ]
-        }
-      }
-    }
-  }'
-```
+A supplier checker should leave the status unverified. Give it a way to record missing evidence and check the source before updating the list, even when Exa returns a label.
 
 </details>
 
-See the [REST and MCP reference](../../skills/exa-decision/references/api-and-mcp-snapshot.md) for field names, limits, pricing and error handling.
-
-## What the recorded checks show
-
-These [three recorded checks](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json) from **9 December 2026** illustrate response formats and potential pitfalls. They don't measure accuracy.
-
-| Check | Observation | What to do |
-| --- | --- | --- |
-| Supabase, REST | One $0.007 Auto search returned Supabase, Postgres and its website alongside four judgments. | Inspect the extracted fields and the judgment evidence separately. |
-| Zelquor Photonics, fictional company, REST | The returned status was `operating` despite a three-way tie at 0.3333 each. The requested evidence rating was 0.02 out of 3. | Leave the status open. A label alone can hide a tie. |
-| Playwright, hosted MCP | With 250 characters requested per URL, the recorded response was 5,747 bytes and contained three answers. | Measure the complete response. This single call cannot establish whether shorter excerpts preserve scores. |
-
-<details>
-<summary>Inspect the recorded Supabase answer excerpt</summary>
-
-```json
-{
-  "costDollars": { "total": 0.007, "search": { "neural": 0.007 } },
-  "output": {
-    "content": {
-      "company_name": "Supabase",
-      "primary_database": "Postgres",
-      "official_website": "https://supabase.com"
-    }
-  },
-  "decisions": {
-    "answers": {
-      "is_open_source": { "type": "noul", "noul": 1 },
-      "status": { "type": "choice", "choice": "operating", "probabilities": { "operating": 1, "acquired": 0, "shut_down": 0 }, "confidence": 1 },
-      "developer_fit": { "type": "score", "score": 3, "probabilities": { "0": 0, "1": 0, "2": 0, "3": 1 }, "confidence": 1 },
-      "evidence_sufficiency": { "type": "score", "score": 2.9, "probabilities": { "0": 0, "1": 0, "2": 0.09, "3": 0.91 }, "confidence": 0.91 }
-    }
-  }
-}
-```
-
-</details>
+For developers, see the [request and response for a search that combines extraction and judgment](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/supabase.md) and the [REST and MCP reference](../../skills/exa-decision/references/api-and-mcp-snapshot.md).
 
 ## Choosing across all four decision surfaces
 
