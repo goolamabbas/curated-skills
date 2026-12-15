@@ -77,7 +77,16 @@ We compared the answers with the source pages and with ordinary search results r
 
 ## Connect Exa in chat
 
-Exa provides the search tool. The optional Exa Decisions skill adds guidance for using it. You can use Decisions with a compatible connection on its own, including when you have only [multi-provider-research](https://github.com/goolamabbas/multi-provider-research) installed.
+If your AI assistant can use Exa’s advanced search with Decisions enabled, it can already ask questions about the results. **You don’t need to install a skill to use Decisions.**
+
+Two optional skills help with different parts of the job. [Multi-provider research](https://github.com/goolamabbas/multi-provider-research) helps your assistant choose among the search tools you have available. The [Exa Decisions skill](#install-this-skill) goes into more detail about when to ask Exa for a judgment, how to phrase the question and how to check the answer.
+
+### Check your connection
+
+If you’re unsure, ask your assistant, “Can you check your available tools and tell me whether Exa’s advanced search lets you send a question along with a search? You don’t need to run a search.”
+
+<details>
+<summary>Set up or check the Exa connection yourself</summary>
 
 If your app accepts a custom [hosted MCP connection](https://exa.ai/docs/reference/exa-mcp), use this address for search, fetch and advanced search.
 
@@ -87,9 +96,28 @@ https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_ex
 
 Check that your app exposes `web_search_advanced_exa` with `decisions`. Basic search can still find useful sources without it. Ask your assistant to explain any limitation that affects the result. You don't need the separately billed Agent tool for this workflow.
 
+</details>
+
 ## Build a workflow
 
-Exa can return a yes probability, a choice among options or a rating on a scale. The [search fee](https://exa.ai/pricing) covers Decisions. Each new search can still cost money.
+Imagine you’re building a booking app for someone who organises workshops every week. They start with a spreadsheet of 30 rooms. By lunchtime they want a short list of phone calls to make, with a specific question for each venue.
+
+Here’s how the app could turn the Centenary Room search into one of those calls.
+
+1. **Ask the same question for each room.** The app sends the room name and search terms to Exa along with the question about step-free access.
+2. **Choose what to check.** Exa returns the probability in a field the app can read directly. The app uses it to bring rooms with possible access problems to the organiser’s attention first. At 26.5%, the Centenary Room gets a closer look.
+3. **Read the venue’s page.** It gives seating capacities but leaves the route unclear. That gap is the reason to call.
+
+The organiser sees one line in the app.
+
+> **Call Oxford Careers** — Can guests reach the Centenary Room from the public entrance without using any steps?
+
+The Fletcher Room also got a low probability. Its page explicitly says the route requires stairs, so the organiser can rule it out and skip that call. **The software can use the number to prioritise checks. The words on the page determine what happens next.**
+
+Exa can also return a choice among options or a rating on a scale. The [search fee](https://exa.ai/pricing) covers Decisions. Each new search can still cost money.
+
+<details>
+<summary>Set up the search and save the evidence in your app</summary>
 
 Start with one search per subject. Specify shared source rules in `decisions.decisionPrompt` and individual checks in `decisions.questions`. A domain filter narrows retrieval. Your code must still check the returned URLs, follow legitimate redirects and verify the passage for each important decision.
 
@@ -106,6 +134,8 @@ For a fictional venue, Riverside Centre, your application might keep a record li
 ```
 
 This is an illustrative application record. Store the actual URLs, dates and passages with each finding in production.
+
+</details>
 
 <details>
 <summary>Choose a question type and an action rule</summary>
