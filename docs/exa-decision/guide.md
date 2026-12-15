@@ -1,60 +1,79 @@
 # Exa Decisions
 
-Checking one venue? Its access page may tell you everything you need. Comparing 30 venues? Exa Decisions can answer the same questions about each one as you search. Your assistant can use those answers to decide what to check next.
+**What if a search engine could make a judgment?** Imagine asking it to find a venue’s hire page and, in the same search, tell you whether that page says guests can reach your meeting room without climbing stairs.
 
 ## Try a room search
 
-Imagine you're organising a Saturday workshop. A venue advertises wheelchair access, but you need to know whether your guests can reach the room you've chosen. Try asking your assistant in plain English.
+You’re planning a workshop. You have 30 rooms on a list and one requirement that could rule out any of them. Guests must be able to get from the street to the room without using steps.
 
-```text
-We need the Oak Room at Riverside Centre on a Saturday. What does the
-hire listing confirm about Saturday hire and step-free access to that room?
-If you find more information elsewhere, cite it separately. Tell me
-what we still need to check before booking.
-```
+You might already ask an AI assistant to check all 30. So what caught my attention about [Exa Decisions](https://exa.ai/docs/search/decisions)?
 
-**Illustrative example.** Riverside Centre and the findings below are fictional.
+Normally, I’d expect the search engine to find the pages and my assistant to read them and make a judgment. **Here, the judgment comes back with the search results.** Your assistant can send two things together.
 
-Suppose the listing shows weekend rates. A score for step-free access comes back at 50%. Before searching again, your assistant reads the full listing. It says nothing about the route. A separate access guide describes a ramp to the Oak Room.
+- **What to look for** — Conway Hall London Russell Room entrance access steps lift restrictions
+- **What to decide** — Does the page document a step-free route from the public entrance to this room?
 
-Here’s how an assistant could summarise the evidence.
+For each search, Exa gives a probability for “yes”. Here’s what came back when we asked the same question in three separate searches on 15 December 2026. We checked each venue’s page ourselves.
 
-> The hire listing gives weekend rates. The centre’s access guide shows a ramp from the street to the Oak Room. The listing itself doesn’t mention the ramp. I’d keep this room on the shortlist and confirm availability for your date and whether the route will be open.
+| Room and probability of “yes” | What the page said |
+| --- | --- |
+| [Russell Room, Conway Hall](https://www.conwayhall.org.uk/russellroom/) **96.5%** | Ground floor, with a shallow ramp for wheelchair access. |
+| [Centenary Room, Oxford Careers](https://www.ox.ac.uk/careers/what-we-offer/room-hire-and-event-spaces) **26.5%** | It lists seating capacities but leaves the route unexplained. |
+| [Fletcher Room, Trinity College Oxford](https://www.trinity.ox.ac.uk/meeting-rooms) **0.5%** | The only way down to the room is by stairs. |
 
-In a real answer, expect a link to each source. If you were editing the listing, you'd care that it left out the ramp. As an organiser, you'd also want the information in the access guide. **Which source counts depends on the question.**
+Which venue would you call first? I’d call about the **Centenary Room**. The Russell Room page describes a route. The Fletcher Room page rules it out. One phone call could change where the Centenary Room ends up on the list.
+
+## Why did 100% need a second look?
+
+For a fourth room, the Brockway Room, we asked whether [Conway Hall’s venue overview](https://www.conwayhall.org.uk/venue-hire/) documented step-free access. Exa came back with **100%**.
+
+The overview wasn’t even in the search results. When we opened it ourselves, it described the room but said nothing about the route. A [separate access page](https://www.conwayhall.org.uk/visit-us/access/) in the results explicitly listed step-free access from the street.
+
+An **organiser** can use that access page to keep the room in contention. An **editor** checking the venue overview has just found something to add. The same search helped both people, but the number alone would have misled the editor.
 
 ## When to ask for a judgment
 
-Read a known source for a single fact, such as a project's licence. Consider structured judgments when you're comparing several options against shared requirements, choosing cases for closer review or supplying results to software. Your assistant can make that choice without you naming the feature.
+If you have one page and want to know what it says, read it. In our small test across 12 rooms, ordinary search followed by reading the results did at least as well at checking what the specified pages said.
 
-[Exa Decisions](https://exa.ai/docs/search/decisions) uses TypeSafe's Jev model to answer questions from highlights of the top search results. It can return a yes probability, a choice among options or a rating on a scale. The [search fee](https://exa.ai/pricing) covers Decisions. Each new search can still cost money.
+What interests me is what happens when you repeat a question 30 times. An assistant can already read results and make a table. With Decisions, each search can also return an answer in a form that software can use immediately. A booking tool could put rooms with possible access problems at the top of a review list and show the organiser the passages to check.
 
-A score can be a useful second opinion. Two readings of the same material still rely on the same evidence. If the score and the text disagree, check the passage before acting.
+That raises a bigger question for search engines built for AI assistants. **How much of the work of evaluating what they find will happen during the search itself?**
+
+You don’t need to name Exa or know when to use it. Tell your assistant what matters and what you’ll do with the answer. It can decide whether a first pass like this would help.
 
 ## How to ask better questions
 
-Keep the room name, building and location stable. Change what you're looking for only when it helps answer a remaining question.
+Try giving your assistant a task like this.
 
-| Purpose | Oak Room example |
-| --- | --- |
-| State the goal | Find a room guests can reach without steps for a Saturday workshop. |
-| Search for evidence | Riverside Centre Oak Room Saturday hire rates entrance access |
-| Ask about one requirement | Does the listing explicitly offer Saturday hire for the Oak Room? |
-| Follow up on access | Riverside Centre Oak Room entrance route stairs ramp lift |
-| Check the exact claim | Does the operator describe a continuous step-free route from the street to the Oak Room? |
+```text
+Compare these rooms for a Saturday workshop. Guests need a step-free
+route from the public entrance to the room. Check each venue’s own
+pages for the route and for Saturday hire. Link to the words that
+settle each question. Which venues should I call, and what should I ask?
+```
 
-Ask related questions together when the same pages are likely to answer them. If the access search omits weekend rates, keep the earlier rates and their source. A focused follow-up should fill a gap without erasing another finding.
+**Search for the words a venue might use.** Include the building, town and room name. A search for “entrance access steps lift restrictions” can find a warning about stairs as well as a promise of level access.
 
-If a missing fact could change your choice, your assistant should investigate within the agreed scope. For a deeper review, it can check additional sources and resolve contradictions. Stop when you have enough to decide, further checks are unlikely to help or the agreed limit is reached.
+**Ask one question per requirement.** “Is this venue suitable?” mixes several judgments. Ask separately whether the operator describes a step-free route to that room and whether it offers Saturday hire. A weekend rate still leaves availability on your date open.
+
+**Keep what you’ve learned.** Our first Russell Room search found weekend hire terms. When we searched specifically for access, those terms disappeared from the excerpts. A good assistant keeps the earlier finding and its source while it fills the gap.
 
 ## How to act on an answer
 
-- **A high probability** can draw your attention to a promising option. Check the subject, date and supporting words. A result from the right website can still describe a different room.
-- **A low probability** alone cannot rule a room out. An explicit statement that the only route requires stairs can.
-- **A numeric 50%** means the model gave equal odds to yes and no. **A refusal** means it declined to answer. In either case, the returned text may still answer your question.
-- **Missing evidence** leaves a requirement open. A full page can establish that it never mentions a ramp. Silence cannot establish that no ramp exists.
+Exa uses TypeSafe’s Jev model to evaluate highlights from the top results. Each question gets one answer across the search. A percentage belongs to that question. It tells you neither which page supports the answer nor the odds that someone can get into the room.
 
-Shortlist a candidate when all must-haves are supported for the same room and date. Exclude one when there's a verified disqualifier. Otherwise, explain which requirement remains unresolved.
+- **High or low**, check the passage before keeping or ruling out a room. Look for the exact room, route and any restrictions.
+- **50%** means the model gave equal odds to yes and no. A refusal means it declined to answer. Either way, the text may settle the question.
+- **Still unclear?** Read the full page. If the gap could change your choice, check another relevant source within the agreed scope. Say what remains open and who could confirm it.
+
+<details>
+<summary>How we checked the room examples</summary>
+
+These four examples come from a 12-room comparison. For each example we used Exa’s Auto search through its REST API, limited the search to the operator’s domain and requested seven results. We named the exact page in the instructions and asked the same access question alongside other checks. We counted an explicit wheelchair ramp as support and a stairs-only route as evidence against. A general claim about the building left the room’s route unresolved.
+
+We compared the answers with the source pages and with ordinary search results read by two AI assistants. The examples illustrate how to interpret an answer. The comparison didn’t establish that adding judgments saves time or money.
+
+</details>
 
 ## Connect Exa in chat
 
@@ -70,9 +89,11 @@ Check that your app exposes `web_search_advanced_exa` with `decisions`. Basic se
 
 ## Build a workflow
 
+Exa can return a yes probability, a choice among options or a rating on a scale. The [search fee](https://exa.ai/pricing) covers Decisions. Each new search can still cost money.
+
 Start with one search per subject. Specify shared source rules in `decisions.decisionPrompt` and individual checks in `decisions.questions`. A domain filter narrows retrieval. Your code must still check the returned URLs, follow legitimate redirects and verify the passage for each important decision.
 
-In the fictional example, your application might retain these separate observations.
+For a fictional venue, Riverside Centre, your application might keep a record like this.
 
 ```json
 {
@@ -273,7 +294,7 @@ has supporting evidence and when the workflow stops searching.
 
 ## Origin and license
 
-Authored and maintained by Yusuf Goolamabbas as part of [Curated Skills](../../README.md), grounded in Exa's official [Decisions](https://exa.ai/docs/search/decisions) and [MCP](https://exa.ai/docs/reference/exa-mcp) documentation, live 9 December 2026 verification runs, and operational notes from [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research). Independent practical guide, not an official Exa or TypeSafe publication.
+Authored and maintained by Yusuf Goolamabbas as part of [Curated Skills](../../README.md), grounded in Exa's official [Decisions](https://exa.ai/docs/search/decisions) and [MCP](https://exa.ai/docs/reference/exa-mcp) documentation, live checks on 9 December 2026 and a room comparison on 15 December 2026, and operational notes from [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research). Independent practical guide, not an official Exa or TypeSafe publication.
 
 [MIT](../../skills/exa-decision/LICENSE). Keep the license notice with copies of this skill.
 
