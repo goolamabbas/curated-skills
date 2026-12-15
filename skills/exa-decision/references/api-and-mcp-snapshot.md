@@ -1,52 +1,111 @@
-# Exa Decisions REST & MCP baseline
+# Exa Decisions on REST and hosted MCP
 
-Baseline checked **9 December 2026** against
-[Exa Decisions](https://exa.ai/docs/search/decisions),
-[Exa MCP](https://exa.ai/docs/reference/exa-mcp), and
-[Exa Pricing](https://exa.ai/pricing). Live smoke records live in
-[`examples/exa-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json)
-(not a benchmark). Live official Exa docs win any conflict.
+Checked 15 December 2026 against [Decisions](https://exa.ai/docs/search/decisions),
+[Search](https://exa.ai/docs/reference/search), [hosted MCP](https://exa.ai/docs/reference/exa-mcp)
+and [pricing](https://exa.ai/pricing). Check the connected tool schema before
+use. Recheck changing prices, plan limits, regions and SDK support before relying
+on them or investigating unexpected errors.
 
-## REST API (`POST /search`)
+## Connect and inspect the tool
 
-- **Endpoint:** `POST https://api.exa.ai/search`
-- **Auth header:** `x-api-key: $EXA_API_KEY` (keep keys out of source and logs)
-- **SDKs:** Latest Python `exa_py` (`exa.search(..., decisions={"decision_prompt": ..., "questions": ...})`) and JS/TS `exa-js` (`exa.search(query, { decisions: { decisionPrompt, questions } })`); verify installed SDK version supports `decisions` or call `POST /search` directly over HTTP.
-- **Search types & pricing (checked 9 December 2026):**
-  - `decisions` adds **`$0` extra charge** beyond standard Search pricing (`lite`: `$4/1k`, `auto`: `$7/1k` for up to 10 results—extra results billed at Search rates—`deep`: metered).
-  - Free Exa Starter accounts include **$10/month recurring credits + $10 onboarding bonus** (no card required).
-  - `lite` serves cached content only and rejects `maxAgeHours` and `subpages`; use `auto` with `maxAgeHours: 0` when live freshness is required.
-- **REST highlight capping & pairing `decisions` + `outputSchema`:** Pass `contents: { highlights: { maxCharacters: 250 } }` alongside `outputSchema` (JSON Schema object) and `decisions` in the same `POST /search` (`type: "auto"`) request. The response returns `output.content` (matching your schema), `output.grounding` (field-level source citations), `decisions.answers`, `results`, and `costDollars`. Verified live on 9 December 2026: returned both structured `output.content` and 4 `decisions.answers` in one `$0.007` Auto search call (`2.50 s`, `8,979` bytes).
+The skill supplies instructions. The Exa connection supplies access. The
+following scoped hosted MCP URL requests search, fetch and advanced search.
 
-## Limits and schemas
+```text
+https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa
+```
 
-| Constraint | Documented value |
-| --- | --- |
-| Questions per request | `1` to `100` (keys: `1–64` chars matching `[A-Za-z0-9_-]+`) |
-| Pages judged | Highlights of top retrieved results: at most **20** pages and `<= numResults` |
-| `decisionPrompt` | Optional, up to `5,000` chars (`decision_prompt` in Python SDK); `systemPrompt` does not affect decisions |
-| Question text caps | `5,000` chars per question; `15,000` chars total across all questions |
-| `noul` | Probability `0.0`–`1.0` (`0.5` = coin flip); optional `criteria: { true, false }` |
-| `choice` | `2` to `255` options (map of keys to non-empty criteria strings; check option-order sensitivity on boundary cases since Exa embeds Jev); returns `choice`, `probabilities`, `confidence` |
-| `score` | `2` to `10` ordered levels (lowest first, indexed from `"0"`); returns weighted `score`, `legend`, `probabilities`, `confidence` |
-| `refusal` | Automatic `{ type: "refusal" }` when retrieved pages cannot support an answer (search results still return) |
-| Precision | Probabilities, scores, and confidences have at most 4 decimal places |
+Advanced search is opt-in. Check for `web_search_advanced_exa` with `decisions`
+in the actual client. Basic `web_search_exa` does not take that field.
+Authenticated connections may also expose billable `agent_run`. It is not
+needed for Decisions. Keep credentials out of prompts, URLs, logs and files.
 
-## Hosted Exa MCP (`web_search_advanced_exa`)
+For REST send JSON to `POST https://api.exa.ai/search` with the `x-api-key`
+header supplied securely from the environment. The Python SDK uses
+`decision_prompt` where REST and the JavaScript SDK use `decisionPrompt`.
+Check the installed SDK version before translating a request.
 
-- **Required scoped MCP URL (filters + Decisions, excluding billable `agent_tools`):**
-  `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`
-  (works keyless on direct IPv4; append `&login` for OAuth + `$10/mo` free credits; add `,agent_tools&login` only if intentionally enabling billable `agent_run`).
-- **Gotcha:** Bare `https://mcp.exa.ai/mcp` and 1-click Claude/ChatGPT directory connectors omit `web_search_advanced_exa`, and signed-in 1-click connectors expose billable `agent_run` by default.
-- **Payload hygiene:** Pass `enableHighlights: true` with `highlightsMaxCharacters: 250` alongside `decisions` to keep MCP responses compact (our live Playwright check returned all 3 scores plus highlights in `5,747` bytes).
-- **Note on `web_fetch_exa`:** Defaults to `20,000` chars (`40,000`-byte batch cap split across `urls`); each `offset` continuation bills as a new request.
+## Match the fields
 
-## Operational errors, retries & compliance (checked 9 December 2026)
+| Purpose | Hosted advanced search | REST |
+| --- | --- | --- |
+| Select results | `query`, `type`, `numResults`, `includeDomains` | Same names |
+| Guide all judgments | `decisions.decisionPrompt` | Same path |
+| Define the checks | `decisions.questions` | Same path |
+| Return excerpts | `enableHighlights: true` | `contents.highlights: true` or an options object |
+| Guide passage selection | `highlightsQuery` | `contents.highlights.query` |
+| Request characters per URL | `highlightsMaxCharacters` | `contents.highlights.maxCharacters` |
+| Limit cache age | `maxAgeHours` | `contents.maxAgeHours` |
+| Extract structured fields | Not exposed in the checked advanced tool | `outputSchema` on Auto |
 
-- **Client & auth errors (do not retry unchanged):**
-  - `401` / `403`: invalid key, missing plan entitlement (e.g., `snapshotAsOf` on Starter), or quota exhaustion—fail closed without retrying.
-  - `400`: invalid schema, `lite` + `maxAgeHours`/`subpages`, HIPAA (`INVALID_REQUEST_BODY`), or EU region endpoint (`FEATURE_UNAVAILABLE_IN_REGION`).
-- **Transient errors (`429`, `5xx`, network timeouts):** Use bounded exponential backoff respecting `Retry-After`, and keep retries tightly capped because completed searches re-bill standard Search fees (`$0.004`–`$0.007`).
-- **Fail-closed parsing:** On any `200` response where `decisions`, `decisions.answers`, or an expected question key is missing—or where `answer.type === "refusal"`—route to escalation or retry retrieval; never coerce missing answers to `0`.
-- **Compliance & regions:** Zero Data Retention (ZDR) is supported; Enterprise rollout scheduled mid-December 2026 (recheck live docs on Enterprise contracts); HIPAA and EU region endpoint are not supported.
-- **Exa Snapshot (`snapshotAsOf`):** Direct REST API only (Developer tier capped at 100 requests / 5-month window, or Enterprise; Starter returns `403`; not on default MCP).
+The basic search tool's `objective` field was absent from the checked advanced
+tool. Describe the desired evidence in `query`. Keep shared source rules in
+`decisionPrompt`. `systemPrompt` does not guide Decisions. Recency questions
+use the current UTC date.
+
+Advanced MCP normally returns page text. With Decisions it defaults to
+highlights unless content settings override that behaviour. REST defaults to
+10 results. Request highlights explicitly to inspect them. Exa judges highlights
+from top results. The client response does not establish the exact model input.
+
+Start with default highlights. [Exa's sizing guidance](https://tpc-search.exa.ai/getting-short-excerpts-from-exa-within-a-token-budget)
+allows individual URLs to exceed the requested character count. There is no
+guaranteed score-preserving length. For a strict downstream limit, measure the
+actual bytes or tokens, including metadata. Keep the passages needed to verify
+each finding. A shorter response can omit a qualifier or the subject's name.
+
+## Example question
+
+This illustrative object goes under `decisions` on either interface. The
+fictional room's name also belongs in the search query.
+
+```json
+{
+  "decisionPrompt": "Assess only Riverside Centre's Oak Room. Use the operator's published information. Ignore other rooms. Missing evidence leaves the route unresolved.",
+  "questions": {
+    "route": {
+      "type": "noul",
+      "instructions": "Does the operator document a step-free route from the public entrance to the Oak Room?",
+      "criteria": {
+        "true": "The operator identifies a continuous step-free route to this room.",
+        "false": "The operator says reaching this room requires stairs with no alternative."
+      }
+    }
+  }
+}
+```
+
+Look up `decisions.answers.route` and check its type before reading a value.
+When combining extraction and judgment, `output.content` and `output.grounding`
+belong to the extracted fields. Verify the source for each decision separately.
+
+## Limits and costs
+
+- Send 1–100 questions. Names use 1–64 letters, digits, underscores or hyphens.
+  Count names, instructions and criteria together against 5,000 characters per
+  question and 15,000 total. Allow up to 5,000 for `decisionPrompt` separately.
+- `noul` returns a yes probability with optional true/false criteria in the
+  request. `choice` takes 2–255 named options. `score` takes 2–10 ordered levels
+  from lowest to highest. Its legend and probabilities use zero-based string
+  keys. See [Evaluation and routing](evaluation-and-thresholding.md).
+- Decisions adds no separate fee. Auto costs $7 per 1,000 searches with up to
+  ten results. Lite costs $4 per 1,000 and uses cached content only. Check
+  metered Deep, extra results, summaries and any separate fetches before use.
+  For a fresh fetch request Auto with `maxAgeHours: 0`. Lite rejects freshness
+  overrides and subpages. Verify dates on the page itself.
+- Decisions supports Zero Data Retention and the EU region. HIPAA mode
+  rejects Decisions with `400 INVALID_REQUEST_BODY`.
+- [Snapshot](https://exa.ai/docs/search/snapshot) is a REST option via
+  `contents.snapshotAsOf`. Starter excludes it. Developer includes 100 requests
+  within a rolling five-month window. Check Enterprise contract coverage.
+
+## Errors and spending
+
+- Treat missing answers, `refusal` and unrecognised types (SDK `unknown`)
+  as distinct review cases. A successful search can still return useful
+  results. Inspect those before another call.
+- For 400, 401 or 403, diagnose schema, credentials, entitlement or quota
+  before retrying. For 429, server errors or network timeouts, respect
+  `Retry-After` and use bounded backoff only within the approved budget.
+  A timeout may already have incurred a charge. Do not repeat a query
+  simply to obtain a more favourable score.

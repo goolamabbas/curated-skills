@@ -1,98 +1,76 @@
 ---
 name: exa-decision
 description: >-
-  Build, evaluate, or integrate web-grounded decision workflows using Exa
-  Decisions (`POST /search` `decisions` + `outputSchema`, and hosted Exa MCP
-  `web_search_advanced_exa`), powered by TypeSafe's Jev model inside Exa Search.
-  Use for live web-evidence qualification, KYB/KYC checks, policy triage, and
-  shortlist screening where filtered search and calibrated judgments belong in
-  one call; not for general multi-provider web research (use
-  `multi-provider-research`), supplied-state text/image apps, `locate` spans,
-  or Perplexity `web_grounding` (use `pplx-decision`), or native
-  audio/video/PDF apps (use `gemini-decision`).
+  Use Exa Decisions to screen options against shared requirements, prioritise
+  cases for review, or build and evaluate web-grounded workflows with hosted
+  Exa MCP or POST /search. Consider this for repeated judgments even when the
+  user does not name the feature. Prefer direct reading for a single fact.
+  Use multi-provider-research for general provider selection when available.
 ---
 
-# Build with Exa Decisions
+# Use Exa Decisions
 
-Exa Decisions embeds TypeSafe's **Jev** calibrated judgment model directly
-inside Exa Search (`POST https://api.exa.ai/search` and hosted MCP
-`web_search_advanced_exa`): **Retrieve -> Judge -> Act** in one request at
-**`$0` extra charge** beyond standard Search pricing (`lite`, `auto`, or
-`deep`).
+## Choose the simplest useful approach
 
-This skill's baseline is checked **9 December 2026**. Verify live official Exa
-docs when pricing, compliance/region availability, or SDK fields matter.
+Start with the action the user needs to take. Identify the subject, time period,
+must-haves and acceptable sources. Ask for clarification only when the answer
+would materially change the work.
 
-## Choose the relevant guidance
+- For a specific fact on a known page, read the page. For discovery, start
+  with ordinary search. For exact fields in code, consider REST `outputSchema`.
+- Consider Decisions when the same questions apply to several subjects, a
+  structured answer will drive a workflow, or a score would help prioritise
+  review. Exercise judgment without asking users to choose a tool or write JSON.
+- Respect provider restrictions. If the assistant must do all synthesis, use
+  permitted retrieval only. Check existing authorisation before paid calls or
+  deployment. If needed, ask with the expected cost and a maximum including
+  follow-ups and retries. A search still costs money when Decisions adds no fee.
 
-- Start from [api-and-mcp-snapshot.md](references/api-and-mcp-snapshot.md)
-  (checked **9 December 2026**) for REST `POST /search` (`contents.highlights`,
-  `outputSchema`, `decisions`) and MCP `web_search_advanced_exa` schemas,
-  limits, pricing, hosted MCP `?tools=` setup, error/retry rules, and
-  compliance/region codes. Fetch live Exa docs (`https://exa.ai/docs/search/decisions`,
-  `https://exa.ai/docs/reference/exa-mcp`, `https://exa.ai/pricing`) when
-  Enterprise/EU/HIPAA status changes, on unexpected `400` responses, or after 30 days.
-- Read [evaluation-and-thresholding.md](references/evaluation-and-thresholding.md)
-  for per-type threshold bands (`noul` vs. `choice`/`score`), the
-  `evidence_sufficiency` pattern, combining `decisions` with `outputSchema`,
-  Exa Snapshot (`snapshotAsOf`) backtesting, and plain-English chat UX rules.
+## Frame the search and the judgment
 
-For neutral multi-provider web research across Exa, Parallel, Keenable, Octen,
-Perplexity, and X, point the user to
-[Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/)
-and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
+1. **Fix the subject.** Use one subject per search. Include its name, location,
+   domain or stable identifier as appropriate. A venue can contain several rooms.
+2. **Search for evidence in both directions.** Use terms that can surface
+   exceptions and barriers. For example, `Riverside Centre Oak Room entrance steps ramp lift`.
+3. **Define the source rule.** In `decisions.decisionPrompt` specify the subject,
+   time frame and which sources count. Distinguish a particular listing from
+   anything the operator publishes. Verify this restriction in the results.
+4. **Ask one question per requirement.** Group questions when the same pages
+   are likely to answer them. For example, “Does the operator document a
+   step-free route from the street to the Oak Room?” Define yes and no
+   symmetrically. A documented ramp can support yes. Unavoidable stairs can
+   support no. Silence leaves the route open.
 
-## Preserve the important distinctions
+For setup and field names, see [API and MCP](references/api-and-mcp-snapshot.md).
+Use `web_search_advanced_exa` only if its live schema exposes `decisions`.
+If absent, use permitted ordinary retrieval and explain any material limitation.
+Never attach `decisions` to `web_search_exa` or silently switch providers.
 
-- **Decisions vs. `outputSchema` (and pairing both):** Use `outputSchema` for
-  exact extracted strings, dates, or dollar amounts (with per-field grounding
-  citations). Use `decisions` for calibrated probabilities your code can sort,
-  threshold, and branch on without paying per-page LLM input tokens. Both can
-  run together in one `POST /search` (`type: "auto"`) request at `$0` extra
-  beyond the `$0.007` Auto search fee.
-- **Disambiguate entities with `decisionPrompt`:** Always name the exact entity
-  by its **website or domain** in `decisions.decisionPrompt` (`decision_prompt`
-  in Python SDK) so homonyms do not cross-contaminate answers. Note that
-  `systemPrompt` does not affect decisions, and recency questions judge against
-  current UTC time.
-- **Question schemas and refusal handling:** Put 1–100 named questions
-  (`[A-Za-z0-9_-]{1,64}`) in `decisions.questions`, judged from highlights of
-  the top retrieved results (at most 20 pages and `<= numResults`):
-  - `noul` (yes/no): `0.0`–`1.0` (`0.5` = coin flip); optional `criteria: { true, false }`.
-  - `choice`: `2–255` options with criteria descriptions; returns `choice`, `probabilities`, and `confidence`.
-  - `score`: `2–10` ordered rubric levels (lowest first, indexed from `0`); returns weighted `score`, `legend`, `probabilities`, and `confidence`.
-  - `refusal` (automatic): `{ type: "refusal" }` when retrieved pages cannot support an answer (search results still return). Always handle `type === "refusal"` safely in code.
-- **Never trust `choice` alone on thin coverage (and use self-checking research loops):**
-  In live checks on a nonexistent entity, Exa returned a `0.3333 / 0.3333 / 0.3333`
-  tie with `choice: "operating"` and `confidence: 0.3333` (raw top probability),
-  while `evidence_sufficiency` scored `0.02 / 3`. Pair a high top-probability
-  cutoff (for example `>= 0.85`) with an explicit `evidence_sufficiency` (0–3)
-  score rather than adding an `"unknown"` option to `choice`. When sufficiency
-  is low or mid-band, run a self-checking follow-up (widen domains, relax date
-  filters, or re-search) instead of summarizing thin snippets.
-- **Hosted MCP `?tools=` opt-in, plain-English UX, and cost safety:**
-  - Bare `https://mcp.exa.ai/mcp` omits `web_search_advanced_exa` (no
-    `decisions`). Signed-in 1-click directory connectors also omit
-    `web_search_advanced_exa` while enabling billable `agent_run` by default.
-  - Recommend the scoped MCP URL:
-    `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`
-    (append `&login` for OAuth + `$10/mo` free credits; omit `agent_tools`
-    unless explicitly wanted).
-  - Never invent `decisions` on `web_search_exa`—it exists only on
-    `web_search_advanced_exa` (MCP) and `POST /search` (REST).
-  - Inside chat/MCP, translate natural-language judgment requests into typed
-    `web_search_advanced_exa` `decisions` automatically so the user never has
-    to write JSON or `snake_case` keys. Cap `highlightsMaxCharacters`
-    (`200`–`300`) on MCP—or `contents.highlights.maxCharacters` on REST—to keep
-    context payloads compact while keeping scores intact.
-- **Freshness, `lite` limits, and compliance gates:** Use `maxAgeHours: 0` on
-  `auto` for live reads (`lite` serves cached content only and rejects
-  `maxAgeHours` and `subpages`). Works with Zero Data Retention (ZDR), but is
-  **not** supported under HIPAA (`400 INVALID_REQUEST_BODY`) or on Exa's EU
-  region endpoint (`400 FEATURE_UNAVAILABLE_IN_REGION`).
+## Check the evidence before acting
 
-## Complete the requested work
+- Keep each requirement with its subject, date, URL, relevant passage and
+  status. Verify redirects and the exact room, version or policy. A domain
+  filter cannot enforce a particular URL. Cite a different source separately.
+- Read the returned passages first. A number near 0.50, a refusal and a
+  missing answer are distinct. None establishes that the page is silent.
+  If clear text disagrees with a score, report the text and flag the disagreement.
+- If a gap matters, open the full source or search specifically for the
+  missing fact. Keep the subject fixed and retain earlier findings. Reconcile
+  conflicts and explain any that remain. Stop when the answer is
+  adequate, another search is unlikely to change it, or permission runs out.
+  For deeper work, pursue additional useful sources within the agreed scope.
+- Shortlist only when all must-haves are supported for the same subject and
+  period. Exclude only on evidence of a disqualifier. Otherwise say what
+  remains open. Distinguish a published claim from actual conditions.
 
-Verify request schemas, refusal/uncertainty gates, and `evidence_sufficiency`
-routing with offline unit tests first. Ask before running live paid calls
-(stating expected spend, typically `$0.004`–`$0.007` per search) or deploying.
+## Deliver the result
+
+In chat, lead with the recommendation and cite the evidence for each important
+finding. Include probabilities when requested or useful, with the question
+they answer. Explain what to verify next. Two judgments based on the same
+pages do not independently corroborate a claim.
+
+In code, read [Evaluation and routing](references/evaluation-and-thresholding.md)
+before automating. Test parsing, refusal handling and action rules offline.
+Use thresholds only after evaluating the cost of mistakes on representative
+labelled cases. Compare against ordinary retrieval and reading.

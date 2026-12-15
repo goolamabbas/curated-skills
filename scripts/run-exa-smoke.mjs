@@ -6,14 +6,16 @@
 // automatically in CI; never writes API keys).
 //
 // Usage:
-//   EXA_API_KEY=... node scripts/run-exa-smoke.mjs
-//   node scripts/run-exa-smoke.mjs --out examples/exa-decision-smoke/smoke-results.json
+//   With EXA_API_KEY already set, preserve dated examples by using a new file.
+//   node scripts/run-exa-smoke.mjs --out /path/to/new-record.json
+import { checkExaResponse } from './check-exa-response.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outIdx = process.argv.indexOf('--out');
+if (outIdx !== -1 && !process.argv[outIdx + 1]) throw new Error('Expected a path after --out');
 const outPath =
   outIdx !== -1 && process.argv[outIdx + 1]
     ? path.resolve(process.argv[outIdx + 1])
@@ -28,6 +30,7 @@ if (!API_KEY) {
 async function callExa(body) {
   const t0 = Date.now();
   const res = await fetch('https://api.exa.ai/search', {
+    redirect: 'error',
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -38,8 +41,10 @@ async function callExa(body) {
   const elapsed_ms = Date.now() - t0;
   const text = await res.text();
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status} (${elapsed_ms}ms): ${text.slice(0, 500)}`);
+    throw new Error(`HTTP ${res.status} (${elapsed_ms}ms)`);
   }
+  const raw = JSON.parse(text);
+  checkExaResponse(body, raw);
   return {
     recorded_at: new Date().toISOString(),
     endpoint: 'https://api.exa.ai/search',
@@ -47,7 +52,7 @@ async function callExa(body) {
     elapsed_ms,
     raw_response_bytes: Buffer.byteLength(text, 'utf8'),
     request: body,
-    raw: JSON.parse(text),
+    raw,
   };
 }
 
@@ -182,7 +187,7 @@ console.log(
 const existing = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : {};
 const out = {
   date: new Date().toISOString().slice(0, 10),
-  note: 'Live smoke checks against Exa Decisions (POST https://api.exa.ai/search and hosted MCP web_search_advanced_exa; API key omitted; not a benchmark).',
+  note: 'Compact REST checks. Any hosted MCP summary retains its original date. Highlights omitted.',
   records: {
     check1_dual_decisions_and_output_schema: c1,
     check2_thin_coverage_uncertainty: c2,
