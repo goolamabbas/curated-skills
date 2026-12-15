@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.8.4
 
 - **Exa Decisions** now covers plain-English comparisons and software workflows. The guide follows a fictional room search from a hire listing to a separate access guide. The skill preserves earlier findings and checks source scope before acting on a score.
 - Corrected Exa confidence, highlight length and region guidance. The historical thresholds are a comparison example. Added offline response checks and clarified which data the live verification script saves.
