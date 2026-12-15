@@ -33,7 +33,7 @@ Stop asking prose generators for brittle JSON when you just need a calibrated sc
 | --- | --- | --- | --- |
 | **Perplexity Decisions** | Compare all four decision-model surfaces and build apps using Perplexity's Decisions API (`noul`, `choice`, `score`, `locate`). | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
 | **Gemini Decisions** | Build multimodal apps using Google's Gemini Decisions API (`gemini-decision-1`) across text, images, audio, video, and PDFs. | [Use Gemini Decisions](docs/gemini-decision/guide.md) | [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip) |
-| **Exa Decisions** | Search the live web and score calibrated answers, confidence, and evidence sufficiency in one call—in plain English over Exa MCP or in code via `POST /search`. | [Use Exa Decisions](docs/exa-decision/guide.md) | [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) |
+| **Exa Decisions** | Compare options against the same requirements, check supporting passages and decide what needs review. Includes examples for chat and code. | [Use Exa Decisions](docs/exa-decision/guide.md) | [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) |
 
 ## Installation
 

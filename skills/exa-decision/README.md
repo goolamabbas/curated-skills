@@ -1,8 +1,8 @@
 # Exa Decisions
 
-An agent skill for building web-grounded decision workflows with Exa Decisions (`POST /search` `decisions` + `outputSchema`, and hosted Exa MCP `web_search_advanced_exa`), powered by TypeSafe's Jev model inside Exa Search. It does not provide API credentials or run live calls without your confirmation.
+Ask an assistant to compare options, verify what each source says and flag gaps that could change your choice. Builders can use the same approach to design and test a workflow with Exa Search.
 
-Covers Exa Decisions on REST (`POST /search`) and hosted Exa MCP, checked **9 December 2026**. For neutral multi-provider web research across Exa, Parallel, Keenable, Octen, Perplexity, and X, see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
+The Exa connection supplies Decisions. This optional skill teaches an assistant when to use it, how to check answers and when a direct lookup is enough. It adds no credentials or spending permission. You can use Exa Decisions through a compatible connection without installing this skill.
 
 ## Install and use
 
@@ -19,10 +19,12 @@ For manual installation, copy the complete `exa-decision/` folder (`SKILL.md`, t
 Once installed, ask in plain English:
 
 ```text
-Use the exa-decision skill to design a POST /search request combining
-outputSchema and decisions for qualifying [entity/workflow] from live web
-evidence, with an evidence_sufficiency gate and offline unit tests first.
+Compare these venues for Saturday hire and step-free access to the named room.
+Keep a link for each finding. If the listing is silent, tell me what the
+operator says elsewhere. Leave unresolved requirements open.
 ```
+
+For builders, see the [REST and MCP fields](references/api-and-mcp-snapshot.md) and [evaluation guidance](references/evaluation-and-thresholding.md). For general provider selection, see [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
 
 ## Full guide and companion pages
 

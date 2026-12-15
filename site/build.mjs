@@ -94,11 +94,10 @@ const skills = [
     group: 'decisions',
     guideSource: 'docs/exa-decision/guide.md',
     name: 'Exa Decisions',
-    category: 'Search that judges',
-    hook: 'Search the live web and judge what it found in one call.',
-    summary:
-      'Combine Exa Search filters with up to 100 calibrated probability and evidence-sufficiency checks at $0 extra charge—in plain English over Exa MCP or in code via POST /search.',
-    sampleAsk: 'Use the exa-decision skill to screen a live shortlist',
+    category: 'Search and compare',
+    hook: 'Which options meet your requirements?',
+    summary: 'Ask the same questions about each option, check the supporting passages and decide what needs review. Includes examples for chat and code.',
+    sampleAsk: 'Which venues offer Saturday hire and step-free access? Show me the source for each finding.',
   },
 ];
 
@@ -174,6 +173,33 @@ function stripTags(html) {
   return decodeEntities(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 }
 
+// Keep links into the earlier Exa guide and its supporting pages usable.
+const exaAnchors = {
+  'when-to-ask-for-a-judgment': 'five-classes-of-questions-this-unlocks',
+  'try-a-room-search': 'try-it-in-2-minutes-plain-english-mcp-vs-direct-api',
+  'connect-exa-in-chat': 'option-a-plain-english-hosted-mcp-claude-chatgpt-codex-opencode-zero-json',
+  'build-a-workflow': 'option-b-direct-rest-api-decisions-outputschema-in-one-0007-call',
+  'what-the-recorded-checks-show': 'live-smoke-checks-and-four-engineering-rules',
+  'how-to-act-on-an-answer': 'four-engineering-rules-that-prevent-silent-bugs',
+  'compare-a-shortlist': 'screen-a-shortlist-from-live-web-evidence-plain-english-for-mcpchat',
+  'investigate-a-possible-exception': 'run-a-self-checking-policy-or-risk-lookup-re-search-when-evidence-is-thin',
+  'build-a-screening-workflow': 'build-a-dual-post-search-decisions-outputschema-pipeline',
+  'audit-an-existing-setup': 'audit-an-existing-exa-search-or-mcp-setup-for-decisions-cost-traps',
+  'use-exa-decisions': 'build-with-exa-decisions',
+  'choose-the-simplest-useful-approach': 'choose-the-relevant-guidance',
+  'frame-the-search-and-the-judgment': 'preserve-the-important-distinctions',
+  'deliver-the-result': 'complete-the-requested-work',
+  'evaluation-and-routing': 'evaluation-thresholding-and-chat-ux',
+  'what-the-numbers-mean': 'threshold-bands-and-the-evidencesufficiency-pattern',
+  'keep-the-source-and-the-verdict-separate': 'pairing-decisions-with-outputschema',
+  'test-a-policy-against-simpler-alternatives': 'backtesting-and-plain-english-chat-prompts',
+  'exa-decisions-on-rest-and-hosted-mcp': 'exa-decisions-rest-mcp-baseline',
+  'match-the-fields': 'rest-api-post-search',
+  'limits-and-costs': 'limits-and-schemas',
+  'connect-and-inspect-the-tool': 'hosted-exa-mcp-websearchadvancedexa',
+  'errors-and-spending': 'operational-errors-retries-compliance-checked-9-december-2026',
+};
+
 function render(text, source, current) {
   const toc = [];
   const ids = new Map();
@@ -190,7 +216,9 @@ function render(text, source, current) {
       ids.set(slug, count + 1);
       const id = count ? `${slug}-${count}` : slug;
       if (depth === 2 && body !== 'License') toc.push({ id, label: body });
-      return `<h${depth} id="${id}">${body}</h${depth}>\n`;
+      const legacy = source.includes('/exa-decision/') && Object.hasOwn(exaAnchors, id) && exaAnchors[id];
+      const anchor = legacy ? `<span id="${legacy}"></span>` : '';
+      return `${anchor}<h${depth} id="${id}">${body}</h${depth}>\n`;
     },
     code({ text: codeText, lang }) {
       const normalized = (lang || '').trim().toLowerCase();

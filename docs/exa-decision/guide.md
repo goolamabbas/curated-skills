@@ -1,67 +1,111 @@
 # Exa Decisions
 
-Web search that does not just return links and snippets—it answers up to **100 typed yes/no, choice, and rubric questions** over the pages it finds, reports how confident the evidence is, and flags when the web does not have enough to decide, all in one search call at **`$0` extra charge** beyond standard Exa Search pricing.
+Checking one venue? Its access page may tell you everything you need. Comparing 30 venues? Exa Decisions can answer the same questions about each one as you search. Your assistant can use those answers to decide what to check next.
 
-Unlike standalone decision APIs (such as Perplexity or Gemini Decisions) where you already hold the document, ticket, or image, Exa Decisions runs directly inside live filtered web search. Traditional agentic search fetches web pages, dumps raw snippets into a general chat model, burns tokens and latency, and hopes the model notices when sources are thin or conflicting. Exa Decisions splits the job into **Retrieve → Judge → Act**: **Exa** retrieves and filters live web pages (`domain`, `date`, `category`, `maxAgeHours`), an embedded **decision model** (TypeSafe's Jev) scores your questions into calibrated probabilities or explicit refusals, and **your AI assistant or code** acts on high-confidence answers, discards clear fails, and re-searches or escalates the uncertain middle band.
+## Try a room search
 
-You can use it two ways: **everyday AI users** ask in plain English inside Claude, ChatGPT, Codex, or OpenCode via hosted Exa MCP with zero JSON required; **builders** call `POST https://api.exa.ai/search` directly and can combine calibrated judgments with exact extracted facts (names, URLs, dates) in one `$0.007` Auto search. Covers Exa Decisions on REST and hosted Exa MCP, checked **9 December 2026**, with live recorded runs in [`examples/exa-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json) (not a benchmark).
+Imagine you're organising a Saturday workshop. A venue advertises wheelchair access, but you need to know whether your guests can reach the room you've chosen. Try asking your assistant in plain English.
 
-**Scope & companion guides:** This guide is unabashedly focused on building with **Exa Decisions** (search that judges what it finds). For neutral comparisons across five search providers plus X—and multi-provider research routing—see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research).
+```text
+We need the Oak Room at Riverside Centre on a Saturday. What does the
+hire listing confirm about Saturday hire and step-free access to that room?
+If you find more information elsewhere, cite it separately. Tell me
+what we still need to check before booking.
+```
 
-## Five classes of questions this unlocks
+**Illustrative example.** Riverside Centre and the findings below are fictional.
 
-The shift is moving from *"tell me about X"* to *"given live web evidence, score or verify X—and tell me whether the sources are actually strong enough to act on"*:
+Suppose the listing shows weekend rates. A score for step-free access comes back at 50%. Before searching again, your assistant reads the full listing. It says nothing about the route. A separate access guide describes a ramp to the Oak Room.
 
-1. **Self-checking research loops:** *"How completely do these retrieved pages actually answer my question (0–3)?"* — automatically widen domains, adjust date filters, or re-search when evidence is thin instead of letting your AI bluff through weak snippets.
-2. **Hidden-catch, policy & risk verification:** *"Does this travel, license, or tax rule have an exception that changes my decision?"* or *"Is there any public litigation or regulatory enforcement in the last 3 years?"*
-3. **Threshold-gated shortlist screening:** *"Screen these five tools or vendors on live specs and active maintenance; pass clear matches, rule out clear fails, and flag the uncertain middle band instead of burying me in 20 links."*
-4. **Entity status & change checks:** *"Is this company still operating independently, acquired, or shut down?"* or *"Does it sell mainly to businesses rather than consumers?"*
-5. **Qualification & fit scoring at scale:** *"How strongly does each account fit our developer-infrastructure ICP (0–3)?"* — score up to 100 typed criteria per entity in one `$0.007` search call.
+Here’s how an assistant could summarise the evidence.
 
-**Why Exa's MCP integration is distinct right now:** Over hosted MCP today, Exa is the only search provider embedding calibrated `noul`/`choice`/`score` judgments plus automatic `refusal` directly inside filtered web Search (`web_search_advanced_exa` with domain, date, category, and freshness filters at `$0` extra over Search). By comparison, Perplexity Context `criteria` scores 1–5 yes/no checks over URLs you already know, and Parallel `web_decisions` runs as a separate standalone decision call rather than coupled to filtered Search or `outputSchema`.
+> The hire listing gives weekend rates. The centre’s access guide shows a ramp from the street to the Oak Room. The listing itself doesn’t mention the ramp. I’d keep this room on the shortlist and confirm availability for your date and whether the route will be open.
 
-## Try it in 2 minutes: plain-English MCP vs. direct API
+In a real answer, expect a link to each source. If you were editing the listing, you'd care that it left out the ramp. As an organiser, you'd also want the information in the access guide. **Which source counts depends on the question.**
 
-### Option A: Plain-English hosted MCP (Claude, ChatGPT, Codex, OpenCode — zero JSON)
+## When to ask for a judgment
 
-Wire the **scoped** hosted Exa MCP URL so you get filters and Decisions without enabling billable Agent tools:
+Read a known source for a single fact, such as a project's licence. Consider structured judgments when you're comparing several options against shared requirements, choosing cases for closer review or supplying results to software. Your assistant can make that choice without you naming the feature.
+
+[Exa Decisions](https://exa.ai/docs/search/decisions) uses TypeSafe's Jev model to answer questions from highlights of the top search results. It can return a yes probability, a choice among options or a rating on a scale. The [search fee](https://exa.ai/pricing) covers Decisions. Each new search can still cost money.
+
+A score can be a useful second opinion. Two readings of the same material still rely on the same evidence. If the score and the text disagree, check the passage before acting.
+
+## How to ask better questions
+
+Keep the room name, building and location stable. Change what you're looking for only when it helps answer a remaining question.
+
+| Purpose | Oak Room example |
+| --- | --- |
+| State the goal | Find a room guests can reach without steps for a Saturday workshop. |
+| Search for evidence | Riverside Centre Oak Room Saturday hire rates entrance access |
+| Ask about one requirement | Does the listing explicitly offer Saturday hire for the Oak Room? |
+| Follow up on access | Riverside Centre Oak Room entrance route stairs ramp lift |
+| Check the exact claim | Does the operator describe a continuous step-free route from the street to the Oak Room? |
+
+Ask related questions together when the same pages are likely to answer them. If the access search omits weekend rates, keep the earlier rates and their source. A focused follow-up should fill a gap without erasing another finding.
+
+If a missing fact could change your choice, your assistant should investigate within the agreed scope. For a deeper review, it can check additional sources and resolve contradictions. Stop when you have enough to decide, further checks are unlikely to help or the agreed limit is reached.
+
+## How to act on an answer
+
+- **A high probability** can draw your attention to a promising option. Check the subject, date and supporting words. A result from the right website can still describe a different room.
+- **A low probability** alone cannot rule a room out. An explicit statement that the only route requires stairs can.
+- **A numeric 50%** means the model gave equal odds to yes and no. **A refusal** means it declined to answer. In either case, the returned text may still answer your question.
+- **Missing evidence** leaves a requirement open. A full page can establish that it never mentions a ramp. Silence cannot establish that no ramp exists.
+
+Shortlist a candidate when all must-haves are supported for the same room and date. Exclude one when there's a verified disqualifier. Otherwise, explain which requirement remains unresolved.
+
+## Connect Exa in chat
+
+Exa provides the search tool. The optional Exa Decisions skill adds guidance for using it. You can use Decisions with a compatible connection on its own, including when you have only [multi-provider-research](https://github.com/goolamabbas/multi-provider-research) installed.
+
+If your app accepts a custom [hosted MCP connection](https://exa.ai/docs/reference/exa-mcp), use this address for search, fetch and advanced search.
 
 ```bash
 https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa
 ```
 
-- **Avoid the bare URL and 1-click directory trap:** Bare `https://mcp.exa.ai/mcp` exposes only `web_search_exa` and `web_fetch_exa` (**no `decisions`**). Signed-in 1-click Claude/ChatGPT directory connectors also omit `web_search_advanced_exa` while turning on billable **`agent_run`** by default. Append `&login` to the scoped URL above for OAuth + `$10/month` free credits (add `,agent_tools&login` only if you intentionally want Agent).
-- **Ask in plain English:** You never have to write JSON or `snake_case` keys in chat. Ask *"Screen these four open-source tools for permissive licenses and active maintenance; pass clear matches, rule out clear fails, and flag anything uncertain"* and let your assistant populate `decisions` on `web_search_advanced_exa` (with `highlightsMaxCharacters: 250` to keep context compact—our live Playwright check returned all 3 scores plus highlights in **`5,747` bytes**).
+Check that your app exposes `web_search_advanced_exa` with `decisions`. Basic search can still find useful sources without it. Ask your assistant to explain any limitation that affects the result. You don't need the separately billed Agent tool for this workflow.
 
-### Option B: Direct REST API (`decisions` + `outputSchema` in one `$0.007` call)
+## Build a workflow
 
-In code, put exact extracted facts (names, URLs, dates, dollar amounts, with per-field grounding citations) in **`outputSchema`**, and put routable judgments in **`decisions`**. Both run together in one `POST https://api.exa.ai/search` (`type: "auto"`) call at **`$0` extra** beyond standard Search pricing (`Lite` `$4/1k`, `Auto` `$7/1k`, `Deep` metered; free Starter accounts include **$10/month recurring credits + $10 bonus**, no card).
+Start with one search per subject. Specify shared source rules in `decisions.decisionPrompt` and individual checks in `decisions.questions`. A domain filter narrows retrieval. Your code must still check the returned URLs, follow legitimate redirects and verify the passage for each important decision.
 
-Recorded live response for Supabase (`https://supabase.com`) on **9 December 2026** (`2,498 ms`, `8,979` bytes total, **`costDollars.total = $0.007`**; excerpt below with `results` and `grounding` omitted; [full artifact](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json)):
+In the fictional example, your application might retain these separate observations.
 
 ```json
 {
-  "costDollars": { "total": 0.007, "search": { "neural": 0.007 } },
-  "output": {
-    "content": {
-      "company_name": "Supabase",
-      "primary_database": "Postgres",
-      "official_website": "https://supabase.com"
-    }
-  },
-  "decisions": {
-    "answers": {
-      "is_open_source": { "type": "noul", "noul": 1 },
-      "status": { "type": "choice", "choice": "operating", "probabilities": { "operating": 1, "acquired": 0, "shut_down": 0 }, "confidence": 1 },
-      "developer_fit": { "type": "score", "score": 3, "probabilities": { "0": 0, "1": 0, "2": 0, "3": 1 }, "confidence": 1 },
-      "evidence_sufficiency": { "type": "score", "score": 2.9, "probabilities": { "0": 0, "1": 0, "2": 0.09, "3": 0.91 }, "confidence": 0.91 }
-    }
-  }
+  "subject": "Riverside Centre, Oak Room",
+  "weekend_rates": { "source": "hire listing", "status": "published" },
+  "route_in_listing": { "source": "hire listing", "status": "unmentioned" },
+  "step_free_route": { "source": "operator access guide", "status": "documented" },
+  "available_on_requested_date": { "status": "unconfirmed" }
 }
 ```
 
+This is an illustrative application record. Store the actual URLs, dates and passages with each finding in production.
+
 <details>
-<summary>Inspect &amp; copy the full dual-request curl (Supabase, $0.007 live run)</summary>
+<summary>Choose a question type and an action rule</summary>
+
+- For `noul`, define evidence for yes and for no. Decide which direction matters. A high probability of “archived” can disqualify a project.
+- For `choice`, inspect the probability of the qualifying outcome. A 95% probability on a disqualifying option cannot justify a pass. A tie needs review.
+- For `score`, describe ordered levels starting at zero. An average of 2 can represent equal weight on 1 and 3. Inspect the distribution if the distinction matters.
+- Keep `confidence` separate from the largest probability. A custom `evidence_sufficiency` question rates the same material. A single rating across multiple requirements cannot verify each one.
+
+Set action thresholds using labelled cases and the cost of mistakes. Keep refusals, missing answers and unsupported types separate. Route ambiguous cases to review. Compare your workflow with ordinary reading before claiming it saves time or improves decisions.
+
+See [evaluation and routing](../../skills/exa-decision/references/evaluation-and-thresholding.md) for test cases and a historical threshold example.
+
+</details>
+
+<details>
+<summary>Combine extraction and judgment in one REST request</summary>
+
+Use `outputSchema` for exact fields and `decisions` for judgments. The citations in `output.grounding` apply to extracted fields. Verify each judgment against its own evidence.
+
+The command below reproduces the **request** used for Supabase on 9 December 2026. It runs a paid search. Supply `EXA_API_KEY` securely in the environment. The 250-character highlight setting is a request for shorter excerpts. Returned lengths and scores can vary.
 
 ```bash
 curl -s -X POST "https://api.exa.ai/search" \
@@ -128,31 +172,47 @@ curl -s -X POST "https://api.exa.ai/search" \
 
 </details>
 
-## Live smoke checks and four engineering rules
+See the [REST and MCP reference](../../skills/exa-decision/references/api-and-mcp-snapshot.md) for field names, limits, pricing and error handling.
 
-| Live check (9 December 2026) | Surface & cost | Key live output | Lesson |
-| --- | --- | --- | --- |
-| **Dual extraction + judgment** (`Supabase`) | REST `POST /search` (`auto`, `$0.007`, `2.50 s`, `9.0 KB`) | `output`: Supabase / Postgres / URL + citations; `is_open_source = 1`, `operating = 1`, `fit = 3.0`, `evidence_sufficiency = 2.9` | Combine `outputSchema` (exact facts) + `decisions` (routable scores) in one `$0.007` call. |
-| **Nonexistent entity** (`Zelquor Photonics`) | REST `POST /search` (`auto`, `$0.007`, `1.20 s`, `5.3 KB`) | `raised_series_c = 0.495`, `status = operating` (`0.3333` 3-way tie, `conf = 0.3333`), **`evidence_sufficiency = 0.02`** (`level 0: 0.98`) | Never trust `choice` without gating on both top probability (`>= 0.85`) and `evidence_sufficiency`. |
-| **Compact MCP shortlist** (`microsoft/playwright`) | Hosted MCP `web_search_advanced_exa` (`highlightsMaxCharacters: 250`, **`5.7 KB`**) | `permissive_license = 1`, `maintenance_status = active (1.0)`, `evidence_sufficiency = 2.97` | Capping highlight length keeps agent context compact without hurting scores. |
+## What the recorded checks show
 
-### Four engineering rules that prevent silent bugs
+These [three recorded checks](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/smoke-results.json) from **9 December 2026** illustrate response formats and potential pitfalls. They don't measure accuracy.
 
-1. **Name the exact domain in `decisionPrompt`:** Always pin the target website (e.g., `https://supabase.com`) so similarly named companies cannot pollute judgments. (`systemPrompt` does not affect decisions.)
-2. **Gate on `evidence_sufficiency` and handle `refusal`:** Add a 0–3 `evidence_sufficiency` score instead of an `"unknown"` choice option, check `answer.type === "refusal"`, and require both high top probability (`>= 0.85`) and adequate evidence (`>= 2.0`) before auto-passing—or trigger a wider re-search when sufficiency is low.
-3. **Know Exa's `confidence` scale:** Live runs returned raw top probability (`0.3333` on a 3-way tie), so a low cutoff like `confidence > 0.30` will not filter out uniform ties.
-4. **Respect `lite`, compliance, and region gates:** Use `type: "auto"` with `maxAgeHours: 0` for fresh reads (`lite` is cache-only and rejects `maxAgeHours`/`subpages`). Exa Decisions works with Zero Data Retention (ZDR), but is currently **not** supported under HIPAA (`400 INVALID_REQUEST_BODY`) or on Exa's EU region endpoint (`400 FEATURE_UNAVAILABLE_IN_REGION`).
+| Check | Observation | What to do |
+| --- | --- | --- |
+| Supabase, REST | One $0.007 Auto search returned Supabase, Postgres and its website alongside four judgments. | Inspect the extracted fields and the judgment evidence separately. |
+| Zelquor Photonics, fictional company, REST | The returned status was `operating` despite a three-way tie at 0.3333 each. The requested evidence rating was 0.02 out of 3. | Leave the status open. A label alone can hide a tie. |
+| Playwright, hosted MCP | With 250 characters requested per URL, the recorded response was 5,747 bytes and contained three answers. | Measure the complete response. This single call cannot establish whether shorter excerpts preserve scores. |
+
+<details>
+<summary>Inspect the recorded Supabase answer excerpt</summary>
+
+```json
+{
+  "costDollars": { "total": 0.007, "search": { "neural": 0.007 } },
+  "output": {
+    "content": {
+      "company_name": "Supabase",
+      "primary_database": "Postgres",
+      "official_website": "https://supabase.com"
+    }
+  },
+  "decisions": {
+    "answers": {
+      "is_open_source": { "type": "noul", "noul": 1 },
+      "status": { "type": "choice", "choice": "operating", "probabilities": { "operating": 1, "acquired": 0, "shut_down": 0 }, "confidence": 1 },
+      "developer_fit": { "type": "score", "score": 3, "probabilities": { "0": 0, "1": 0, "2": 0, "3": 1 }, "confidence": 1 },
+      "evidence_sufficiency": { "type": "score", "score": 2.9, "probabilities": { "0": 0, "1": 0, "2": 0.09, "3": 0.91 }, "confidence": 0.91 }
+    }
+  }
+}
+```
+
+</details>
 
 ## Choosing across all four decision surfaces
 
-| Surface | Input strength | Pricing & key extra |
-| --- | --- | --- |
-| **Exa Decisions** *(this guide)* | Live filtered web search (`domain`, `date`, `category`, `maxAgeHours`, up to 20 pages) + up to 100 Jev questions | **`$0` extra** over Search (`$4–$7/1k` for up to 10 results; extra results billed at Search rates; `$10/mo` free credits); pairs with `outputSchema`; automatic `refusal` |
-| [**Perplexity Decisions**](../pplx-decision/guide.md) | Supplied text/images + optional `mode: "web_grounding"` + `locate` text spans | `$0.01–$0.02/M` input tokens (`$0` output); 256K context |
-| [**Gemini Decisions**](../gemini-decision/guide.md) | Native **text, images, audio, video, and PDFs** + up to 1,000 isolated questions | `$0.10/M` input tokens (`$0` output) + free AI Studio tier; zero ASR/OCR fees |
-| **TypeSafe/Jev (direct)** | Supplied text/images + independent parallel fan-out + `Box` image detection | `$0.042/M` input tokens (`$0` output); explicit versioned serving IDs |
-
-Read the full side-by-side comparison in [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](../pplx-decision/model-comparison.md).
+If you're comparing web search with judgments about documents, images, audio or video you already have, see [Perplexity, TypeSafe/Jev, Gemini and Exa compared](../pplx-decision/model-comparison.md). For a broader introduction to search, see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/).
 
 ## Install this skill
 
@@ -176,52 +236,39 @@ See the [full installation guide](../../README.md#installation) for checksums an
 
 ## Copyable examples
 
-Paste one of these prompts into your coding agent or chat assistant (replace bracketed placeholders before sending):
-
-### Screen a shortlist from live web evidence (plain English for MCP/chat)
+### Compare a shortlist
 
 ```text
-Use the exa-decision skill to screen [4 companies, tools, or policies] against
-these requirements: [list your 2-3 must-haves in plain English].
-Pass clear high-confidence matches, rule out clear fails, flag anything
-uncertain or thinly documented, and cite the exact official URLs behind each call.
+Compare [options] against [requirements]. Use official sources.
+For each requirement show what the evidence supports and link to it.
+Keep unresolved cases open. If you exclude an option, quote the reason.
 ```
 
-### Run a self-checking policy or risk lookup (re-search when evidence is thin)
+### Investigate a possible exception
 
 ```text
-Use the exa-decision skill to check [rule, policy exception, or vendor compliance
-question] using live official sources. Score how completely the retrieved pages
-actually answer the question; if evidence sufficiency is low or uncertain, widen
-the query or domains once before reporting what is confirmed versus unsettled.
+Check whether [exception] applies to [situation] on [date].
+Start with the official wording. If a missing detail could change the
+answer, make one focused follow-up. Keep the findings you already have.
+Tell me what remains uncertain and why.
 ```
 
-### Build a dual `POST /search` (`decisions` + `outputSchema`) pipeline
+### Build a screening workflow
 
 ```text
-Use the exa-decision skill to build a small account-qualification script in
-[Python/TypeScript] calling POST https://api.exa.ai/search (type="auto").
-
-For each company (name + website URL):
-- Pin the domain in decisions.decisionPrompt.
-- Extract exact fields with outputSchema: [company_name, headquarters, pricing_model].
-- Score calibrated judgments with decisions: [is_b2b (noul), status (choice),
-  icp_fit (0-3 score), evidence_sufficiency (0-3 score)].
-- Route in code: auto-pass when top probability >= 0.85 and evidence_sufficiency >= 2.0,
-  auto-reject on noul <= 0.15 or a disqualifying choice/score >= 0.85 (with evidence_sufficiency >= 2.0),
-  and send refusals or mid-band cases to human review.
-
-Verify routing and refusal handling with offline unit tests first. Ask before
-making live API calls (stating expected spend).
+Design an Exa Search workflow for [subjects] using [requirements].
+Extract exact fields with outputSchema. Define separate decision questions
+and evidence rules. Test missing sources, refusals, ties and contradictory
+passages offline. Compare the results with ordinary reading.
+Show the expected cost and spending ceiling before any paid calls.
 ```
 
-### Audit an existing Exa Search or MCP setup for Decisions & cost traps
+### Audit an existing setup
 
 ```text
-Use the exa-decision skill to audit how [repository/path] calls Exa Search or
-Exa MCP. Check for bare MCP URLs missing web_search_advanced_exa, accidental
-billable agent_run exposure, missing decisionPrompt domain pinning, overly large
-highlight payloads, or unguarded choice ties/refusals. Keep this pass read-only.
+Review my Exa setup without making changes or paid calls. Check which tools
+are available, what each score means, whether every consequential decision
+has supporting evidence and when the workflow stops searching.
 ```
 
 ## Origin and license

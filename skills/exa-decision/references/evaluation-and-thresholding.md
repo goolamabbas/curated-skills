@@ -1,61 +1,75 @@
-# Evaluation, thresholding, and chat UX
+# Evaluation and routing
 
-Read this reference when setting production cutoffs, handling refusals or thin
-web coverage, combining `decisions` with `outputSchema`, or writing user-facing
-chat prompts for Exa MCP.
+## What the numbers mean
 
-## Threshold bands and the `evidence_sufficiency` pattern
+| Signal | How to use it |
+| --- | --- |
+| `noul` | Probability of yes to the particular question. Check its direction. A high probability of “archived” may disqualify a project. |
+| `choice` | Inspect the probabilities of the named alternatives. The returned label can be one of several tied options. |
+| `score` | Expected level on an ordered scale starting at zero. Look at the distribution before interpreting the average. |
+| `confidence` | A separate field for choice and score. Read it as returned. It can differ from the highest probability. |
+| `evidence_sufficiency` | An optional question you define. It rates the same retrieved material and cannot independently validate another answer. |
 
-Because Exa Decisions judges live web highlights, a clean answer requires both
-a decisive judgment **and** sufficient retrieved evidence:
+In the [Exa example](https://exa.ai/docs/search/decisions), the chosen company's
+status has probability 0.98 and confidence 0.97. Do not substitute one field for
+the other. For a seven-way tie, even the largest probability is only about 0.143.
+That distribution gives no reason to reject a particular option.
 
-1. **Use three decision bands tailored to the question type (always gated on `evidence_sufficiency >= 2.0`):**
-   - **For `noul` (yes/no):** Auto-pass when `noul >= 0.85`; auto-reject when
-     `noul <= 0.15`; escalate `0.15 < noul < 0.85`.
-   - **For `choice` and `score`:** Top probability cannot mathematically fall
-     below `1/k` (`0.333` on 3 options, `0.25` on 4 levels), so never write an
-     auto-reject check on top probability `<= 0.15`. Instead, auto-pass when a
-     qualifying option or top rubric band has `p >= 0.85` (or expected `score`
-     clears your pass bar), auto-reject when a disqualifying option or bottom
-     rubric band has `p >= 0.85` (or expected `score` falls below your reject
-     bar), and escalate ties or mid-band splits.
-   - **Always escalate / fail closed** when `evidence_sufficiency < 2.0`, when
-     `answer.type === "refusal"`, or when an expected question key is missing.
-2. **Add an explicit `evidence_sufficiency` score (0–3) instead of an `"unknown"` choice option:**
-   In our 9 December 2026 live check on a nonexistent company (`Zelquor Photonics`),
-   `choice` returned a uniform `0.3333 / 0.3333 / 0.3333` tie with
-   `choice: "operating"` and `confidence: 0.3333` (raw top probability), while
-   `evidence_sufficiency` scored **`0.02 / 3`** (`level 0: 0.98`). Checking
-   `evidence_sufficiency` alongside `confidence` catches empty/unrelated search
-   hits immediately.
-3. **Never confuse Exa's `confidence` with TypeSafe's direct-API normalization:**
-   Although Exa Decisions embeds TypeSafe's Jev model, Exa returned raw top
-   probability (`0.3333` on a 3-way tie, `0.91` on a `0.09/0.91` split) in live
-   runs—unlike TypeSafe's direct `/v1/systemone` endpoint where a uniform 3-way
-   tie normalizes to `0.0`. Set thresholds accordingly on your own labelled set.
-4. **Always inspect `results` URLs on consequential actions:**
-   High probability over stale or third-party mirrors is still weak evidence.
-   Use `includeDomains`, `startPublishedDate`, `category`, and `maxAgeHours: 0`
-   to control evidence quality at retrieval time.
+For an evidence rating, ask about **one requirement in either direction**.
+An illustrative rubric runs from 0 (unrelated or absent) through 1 (indirect)
+and 2 (clear but incomplete) to 3 (direct, authoritative and specific).
+Equal probabilities on levels 1 and 3 average to 2. This is different from
+certainty at level 2. One overall score cannot certify every requirement.
 
-## Pairing `decisions` with `outputSchema`
+## Keep the source and the verdict separate
 
-- Put **structured facts** (exact names, URLs, dates, prices, citations) in
-  `outputSchema` (Exa returns `output.content` plus per-field `output.grounding`
-  citations).
-- Put **standardized routing judgments** (yes/no eligibility, category choice,
-  ICP fit rubric, evidence sufficiency) in `decisions`.
-- Sending both in one `POST /search` (`type: "auto"`) call bills a single
-  `$0.007` Auto search with `$0` extra decision fee.
+Suppose the hire page lists weekend rates and the operator's separate access
+guide describes a ramp. Keep one record per requirement and source. Include
+the subject, date, question, permitted source, returned URL, verified final
+URL, passage, response type, probabilities, support if requested and action.
 
-## Backtesting and plain-English chat prompts
+- “Does the **listing state** that there is a ramp?” A complete reading can
+  establish that it does not mention one. A missing excerpt cannot.
+- “Does the **operator document** a ramp?” The access guide can support yes.
+- “Can someone use it on the event date?” A published description alone
+  cannot confirm the current condition or availability.
 
-- **Point-in-time backtesting:** On Developer/Enterprise REST plans, pair
-  `decisions` with `snapshotAsOf` to backtest thresholds against historical web
-  state without lookahead bias.
-- **Plain-English prompts for MCP/chat users:** Do not make end users type
-  `snake_case` JSON keys or `>= 0.85` pseudocode in chat prompts. Let users ask
-  in plain English (*"screen these four tools for permissive licenses and active
-  maintenance; pass clear matches, rule out clear fails, and flag anything
-  uncertain"*) and let the assistant translate that into typed `decisions`
-  parameters on `web_search_advanced_exa`.
+## Make actions mutually exclusive
+
+1. Validate the expected key, type, probability bounds, option names and
+   rubric. Preserve refusal, missing key, unknown type, malformed data and
+   request failure as separate review reasons. Never coerce them to zero.
+2. Check the source, subject and dates. If evidence is inadequate or conflicts,
+   defer automation and keep usable passages for review. Distinguish a
+   verified redirect from an alternative page.
+3. Define qualifying and disqualifying outcomes before setting thresholds.
+   For a choice with 0.95 on a disqualifying option, the high number cannot
+   trigger a pass. For a score, sum the probabilities of qualifying levels
+   when the action depends on being in those levels.
+4. Apply only a tested rule. If actions overlap, inputs are tied or no rule
+   applies, send the case to review. For a shortlist, a verified hard failure
+   excludes, every requirement supported qualifies, and other cases stay open.
+
+## Test a policy against simpler alternatives
+
+A historical screening rule treated yes probabilities at or above 0.85 as
+positive and at or below 0.15 as negative, requiring support of at least 2
+out of 3 for either. Everything else went to review. This is a comparison
+case only. A support estimate moving from 1.99 to 2.01 can change the action
+without a meaningful change in the source.
+
+- Label complete sources before inspecting outputs. Include confirmed yes,
+  explicit no, silent pages, conflicting sources and similarly named subjects.
+  Keep different subjects for final evaluation. Test boundary cases and
+  changed option order.
+- Compare ordinary reading, reading the same passages without scores,
+  probabilities alone and a rule with support. Record missing pages separately
+  from missing passages and mistakes in interpretation.
+- Count correct supported actions, wrong actions, commitments without
+  evidence, misses and deferrals. Measure review work, cost and elapsed time
+  before claiming savings. Repeated queries on one subject are not independent.
+- Choose separate pass and reject policies according to the consequences
+  of each mistake. Recheck on fresh cases when the sources or model change.
+  For eligible REST plans, [Exa Snapshot](https://exa.ai/docs/search/snapshot)
+  can restrict retrieval to a historical index. Check the time represented
+  by each source and avoid present-tense questions in historical tests.
