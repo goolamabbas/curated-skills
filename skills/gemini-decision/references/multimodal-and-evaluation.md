@@ -1,11 +1,11 @@
 # Multimodal handling and evaluation
 
 Read this reference when building with PDFs, images, audio, or video on
-`gemini-decision-1`, or when designing offline and live evaluations.
+`gemini-decision-2`, or when designing offline and live evaluations.
 
 ## Modality token budgeting and media prep
 
-- **Start at `resolution: "low"` for images, PDFs, and video:** In our 8
+- **Start at `resolution: "low"` for images, PDFs, and video:** In our 16
   December 2026 live checks, `resolution: "low"` used `266` image tokens on both
   a 1-page A4 PDF invoice and a 1024px return photo versus `532`–`540` tokens at
   `medium` (about 2x savings) with nearly identical probabilities. Escalate to
@@ -17,10 +17,10 @@ Read this reference when building with PDFs, images, audio, or video on
   `content_layers: ["page_text"]` or restrict `page_ranges` to the relevant
   pages. Keep `"page_image"` enabled whenever watermarks, handwriting, charts,
   or layout cues affect the decision.
-- **Audio without transcription:** Send compressed audio (`audio/m4a`,
-  `audio/mp3`, `audio/opus`, or `audio/wav`) directly. Our 12-second clips
-  billed `367` audio tokens and answered in about `650 ms` live, capturing both
-  spoken words and delivery cues without a separate ASR call.
+- **Audio and video:** Send audio directly when the task needs only a fixed
+  judgment. Keep a transcript if the user needs text or exact quotations.
+  Test noisy speech, corrections, audio drift and short visual events.
+  Verify that the segment includes enough context to interpret the claim.
 - **Reusable or large files (> 15 MB URL / large local binaries):** Upload once
   via `client.files.upload(file=...)` and pass `{"type": "...", "uri": uploaded.uri, "mime_type": uploaded.mime_type}`. Note that context caching is
   not supported on the Decisions endpoint, so repeated `input` tokens are billed
@@ -37,19 +37,36 @@ Read this reference when building with PDFs, images, audio, or video on
    ordinary traffic, ambiguous/out-of-scope inputs, low-resolution edge cases,
    and adversarial inputs. Tune prompts, resolutions, and cutoffs on development
    cases, freeze the configuration, and evaluate on held-out cases.
-2. **Remember Gemini's `confidence` formula:** `confidence` equals the raw top
-   probability (`max(probabilities)`, or `max(noul, 1 - noul)` on `noul`). Do
-   not reuse cutoffs tuned on Perplexity (mode-distance normalized) or TypeSafe
-   (midpoint normalized).
-3. **Respect `noul` bounds (`0.01`–`0.99`):** Never set an automated cutoff
-   `> 0.99` or `< 0.01`. For `choice`, always check `confidence` or include a
-   non-positional catch-all (`"other"`, never `"none_of_the_above"`) plus a
-   companion `noul` scope check when out-of-domain inputs are possible.
-4. **Test error and safety-block paths offline:** Mock HTTP `400` safety blocks
-   (`safety`, `image_safety`, `content_blocked`), `402`, `429`, and network
-   timeouts to confirm your code routes to human review or a safe fallback
-   rather than coercing missing answers to `0`.
-5. **Measure real `usage.input_tokens_by_modality` and tail latency:** Budget
-   from returned modality token counts (`text`, `image`, `audio`) rather than
-   guesses, and record raw probabilities alongside verdicts so thresholds can be
-   retuned without re-querying.
+2. **Match the baseline.** Use the same files, labels and review capacity for
+   the existing workflow and the proposed one. A generated confidence estimate
+   in JSON and a returned probability need separate validation. Keep agent
+   startup and file handling separate from direct API latency.
+3. **Test changes one at a time.** For example, change the spoken claim while
+   keeping the chart fixed. Swap the slide for a different period. Remove a
+   file, reverse input order and include an unsupported claim. Test missing
+   answers, wrong keys, unknown labels, ties, malformed distributions, safety
+   blocks and timeouts with offline fixtures.
+4. **Measure the outcome.** For sorting, count true issues found at a fixed review
+   budget and inspect what fell below it. For automatic routing measure missed
+   issues, incorrect actions and the fraction sent to review. Compare tail
+   latency and full cost including retrieval, retries and follow-up generation.
+   Validate calibration on representative labels before interpreting estimates
+   as frequencies. Choose thresholds using error costs and check them on unseen
+   cases. A few smoke tests cannot establish a safe operating point.
+
+## Migrating from Decision 1
+
+- Preserve original requests and outputs. Run matched cases on both versions
+  within permission. Keep version, group, ordering and resolution explicit.
+- Remove the old `0.01`–`0.99` bounds on `noul`. Decision 2 accepts the full
+  unit interval. Test both endpoints. Check the direction of the probability.
+- For `choice` inspect the probability of the relevant option. For `score`
+  compare the expected index and the mass on consequential levels. Decision 1
+  used the highest level probability as confidence. Decision 2 uses spread.
+  Compute the peak from `probabilities` if the application requires it.
+- Google describes independent questions. On one recorded Decision 2 support
+  ticket the same review question moved from 0.6835 alone to 0.7271 with a
+  strongly worded group. Compare exact production groups with solo calls.
+  Investigate any action changes without inferring the model's internal mechanism.
+- Retune before rollout. Keep the prior routing policy available for rollback.
+  See [Google's migration guidance](https://aistudio.google.com/docs/decisions-api#calibration-migration).

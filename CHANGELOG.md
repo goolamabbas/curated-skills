@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.8.5
+
+- Try eight narrated charts in the Gemini Decisions guide. Compare recorded Gemini Decision 2 and Gemini 4 Neon judgments and see how a publishing tool could flag a discrepancy.
+- The Gemini skill now helps builders find repeated checks, compare an existing workflow and migrate from Decision 1. Updated probability bounds, rating confidence, video support and grouping guidance. Preserved the original Decision 1 results.
+
 ## v0.8.4
 
 - **Exa Decisions** now covers plain-English comparisons and software workflows. The guide follows a fictional room search from a hire listing to a separate access guide. The skill preserves earlier findings and checks source scope before acting on a score.
