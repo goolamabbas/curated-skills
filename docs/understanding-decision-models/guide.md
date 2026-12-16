@@ -59,6 +59,7 @@
 <div class="switchcase"><span class="dm-tag">Tuesday’s announcement</span><q>Register online for the conference. A link to your booking will arrive by email.</q>
 <div><p>Should we keep “You can join online”?<b>Keep it</b></p><p>Can the audience attend remotely in real time?<b>We don’t know</b></p></div></div>
 <p>Perplexity made the same switch. My friend needs to know whether she can watch live. Before I change models, I’d ask that question directly and see whether the answers improve on my own listings.</p>
+<aside class="dm-shortcut"><strong>What does your app promise someone today that might be out of date tomorrow?</strong> <a href="#your-app">Try this with your own app <span aria-hidden="true">↓</span></a></aside>
 <details class="dm-fold"><summary>Was it the question, or do answers sometimes vary?</summary>
 <p>We tried 24 fresh announcements with five models. For each one, we asked a direct question, repeated it, asked it alongside two others and asked the model to check the corresponding claim.</p>
 <div class="dm-price">Repeated the same question <strong>2 of 120 changed</strong></div>
@@ -69,7 +70,7 @@
 <span id="if-you-already-get-reliable-json"></span>
 <section id="compare">
 <h2>How much does it cost to check a claim?</h2>
-<p>We tested two general language models and three decision models on 24 fictional claims. We wrote down our judgments first. Gemini 4 Hydrogen and Gemini Decision 2 agreed with us on all 24. We could be wrong, too.</p>
+<p>For this price comparison, we went back to the first job, checking one claim against an announcement. We gave two general language models and three decision models the same 24 fictional claims. We wrote down our judgments first. Gemini 4 Hydrogen and Gemini Decision 2 agreed with us on all 24. We could be wrong, too.</p>
 <p>For 1,000 similar checks we estimated <strong>$1.48 with Hydrogen</strong> and <strong>$0.016 with Gemini Decision 2</strong>. Each request checked one claim.</p>
 <details class="dm-fold"><summary>Compare all five models, including speed and cost</summary>
 <div class="dm-metrics">
@@ -112,15 +113,15 @@
 <dt>Can I watch a recording later?</dt><dd>We don’t know</dd></dl></div></section></div></figure>
 <p>Both approaches gave the filters the same answers. Flash-Lite wrote both descriptions. Jev only answered the questions. We don’t know why “in person only” disappeared from one.</p>
 <h3>What did the three answers add to the bill?</h3>
-<p>On eight announcements, Flash-Lite and Jev each matched all 24 answers we’d written down. Here’s what we’d pay for 1,000 similar events.</p>
+<p>This time we asked three questions about each of eight announcements. Flash-Lite and Jev each matched all 24 answers we’d written down. Here’s what we’d pay for 1,000 similar events.</p>
 <div class="receipt"><span class="dm-tag">Estimated cost in US cents</span>
 <div class="dm-price">Flash-Lite writes descriptions only<strong>6.99¢</strong></div>
 <div class="dm-price">Flash-Lite writes and answers<strong>14.83¢</strong></div>
 <div class="dm-price">Extra for Flash-Lite’s answers<strong>7.83¢</strong></div>
 <div class="dm-price">Extra if Jev answers instead<strong>2.35¢</strong></div>
 <small>We subtracted the cost of descriptions alone before rounding.</small></div>
-<p>Would I connect my app to another service to save about five and a half cents a month? Probably not.</p>
-<details class="dm-fold"><summary>Where did the models disagree?</summary><p>Gemini Decision 2 and Perplexity each matched 23 of our 24 answers. Both disagreed with us about “A recording will be available to ticket holders.”</p>
+<p>Would I connect my app to another service to save about five and a half cents per 1,000 events? Probably not.</p>
+<details class="dm-fold"><summary>Where did the models disagree?</summary><p>Across those eight announcements, Gemini Decision 2 and Perplexity each matched 23 of our 24 answers. Both disagreed with us about “A recording will be available to ticket holders.”</p>
 <p>Perplexity concluded that you had to pay to attend. You can get a free ticket. Gemini Decision 2 was unsure whether attendees could watch the recording. I’d assumed every attendee had a ticket. Looking at it again, I think that was a fair question.</p></details>
 <p>But what if I’m happy with Monday’s description? On Tuesday, I only need to check the answers again.</p></section>
 <span id="what-could-you-check-while-theres-still-time-to-act"></span>
@@ -156,14 +157,14 @@
 <section><span class="dm-tag">Tuesday</span><q>Reserve a seat.</q></section></div></figure>
 <p>Gemini Decision 2 answered “We don’t know” both days. We agreed with Tuesday’s answer. But the model had missed “free” on Monday, so the app would never have alerted us.</p>
 <h2 id="calculator">What if you checked every changed listing?</h2>
-<p>We tried 48 pairs of announcements. By our count, 32 needed attention and 16 didn’t. Start with Flash-Lite, the model already in our imaginary app. Try another and see what you’d pay and what it caught.</p>
+<p>We tried 48 pairs of announcements. By our count, 32 needed attention and 16 didn’t. Start with Flash-Lite, the model already in our imaginary app. Try another model. When it flags a listing, does it also tell you what changed?</p>
 <div class="dm-calc"><div class="cost-inputs">
 <label for="provider">Model<select id="provider">
-<option value="0.00009819375" data-hit="30" data-false="2">Gemini 3.5 Flash-Lite</option>
-<option value="0.0019875625" data-hit="32" data-false="0">Gemini 4 Hydrogen</option>
-<option value="0.00002879791666666667" data-hit="31" data-false="0">Gemini Decision 2</option>
-<option value="0.000023106125" data-hit="29" data-false="1">TypeSafe Jev</option>
-<option value="0.000004902083333333333" data-hit="30" data-false="0">Perplexity Decider</option></select></label>
+<option value="0.00009819375" data-hit="30" data-correct="26" data-false="2">Gemini 3.5 Flash-Lite</option>
+<option value="0.0019875625" data-hit="32" data-correct="32" data-false="0">Gemini 4 Hydrogen</option>
+<option value="0.00002879791666666667" data-hit="31" data-correct="27" data-false="0">Gemini Decision 2</option>
+<option value="0.000023106125" data-hit="29" data-correct="25" data-false="1">TypeSafe Jev</option>
+<option value="0.000004902083333333333" data-hit="30" data-correct="29" data-false="0">Perplexity Decider</option></select></label>
 <label for="volume">Changed listings per month<select id="volume">
 <option value="1000">1,000</option>
 <option selected value="10000">10,000</option>
@@ -173,20 +174,24 @@
 <p id="cost-label">Estimated monthly cost in US dollars</p>
 <output id="bill" for="provider volume" aria-labelledby="cost-label">$0.98</output>
 <p id="count">30,000 judgments a month</p>
-<p id="performance" aria-live="polite"></p>
+<div id="performance" aria-live="polite" aria-atomic="true">
+<strong>In our 48 test listings</strong>
+<p id="alert-count"></p>
+<p id="alert-detail"></p>
+</div>
 <small>We used the cost of asking all three questions together on the second day, without writing a description. Estimates use 16 December 2026 prices and exclude fetching pages and human review.</small></div>
 <details class="dm-fold"><summary>Compare all five on the same 48 pairs</summary>
 <table class="readings"><thead>
-<tr><th>Model</th><th>Changes caught</th><th>False alerts</th><th>USD per 10,000</th></tr></thead><tbody>
+<tr><th>Model</th><th>Listings flagged for review</th><th>False alerts</th><th>USD per 10,000</th></tr></thead><tbody>
 <tr><th scope="row">Flash-Lite</th><td>30 / 32</td><td>2 / 16</td><td>$0.98</td></tr>
 <tr><th scope="row">Hydrogen</th><td>32 / 32</td><td>0 / 16</td><td>$19.88</td></tr>
 <tr><th scope="row">Decision 2</th><td>31 / 32</td><td>0 / 16</td><td>$0.29</td></tr>
 <tr><th scope="row">Jev</th><td>29 / 32</td><td>1 / 16</td><td>$0.23</td></tr>
 <tr><th scope="row">Perplexity</th><td>30 / 32</td><td>0 / 16</td><td>$0.05</td></tr></tbody></table>
-<p>We counted one alert per listing. An alert can still point to the wrong change. These examples were deliberately varied, so the counts can’t predict how often your app will need help.</p></details>
+<p>The first column of numbers counts listings that needed attention and triggered an alert. Each listing counts once, even if several answers changed. These examples were deliberately varied, so the counts can’t predict how often your app will need help.</p></details>
 <h3>Who follows up?</h3>
 <p>Suppose 2% of your changed listings need a person to spend five minutes each. At 10,000 listings, that’s <strong>200 reviews and 16 hours 40 minutes</strong>. Those are assumptions you can replace with your own.</p>
-<p>Saving a few cents a month wouldn’t have persuaded me to change the app. Catching an outdated listing before my friend plans her Friday around it would.</p>
+<p>Saving a few cents per 1,000 events wouldn’t have persuaded me to change the app. Catching an outdated listing before my friend plans her Friday around it would.</p>
 </section>
 <span id="try-it-on-something-you-usually-skip"></span>
 <section id="your-app" class="dm-end">
@@ -200,7 +205,10 @@ If the information behind that decision changed tomorrow, how would we find out?
 <p>Pick a few real examples and write down what you’d want your app to do. Include one where the evidence is missing. That’s often where you discover a choice you didn’t realise you’d left to the model.</p>
 <p>If you don’t have an app, try the same question with a list you keep up to date for someone else.</p></section>
 <span id="where-would-the-evidence-come-from"></span>
-<p><strong>What if your app has to find the evidence first?</strong> The organiser might have posted viewing instructions on another page. Should the search engine find that page for your app to read, or also judge whether it confirms a live stream? <!-- search-rooms --> explores that choice with a different task. Which of 30 workshop rooms can guests reach without using stairs?</p>
+<aside class="dm-search"><span class="dm-tag">Search &amp; evidence</span>
+<strong>What if your app has to find the evidence first?</strong>
+<p>The organiser might have posted viewing instructions on another page. Should the search engine find that page for your app to read, or also judge whether it confirms a live stream?</p>
+<p>In <!-- search-rooms -->, you can see how Exa Decisions handles a similar problem. Which of 30 workshop rooms can guests reach without using stairs?</p></aside>
 <h2 id="guides">Where would you like to try this?</h2>
 <p>Each guide below gives you a decision to make before you see what the model did. Each also comes with a skill, a set of instructions your coding assistant can use to help you build something similar.</p>
 <nav aria-label="Specialist guides">

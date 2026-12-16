@@ -420,7 +420,7 @@ function decisionCards(current) {
 const zipDownloads = details
   .map(
     (s) =>
-      `<a class="zip-pill" href="${releaseBase}/${s.id}.zip"><span>${esc(s.id)}.zip</span><span aria-hidden="true">↓</span></a>`
+      `<a class="zip-pill" href="${releaseBase}/${s.id}.zip"><span>${s.id==='exa-decision'?'Web search skill (ZIP)':esc(s.id)+'.zip'}</span><span aria-hidden="true">↓</span></a>`
   )
   .join('\n');
 
@@ -436,6 +436,17 @@ const cmdCliBlock = render(
   'index.html'
 ).html;
 
+const searchGuide = searchRooms.split('#')[0];
+const searchSection = `<section id="skills-search" class="dm-feature search-feature" aria-labelledby="search-title">
+   <div><span class="dm-tag">Living guide · Web search</span>
+   <h3 id="search-title"><a href="${searchGuide}" target="_blank" rel="noopener noreferrer">Separate Intelligence and Search</a></h3>
+   <p>Keep the AI assistant you already use. See how changing its search engine changes what it finds and what it can check for you.</p>
+
+   ${extLink(searchGuide,'Read the Search guide','dm-go')}</div>
+   <a class="dm-ticket" href="${searchRooms}" target="_blank" rel="noopener noreferrer">
+   <span class="dm-quote">What happens when a search engine uses a decision model?</span>
+   <span class="dm-link">Read more ↗</span></a>
+ </section>`;
 const homeBody = `
 <section class="hero">
   <p class="eyebrow">Curated skills by Yusuf Goolamabbas</p>
@@ -443,7 +454,7 @@ const homeBody = `
   <p class="lead">Most “prompt libraries” break the moment you need them—you copy a long prompt out of a notes app, forget the one guardrail that keeps AI from inventing numbers, and lose everything when you switch apps. An Agent Skill is a small folder of plain-text instructions (no executable code, no tracking, no extra account) that loads once and travels across Claude, Codex, OpenCode, Command Code, Google Antigravity, Grok Build (formerly Cursor), and any Agent Skills app.</p>
   <div class="actions">
     <a class="button" href="#example">See a before &amp; after <span aria-hidden="true">↓</span></a>
-    <a class="text-link" href="#skills">Browse the ${skills.length} skills <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#skills">Browse the skills <span aria-hidden="true">↓</span></a>
     <a class="text-link" href="#installation">Install in 1 minute <span aria-hidden="true">↓</span></a>
   </div>
   <div class="audience-jumps" aria-label="Jump by audience">
@@ -451,6 +462,7 @@ const homeBody = `
     <a class="jump-pill" href="#skills-everyday">Everyday writing &amp; reading <span aria-hidden="true">↓</span></a>
     <a class="jump-pill" href="#skills-craft">Agent &amp; site craft <span aria-hidden="true">↓</span></a>
     <a class="jump-pill" href="#skills-decisions">Decision models &amp; APIs <span aria-hidden="true">↓</span></a>
+    <a class="jump-pill" href="#skills-search">Web search <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -507,9 +519,9 @@ const homeBody = `
     </div>
   </div>
 
-  <div class="skill-group" id="skills-decisions">
+  <div class="skill-group decision-family" id="skills-decisions">
     <section class="dm-feature" aria-labelledby="dm-title">
-    <div><span class="dm-tag">Decision models · Start here</span>
+    <div><span class="dm-tag">Living guide · Decision models</span>
     <h3 id="dm-title"><a href="${introductionPage}">Understanding Decision Models</a></h3>
     <p>Think of an app you’ve built. Where does it ask AI to make a decision? Try one yourself, then see how five models handled it.</p>
     <p class="dm-wonder">If each check cost a fraction of a cent, what would you start checking?</p>
@@ -523,17 +535,19 @@ const homeBody = `
     <strong>Would you keep the claim, change it or find out more?</strong>
     <span class="dm-link">Try this decision →</span></a>
     </section>
-    <h3 class="dm-sub">Explore the specialist guides</h3>
+    <h3 class="dm-sub" id="specialists">Explore the specialist guides</h3>
     ${decisionCards('index.html')}
   </div>
+
 </section>
 
+${searchSection}
 <section class="section" id="installation">
   <span id="install"></span>
   <div class="section-head">
     <p class="eyebrow">Install in under a minute</p>
     <h2>Two easy ways to add a skill.</h2>
-    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs such as Perplexity Decisions, Gemini Decisions, or Exa Decisions from code you build still uses your own API key).</p>
+    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs from code you build still uses your own API key).</p>
   </div>
 
   <div class="install-grid">
@@ -558,7 +572,7 @@ const homeBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all eight skills</code>.</p>
+      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, or <code>all eight skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
@@ -633,6 +647,7 @@ const homeBody = `
   </div>
 </section>
 
+
 <section class="section next-section">
   <div class="next-cards">
     <a class="next-card" href="skills/minto/index.html">
@@ -643,7 +658,7 @@ const homeBody = `
     </a>
     <a class="next-card" href="#skills">
       <p class="eyebrow">Browse again</p>
-      <h3>Back to all ${skills.length} skills</h3>
+      <h3>Back to the skills</h3>
       <p>Compare everyday writing and critical reading skills alongside builder and agent workflows.</p>
       <span class="next-arrow" aria-hidden="true">↑</span>
     </a>

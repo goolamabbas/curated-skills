@@ -170,3 +170,38 @@
 #conference section b{font-size:21px}
 #performance{border-top:1px solid #b5c8b2;padding-top:14px}
 @media(max-width:600px){.switchcase>div{grid-template-columns:1fr}.dm-read table.readings,.dm-read .dm-price{font-size:14px}.readings tr>*{padding:10px 2px}.dm-read #conference .verdicts{padding:10px}.dm-read .readings th:first-child{width:29%}}
+
+/* Search has its own route, separate from the two specialist cards. */
+.dm-search,.dm-shortcut {
+  background:#f5efdf;
+  border-left:4px solid #af7c35;
+  border-radius:0 12px 12px 0;
+  padding:clamp(18px,3vw,32px);
+  color:#21382f;
+}
+.dm-search .dm-tag {color:#74501e}
+.dm-read .dm-search {margin:32px 0}
+.dm-search .dm-tag {margin-bottom:12px}
+.dm-read .dm-search p {margin:10px 0 0;font-size: .95em}
+.dm-read .dm-shortcut {margin:24px 0;padding:18px 22px;font-size:.94em}
+.dm-shortcut a {display:block;margin-top:6px;font-weight:650}
+.dm-read #your-app {scroll-margin-top:84px}
+#performance strong {font-size:16px}
+
+#skills-search,#specialists,#skills-decisions {scroll-margin-top:12px}
+#skills:has(.decision-family){padding-bottom:0;border-bottom:0}
+.decision-family{border:1px solid #afc3b2;border-radius:20px;background:#e8efe5;overflow:hidden}
+.decision-family .dm-feature{border-radius:0}
+.decision-family .dm-sub{margin:clamp(20px,3vw,32px) clamp(14px,2.5vw,30px) 16px}
+.decision-family .cards{margin:0 clamp(12px,2.5vw,30px) clamp(16px,3vw,32px)}
+.search-feature{margin:clamp(52px,7vw,88px) 0;background:#253f52}
+.search-feature>div>.dm-tag{color:#c7dfed}
+.search-feature .dm-ticket{background:#f3f7f8}
+.search-feature .dm-ticket .dm-tag,.search-feature .dm-link{color:#315468}
+.search-feature .dm-go{color:#233f51;background:#eef5f7}
+.search-feature .dm-go:hover{background:white}
+@media(max-width:600px){
+ .decision-family .cards{gap:12px}
+ .decision-family .card{padding:18px}
+ .decision-family .dm-sub{font-size:23px}
+}
