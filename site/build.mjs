@@ -341,6 +341,8 @@ function shell(
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="${asset('style.css')}">
   <script src="${asset('app.js')}" defer></script>
+  ${current === 'index.html' || current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-guide.css')}">` : ''}
+  ${current === introductionPage ? `<script src="${asset('decision-guide.js')}" defer></script>` : ''}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -497,10 +499,22 @@ const homeBody = `
   </div>
 
   <div class="skill-group" id="skills-decisions">
-    <div class="group-head">
-      <h3>Decision models</h3>
-      <p><a href="${introductionPage}">Understanding Decision Models</a> starts with a question about your bookmarks. Then explore how to judge text, recordings and search results in the three guides below.</p>
-    </div>
+    <section class="dm-feature" aria-labelledby="dm-title">
+    <div><span class="dm-tag">Decision models · Start here</span>
+    <h3 id="dm-title"><a href="${introductionPage}">Understanding Decision Models</a></h3>
+    <p>Think of an app you’ve built. Where does it ask AI to make a decision? Try one yourself, then see how five models handled it.</p>
+    <p class="dm-wonder">If each check cost a fraction of a cent, what would you start checking?</p>
+    <a class="dm-go" href="${introductionPage}">Read the guide <span aria-hidden="true">→</span></a></div>
+    <a class="dm-ticket" href="${introductionPage}">
+    <span class="dm-tag">Your event listing</span>
+    <span class="dm-quote">“You can join online.”</span>
+    <span class="dm-rule"></span>
+    <span class="dm-tag">The organiser’s update</span>
+    <span class="update">“Register online for the conference. A link to your booking will arrive by email.”</span>
+    <strong>Would you keep the claim, change it or find out more?</strong>
+    <span class="dm-link">Try this decision →</span></a>
+    </section>
+    <h3 class="dm-sub">Explore the specialist guides</h3>
     <div class="cards cards-3">
       ${decisionCards}
     </div>
@@ -719,20 +733,29 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
   const current = pageFor(source);
   const title = text.match(/^# (.+)$/m)?.[1] || source;
+  // The event exercise uses native controls and paired panels written in HTML.
+  if (source === introductionSource) {
+    const guide = text.slice(text.indexOf('\n')).trim()
+      .replace(/href="\.\.\/(pplx-decision|gemini-decision)\/guide\.md"/g,
+        (_, id) => `href="${relLink(current, pageFor('docs/' + id + '/guide.md'))}"`);
+    write(current, shell(title, `<article class="dm-read">
+      <a class="dm-back" href="../index.html#skills-decisions">← Decision models and specialist guides</a>
+      <h1 id="understanding-decision-models">${esc(title)}</h1>
+      ${guide}</article>`, current,
+      'Try a decision about a local event, compare five models and estimate the cost of checking listings again overnight.'));
+    continue;
+  }
   const html = render(text, source, current).html;
 
   const comparison = source === comparisonSource;
   const example = source === workedExampleSource;
-  const introduction = source === introductionSource;
-  const readerPage = introduction || comparison || example;
+  const readerPage = comparison || example;
   const skillMatch = current.match(/^skills\/([^/]+)\//);
   const parentSkill = skillMatch ? skillById.get(skillMatch[1]) : undefined;
 
   const backPage = parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
   const backLabel = parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
-  const description = introduction
-    ? 'Which of your bookmarked tutorials could a friend finish without installing anything? See how a decision model could help you check them all.'
-    : comparison
+  const description = comparison
     ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 2, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
     : example
       ? 'An illustrative support workflow across Perplexity Standard, Flash, TypeSafe Jev, and Gemini Decision 1: define questions, interpret probabilities, and use code to route or review.'
@@ -762,6 +785,10 @@ write(
     'MIT license for Curated Skills.'
   )
 );
+
+for (const name of ['decision-guide.css', 'decision-guide.js']) {
+  write(name, fs.readFileSync(path.join(root, 'site', name), 'utf8'));
+}
 
 // Keep the shared script and stylesheet URLs stable for existing pages.
 for (const name of ['style.css', 'app.js']) {
