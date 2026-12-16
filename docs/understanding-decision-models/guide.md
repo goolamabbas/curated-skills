@@ -200,6 +200,7 @@ If the information behind that decision changed tomorrow, how would we find out?
 <p>Pick a few real examples and write down what you’d want your app to do. Include one where the evidence is missing. That’s often where you discover a choice you didn’t realise you’d left to the model.</p>
 <p>If you don’t have an app, try the same question with a list you keep up to date for someone else.</p></section>
 <span id="where-would-the-evidence-come-from"></span>
+<p><strong>What if your app has to find the evidence first?</strong> The organiser might have posted viewing instructions on another page. Should the search engine find that page for your app to read, or also judge whether it confirms a live stream? <!-- search-rooms --> explores that choice with a different task. Which of 30 workshop rooms can guests reach without using stairs?</p>
 <h2 id="guides">Where would you like to try this?</h2>
 <p>Each guide below gives you a decision to make before you see what the model did. Each also comes with a skill, a set of instructions your coding assistant can use to help you build something similar.</p>
 <nav aria-label="Specialist guides">
