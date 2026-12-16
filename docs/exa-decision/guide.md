@@ -4,7 +4,7 @@
 
 ## Try a room search
 
-With [Exa Decisions](https://exa.ai/docs/search/decisions), your assistant can send a question along with its search terms. **The judgment comes back with the search results.**
+With [Exa Decisions](https://exa.ai/docs/search/decisions), your assistant can send a question along with its search terms. **The judgment comes back with the search results.** You don’t need to install a skill to use this feature.
 
 We ran one search per room on 15 December 2026. We named a particular page each time. Exa estimates the probability of “yes” using highlights across the search results, even when you ask about just one page.
 
@@ -148,7 +148,7 @@ What list of your own would you check more often if the first pass came back wit
 
 ## Connect Exa in chat
 
-If your AI assistant can use Exa’s advanced search with Decisions enabled, it can already ask questions about the results. **You don’t need to install a skill to use Decisions.**
+Check whether your assistant has access to Exa’s advanced search with Decisions enabled.
 
 Two optional skills help with different parts of the job. [Multi-provider research](https://github.com/goolamabbas/multi-provider-research) helps your assistant choose among the search tools you have available. The [Exa Decisions skill](#install-this-skill) goes into more detail about when to ask Exa for a judgment, how to phrase the question and how to check the answer.
 
@@ -241,6 +241,8 @@ A supplier checker should leave the status unverified. Give it a way to record m
 For developers, see the [request and response for a search that combines extraction and judgment](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/supabase.md) and the [REST and MCP reference](../../skills/exa-decision/references/api-and-mcp-snapshot.md).
 
 ## Choosing across all four decision surfaces
+
+If you already have the evidence, [Understanding Decision Models](../understanding-decision-models/guide.md) shows how five models handled a change to an event listing.
 
 If you're comparing web search with judgments about documents, images, audio or video you already have, see [Perplexity, TypeSafe/Jev, Gemini and Exa compared](../pplx-decision/model-comparison.md). For a broader introduction to search, see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/).
 

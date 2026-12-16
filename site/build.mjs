@@ -11,6 +11,8 @@ const releaseBase = `${repo}/releases/latest/download`;
 const rawInstallUrl = 'https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md';
 const siteUrl = 'https://goolamabbas.github.io/curated-skills/';
 
+const searchRooms = 'https://goolamabbas.github.io/separate-intelligence-and-search/guide/#what-if-you-have-30-workshop-rooms';
+
 const esc = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -698,8 +700,11 @@ for (const s of details) {
 
   const introHtml = inlineMd.parseInline(s.intro);
   const introPlain = stripTags(introHtml);
+  const decisionBreadcrumb = s.id === 'exa-decision'
+    ? extLink(searchRooms, 'Separate Intelligence &amp; Search · What if you have 30 workshop rooms?')
+    : `<a href="../../index.html#skills-decisions">← Decision guides</a> / <a href="${relLink(current, introductionPage)}">Understanding Decision Models</a>`;
   const header = decisionGuide
-    ? `<div class="breadcrumb"><a href="../../index.html#skills-decisions">← Decision guides</a> / <a href="${relLink(current, introductionPage)}">Understanding Decision Models</a></div>
+    ? `<div class="breadcrumb">${decisionBreadcrumb}</div>
        <header class="decision-hero ${s.id}">
          <h1>${esc(s.name)}</h1>
          <div class="decision-links">${heroActions}</div>
@@ -740,6 +745,7 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   // The event exercise uses native controls and paired panels written in HTML.
   if (source === introductionSource) {
     const guide = text.slice(text.indexOf('\n')).trim()
+      .replace('<!-- search-rooms -->', () => extLink(searchRooms, 'Separate Intelligence &amp; Search'))
       .replace('<!-- specialist-cards -->', () => decisionCards(current));
     write(current, shell(title, `<article class="dm-read">
       <a class="dm-back" href="../index.html#skills-decisions">← Decision models and specialist guides</a>
