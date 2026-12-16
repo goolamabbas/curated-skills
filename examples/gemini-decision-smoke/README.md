@@ -2,13 +2,19 @@
 
 ## Decision 2 · 16 December 2026
 
-- [Slides](slides.json) pairs the eight original chart images with the spoken text, preassigned labels, Decisions responses and structured Neon results. The first slide on the website is `chart-2.png`. Site playback reads the words in a browser voice. The test used synthetic English WAV files made with macOS Samantha at 157 words per minute and converted to 24 kHz mono. Recreate a clip locally or record the listed words yourself. New audio can change scores.
+- [Direct API study](slides-direct.json) pairs the eight original chart images with the spoken text, preassigned labels, Decisions responses and structured Neon results. The first slide on the website is `chart-2.png`. Site playback reads the words in a browser voice. The test used synthetic English WAV files made with macOS Samantha at 157 words per minute and converted to 24 kHz mono. Recreate a clip locally or record the listed words yourself. New audio can change scores.
 - [Returns](returns.json) contains the eight responses for the [mug photo](return-mug.jpg). The `action` field shows the initial application rule before checking for missing attachments. It incorrectly proposed replacements for `noVoice` and `noOrder`. No actions were taken.
 - [Decision 2 smoke results](decision-2.json) include 22 HTTP calls in 14 named records using the original fixture set. The [runner](../../scripts/run-gemini-smoke.mjs) now defaults to Decision 2. With an authorised key in the environment, use `node scripts/run-gemini-smoke.mjs --out /tmp/gemini-check.json` from the repository root for a separate paid rerun. This runner excludes the slides and returns studies.
 
 ### Compare a slide and a recording
 
-One claim per case. Send the chart then the recording as inline PNG and WAV blocks with the shared `instructions` and `criteria` from [slides.json](slides.json) in a single `choice` question called `claim`. [Runnable example](../../docs/gemini-decision/guide.md#where-would-it-fit-in-your-app). We gave Gemini 4 Neon Low the same source files through the native viewer in fresh Antigravity CLI sessions. We asked for the same labels and an estimated probability of conflict in structured JSON. Both models saw the policy and options. Neither was given the transcript or expected answer. The Neon numbers are generated estimates. Both put the same two conflicts ahead of the other six cases. No claim of calibration or relative service performance follows from this test.
+[Direct API records](slides-direct.json) contain one case per chart with three rounds of responses. The website begins with case 2 and uses round one throughout. Each case includes hashes of the PNG and original WAV. The voices are reproduced locally from the text. The [first slide test](slides.json) remains a separate historical record.
+
+Send the PNG and WAV in that order. For `gemini-decision-2` use `v1beta/decisions` with the saved `instructions` and `criteria` in a single `choice` question called `claim`. [Runnable example](../../docs/gemini-decision/guide.md#where-would-it-fit-in-your-app). For `gemini-4-neon` use `v1beta/models/gemini-4-neon:generateContent` with the same two inline files followed by `neonPrompt`. Request `application/json` using `neonSchema` and set `thinkingConfig.thinkingLevel` to `HIGH` or `LOW` with `maxOutputTokens` of 4096. No transcripts or expected answers were sent.
+
+`sequence` gives the order of the 72 sequential HTTP requests. Each configuration occupied each position once per case. `ms` measures prepared request to parsed HTTP response. Records contain the answer and reported usage. Neon’s generated estimates and native probabilities were used to rank cases separately. The two conflicts were cases 1 and 2, counting from zero.
+
+At the [standard rates](https://aistudio.google.com/docs/pricing) on 16 December 2026, multiply Decision input by $0.10 per million. For Neon, multiply prompt tokens by $3 per million and the sum of candidate and thinking tokens by $15 per million. No cached tokens were reported. Divide each configuration’s total by three for mean cost per eight. Run `node --test scripts/check-gemini.test.mjs` offline to verify the comparison.
 
 ### Returns with missing inputs
 
