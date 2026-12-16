@@ -47,9 +47,6 @@
 .dm-calc label,.dm-calc select{font:600 16px system-ui;margin:18px 8px 12px 0;display:inline-block}
 .dm-calc select{padding:8px 12px;border-radius:7px;background:white;color:#214d39;border:1px solid #789582}
 .dm-price strong{font-variant-numeric:tabular-nums}
-.dm-paths a{display:block;border-top:1px solid var(--line);padding:15px 0;text-decoration:none;font-size:16px}
-.dm-paths strong{display:block;font-size:18px}
-.dm-paths a:hover strong{text-decoration:underline}
 @media(max-width:780px){.dm-feature{grid-template-columns:1fr;gap:22px}.dm-feature{padding:24px 19px}.dm-read{font-size:17px}.dm-fold summary span{display:none}.dm-row{font-size:14px;grid-template-columns:1.55fr 1fr .8fr .9fr;line-height:1.4}.dm-read blockquote{font-size:23px}.dm-read h1,.dm-feature h3{font-size:clamp(32px,9.4vw,44px)}.dm-controls button{font-size:14px}.dm-read .dm-fold{padding:14px}.dm-read pre{font-size:13px;padding:10px}.dm-read .dm-tag{font-size:11px}}
 .dm-feature .update{line-height:1.45;font-size:17px}
 .dm-feature .dm-ticket{gap:14px}
@@ -74,8 +71,6 @@
 #count{font-size:19px;font-weight:600}
 .dm-end p:last-child{margin:20px 0 0}
 #copied{font-size:15px;margin-left:8px}
-.dm-paths b{display:block;margin-top:4px}
-.dm-paths a:hover b{text-decoration:underline}
 .dm-read button:focus-visible,.dm-read select:focus-visible{outline:3px solid #ad592f;outline-offset:3px}
 @media(max-width:590px){
 .dm-feature .dm-ticket{padding:18px}
