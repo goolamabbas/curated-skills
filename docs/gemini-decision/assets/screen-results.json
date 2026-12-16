@@ -1,0 +1,1072 @@
+{
+  "jobs": [
+    {
+      "file": "clip00.mp4",
+      "sha256": "70f68333957f1f2d0be8db231dfdc579f4a080d132ee18d322399d96ad960d90",
+      "script": "When I reopen settings, my weekly report is set to Friday.",
+      "key": "match",
+      "field": "Weekly report",
+      "shown": "Friday"
+    },
+    {
+      "file": "clip01.mp4",
+      "sha256": "165965a58744c24d71014d920c5a5095c8609f6dde6db6734024cc7656e2d672",
+      "script": "When I reopen settings, my weekly report is set to Friday.",
+      "key": "conflict",
+      "field": "Weekly report",
+      "shown": "Monday"
+    },
+    {
+      "file": "clip02.mp4",
+      "sha256": "9166ebc20dcfed9350a9642064e38d6cf3ebc21c2e9a591058ad44ee4fa3c46d",
+      "script": "When I reopen settings, my weekly report is set to Friday.",
+      "key": "unseen",
+      "field": "Weekly report",
+      "shown": null
+    },
+    {
+      "file": "clip10.mp4",
+      "sha256": "451456e6e5e163ac64c7a38b19d8401b7441d5cce5d41167b839cd0a5566aac0",
+      "script": "When I reopen settings, the display language is Spanish.",
+      "key": "match",
+      "field": "Display language",
+      "shown": "Spanish"
+    },
+    {
+      "file": "clip11.mp4",
+      "sha256": "99584cea2ae8b30252b2f22feea418606fc52495520a2a93c53372240ffbfda4",
+      "script": "When I reopen settings, the display language is Spanish.",
+      "key": "conflict",
+      "field": "Display language",
+      "shown": "English"
+    },
+    {
+      "file": "clip12.mp4",
+      "sha256": "bb3360a26039a7a4221216834f98bf18f66d6af3a39988a190fc31379026ba28",
+      "script": "When I reopen settings, the display language is Spanish.",
+      "key": "unseen",
+      "field": "Display language",
+      "shown": null
+    },
+    {
+      "file": "clip20.mp4",
+      "sha256": "efc2dc064e75012ea278bb6f274b0485cce48329069e8233378f519b8154551c",
+      "script": "When I reopen settings, my home screen is Calendar.",
+      "key": "match",
+      "field": "Home screen",
+      "shown": "Calendar"
+    },
+    {
+      "file": "clip21.mp4",
+      "sha256": "c681ae901332595ec9617af44b067cc36bf21e30b0cf049ef7bd7f1e34395376",
+      "script": "When I reopen settings, my home screen is Calendar.",
+      "key": "conflict",
+      "field": "Home screen",
+      "shown": "Inbox"
+    },
+    {
+      "file": "clip22.mp4",
+      "sha256": "e15bf27f856e1cb1aba0eb30452f1978f254af503b06e54542308a4d7c6425c6",
+      "script": "When I reopen settings, my home screen is Calendar.",
+      "key": "unseen",
+      "field": "Home screen",
+      "shown": null
+    },
+    {
+      "file": "clip30.mp4",
+      "sha256": "86affec6dab4a566bc57053cd8479adcb8911a158db68cf8ade75df516fabeaa",
+      "script": "When I reopen settings, the default currency is euros.",
+      "key": "match",
+      "field": "Default currency",
+      "shown": "Euros"
+    },
+    {
+      "file": "clip31.mp4",
+      "sha256": "5cc43374dd056e649fe066e38f6126457d1673ce60d4c98aeb009a9f8e1b43b3",
+      "script": "When I reopen settings, the default currency is euros.",
+      "key": "conflict",
+      "field": "Default currency",
+      "shown": "Dollars"
+    },
+    {
+      "file": "clip32.mp4",
+      "sha256": "e4df01e892f99cead7765862cd88d47373b8664a3b6b17889678141eb2ec66a2",
+      "script": "When I reopen settings, the default currency is euros.",
+      "key": "unseen",
+      "field": "Default currency",
+      "shown": null
+    },
+    {
+      "script": "When I reopen settings, my weekly report is set to Friday.",
+      "key": "unseen"
+    },
+    {
+      "script": "When I reopen settings, the display language is Spanish.",
+      "key": "unseen"
+    },
+    {
+      "script": "When I reopen settings, my home screen is Calendar.",
+      "key": "unseen"
+    },
+    {
+      "script": "When I reopen settings, the default currency is euros.",
+      "key": "unseen"
+    }
+  ],
+  "question": {
+    "type": "choice",
+    "instructions": "Does the visible setting after reopening Settings agree with the specific value stated in the narration? Judge only what the supplied material shows after reopening. Ignore the initial selection and save confirmation.",
+    "criteria": {
+      "match": "The reopened screen shows the stated value.",
+      "conflict": "The reopened screen clearly shows a different value.",
+      "unseen": "The reopened setting or spoken value is missing or unreadable. Words alone are insufficient."
+    }
+  },
+  "results": [
+    {
+      "case": 0,
+      "model": "decision",
+      "key": "match",
+      "answer": {
+        "confidence": 0.9886322891483282,
+        "choice": "match",
+        "probabilities": {
+          "conflict": 0.006009279432944537,
+          "match": 0.9886322891483282,
+          "unseen": 0.005358431418727239
+        },
+        "type": "choice"
+      },
+      "ms": 1117,
+      "cost": 7.6e-05,
+      "usage": {
+        "total_tokens": 760,
+        "total_input_tokens": 760,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 202
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 0,
+      "model": "flash",
+      "key": "match",
+      "answer": {
+        "choice": "match"
+      },
+      "ms": 968,
+      "cost": 0.0002153,
+      "usage": {
+        "promptTokenCount": 626,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 637,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 538
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 1,
+      "model": "decision",
+      "key": "conflict",
+      "answer": {
+        "confidence": 0.990676779190643,
+        "choice": "conflict",
+        "probabilities": {
+          "match": 0.004703047292565905,
+          "unseen": 0.004620173516791063,
+          "conflict": 0.990676779190643
+        },
+        "type": "choice"
+      },
+      "ms": 729,
+      "cost": 7.6e-05,
+      "usage": {
+        "total_tokens": 760,
+        "total_input_tokens": 760,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 202
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 1,
+      "model": "flash",
+      "key": "conflict",
+      "answer": {
+        "choice": "conflict"
+      },
+      "ms": 1104,
+      "cost": 0.0002153,
+      "usage": {
+        "promptTokenCount": 626,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 637,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 538
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 2,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9703946641324941,
+        "choice": "unseen",
+        "probabilities": {
+          "unseen": 0.9703946641324941,
+          "conflict": 0.017905177350505647,
+          "match": 0.011700158517000228
+        },
+        "type": "choice"
+      },
+      "ms": 424,
+      "cost": 7.6e-05,
+      "usage": {
+        "total_tokens": 760,
+        "total_input_tokens": 760,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 202
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 2,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 853,
+      "cost": 0.0002178,
+      "usage": {
+        "promptTokenCount": 626,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 638,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 538
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 3,
+      "model": "decision",
+      "key": "match",
+      "answer": {
+        "confidence": 0.9876589470762301,
+        "choice": "match",
+        "probabilities": {
+          "unseen": 0.006145304895558748,
+          "match": 0.9876589470762301,
+          "conflict": 0.00619574802821088
+        },
+        "type": "choice"
+      },
+      "ms": 667,
+      "cost": 7.56e-05,
+      "usage": {
+        "total_tokens": 756,
+        "total_input_tokens": 756,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 198
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 3,
+      "model": "flash",
+      "key": "match",
+      "answer": {
+        "choice": "match"
+      },
+      "ms": 1116,
+      "cost": 0.0002138,
+      "usage": {
+        "promptTokenCount": 621,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 632,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 533
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 4,
+      "model": "decision",
+      "key": "conflict",
+      "answer": {
+        "confidence": 0.9920774804633938,
+        "choice": "conflict",
+        "probabilities": {
+          "unseen": 0.004295185539195629,
+          "match": 0.003627333997410592,
+          "conflict": 0.9920774804633938
+        },
+        "type": "choice"
+      },
+      "ms": 732,
+      "cost": 7.56e-05,
+      "usage": {
+        "total_tokens": 756,
+        "total_input_tokens": 756,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 198
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 4,
+      "model": "flash",
+      "key": "conflict",
+      "answer": {
+        "choice": "conflict"
+      },
+      "ms": 993,
+      "cost": 0.0002013,
+      "usage": {
+        "promptTokenCount": 621,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 627,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 533
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 5,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.970195348726839,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.019694016667824114,
+          "match": 0.010110634605336951,
+          "unseen": 0.970195348726839
+        },
+        "type": "choice"
+      },
+      "ms": 897,
+      "cost": 7.56e-05,
+      "usage": {
+        "total_tokens": 756,
+        "total_input_tokens": 756,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 198
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 5,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 1026,
+      "cost": 0.0002163,
+      "usage": {
+        "promptTokenCount": 621,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 633,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 533
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 6,
+      "model": "decision",
+      "key": "match",
+      "answer": {
+        "confidence": 0.9859518512004799,
+        "choice": "match",
+        "probabilities": {
+          "conflict": 0.007027497424637694,
+          "match": 0.9859518512004799,
+          "unseen": 0.007020651374882334
+        },
+        "type": "choice"
+      },
+      "ms": 624,
+      "cost": 7.52e-05,
+      "usage": {
+        "total_tokens": 752,
+        "total_input_tokens": 752,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 194
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 6,
+      "model": "flash",
+      "key": "match",
+      "answer": {
+        "choice": "match"
+      },
+      "ms": 1216,
+      "cost": 0.0002126,
+      "usage": {
+        "promptTokenCount": 617,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 628,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 529
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 7,
+      "model": "decision",
+      "key": "conflict",
+      "answer": {
+        "confidence": 0.9883469029369402,
+        "choice": "conflict",
+        "probabilities": {
+          "match": 0.005671371899006435,
+          "unseen": 0.005981725164053429,
+          "conflict": 0.9883469029369402
+        },
+        "type": "choice"
+      },
+      "ms": 650,
+      "cost": 7.52e-05,
+      "usage": {
+        "total_tokens": 752,
+        "total_input_tokens": 752,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 194
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 7,
+      "model": "flash",
+      "key": "conflict",
+      "answer": {
+        "choice": "conflict"
+      },
+      "ms": 1052,
+      "cost": 0.0002126,
+      "usage": {
+        "promptTokenCount": 617,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 628,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 529
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 8,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9769863010913429,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.013872474849739072,
+          "unseen": 0.9769863010913429,
+          "match": 0.009141224058918098
+        },
+        "type": "choice"
+      },
+      "ms": 386,
+      "cost": 7.52e-05,
+      "usage": {
+        "total_tokens": 752,
+        "total_input_tokens": 752,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 194
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 8,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 978,
+      "cost": 0.0002151,
+      "usage": {
+        "promptTokenCount": 617,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 629,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 529
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 9,
+      "model": "decision",
+      "key": "match",
+      "answer": {
+        "confidence": 0.9874612683600671,
+        "choice": "match",
+        "probabilities": {
+          "unseen": 0.006410761544751432,
+          "match": 0.9874612683600671,
+          "conflict": 0.006127970095181627
+        },
+        "type": "choice"
+      },
+      "ms": 580,
+      "cost": 7.54e-05,
+      "usage": {
+        "total_tokens": 754,
+        "total_input_tokens": 754,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 196
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 9,
+      "model": "flash",
+      "key": "match",
+      "answer": {
+        "choice": "match"
+      },
+      "ms": 945,
+      "cost": 0.0002132,
+      "usage": {
+        "promptTokenCount": 619,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 630,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 531
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 10,
+      "model": "decision",
+      "key": "conflict",
+      "answer": {
+        "confidence": 0.989865842603529,
+        "choice": "conflict",
+        "probabilities": {
+          "unseen": 0.004777661267186756,
+          "conflict": 0.989865842603529,
+          "match": 0.005356496129284201
+        },
+        "type": "choice"
+      },
+      "ms": 759,
+      "cost": 7.54e-05,
+      "usage": {
+        "total_tokens": 754,
+        "total_input_tokens": 754,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 196
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 10,
+      "model": "flash",
+      "key": "conflict",
+      "answer": {
+        "choice": "conflict"
+      },
+      "ms": 1058,
+      "cost": 0.0002132,
+      "usage": {
+        "promptTokenCount": 619,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 630,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 531
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 11,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9698547553992971,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.018493406381507344,
+          "unseen": 0.9698547553992971,
+          "match": 0.01165183821919559
+        },
+        "type": "choice"
+      },
+      "ms": 426,
+      "cost": 7.54e-05,
+      "usage": {
+        "total_tokens": 754,
+        "total_input_tokens": 754,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 162
+          },
+          {
+            "modality": "image",
+            "tokens": 396
+          },
+          {
+            "modality": "audio",
+            "tokens": 196
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 11,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 1087,
+      "cost": 0.0002157,
+      "usage": {
+        "promptTokenCount": 619,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 631,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 531
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 88
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 12,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9378050082850053,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.03519538780310422,
+          "unseen": 0.9378050082850053,
+          "match": 0.02699960391189049
+        },
+        "type": "choice"
+      },
+      "ms": 141,
+      "cost": 1.51e-05,
+      "usage": {
+        "total_tokens": 151,
+        "total_input_tokens": 151,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 151
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 12,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 512,
+      "cost": 4.78e-05,
+      "usage": {
+        "promptTokenCount": 101,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 108,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 101
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 13,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9411430360602148,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.032344870292306385,
+          "match": 0.026512093647478828,
+          "unseen": 0.9411430360602148
+        },
+        "type": "choice"
+      },
+      "ms": 132,
+      "cost": 1.49e-05,
+      "usage": {
+        "total_tokens": 149,
+        "total_input_tokens": 149,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 13,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 493,
+      "cost": 5.97e-05,
+      "usage": {
+        "promptTokenCount": 99,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 111,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 99
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 14,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9564072402353292,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.022015048079404693,
+          "match": 0.021577711685266,
+          "unseen": 0.9564072402353292
+        },
+        "type": "choice"
+      },
+      "ms": 156,
+      "cost": 1.49e-05,
+      "usage": {
+        "total_tokens": 149,
+        "total_input_tokens": 149,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 14,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 467,
+      "cost": 5.97e-05,
+      "usage": {
+        "promptTokenCount": 99,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 111,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 99
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "case": 15,
+      "model": "decision",
+      "key": "unseen",
+      "answer": {
+        "confidence": 0.9197592588037523,
+        "choice": "unseen",
+        "probabilities": {
+          "conflict": 0.04701343030753059,
+          "unseen": 0.9197592588037523,
+          "match": 0.03322731088871714
+        },
+        "type": "choice"
+      },
+      "ms": 141,
+      "cost": 1.49e-05,
+      "usage": {
+        "total_tokens": 149,
+        "total_input_tokens": 149,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    {
+      "case": 15,
+      "model": "flash",
+      "key": "unseen",
+      "answer": {
+        "choice": "unseen"
+      },
+      "ms": 688,
+      "cost": 5.97e-05,
+      "usage": {
+        "promptTokenCount": 99,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 111,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 99
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    }
+  ],
+  "method": "Synthetic six-second MP4 clips. Each file checked once per API using the same question and options, alternating order. Decision 2 and Gemini 3.5 Flash-Lite (minimal thinking and structured JSON). Controls used the four scripts alone. Standard USD list prices on 17 December 2026. No transcription cost. Latencies include networking."
+}

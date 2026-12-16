@@ -1,55 +1,61 @@
 import { readFileSync } from 'node:fs';
 
-const study = new URL('../examples/gemini-decision-smoke/slides-direct.json', import.meta.url);
-const { cases } = JSON.parse(readFileSync(study, 'utf8'));
-const choices = { supports: 'Supports it', conflicts: 'Contradicts it', insufficient: 'Can’t tell' };
-const labels = { supports: 'Supports', conflicts: 'Conflicts', insufficient: 'Insufficient evidence' };
+const source = new URL('../docs/gemini-decision/assets/results.json', import.meta.url);
+const { results } = JSON.parse(readFileSync(source, 'utf8'));
+const answer = results.find(r => r.model === 'decision' && r.cond === 'pair' && r.b === 0 && r.a === 0).answer;
+if (answer.choice !== 'many') throw new Error('Recheck the opening puzzle against the study.');
 
-// Case number in the study, our reading, then one possible editorial action.
-const clips = [
-  [2, 'May rose by ten cases. Ten divided by April’s 40 is a 25% increase.', 'Mark this clip for replay so the presenter can correct the percentage.'],
-  [6, 'Cases closed went up. The chart says nothing about how many people did the work.', 'Ask for staffing figures before accepting or challenging the claim.'],
-  [7, 'The speaker corrects the first sentence. East finished one case ahead of West.', 'Leave the corrected claim alone. Flagging the first sentence would waste the editor’s time.'],
-  [0, 'South closed 58 cases and North closed 42. The difference is 16.', 'Keep the comparison.'],
-  [1, 'Chat led email by four cases. The speaker reversed the order.', 'Mark the clip to check which channel led.'],
-  [3, 'West closed 60 cases, twice East’s 30.', 'Keep the comparison.'],
-  [5, 'Chat closed 20 fewer cases than phone. That’s a quarter of 80.', 'Keep the percentage.'],
-  [4, 'A count of closed cases tells us nothing about time per case.', 'Ask for the handling times for both months.']
-];
-
-const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-
-function panel([id, reason, action], index) {
-  const { image, alt, narration, rounds } = cases[id];
-  const { decision, high, low } = rounds[0];
-  const { choice, confidence } = decision.answer;
-  return `<section class="gd-clip" aria-label="Clip ${index + 1}">
-    <div class="gd-bar" tabindex="-1"><strong>Clip ${index + 1} of ${clips.length}</strong> Judge the final claim</div>
-    <div class="gd-pair">
-      <img src="assets/${escape(image)}" width="960" height="540" alt="${escape(alt)}">
-      <div><div class="gd-quote">“${escape(narration)}”</div>
-        <button type="button" data-gd-voice hidden>Hear in a browser voice</button>
-      </div>
-    </div>
-    <div class="gd-choices" role="group" aria-label="What does the chart tell you?" hidden>
-      ${Object.entries(choices).map(([key, label]) => `<button type="button" data-gd-answer="${key}" aria-pressed="false">${label}</button>`).join('')}
-    </div>
-    <details data-gd-result data-choice="${choice}">
-      <summary>Compare the answers</summary>
-      <div role="status"></div>
-      <p><strong>Gemini Decision 2 · ${labels[choice]} · ${(confidence * 100).toFixed(1)}%</strong></p>
-      <p><strong>Our reading.</strong> ${reason}</p>
-      <p><strong>What an editor could do.</strong> ${action}</p>
-      <p class="gd-note">We supplied the chart and matching audio clip. Gemini judged the claim. The app needs to keep the clip’s start time to place a marker. Gemini didn’t search a recording for that moment.</p>
-      <p class="gd-note">Round 1 · Gemini 4 Neon chose “${labels[high.answer.label]}” on High and “${labels[low.answer.label]}” on Low.</p>
-    </details>
-  </section>`;
+function lessonAnswers(rows) {
+  const lookup = {};
+  for (const row of rows) {
+    if (!['pair', 'scriptImage'].includes(row.cond)) continue;
+    const entry = lookup[row.b + '-' + row.a] ??= { key: row.key };
+    entry[row.cond === 'pair' ? row.model : 'script'] = row.answer.choice;
+  }
+  if (Object.keys(lookup).length !== 32 || Object.values(lookup).some(x => !x.decision || !x.flash || !x.script))
+    throw new Error('Incomplete listening game data');
+  return lookup;
 }
 
 export function enhance(html) {
+  const alternate = JSON.parse(readFileSync(new URL('alternate.json', source), 'utf8'));
+  const data = JSON.stringify({ a: lessonAnswers(results), alt: lessonAnswers(alternate.results) });
+  html = html.replace('class="gd-explore"', `class="gd-explore" data-records="${data.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')}"`);
   const marker = /<!-- gemini-start -->[\s\S]*?<!-- gemini-end -->/;
   if (!marker.test(html)) throw new Error('Missing Gemini exercise markers');
-  return html.replace(marker, `<div class="gd-exercise">${clips.map(panel).join('')}
-    <div class="gd-nav" hidden><button type="button" data-gd-prev>← Back</button>
-    <button type="button" data-gd-next>Next clip →</button></div></div>`);
+  const names = ['Large red star', 'Blue moon', 'Small red star', 'Yellow sun'];
+  const buttons = names.map((name,i) => `<button type="button" aria-label="Tile ${i+1}, ${name}" aria-pressed="false"></button>`).join('');
+  return html.replace('<!-- cue-list -->', cueList()).replace(marker, `<section class="gd-game" aria-label="Try a listening lesson">
+    <div class="gd-top"><strong>“Tap the red star.”</strong>
+    <button type="button" data-gd-play hidden>Play the recording</button></div>
+    <div class="gd-board">
+      <img src="assets/b0.png" width="800" height="215" alt="A large red star, a blue moon, a smaller red star and a yellow sun.">
+      <div class="gd-tiles" role="group" aria-label="Tap the red star" hidden>${buttons}</div>
+    </div>
+    <div class="gd-live" role="status" aria-atomic="true">Which tiles fit? The lesson accepts only one.</div>
+    <details>
+      <summary>See what Gemini found</summary>
+      <p><b>Gemini Decision 2 chose “More than one”</b> (${(answer.probabilities.many*100).toFixed(1)}%). We sent the picture and a recording together. We kept the answer key to ourselves.</p>
+      <p><b>Our rule for the editor</b> · Set this puzzle aside for repair. A child could follow the instruction perfectly and still lose a point.</p>
+    </details>
+  </section>`);
+}
+
+// Use the recorded responses for each clip, including unknown answers.
+function cueList() {
+  const file = new URL('../docs/gemini-decision/assets/cues.json', import.meta.url);
+  const { clips, results } = JSON.parse(readFileSync(file, 'utf8'));
+  const groups = new Map();
+  for (const [index, clip] of clips.entries()) {
+    const labels = ['decision', 'flash'].map(model =>
+      results.find(row => row.clip === index && row.model === model).answer.choice
+    );
+    const links = groups.get(clip.text) || [];
+    const names = { one: 'One beep', two: 'Two beeps', silence: 'No beeps', 'quiet single': 'One quiet beep', 'quiet pair': 'Two quiet beeps', 'close pair': 'Two close beeps' };
+    links.push(`<li><a href="assets/${clip.name}">${names[clip.condition]}</a><span>${labels.join(' · ')}</span></li>`);
+    groups.set(clip.text, links);
+  }
+  return [...groups].map(([line, links]) =>
+    `<p><b>${line}</b></p><ul class="gd-cue-list">${links.join('')}</ul>`
+  ).join('');
 }

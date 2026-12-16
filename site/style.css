@@ -1017,3 +1017,5 @@ details summary {
   .gemini-decision + .guide-layout :is(th, td) { padding: 10px 6px; }
   .gemini-decision + .guide-layout td:last-child { white-space: nowrap; }
 }
+
+:is(#skills-decisions, .dm-read) .card .card-links {margin-top:auto; padding-top:5px;}
