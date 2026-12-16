@@ -202,7 +202,6 @@ If the information behind that decision changed tomorrow, how would we find out?
 <span id="where-would-the-evidence-come-from"></span>
 <h2 id="guides">Where would you like to try this?</h2>
 <p>Each guide below gives you a decision to make before you see what the model did. Each also comes with a skill, a set of instructions your coding assistant can use to help you build something similar.</p>
-<nav class="dm-paths" aria-label="Specialist guides">
-<a href="../pplx-decision/guide.md"><strong>You have a customer’s message. Which words matter?</strong>Pick the sentence that should trigger a review. See how a model can find the right words and still miss the problem. <b>Perplexity Decisions →</b></a>
-<a href="../gemini-decision/guide.md"><strong>You have a recording. Does the speaker agree with the chart?</strong>Listen to the claim and look at the slide. What would you miss if you gave the model only the transcript? <b>Gemini Decisions →</b></a>
+<nav aria-label="Specialist guides">
+<!-- specialist-cards -->
 </nav>

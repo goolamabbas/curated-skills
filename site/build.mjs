@@ -391,22 +391,28 @@ const details = skills.map((skill) => {
   return { ...skill, rel, md, intro };
 });
 
-function renderSkillCard(s) {
+function renderSkillCard(s, current = 'index.html') {
+  const href = relLink(current, `skills/${s.id}/index.html`);
   return `<article class="card">
     <p class="eyebrow">${esc(s.category)}</p>
-    <h3><a href="skills/${s.id}/index.html">${esc(s.name)}</a></h3>
+    <h3><a href="${href}">${esc(s.name)}</a></h3>
     <p class="card-hook">${esc(s.hook)}</p>
     <p>${esc(s.summary)}</p>
     <div class="sample-ask"><span>Try:</span> “${esc(s.sampleAsk)}”</div>
     <div class="card-links">
-      <a href="skills/${s.id}/index.html">Read guide &amp; examples <span aria-hidden="true">→</span></a>
+      <a href="${href}">Read guide &amp; examples <span aria-hidden="true">→</span></a>
     </div>
   </article>`;
 }
 
-const everydayCards = details.filter((s) => s.group === 'everyday').map(renderSkillCard).join('\n');
-const craftCards = details.filter((s) => s.group === 'craft').map(renderSkillCard).join('\n');
-const decisionCards = details.filter((s) => s.group === 'decisions').map(renderSkillCard).join('\n');
+const everydayCards = details.filter((s) => s.group === 'everyday').map(s => renderSkillCard(s)).join('\n');
+const craftCards = details.filter((s) => s.group === 'craft').map(s => renderSkillCard(s)).join('\n');
+function decisionCards(current) {
+  const cards = details
+    .filter(s => ['pplx-decision', 'gemini-decision'].includes(s.id))
+    .map(s => renderSkillCard(s, current));
+  return `<div class="cards cards-2">${cards.join('\n')}</div>`;
+}
 
 const zipDownloads = details
   .map(
@@ -515,9 +521,7 @@ const homeBody = `
     <span class="dm-link">Try this decision →</span></a>
     </section>
     <h3 class="dm-sub">Explore the specialist guides</h3>
-    <div class="cards cards-3">
-      ${decisionCards}
-    </div>
+    ${decisionCards('index.html')}
   </div>
 </section>
 
@@ -736,8 +740,7 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   // The event exercise uses native controls and paired panels written in HTML.
   if (source === introductionSource) {
     const guide = text.slice(text.indexOf('\n')).trim()
-      .replace(/href="\.\.\/(pplx-decision|gemini-decision)\/guide\.md"/g,
-        (_, id) => `href="${relLink(current, pageFor('docs/' + id + '/guide.md'))}"`);
+      .replace('<!-- specialist-cards -->', () => decisionCards(current));
     write(current, shell(title, `<article class="dm-read">
       <a class="dm-back" href="../index.html#skills-decisions">← Decision models and specialist guides</a>
       <h1 id="understanding-decision-models">${esc(title)}</h1>
