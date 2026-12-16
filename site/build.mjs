@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
+import { enhance as enhanceGemini } from './gemini-decision.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
@@ -73,9 +74,9 @@ const skills = [
     guideSource: 'docs/pplx-decision/guide.md',
     name: 'Perplexity Decisions',
     category: 'Text, spans & grounding',
-    hook: 'Turn context into structured judgments.',
+    hook: 'Can a model find the right words and still miss the problem?',
     summary:
-      'Build apps that route, score, rerank, and extract text spans with Perplexity’s Decisions API, and compare all four decision-model surfaces.',
+      'Pick the sentence that matters in a customer message, then see how four models handled the same report and review policy.',
     sampleAsk: 'Use the pplx-decision skill to assess this project',
   },
   {
@@ -86,7 +87,7 @@ const skills = [
     category: 'Native multimodal',
     hook: 'Does the narration agree with the slide?',
     summary:
-      'Try eight examples, compare Gemini Decision 2 with Gemini 4 Neon and see where a check belongs in your app.',
+      'Read or listen to a claim, check the chart and compare your judgment with Gemini’s. See how Decision 2 and Gemini 4 Neon performed on eight examples.',
     sampleAsk: 'Use the gemini-decision skill to check a narrated slide',
   },
   {
@@ -95,8 +96,8 @@ const skills = [
     guideSource: 'docs/exa-decision/guide.md',
     name: 'Exa Decisions',
     category: 'Search and compare',
-    hook: 'Which options meet your requirements?',
-    summary: 'Ask the same questions about each option, check the supporting passages and decide what needs review. Includes examples for chat and code.',
+    hook: 'Which venue would you call first?',
+    summary: 'See what a search can tell you about step-free access and why even a 100% score deserves a closer look.',
     sampleAsk: 'Which venues offer Saturday hire and step-free access? Show me the source for each finding.',
   },
 ];
@@ -132,40 +133,6 @@ const publishedMedia = new Map([
 const slides = JSON.parse(fs.readFileSync(path.join(root, 'examples/gemini-decision-smoke/slides-direct.json'), 'utf8')).cases;
 for (const { image } of slides) {
   publishedMedia.set(`examples/gemini-decision-smoke/${image}`, `skills/gemini-decision/assets/${image}`);
-}
-
-function slideExercise() {
-  const notes = [
-    '58 minus 42 is 16.',
-    'Chat led email by four cases.',
-    'Ten more cases on a base of 40 gives 10 ÷ 40, or 25%.',
-    '60 is twice 30.',
-    'Case counts tell us nothing about handling time.',
-    '20 fewer cases out of 80 is a quarter.',
-    'The chart gives no headcount.',
-    'The speaker corrects the first claim. East leads by one.'
-  ];
-  const labels = { supports: 'Supports', conflicts: 'Conflicts', insufficient: 'Insufficient evidence' };
-  const order = [2, 4, 7, 0, 1, 3, 5, 6];
-  const panels = order.map((id, i) => {
-    const { image, alt, narration, rounds } = slides[id];
-    const { decision, high, low } = rounds[0];
-    const claim = decision.answer;
-    return `<section data-case ${i ? 'hidden' : ''}>
-      <img src="assets/${esc(image)}" width="960" height="540" alt="${esc(alt)}">
-      <p class="spoken">“${esc(narration)}”</p>
-      <button type="button" data-speak hidden>Hear in a browser voice</button>
-      <details><summary>Compare the answers</summary>
-        <p><strong>${esc(labels[claim.choice])}.</strong> ${esc(notes[id])}</p>
-        <p>Round 1 · Decision 2 gave ${(claim.confidence * 100).toFixed(1)}% to “${esc(labels[claim.choice])}”. Gemini 4 Neon chose “${esc(labels[high.answer.label])}” on High and “${esc(labels[low.answer.label])}” on Low.</p>
-      </details>
-    </section>`;
-  });
-  return `<div class="slide-check">
-    <div class="slide-nav" hidden><button type="button" data-prev>← Back</button>
-      <strong aria-live="polite">1 of ${slides.length}</strong><button type="button" data-next>Next →</button></div>
-    ${panels.join('')}
-  </div>`;
 }
 
 const sources = [
@@ -673,7 +640,7 @@ for (const s of details) {
   const rendered = render(body, s.rel, current);
 
   if (s.id === 'gemini-decision') {
-    rendered.html = rendered.html.replace(/<!-- slides-start -->[\s\S]*?<!-- slides-end -->/, slideExercise());
+    rendered.html = enhanceGemini(rendered.html);
   }
 
   // Preserve previously shared section anchors across all guides.
@@ -698,29 +665,37 @@ for (const s of details) {
   }
 
   const tocLinks = rendered.toc.map((x) => `<a href="#${x.id}">${x.label}</a>`).join('');
-  const heroActions =
-    s.id === 'gemini-decision'
-      ? `<a class="text-link" href="#where-would-it-fit-in-your-app">Build the workflow ↓</a>
-         <a class="text-link" href="#install-this-skill">Install the skill ↓</a>`
-      : s.id === 'pplx-decision'
-      ? `<a class="button" href="#what-is-a-decision-model">Start with the primer <span aria-hidden="true">↓</span></a>
-         <a class="text-link" href="#choose-a-starting-point">Choose a prompt <span aria-hidden="true">↓</span></a>
-         <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>`
-      : `<a class="button" href="#try-it">Copy a prompt <span aria-hidden="true">↓</span></a>
+  const decisionGuide = s.group === 'decisions';
+  const builderTarget = {
+    'gemini-decision': 'where-would-it-fit-in-your-app',
+    'pplx-decision': 'choose-a-starting-point',
+    'exa-decision': 'build-a-workflow',
+  }[s.id];
+  const heroActions = decisionGuide
+    ? `<a href="#${builderTarget}">${s.id === 'pplx-decision' ? 'Choose a prompt' : 'Build a workflow'} ↓</a>
+       <a href="#install-this-skill">Install ↓</a>`
+    : `<a class="button" href="#try-it">Copy a prompt <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="${releaseBase}/${s.id}.zip">Download ${s.id}.zip <span aria-hidden="true">↓</span></a>`;
 
   const introHtml = inlineMd.parseInline(s.intro);
   const introPlain = stripTags(introHtml);
+  const header = decisionGuide
+    ? `<div class="breadcrumb"><a href="../../index.html#skills-decisions">← Decision guides</a> / <a href="${relLink(current, introductionPage)}">Understanding Decision Models</a></div>
+       <header class="decision-hero ${s.id}">
+         <h1>${esc(s.name)}</h1>
+         <div class="decision-links">${heroActions}</div>
+         <p>${introHtml}</p>
+       </header>`
+    : `<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
+       <header class="guide-hero">
+         <p class="eyebrow">${esc(s.category)}</p>
+         <h1>${esc(s.name)}</h1>
+         <p class="lead">${introHtml}</p>
+         <div class="actions">${heroActions}</div>
+       </header>`;
   const content = `
-<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
-<header class="guide-hero${s.id === 'gemini-decision' ? ' slide-hero' : ''}">
-  <p class="eyebrow">${esc(s.category)}</p>
-  <h1>${esc(s.name)}</h1>
-  <p class="lead">${introHtml}</p>
-  <div class="actions">${heroActions}</div>
-  ${s.group === 'decisions' ? `<p>New to decision models? <a href="${relLink(current, introductionPage)}">Read Understanding Decision Models</a>.</p>` : ''}
-</header>
+${header}
 <div class="guide-layout">
   <aside class="toc" aria-label="On this page">
     <p>In this guide</p>
@@ -788,9 +763,13 @@ write(
   )
 );
 
-for (const name of ['style.css', 'app.js', 'og-card.png']) {
-  write(name, fs.readFileSync(path.join(root, 'site', name)));
+// Keep the shared script and stylesheet URLs stable for existing pages.
+for (const name of ['style.css', 'app.js']) {
+  const extension = path.extname(name);
+  const parts = [name, 'pplx-decision' + extension, 'gemini-decision' + extension];
+  write(name, parts.map(file => fs.readFileSync(path.join(root, 'site', file), 'utf8')).join('\n'));
 }
+write('og-card.png', fs.readFileSync(path.join(root, 'site', 'og-card.png')));
 
 write(
   'favicon.svg',

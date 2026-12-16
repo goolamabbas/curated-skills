@@ -1,41 +1,75 @@
 # Exa Decisions
 
-**What if a search engine could make a judgment?** Imagine asking it to find a venue’s hire page and, in the same search, tell you whether that page says guests can reach your meeting room without climbing stairs.
+**Which venue would you call first?** You’re planning a workshop. Guests need a step-free route to the room. You have 30 venues to check. What if the search engine could take a first pass at each one?
 
 ## Try a room search
 
-You’re planning a workshop. You have 30 rooms on a list and one requirement that could rule out any of them. Guests must be able to get from the street to the room without using steps.
+With [Exa Decisions](https://exa.ai/docs/search/decisions), your assistant can send a question along with its search terms. **The judgment comes back with the search results.**
 
-You might already ask an AI assistant to check all 30. So what caught my attention about [Exa Decisions](https://exa.ai/docs/search/decisions)?
+We ran one search per room on 15 December 2026. We named a particular page each time. Exa estimates the probability of “yes” using highlights across the search results, even when you ask about just one page.
 
-Normally, I’d expect the search engine to find the pages and my assistant to read them and make a judgment. **Here, the judgment comes back with the search results.** Your assistant can send two things together.
+> Does the page document a step-free route from the public entrance to this room?
 
-- **What to look for** — Conway Hall London Russell Room entrance access steps lift restrictions
-- **What to decide** — Does the page document a step-free route from the public entrance to this room?
-
-For each search, Exa gives a probability for “yes”. Here’s what came back when we asked the same question in three separate searches on 15 December 2026. We checked each venue’s page ourselves.
-
-| Room and probability of “yes” | What the page said |
+| Room | Exa’s probability of “yes” |
 | --- | --- |
-| [Russell Room, Conway Hall](https://www.conwayhall.org.uk/russellroom/) **96.5%** | Ground floor, with a shallow ramp for wheelchair access. |
-| [Centenary Room, Oxford Careers](https://www.ox.ac.uk/careers/what-we-offer/room-hire-and-event-spaces) **26.5%** | It lists seating capacities but leaves the route unexplained. |
-| [Fletcher Room, Trinity College Oxford](https://www.trinity.ox.ac.uk/meeting-rooms) **0.5%** | The only way down to the room is by stairs. |
+| Russell Room, Conway Hall | **96.5%** |
+| Centenary Room, Oxford Careers | **26.5%** |
+| Fletcher Room, Trinity College Oxford | **0.5%** |
 
-Which venue would you call first? I’d call about the **Centenary Room**. The Russell Room page describes a route. The Fletcher Room page rules it out. One phone call could change where the Centenary Room ends up on the list.
+<details>
+<summary>Check the three venue pages and choose whom to call</summary>
+
+- [Russell Room](https://www.conwayhall.org.uk/russellroom/) is on the ground floor with a shallow ramp for wheelchair access.
+- The [Centenary Room listing](https://www.ox.ac.uk/careers/what-we-offer/room-hire-and-event-spaces) gives seating capacities but leaves the route unexplained.
+- [Fletcher Room](https://www.trinity.ox.ac.uk/meeting-rooms) is on a lower level accessible only by stairs.
+
+I’d call **Oxford Careers**. One question could change whether the Centenary Room stays on the list. “Can guests get from the public entrance to the room without using any steps?”
+
+</details>
+
+A booking app could put the two low scores at the top of your review list. **The numbers help you decide what to check first. The venue’s words tell you whom to call.** A missing detail is worth a phone call. A clear statement that stairs are unavoidable settles the question.
 
 ## Why did 100% need a second look?
 
-For a fourth room, the Brockway Room, we asked whether [Conway Hall’s venue overview](https://www.conwayhall.org.uk/venue-hire/) documented step-free access. Exa came back with **100%**.
+Imagine you’re editing a venue directory. You want to write that Conway Hall’s venue hire overview confirms step-free access to the Brockway Room.
 
-The overview wasn’t even in the search results. When we opened it ourselves, it described the room but said nothing about the route. A [separate access page](https://www.conwayhall.org.uk/visit-us/access/) in the results explicitly listed step-free access from the street.
+We asked the same question about that overview. Exa returned **100%** alongside seven results. Would you publish the claim?
 
-An **organiser** can use that access page to keep the room in contention. An **editor** checking the venue overview has just found something to add. The same search helped both people, but the number alone would have misled the editor.
+<details>
+<summary>Which page supports the claim?</summary>
+
+The overview was missing from all seven results. We opened it separately.
+
+| [Venue hire overview](https://www.conwayhall.org.uk/venue-hire/) | [Access page](https://www.conwayhall.org.uk/visit-us/access/) |
+| --- | --- |
+| Checked separately | Returned in the search |
+| “The Brockway Room is perfect for meetings, lectures and exhibitions” | “Brockway Room (street access, step-free)” |
+| The overview gives no route to the room. | This page gives the detail we need. |
+
+As an **organiser**, I’d keep the room on my list. As an **editor**, I’d change the attribution to “Conway Hall’s access page lists step-free street access to the Brockway Room.”
+
+<details>
+<summary>Inspect the seven results in order</summary>
+
+1. [Access](https://www.conwayhall.org.uk/visit-us/access/)
+2. [Brockway Room](https://www.conwayhall.org.uk/brockwayroom/)
+3. [Frequently asked questions](https://www.conwayhall.org.uk/about-us/faqs/)
+4. [Getting to Conway Hall](https://www.conwayhall.org.uk/visit-us/getting-to-conway-hall/)
+5. [Venue hire rates (PDF)](https://www.conwayhall.org.uk/wp-content/uploads/2025/12/2026-Conway-Hall-Venue-Hire-Rates-1.pdf)
+6. [Kontekst Film Fest](https://www.conwayhall.org.uk/whats-on/event/kontekst-film-fest/)
+7. [Conway Hall Open House Tour](https://www.conwayhall.org.uk/whats-on/event/conway-hall-open-house-tour-2025/)
+
+</details>
+
+</details>
+
+The percentage alone can’t tell you which page supports a claim. When the source matters, check the address and read the passage.
 
 ## When to ask for a judgment
 
 If you have one page and want to know what it says, read it. In our small test across 12 rooms, ordinary search followed by reading the results did at least as well at checking what the specified pages said.
 
-What interests me is what happens when you repeat a question 30 times. An assistant can already read results and make a table. With Decisions, each search can also return an answer in a form that software can use immediately. A booking tool could put rooms with possible access problems at the top of a review list and show the organiser the passages to check.
+An assistant can already read results and make a table. What interests me about repeating a question 30 times is that a [booking app](#build-a-workflow) can read each answer directly from the search response and organise the work that follows.
 
 That raises a bigger question for search engines built for AI assistants. **How much of the work of evaluating what they find will happen during the search itself?**
 
@@ -86,9 +120,29 @@ Exa uses TypeSafe’s Jev model to evaluate highlights from the top results. Eac
 <details>
 <summary>How we checked the room examples</summary>
 
+For each access search we added “entrance access steps lift restrictions” to one of these room descriptions.
+
+- Conway Hall London Russell Room
+- University of Oxford Careers Centenary Room 56 Banbury Road
+- Trinity College Oxford Fletcher Room
+- Conway Hall London Brockway Room
+
 The four rooms featured here come from a 12-room comparison. For each example we used Exa’s Auto search through its REST API, limited the search to the operator’s domain and requested seven results. We named the exact page in the instructions and asked the same access question alongside other checks. We counted an explicit wheelchair ramp as support and a stairs-only route as evidence against. A general claim about the building left the room’s route unresolved.
 
 We compared the answers with the source pages and with ordinary search results read by two AI assistants. The examples illustrate how to interpret an answer. The comparison didn’t establish that adding judgments saves time or money.
+
+</details>
+
+### Try a different list
+
+A shop’s FAQ promises free returns. The product page says nothing about returns. Can you write “This product page promises free returns”? What would you check before buying?
+
+<details>
+<summary>Compare your answer</summary>
+
+I’d credit the FAQ and check whether this item is excluded. The product page alone leaves the question open.
+
+What list of your own would you check more often if the first pass came back with the search? Which mistake would you want to catch by hand?
 
 </details>
 
@@ -137,6 +191,8 @@ Exa can also return a choice among options or a rating on a scale. The [search f
 <summary>Set up the search and save the evidence in your app</summary>
 
 Start with one search per subject. Specify shared source rules in `decisions.decisionPrompt` and individual checks in `decisions.questions`. A domain filter narrows retrieval. Your code must still check the returned URLs, follow legitimate redirects and verify the passage for each important decision.
+
+For the access check, name the question `access` and use the yes/no type `noul`. Read `decisions.answers.access.noul` when present. A value of 0.265 means 26.5%. Keep a missing answer separate from zero.
 
 For a fictional venue, Riverside Centre, your application might keep a record like this.
 

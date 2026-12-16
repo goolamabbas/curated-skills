@@ -10,6 +10,10 @@ The build generates guide, supporting reference, license, and attribution pages 
 
 To package per-skill release ZIPs and `SHA256SUMS` into `dist/` (gitignored) before publishing a GitHub Release, run `python3 scripts/package-skills.py` from the repository root.
 
+The optional introduction at `docs/understanding-decision-models/guide.md` builds to `understanding-decision-models/index.html`. Each specialist guide links back to it. Keep the first paragraph after each skill guide title on its own, as it supplies the header and page description.
+
+The build appends scoped Perplexity and Gemini styles and scripts to the common site files. The Gemini renderer in `gemini-decision.mjs` uses recorded answers from `slides-direct.json`. Preserve the fallback between the Gemini markers for Markdown readers. When testing, try both Perplexity choices and all eight Gemini clips, then check that the answers remain readable with scripts disabled.
+
 The long-form decision-model reader pages live under `docs/`:
 - `docs/pplx-decision/guide.md`, `docs/pplx-decision/model-comparison.md`, and `docs/pplx-decision/worked-example.md`
 - `docs/gemini-decision/guide.md`

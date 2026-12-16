@@ -1,28 +1,35 @@
 # Gemini Decisions
 
-“May was up ten percent.” Could your recording app catch a mistake like this before the video goes live?
+Could your recording app tell you which moments deserve a replay?
 
 <span id="why-gemini-decision-1-stands-out"></span>
+<span id="would-you-flag-this-slide"></span>
 
-## Would you flag this slide?
+## Does the chart back up the speaker?
 
-<!-- slides-start -->
+<!-- gemini-start -->
 
 ![Cases closed in April, 40, and May, 50](../../examples/gemini-decision-smoke/chart-2.png)
 
 > “May was up ten percent from April.”
 
-<!-- slides-end -->
+<details>
+<summary>Check the claim</summary>
 
-On the first slide, ten more cases on a base of 40 means a **25% increase**. Imagine seeing a marker on the recording timeline that takes you straight to the sentence worth checking.
+Ten more cases on a base of 40 means a **25% increase**. Gemini gave *conflicts* 98.3%. An editor could mark the clip for a correction.
 
-You can already ask a multimodal language model to listen to a recording and explain mistakes. But what does your app need to put that marker in the right place?
+</details>
+
+<!-- gemini-end -->
 
 ## What is a decision model?
 
-Give a decision model a question and the possible answers. For a multiple-choice question it returns a probability for each answer. Here the question is **“Does the chart support the speaker’s final claim?”** The choices are *supports*, *conflicts* and *insufficient evidence*.
+A decision model answers a question using evidence you supply. We gave [Gemini Decision 2](https://aistudio.google.com/docs/models/gemini-decision-2) each chart image and its matching audio clip together, without a transcript or a description of the bars. We asked it to judge the speaker’s **final claim**, including any correction.
 
-We sent [Gemini Decision 2](https://aistudio.google.com/docs/models/gemini-decision-2) the slide image and the audio together. We supplied neither a transcript nor a description of the bars. It gave **98.3%** to *conflicts*. The arithmetic above is our explanation. Here’s the part of the response your app could use, rounded.
+Gemini returned a choice and probabilities for all three answers. We wrote the explanations. Your app could put likely contradictions first in a replay queue and send claims the chart can’t settle to someone who can find another source.
+
+<details>
+<summary>See the first clip’s choice and probabilities, rounded</summary>
 
 ```json
 {
@@ -35,13 +42,13 @@ We sent [Gemini Decision 2](https://aistudio.google.com/docs/models/gemini-decis
 }
 ```
 
-Why have a third choice? Suppose the presenter says the team got smaller in May. A chart of cases closed tells us nothing about headcount. An editor needs a source for that claim. Correcting the percentage and asking for a source are different jobs.
+</details>
 
 ## Would a regular LLM do as well?
 
 **Both models caught the same two mistakes. What changed was the cost of checking every slide.**
 
-We sent the same eight charts and recordings directly to Google’s APIs, three times each. Gemini Decision 2 and Gemini 4 Neon on both High and Low matched all eight labels in every round. All three put the two contradictions first.
+We sent the same eight charts and synthetic recordings directly to Google’s APIs, three times each. Gemini Decision 2 and Gemini 4 Neon on both High and Low matched all eight labels in every round. All three put the two contradictions first.
 
 | Model | Median time per slide | Average cost for eight |
 | --- | ---: | ---: |
@@ -49,7 +56,7 @@ We sent the same eight charts and recordings directly to Google’s APIs, three 
 | Gemini 4 Neon High | 5.45 s | $0.07169 |
 | Gemini 4 Neon Low | 4.88 s | $0.06160 |
 
-For one presentation, that’s about seven cents saved over Neon High. **The wait may matter more.** Imagine rehearsing a talk. A marker that appears in under a second can catch you while you’re still looking at the chart. Five seconds later you might be on the next slide.
+For one presentation, that’s about seven cents saved over Neon High. **The wait may matter more.** Could a rehearsal app flag a slip while the chart is still on screen? **We timed the API calls with the clips already paired.** A live app has to wait for a speaker to finish or correct a claim and match it to the slide. We haven’t measured that delay or how often a flag would interrupt someone needlessly.
 
 That suggests a useful division of work. Have Decision 2 check each slide. When the presenter clicks a marker, ask a generative model to explain the discrepancy or suggest a correction. If you already generate feedback on every slide, first measure the extra cost of asking for a flag in that same call.
 
@@ -74,7 +81,7 @@ Start by finding a place where your code already asks an LLM a question and then
 
 For the presentation tool, I'd build a review queue like this.
 
-1. **Pair the evidence.** Save the slide and the audio between slide changes with their timestamps. Flag missing or misaligned inputs before scoring.
+1. **Pair the evidence.** Save the slide and the audio between slide changes with their timestamps. Before calling the API, check that both files exist, contain data and cover the same moment. If a file is missing or misaligned, recover it first. Keep the timestamp in your app so it can place a marker at the start of the clip.
 2. **Ask about the claim.** Send one pair per request. If a speaker corrects herself, judge the last version. Split unrelated claims so a correct statement can't hide a mistake.
 3. **Give the editor a useful next step.** Sort possible contradictions by the probability of *conflicts*. Put unsupported claims in a separate list for sourcing. Let the editor replay the original before making a change.
 
@@ -94,7 +101,11 @@ import { readFileSync } from 'node:fs';
 
 const key = process.env.GEMINI_API_KEY;
 if (!key) throw new Error('Set GEMINI_API_KEY first');
-const data = file => readFileSync(file).toString('base64');
+const data = file => {
+  const bytes = readFileSync(file);
+  if (!bytes.length) throw new Error(`Empty file: ${file}`);
+  return bytes.toString('base64');
+};
 const criteria = {
   supports: 'The slide establishes the final claim.',
   conflicts: 'The slide establishes that the final claim is wrong.',
@@ -138,6 +149,17 @@ A shopper sends a [photo of a cracked blue mug](../../examples/gemini-decision-s
 We asked three questions together. What did the caller finally want? Was the product damaged? Did the photo match the order? Gemini picked replacement, visible damage and a mismatch. Changing just the order to blue resolved the mismatch. Changing only the recording on that blue order switched the requested remedy to a refund.
 
 Then we removed the order. Even with “unknown” available, **Gemini picked “consistent” at 68.9%**. The app already knows whether it fetched an order. Make that check in code before asking the model to compare colours. [Recorded return checks](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/returns.json)
+
+Try a different recording. A product video shows a lamp shining brightly. The narrator promises twelve hours of battery life. What would you ask for before publishing that claim?
+
+<details>
+<summary>Compare your next step</summary>
+
+I’d ask for a timed battery test at that brightness. The clip shows the lamp working for a moment. It leaves the duration open.
+
+Think of a recording you usually skim. What would you check throughout it? What would you do differently if the recording couldn’t settle the question?
+
+</details>
 
 <span id="schema-confidence-gotchas-to-remember"></span>
 

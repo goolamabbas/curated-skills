@@ -48,44 +48,13 @@ function revealAnchor() {
   let parent = el.parentElement;
   while (parent) {
     if (parent.tagName === 'DETAILS') parent.open = true;
+    if (parent.matches('.pplx-case [data-results]')) {
+      parent.hidden = false;
+      parent.closest('.pplx-case').querySelector('[data-policy]').hidden = false;
+    }
     parent = parent.parentElement;
   }
 }
 
 window.addEventListener('hashchange', revealAnchor);
-revealAnchor();
-
-const exercise = document.querySelector('.slide-check');
-if (exercise) {
-  const cards = [...exercise.querySelectorAll('[data-case]')];
-  const nav = exercise.querySelector('.slide-nav');
-  const speech = window.speechSynthesis;
-  let index = 0;
-  function show(next) {
-    speech?.cancel();
-    cards[index].hidden = true;
-    index = (next + cards.length) % cards.length;
-    cards[index].hidden = false;
-    cards[index].querySelector('details').open = false;
-    nav.querySelector('strong').textContent = (index + 1) + ' of ' + cards.length;
-  }
-  nav.hidden = false;
-  nav.querySelector('[data-prev]').onclick = () => show(index - 1);
-  nav.querySelector('[data-next]').onclick = () => show(index + 1);
-  if (speech && window.SpeechSynthesisUtterance) {
-    for (const card of cards) {
-      const play = card.querySelector('[data-speak]');
-      play.hidden = false;
-      play.onclick = () => {
-        speech.cancel();
-        const line = new SpeechSynthesisUtterance(card.querySelector('.spoken').textContent.slice(1, -1));
-        line.lang = 'en-US';
-        line.onerror = e => {
-          if (e.error !== 'canceled' && e.error !== 'interrupted') play.hidden = true;
-        };
-        speech.speak(line);
-      };
-    }
-    window.addEventListener('pagehide', () => speech.cancel());
-  }
-}
+window.addEventListener('DOMContentLoaded', revealAnchor);
