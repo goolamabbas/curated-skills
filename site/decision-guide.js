@@ -44,7 +44,13 @@
     });
     byId('count').textContent = (volume * 3).toLocaleString('en-US') + ' judgments a month';
     const extra = Number(model.dataset.false);
-    byId('performance').textContent = `In our test, ${model.text} flagged ${model.dataset.hit} of the 32 changes we wanted to catch and raised ${extra} false alert${extra === 1 ? '' : 's'}.`;
+    const hits = Number(model.dataset.hit);
+    const partial = hits - Number(model.dataset.correct);
+    byId('alert-count').textContent = `${model.text} flagged ${hits} of the 32 listings that needed attention. ` +
+      (extra ? `It also raised ${extra} false alert${extra === 1 ? '' : 's'}.` : 'It raised no false alerts.');
+    byId('alert-detail').textContent = partial
+      ? `On ${partial} of those ${hits} listings, it missed or misread at least one change we cared about. The alert tells you where to look. Check the announcement before updating the listing.`
+      : 'On all 32, it identified every change we cared about. We’d still test it on our own listings before letting it update them automatically.';
   }
   for (const id of ['provider', 'volume']) byId(id).addEventListener('change', updateEstimate);
   updateEstimate();
