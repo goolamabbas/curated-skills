@@ -111,7 +111,10 @@ function list(dir) {
 
 const workedExampleSource = 'docs/pplx-decision/worked-example.md';
 const comparisonSource = 'docs/pplx-decision/model-comparison.md';
+const introductionSource = 'docs/understanding-decision-models/guide.md';
+const introductionPage = 'understanding-decision-models/index.html';
 const documentationPages = new Map([
+  [introductionSource, introductionPage],
   ['docs/pplx-decision/guide.md', 'skills/pplx-decision/index.html'],
   [comparisonSource, 'skills/pplx-decision/model-comparison.html'],
   [workedExampleSource, 'skills/pplx-decision/worked-example.html'],
@@ -529,7 +532,7 @@ const homeBody = `
   <div class="skill-group" id="skills-decisions">
     <div class="group-head">
       <h3>Decision models</h3>
-      <p>Which judgments in your app could you express as a fixed set of choices? Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>
+      <p><a href="${introductionPage}">Understanding Decision Models</a> starts with a question about your bookmarks. Then explore how to judge text, recordings and search results in the three guides below.</p>
     </div>
     <div class="cards cards-3">
       ${decisionCards}
@@ -716,6 +719,7 @@ for (const s of details) {
   <h1>${esc(s.name)}</h1>
   <p class="lead">${introHtml}</p>
   <div class="actions">${heroActions}</div>
+  ${s.group === 'decisions' ? `<p>New to decision models? <a href="${relLink(current, introductionPage)}">Read Understanding Decision Models</a>.</p>` : ''}
 </header>
 <div class="guide-layout">
   <aside class="toc" aria-label="On this page">
@@ -744,13 +748,16 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
 
   const comparison = source === comparisonSource;
   const example = source === workedExampleSource;
-  const readerPage = comparison || example;
+  const introduction = source === introductionSource;
+  const readerPage = introduction || comparison || example;
   const skillMatch = current.match(/^skills\/([^/]+)\//);
   const parentSkill = skillMatch ? skillById.get(skillMatch[1]) : undefined;
 
   const backPage = parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
   const backLabel = parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
-  const description = comparison
+  const description = introduction
+    ? 'Which of your bookmarked tutorials could a friend finish without installing anything? See how a decision model could help you check them all.'
+    : comparison
     ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 2, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
     : example
       ? 'An illustrative support workflow across Perplexity Standard, Flash, TypeSafe Jev, and Gemini Decision 1: define questions, interpret probabilities, and use code to route or review.'
