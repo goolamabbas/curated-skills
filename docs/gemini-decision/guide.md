@@ -39,20 +39,32 @@ Why have a third choice? Suppose the presenter says the team got smaller in May.
 
 ## Would a regular LLM do as well?
 
-**On these eight examples, yes.** We gave Gemini 4 Neon the same slide and recording for each case and asked for structured JSON. Both systems matched all eight labels we wrote beforehand. Both put the same two contradictions first. We ran Neon through Antigravity and Decision 2 through its API, so we can’t compare API speed or cost directly.
+**Both models caught the same two mistakes. What changed was the cost of checking every slide.**
 
-So why bother with a dedicated model? Look at what your application consumes. A recording tool might check every slide as you rehearse. It needs a way to sort possible problems. Only when you click a marker might you want a written explanation or a suggested edit.
+We sent the same eight charts and recordings directly to Google’s APIs, three times each. Gemini Decision 2 and Gemini 4 Neon on both High and Low matched all eight labels in every round. All three put the two contradictions first.
 
-Gemini Decisions lets you make that first check directly against text, images, audio, video and PDFs. You get scores for the alternatives in one response, with zero generated output tokens. A general model can produce JSON too. A number you ask it to write in that JSON has a different origin. Test both against examples you have labelled before trusting either to prioritise work.
+| Model | Median time per slide | Average cost for eight |
+| --- | ---: | ---: |
+| Decision 2 | 0.86 s | $0.00108 |
+| Gemini 4 Neon High | 5.45 s | $0.07169 |
+| Gemini 4 Neon Low | 4.88 s | $0.06160 |
+
+For one presentation, that’s about seven cents saved over Neon High. **The wait may matter more.** Imagine rehearsing a talk. A marker that appears in under a second can catch you while you’re still looking at the chart. Five seconds later you might be on the next slide.
+
+That suggests a useful division of work. Have Decision 2 check each slide. When the presenter clicks a marker, ask a generative model to explain the discrepancy or suggest a correction. If you already generate feedback on every slide, first measure the extra cost of asking for a flag in that same call.
 
 <details>
-<summary>What did we measure, and what did it cost?</summary>
+<summary>How we compared the APIs and calculated cost</summary>
 
-On 16 December 2026 we paired eight fictional bar charts with short synthetic recordings. Each pair had one final claim. We included a spoken correction and two claims the charts couldn't settle. Each Decisions request used one PNG and one WAV. Gemini 4 Neon Low used Antigravity’s file viewer in a fresh CLI session for each pair. We asked it for a label and a conflict estimate.
+On 16 December 2026 we ran 72 requests, one at a time from the same client. We rotated which configuration went first for each pair. Every request received the same PNG and WAV for that case, the same rules and the same three options. We supplied the right audio segment for each slide. Timing began after preparing the request and ended after reading and parsing the full response, including network time.
 
-Decision 2 used 10,773 input tokens across the eight requests. At [Google’s paid rate](https://aistudio.google.com/docs/pricing#gemini-decision-2) of $0.10 per million, that comes to **about $0.0011 for all eight**. Median time to read a full API response was 1.03 seconds. Neon's subscription sessions included agent startup and file access. We can't infer a relative API cost or speed from those sessions.
+Decision 2 returned the probability of each option with zero generated tokens. Neon returned structured JSON with a label and an estimate of the probability of a conflict. Both let us sort the cases. These examples can’t tell us how reliable those probabilities are on new recordings.
 
-These examples tell us little about noisy rooms, overlapping voices or dense slides. We supplied the right audio segment for each slide. Finding those segments in a long recording is a separate problem. The [test records and method](https://github.com/goolamabbas/curated-skills/tree/main/examples/gemini-decision-smoke) include all eight judgments.
+Decision 2 was faster in every matched pair. Times ranged from 0.49 to 1.28 seconds for Decision 2, 4.27 to 9.08 for Neon High and 3.90 to 22.73 for Neon Low. The exercise above shows the first round. Browser playback recreates the words of the synthetic recordings.
+
+Costs use returned token counts at [Google’s standard API prices](https://aistudio.google.com/docs/pricing). All three reported identical image and audio token counts for each pair. Neon High also used 6,155 thinking tokens and 721 answer tokens across 24 requests. Its total cost was 66.5 times Decision 2’s on these examples.
+
+We repeated eight simple examples, including a spoken correction and two claims the charts couldn’t settle. Try your own noisy rooms, overlapping voices and dense slides before choosing a model. [Inspect the 72 responses, timings and usage](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/slides-direct.json).
 
 </details>
 
@@ -159,6 +171,7 @@ Use gemini-decision to find one repeated judgment buried in an LLM
 response and one useful check we currently skip. Trace the actual code,
 identify the evidence available and tell me what should stay in ordinary
 code. Recommend the smallest comparison against our current approach.
+Plan a direct API comparison and estimate the cost of each approach.
 Keep this read-only and offline.
 ```
 

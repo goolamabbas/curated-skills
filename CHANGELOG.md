@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.8.6
+
+- Compare Gemini Decision 2 and Gemini 4 Neon High and Low across 72 direct API calls. The narrated charts show round one. Published timings and usage cover all three rounds.
+- The Gemini skill now checks that cost and latency comparisons measure the same work, including reasoning tokens and the cost of adding a check to an existing call.
+
 ## v0.8.5
 
 - Try eight narrated charts in the Gemini Decisions guide. Compare recorded Gemini Decision 2 and Gemini 4 Neon judgments and see how a publishing tool could flag a discrepancy.

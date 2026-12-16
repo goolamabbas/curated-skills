@@ -126,7 +126,7 @@ const publishedMedia = new Map([
   ['examples/gemini-decision-smoke/voicemail-urgent.m4a', 'skills/gemini-decision/assets/voicemail-urgent.m4a'],
 ]);
 
-const slides = JSON.parse(fs.readFileSync(path.join(root, 'examples/gemini-decision-smoke/slides.json'), 'utf8')).cases;
+const slides = JSON.parse(fs.readFileSync(path.join(root, 'examples/gemini-decision-smoke/slides-direct.json'), 'utf8')).cases;
 for (const { image } of slides) {
   publishedMedia.set(`examples/gemini-decision-smoke/${image}`, `skills/gemini-decision/assets/${image}`);
 }
@@ -145,15 +145,16 @@ function slideExercise() {
   const labels = { supports: 'Supports', conflicts: 'Conflicts', insufficient: 'Insufficient evidence' };
   const order = [2, 4, 7, 0, 1, 3, 5, 6];
   const panels = order.map((id, i) => {
-    const { image, alt, narration, decision, neon } = slides[id];
-    const claim = decision.answers.claim;
+    const { image, alt, narration, rounds } = slides[id];
+    const { decision, high, low } = rounds[0];
+    const claim = decision.answer;
     return `<section data-case ${i ? 'hidden' : ''}>
       <img src="assets/${esc(image)}" width="960" height="540" alt="${esc(alt)}">
       <p class="spoken">“${esc(narration)}”</p>
       <button type="button" data-speak hidden>Hear in a browser voice</button>
-      <details><summary>See both answers</summary>
+      <details><summary>Compare the answers</summary>
         <p><strong>${esc(labels[claim.choice])}.</strong> ${esc(notes[id])}</p>
-        <p>Decision 2 gave ${(claim.confidence * 100).toFixed(1)}% to “${esc(labels[claim.choice])}”. Gemini 4 Neon chose “${esc(labels[neon.label])}”.</p>
+        <p>Round 1 · Decision 2 gave ${(claim.confidence * 100).toFixed(1)}% to “${esc(labels[claim.choice])}”. Gemini 4 Neon chose “${esc(labels[high.answer.label])}” on High and “${esc(labels[low.answer.label])}” on Low.</p>
       </details>
     </section>`;
   });

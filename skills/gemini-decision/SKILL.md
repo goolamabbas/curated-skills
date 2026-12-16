@@ -26,7 +26,11 @@ user's stack, chosen model, provider restrictions and scope.
   [media and evaluation](references/multimodal-and-evaluation.md).
 - Compare with a general multimodal model returning structured JSON, especially
   if the app already needs a transcript or explanation. Recommend keeping it if
-  a separate scoring step adds little. Retrieve missing facts through permitted
+  a separate scoring step adds little. When comparing cost or speed, match
+  direct API calls or complete workflows on both sides. If one side is missing,
+  propose a bounded comparison before drawing conclusions. Follow the
+  [evaluation checklist](references/multimodal-and-evaluation.md).
+- Retrieve missing facts through permitted
   sources. Gemini Decisions evaluates the supplied input. For filtered web
   search with integrated judgments, see `exa-decision` when available.
 

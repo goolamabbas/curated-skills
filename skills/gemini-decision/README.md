@@ -2,7 +2,7 @@
 
 Find judgments inside existing LLM workflows and test whether Gemini Decision 2 can handle them directly. The skill helps design, implement and evaluate checks on text, photos, slides, recordings, video and PDFs. It also covers migration from Decision 1.
 
-The guide includes eight narrated slide checks and a comparison with Gemini 4 Neon. Installation supplies instructions. Live calls need separate API access.
+The guide includes eight narrated slide checks and a direct API comparison with Gemini 4 Neon High and Low covering verdicts, response time and cost. Installation supplies instructions. Live calls need separate API access.
 
 ## Install and use
 

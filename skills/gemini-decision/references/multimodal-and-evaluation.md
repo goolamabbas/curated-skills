@@ -37,10 +37,24 @@ Read this reference when building with PDFs, images, audio, or video on
    ordinary traffic, ambiguous/out-of-scope inputs, low-resolution edge cases,
    and adversarial inputs. Tune prompts, resolutions, and cutoffs on development
    cases, freeze the configuration, and evaluate on held-out cases.
-2. **Match the baseline.** Use the same files, labels and review capacity for
-   the existing workflow and the proposed one. A generated confidence estimate
-   in JSON and a returned probability need separate validation. Keep agent
-   startup and file handling separate from direct API latency.
+2. **Match the baseline.** For a proposed API replacement, call both APIs
+   directly. For a product comparison, measure both complete workflows,
+   including retrieval, file handling, tools and follow-up generation. If
+   an existing call already produces prose, measure the incremental cost of
+   adding a decision to it. Report unavailable comparisons as open.
+   - Fix the evidence, labels, policy, required output and review capacity.
+     Document differences such as native probabilities versus estimates
+     generated in JSON. Validate both on labelled examples.
+   - Match service tier, client, network path and concurrency where possible.
+     Record model versions, reasoning levels, token caps and media settings.
+     Rotate order across repeats. Time from the same start to the same finish,
+     such as sending a prepared request through parsing the complete response.
+     Keep first-token timing separate. Include slow calls and report failures.
+   - Use returned usage and dated rates. Split cached from uncached input and
+     include billable thinking and output exactly once. Count retries and tool
+     charges. Distinguish list-price estimates from invoices or subscription
+     usage. Show sample size, repeats, median, range and absolute costs alongside
+     ratios. Repeating a case does not increase the number of distinct examples.
 3. **Test changes one at a time.** For example, change the spoken claim while
    keeping the chart fixed. Swap the slide for a different period. Remove a
    file, reverse input order and include an unsupported claim. Test missing

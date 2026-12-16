@@ -1039,3 +1039,10 @@ details summary {
   .slide-check { padding: 10px; }
   .slide-check .spoken { font-size: 21px; }
 }
+
+/* Keep both timing and cost visible beside each model on narrow screens. */
+.slide-hero + .guide-layout .table-scroll table { min-width: 0; }
+@media (max-width: 540px) {
+  .slide-hero + .guide-layout :is(th, td) { padding: 10px 6px; }
+  .slide-hero + .guide-layout td:last-child { white-space: nowrap; }
+}
