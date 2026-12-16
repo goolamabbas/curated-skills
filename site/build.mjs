@@ -84,10 +84,10 @@ const skills = [
     guideSource: 'docs/gemini-decision/guide.md',
     name: 'Gemini Decisions',
     category: 'Native multimodal',
-    hook: 'Score text, images, audio, video, and PDFs in one pass.',
+    hook: 'Does the narration agree with the slide?',
     summary:
-      'Build multimodal apps with Google’s Gemini Decisions API (gemini-decision-1) for fast yes/no, choice, and rubric decisions without separate text-extraction or transcription steps.',
-    sampleAsk: 'Use the gemini-decision skill to build a multimodal triage demo',
+      'Try eight examples, compare Gemini Decision 2 with Gemini 4 Neon and see where a check belongs in your app.',
+    sampleAsk: 'Use the gemini-decision skill to check a narrated slide',
   },
   {
     id: 'exa-decision',
@@ -125,6 +125,44 @@ const publishedMedia = new Map([
   ['examples/gemini-decision-smoke/voicemail-routine.m4a', 'skills/gemini-decision/assets/voicemail-routine.m4a'],
   ['examples/gemini-decision-smoke/voicemail-urgent.m4a', 'skills/gemini-decision/assets/voicemail-urgent.m4a'],
 ]);
+
+const slides = JSON.parse(fs.readFileSync(path.join(root, 'examples/gemini-decision-smoke/slides.json'), 'utf8')).cases;
+for (const { image } of slides) {
+  publishedMedia.set(`examples/gemini-decision-smoke/${image}`, `skills/gemini-decision/assets/${image}`);
+}
+
+function slideExercise() {
+  const notes = [
+    '58 minus 42 is 16.',
+    'Chat led email by four cases.',
+    'Ten more cases on a base of 40 gives 10 ÷ 40, or 25%.',
+    '60 is twice 30.',
+    'Case counts tell us nothing about handling time.',
+    '20 fewer cases out of 80 is a quarter.',
+    'The chart gives no headcount.',
+    'The speaker corrects the first claim. East leads by one.'
+  ];
+  const labels = { supports: 'Supports', conflicts: 'Conflicts', insufficient: 'Insufficient evidence' };
+  const order = [2, 4, 7, 0, 1, 3, 5, 6];
+  const panels = order.map((id, i) => {
+    const { image, alt, narration, decision, neon } = slides[id];
+    const claim = decision.answers.claim;
+    return `<section data-case ${i ? 'hidden' : ''}>
+      <img src="assets/${esc(image)}" width="960" height="540" alt="${esc(alt)}">
+      <p class="spoken">“${esc(narration)}”</p>
+      <button type="button" data-speak hidden>Hear in a browser voice</button>
+      <details><summary>See both answers</summary>
+        <p><strong>${esc(labels[claim.choice])}.</strong> ${esc(notes[id])}</p>
+        <p>Decision 2 gave ${(claim.confidence * 100).toFixed(1)}% to “${esc(labels[claim.choice])}”. Gemini 4 Neon chose “${esc(labels[neon.label])}”.</p>
+      </details>
+    </section>`;
+  });
+  return `<div class="slide-check">
+    <div class="slide-nav" hidden><button type="button" data-prev>← Back</button>
+      <strong aria-live="polite">1 of ${slides.length}</strong><button type="button" data-next>Next →</button></div>
+    ${panels.join('')}
+  </div>`;
+}
 
 const sources = [
   ...list(path.join(root, 'skills')).filter((f) => f.endsWith('.md')),
@@ -490,7 +528,7 @@ const homeBody = `
   <div class="skill-group" id="skills-decisions">
     <div class="group-head">
       <h3>Decision models</h3>
-      <p>Stop asking prose generators for brittle JSON when you just need a calibrated score. Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>
+      <p>Which judgments in your app could you express as a fixed set of choices? Three sibling playbooks covering supplied text &amp; spans (Perplexity), native audio/video/PDFs (Gemini), and live filtered web evidence (Exa).</p>
     </div>
     <div class="cards cards-3">
       ${decisionCards}
@@ -630,6 +668,10 @@ for (const s of details) {
   body = body.slice(s.intro.length).trim();
   const rendered = render(body, s.rel, current);
 
+  if (s.id === 'gemini-decision') {
+    rendered.html = rendered.html.replace(/<!-- slides-start -->[\s\S]*?<!-- slides-end -->/, slideExercise());
+  }
+
   // Preserve previously shared section anchors across all guides.
   const aliases =
     s.id === 'pplx-decision'
@@ -653,7 +695,10 @@ for (const s of details) {
 
   const tocLinks = rendered.toc.map((x) => `<a href="#${x.id}">${x.label}</a>`).join('');
   const heroActions =
-    s.id === 'pplx-decision'
+    s.id === 'gemini-decision'
+      ? `<a class="text-link" href="#where-would-it-fit-in-your-app">Build the workflow ↓</a>
+         <a class="text-link" href="#install-this-skill">Install the skill ↓</a>`
+      : s.id === 'pplx-decision'
       ? `<a class="button" href="#what-is-a-decision-model">Start with the primer <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="#choose-a-starting-point">Choose a prompt <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>`
@@ -665,7 +710,7 @@ for (const s of details) {
   const introPlain = stripTags(introHtml);
   const content = `
 <div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
-<header class="guide-hero">
+<header class="guide-hero${s.id === 'gemini-decision' ? ' slide-hero' : ''}">
   <p class="eyebrow">${esc(s.category)}</p>
   <h1>${esc(s.name)}</h1>
   <p class="lead">${introHtml}</p>
@@ -705,7 +750,7 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   const backPage = parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
   const backLabel = parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
   const description = comparison
-    ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 1, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
+    ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 2, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
     : example
       ? 'An illustrative support workflow across Perplexity Standard, Flash, TypeSafe Jev, and Gemini Decision 1: define questions, interpret probabilities, and use code to route or review.'
       : undefined;

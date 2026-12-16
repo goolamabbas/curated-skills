@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Opt-in live verification runner for Google Gemini Decisions API (gemini-decision-1).
+// Opt-in live verification runner for Google Gemini Decisions API (gemini-decision-2).
 //
 // Re-run whenever Google ships a newer Gemini Decisions model or when
 // docs/gemini-decision/ examples change, so published multimodal and text
@@ -7,21 +7,25 @@
 //
 // Usage:
 //   GEMINI_API_KEY=... node scripts/run-gemini-smoke.mjs
-//   node scripts/run-gemini-smoke.mjs --out examples/gemini-decision-smoke/smoke-results.json
+//   node scripts/run-gemini-smoke.mjs --out /tmp/gemini-check.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixturesDir = path.join(repoRoot, 'examples/gemini-decision-smoke');
+const MODEL = process.env.GEMINI_DECISION_MODEL || 'gemini-decision-2';
 const outIdx = process.argv.indexOf('--out');
+if (outIdx !== -1 && !process.argv[outIdx + 1]) throw new Error('Missing --out path.');
 const outPath =
   outIdx !== -1 && process.argv[outIdx + 1]
     ? path.resolve(process.argv[outIdx + 1])
-    : path.join(fixturesDir, 'smoke-results.json');
+    : path.join(fixturesDir, 'decision-2.json');
 
+if (MODEL !== 'gemini-decision-2' && outIdx === -1) {
+  throw new Error('Choose a separate --out file for other models.');
+}
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_DECISION_MODEL || 'gemini-decision-1';
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/decisions';
 
 if (!API_KEY) {

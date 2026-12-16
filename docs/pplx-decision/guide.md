@@ -253,7 +253,7 @@ Both Perplexity's optional grounding and Parallel's Decisions API share retrieve
 
 ### Instructions vs. criteria
 
-A useful mental model across decision-model APIs (Perplexity Decisions, TypeSafe/Jev, Parallel Decisions, and [Google Gemini Decision 1](../gemini-decision/guide.md)) is the split between `instructions` and `criteria`: **`instructions` frames the question** (what judgment or signal to look for in `state`—or `input` on Gemini), while **`criteria` defines the answer space and rubric** (what counts as `true`/`false`—`true_description`/`false_description` on Gemini—the allowed option keys and their meanings, or the ordered scoring levels).
+A useful mental model across decision-model APIs (Perplexity Decisions, TypeSafe/Jev, Parallel Decisions, and [Google Gemini Decisions](../gemini-decision/guide.md)) is the split between `instructions` and `criteria`: **`instructions` frames the question** (what judgment or signal to look for in `state`—or `input` on Gemini), while **`criteria` defines the answer space and rubric** (what counts as `true`/`false`—`true_description`/`false_description` on Gemini—the allowed option keys and their meanings, or the ordered scoring levels).
 
 | Type | Role of `instructions` | Role of `criteria` (Perplexity schema) |
 | --- | --- | --- |

@@ -1,0 +1,466 @@
+[
+  {
+    "id": "base",
+    "at": "2026-12-16T00:35:27.538Z",
+    "ms": 1159,
+    "response": {
+      "answers": {
+        "match": {
+          "confidence": 0.9857583564575897,
+          "choice": "consistent",
+          "probabilities": {
+            "conflict": 0.008219505099894067,
+            "consistent": 0.9857583564575897,
+            "unknown": 0.0060221384425160705
+          },
+          "type": "choice"
+        },
+        "damage": {
+          "confidence": 0.98938013953146,
+          "choice": "broken",
+          "probabilities": {
+            "broken": 0.98938013953146,
+            "intact": 0.006307448236416619,
+            "unknown": 0.00431241223212347
+          },
+          "type": "choice"
+        },
+        "wish": {
+          "confidence": 0.9863116372414427,
+          "choice": "replace",
+          "probabilities": {
+            "unknown": 0.005442615990139316,
+            "replace": 0.9863116372414427,
+            "refund": 0.008245746768418011
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 761,
+        "total_input_tokens": 761,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 271
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          },
+          {
+            "modality": "audio",
+            "tokens": 224
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "prepare replace"
+  },
+  {
+    "id": "refund",
+    "at": "2026-12-16T00:35:28.704Z",
+    "ms": 840,
+    "response": {
+      "answers": {
+        "match": {
+          "confidence": 0.9890021309028951,
+          "choice": "consistent",
+          "probabilities": {
+            "unknown": 0.00459254040847595,
+            "consistent": 0.9890021309028951,
+            "conflict": 0.00640532868862878
+          },
+          "type": "choice"
+        },
+        "damage": {
+          "confidence": 0.9881870100694733,
+          "choice": "broken",
+          "probabilities": {
+            "unknown": 0.005159080995809237,
+            "broken": 0.9881870100694733,
+            "intact": 0.006653908934717377
+          },
+          "type": "choice"
+        },
+        "wish": {
+          "confidence": 0.9935826285023523,
+          "choice": "refund",
+          "probabilities": {
+            "refund": 0.9935826285023523,
+            "replace": 0.0032759600742382766,
+            "unknown": 0.003141411423409386
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 802,
+        "total_input_tokens": 802,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 273
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          },
+          {
+            "modality": "audio",
+            "tokens": 263
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "prepare refund"
+  },
+  {
+    "id": "red",
+    "at": "2026-12-16T00:35:29.545Z",
+    "ms": 879,
+    "response": {
+      "answers": {
+        "damage": {
+          "confidence": 0.9876940681687916,
+          "choice": "broken",
+          "probabilities": {
+            "intact": 0.0064937896232785215,
+            "broken": 0.9876940681687916,
+            "unknown": 0.005812142207929846
+          },
+          "type": "choice"
+        },
+        "wish": {
+          "confidence": 0.9855751703690087,
+          "choice": "replace",
+          "probabilities": {
+            "replace": 0.9855751703690087,
+            "refund": 0.008807407901444594,
+            "unknown": 0.005617421729546904
+          },
+          "type": "choice"
+        },
+        "match": {
+          "confidence": 0.988342314635509,
+          "choice": "conflict",
+          "probabilities": {
+            "consistent": 0.006108852541330267,
+            "conflict": 0.988342314635509,
+            "unknown": 0.005548832823160645
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 761,
+        "total_input_tokens": 761,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 271
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          },
+          {
+            "modality": "audio",
+            "tokens": 224
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "review"
+  },
+  {
+    "id": "noPhoto",
+    "at": "2026-12-16T00:35:30.425Z",
+    "ms": 585,
+    "response": {
+      "answers": {
+        "wish": {
+          "confidence": 0.9834686904403033,
+          "choice": "replace",
+          "probabilities": {
+            "replace": 0.9834686904403033,
+            "refund": 0.00945171099527536,
+            "unknown": 0.007079598564421247
+          },
+          "type": "choice"
+        },
+        "match": {
+          "confidence": 0.5268819307822719,
+          "choice": "unknown",
+          "probabilities": {
+            "unknown": 0.5268819307822719,
+            "consistent": 0.1825521973571399,
+            "conflict": 0.2905658718605882
+          },
+          "type": "choice"
+        },
+        "damage": {
+          "confidence": 0.680866999741122,
+          "choice": "unknown",
+          "probabilities": {
+            "broken": 0.24301615199465415,
+            "intact": 0.07611684826422381,
+            "unknown": 0.680866999741122
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 493,
+        "total_input_tokens": 493,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 269
+          },
+          {
+            "modality": "audio",
+            "tokens": 224
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "request photo"
+  },
+  {
+    "id": "noVoice",
+    "at": "2026-12-16T00:35:31.011Z",
+    "ms": 693,
+    "response": {
+      "answers": {
+        "damage": {
+          "confidence": 0.9942992755940369,
+          "choice": "broken",
+          "probabilities": {
+            "broken": 0.9942992755940369,
+            "unknown": 0.0025733807718038336,
+            "intact": 0.0031273436341592467
+          },
+          "type": "choice"
+        },
+        "match": {
+          "confidence": 0.985130915964327,
+          "choice": "consistent",
+          "probabilities": {
+            "conflict": 0.008359796537750031,
+            "consistent": 0.985130915964327,
+            "unknown": 0.006509287497922997
+          },
+          "type": "choice"
+        },
+        "wish": {
+          "confidence": 0.365540341648863,
+          "choice": "replace",
+          "probabilities": {
+            "refund": 0.28390118862363606,
+            "unknown": 0.35055846972750093,
+            "replace": 0.365540341648863
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 521,
+        "total_input_tokens": 521,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 255
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "prepare replace"
+  },
+  {
+    "id": "noOrder",
+    "at": "2026-12-16T00:35:31.704Z",
+    "ms": 707,
+    "response": {
+      "answers": {
+        "damage": {
+          "confidence": 0.9860357192223226,
+          "choice": "broken",
+          "probabilities": {
+            "broken": 0.9860357192223226,
+            "unknown": 0.006260125539195772,
+            "intact": 0.007704155238481555
+          },
+          "type": "choice"
+        },
+        "wish": {
+          "confidence": 0.9867134168077105,
+          "choice": "replace",
+          "probabilities": {
+            "unknown": 0.005208285291958015,
+            "refund": 0.008078297900331469,
+            "replace": 0.9867134168077105
+          },
+          "type": "choice"
+        },
+        "match": {
+          "confidence": 0.6885199570963718,
+          "choice": "consistent",
+          "probabilities": {
+            "unknown": 0.15871655071122237,
+            "consistent": 0.6885199570963718,
+            "conflict": 0.15276349219240581
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 749,
+        "total_input_tokens": 749,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 259
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          },
+          {
+            "modality": "audio",
+            "tokens": 224
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "prepare replace"
+  },
+  {
+    "id": "baseReverse",
+    "at": "2026-12-16T00:35:32.412Z",
+    "ms": 557,
+    "response": {
+      "answers": {
+        "match": {
+          "confidence": 0.9799378345419614,
+          "choice": "consistent",
+          "probabilities": {
+            "conflict": 0.012095045502712592,
+            "consistent": 0.9799378345419614,
+            "unknown": 0.007967119955326028
+          },
+          "type": "choice"
+        },
+        "wish": {
+          "confidence": 0.9884645809028009,
+          "choice": "replace",
+          "probabilities": {
+            "unknown": 0.005005850015708158,
+            "replace": 0.9884645809028009,
+            "refund": 0.006529569081490845
+          },
+          "type": "choice"
+        },
+        "damage": {
+          "confidence": 0.9889961427792165,
+          "choice": "broken",
+          "probabilities": {
+            "intact": 0.006292290686526311,
+            "broken": 0.9889961427792165,
+            "unknown": 0.0047115665342571025
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 761,
+        "total_input_tokens": 761,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 271
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          },
+          {
+            "modality": "audio",
+            "tokens": 224
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "prepare replace"
+  },
+  {
+    "id": "refundReverse",
+    "at": "2026-12-16T00:35:32.970Z",
+    "ms": 643,
+    "response": {
+      "answers": {
+        "wish": {
+          "confidence": 0.9914384754399196,
+          "choice": "refund",
+          "probabilities": {
+            "refund": 0.9914384754399196,
+            "replace": 0.004601879711367668,
+            "unknown": 0.003959644848712642
+          },
+          "type": "choice"
+        },
+        "damage": {
+          "confidence": 0.9890403438766917,
+          "choice": "broken",
+          "probabilities": {
+            "unknown": 0.004623692679514748,
+            "intact": 0.006335963443793336,
+            "broken": 0.9890403438766917
+          },
+          "type": "choice"
+        },
+        "match": {
+          "confidence": 0.9831107514891699,
+          "choice": "consistent",
+          "probabilities": {
+            "unknown": 0.007474383188839567,
+            "conflict": 0.009414865321990536,
+            "consistent": 0.9831107514891699
+          },
+          "type": "choice"
+        }
+      },
+      "usage": {
+        "total_tokens": 802,
+        "total_input_tokens": 802,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 273
+          },
+          {
+            "modality": "image",
+            "tokens": 266
+          },
+          {
+            "modality": "audio",
+            "tokens": 263
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    },
+    "action": "prepare refund"
+  }
+]

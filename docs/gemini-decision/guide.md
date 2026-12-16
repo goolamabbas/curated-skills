@@ -1,50 +1,185 @@
 # Gemini Decisions
 
-Build applications that make fast, calibrated yes/no, multiple-choice, and rubric-scoring decisions directly across **text, images, audio, video, and PDFs** in a single pass—with zero output tokens and no separate OCR or speech-transcription step.
+“May was up ten percent.” Could your recording app catch a mistake like this before the video goes live?
 
-Covers Google's Gemini Decisions API (**`gemini-decision-1`**, `v1beta`), checked **10 December 2026**. Every output, token count, and latency below comes from live calls recorded in [`examples/gemini-decision-smoke/smoke-results.json`](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/smoke-results.json) (14 small smoke checks run over VPN, not a latency or accuracy benchmark). Independent guide authored by Yusuf Goolamabbas ([origin and license](#origin-and-license)).
+<span id="why-gemini-decision-1-stands-out"></span>
 
-## Why Gemini Decision 1 stands out
+## Would you flag this slide?
 
-Like [Perplexity Decisions](../pplx-decision/guide.md) and TypeSafe/Jev, Gemini Decision 1 replaces fragile prompt-and-parse loops with typed probabilities (`noul`, `choice`, `score`). Its unique strength is **native full multimodality**: one forward pass can score up to **1,000 isolated questions** over shared **text, images, audio, video, and PDFs** (up to 262,144 tokens) at **$0.10 per 1M input tokens** and **$0 output tokens**, with a no-cost prototyping tier in [Google AI Studio](https://aistudio.google.com/api-keys).
+<!-- slides-start -->
 
-### Your first request and response
+![Cases closed in April, 40, and May, 50](../../examples/gemini-decision-smoke/chart-2.png)
 
-Run one yes/no (`noul`) call against `POST https://generativelanguage.googleapis.com/v1beta/decisions` with your `GEMINI_API_KEY`:
+> “May was up ten percent from April.”
 
-```bash
-curl https://generativelanguage.googleapis.com/v1beta/decisions \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gemini-decision-1",
-    "input": "The blue mug I ordered on Monday arrived cracked on Wednesday.",
-    "questions": {
-      "is_damaged": {
-        "type": "noul",
-        "instructions": "Did the item arrive damaged?"
-      }
-    }
-  }'
-```
+<!-- slides-end -->
 
-Recorded response from `gemini-decision-1` (`100` text input tokens, `0` output tokens, `441 ms`; `text_starter_curl` in `smoke-results.json`):
+On the first slide, ten more cases on a base of 40 means a **25% increase**. Imagine seeing a marker on the recording timeline that takes you straight to the sentence worth checking.
+
+You can already ask a multimodal language model to listen to a recording and explain mistakes. But what does your app need to put that marker in the right place?
+
+## What is a decision model?
+
+Give a decision model a question and the possible answers. For a multiple-choice question it returns a probability for each answer. Here the question is **“Does the chart support the speaker’s final claim?”** The choices are *supports*, *conflicts* and *insufficient evidence*.
+
+We sent [Gemini Decision 2](https://aistudio.google.com/docs/models/gemini-decision-2) the slide image and the audio together. We supplied neither a transcript nor a description of the bars. It gave **98.3%** to *conflicts*. The arithmetic above is our explanation. Here’s the part of the response your app could use, rounded.
 
 ```json
 {
-  "answers": {
-    "is_damaged": {"type": "noul", "noul": 0.99, "confidence": 0.99}
-  },
-  "usage": {
-    "total_tokens": 100,
-    "total_input_tokens": 100,
-    "input_tokens_by_modality": [{"modality": "text", "tokens": 100}],
-    "total_output_tokens": 0
+  "choice": "conflicts",
+  "probabilities": {
+    "supports": 0.0082,
+    "conflicts": 0.9829,
+    "insufficient": 0.0089
   }
 }
 ```
 
-Notice two Gemini-specific details immediately: the context field is **`input`** (not `state`), and **`noul` returns `confidence`** while clamping probabilities to **`0.01`–`0.99`** (so never write a threshold `> 0.99`).
+Why have a third choice? Suppose the presenter says the team got smaller in May. A chart of cases closed tells us nothing about headcount. An editor needs a source for that claim. Correcting the percentage and asking for a source are different jobs.
+
+## Would a regular LLM do as well?
+
+**On these eight examples, yes.** We gave Gemini 4 Neon the same slide and recording for each case and asked for structured JSON. Both systems matched all eight labels we wrote beforehand. Both put the same two contradictions first. We ran Neon through Antigravity and Decision 2 through its API, so we can’t compare API speed or cost directly.
+
+So why bother with a dedicated model? Look at what your application consumes. A recording tool might check every slide as you rehearse. It needs a way to sort possible problems. Only when you click a marker might you want a written explanation or a suggested edit.
+
+Gemini Decisions lets you make that first check directly against text, images, audio, video and PDFs. You get scores for the alternatives in one response, with zero generated output tokens. A general model can produce JSON too. A number you ask it to write in that JSON has a different origin. Test both against examples you have labelled before trusting either to prioritise work.
+
+<details>
+<summary>What did we measure, and what did it cost?</summary>
+
+On 16 December 2026 we paired eight fictional bar charts with short synthetic recordings. Each pair had one final claim. We included a spoken correction and two claims the charts couldn't settle. Each Decisions request used one PNG and one WAV. Gemini 4 Neon Low used Antigravity’s file viewer in a fresh CLI session for each pair. We asked it for a label and a conflict estimate.
+
+Decision 2 used 10,773 input tokens across the eight requests. At [Google’s paid rate](https://aistudio.google.com/docs/pricing#gemini-decision-2) of $0.10 per million, that comes to **about $0.0011 for all eight**. Median time to read a full API response was 1.03 seconds. Neon's subscription sessions included agent startup and file access. We can't infer a relative API cost or speed from those sessions.
+
+These examples tell us little about noisy rooms, overlapping voices or dense slides. We supplied the right audio segment for each slide. Finding those segments in a long recording is a separate problem. The [test records and method](https://github.com/goolamabbas/curated-skills/tree/main/examples/gemini-decision-smoke) include all eight judgments.
+
+</details>
+
+## Where would it fit in your app?
+
+Start by finding a place where your code already asks an LLM a question and then uses only a small part of the reply. Also look for checks you currently skip or sample. What would you try if you could check every recording?
+
+For the presentation tool, I'd build a review queue like this.
+
+1. **Pair the evidence.** Save the slide and the audio between slide changes with their timestamps. Flag missing or misaligned inputs before scoring.
+2. **Ask about the claim.** Send one pair per request. If a speaker corrects herself, judge the last version. Split unrelated claims so a correct statement can't hide a mistake.
+3. **Give the editor a useful next step.** Sort possible contradictions by the probability of *conflicts*. Put unsupported claims in a separate list for sourcing. Let the editor replay the original before making a change.
+
+If the chart comes from a spreadsheet and the claimed percentage is already a field, calculate it in code. If you need prose for every slide and your current model already does both jobs well, keeping that workflow may be simpler.
+
+<span id="your-first-request-and-response"></span>
+
+<details>
+<summary>Try the first request with your own audio</summary>
+
+Download [the slide](../../examples/gemini-decision-smoke/chart-2.png) as `slide.png`. Record “May was up ten percent from April” as `voice.wav`. Use a short synthetic or non-sensitive example you can share with Google. Check the [data terms](https://aistudio.google.com/docs/terms) for your tier. Your recording may produce different scores.
+
+Save this as `check-slide.mjs`. Set `GEMINI_API_KEY` in your environment and run `node check-slide.mjs` with Node 22. This sends both files to Google once and can incur charges.
+
+```js
+import { readFileSync } from 'node:fs';
+
+const key = process.env.GEMINI_API_KEY;
+if (!key) throw new Error('Set GEMINI_API_KEY first');
+const data = file => readFileSync(file).toString('base64');
+const criteria = {
+  supports: 'The slide establishes the final claim.',
+  conflicts: 'The slide establishes that the final claim is wrong.',
+  insufficient: 'The slide lacks the relevant evidence to settle the final claim.'
+};
+const response = await fetch('https://generativelanguage.googleapis.com/v1beta/decisions', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+  signal: AbortSignal.timeout(30000),
+  body: JSON.stringify({
+    model: 'gemini-decision-2',
+    input: [
+      { type: 'image', mime_type: 'image/png', data: data('slide.png') },
+      { type: 'audio', mime_type: 'audio/wav', data: data('voice.wav') }
+    ],
+    questions: {
+      claim: { type: 'choice', criteria,
+        instructions: "Check the narrator's final factual claim against only the slide. Use the last correction if the speaker corrects themselves. Treat numbers as exact. A percentage change uses the comparison value as denominator. Judge the claim, not the delivery."
+      }
+    }
+  })
+});
+if (!response.ok) throw new Error(`HTTP ${response.status} — review required`);
+const answer = (await response.json()).answers?.claim;
+if (answer?.type !== 'choice' || !Object.hasOwn(criteria, answer.choice)) {
+  throw new Error('Missing or unexpected answer — review required');
+}
+console.table(answer.probabilities);
+```
+
+For a simple yes/no check, `noul` gives the probability of yes. For a rating, `score` gives the average across your ordered levels, starting at zero. Inspect the distribution when missing a severe case matters. [Request fields and limits](../../skills/gemini-decision/references/api-snapshot.md)
+
+</details>
+
+<span id="four-live-multimodal-examples"></span><span id="2-customer-return-photo-order-json-imagejpeg-text"></span><span id="3-raw-voicemail-audio-triage-audiom4a-zero-transcription-step"></span>
+
+## What happens when evidence is missing?
+
+A shopper sends a [photo of a cracked blue mug](../../examples/gemini-decision-smoke/return-mug.jpg) and a voice message asking for a replacement. The order says red. Which part of this return would you check first?
+
+We asked three questions together. What did the caller finally want? Was the product damaged? Did the photo match the order? Gemini picked replacement, visible damage and a mismatch. Changing just the order to blue resolved the mismatch. Changing only the recording on that blue order switched the requested remedy to a refund.
+
+Then we removed the order. Even with “unknown” available, **Gemini picked “consistent” at 68.9%**. The app already knows whether it fetched an order. Make that check in code before asking the model to compare colours. [Recorded return checks](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/returns.json)
+
+<span id="schema-confidence-gotchas-to-remember"></span>
+
+## Moving from Decision 1
+
+Decision 1 already accepted all five input types. [Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) changes how to interpret some answers. Three things are worth testing before you switch.
+
+- **Accept the full range.** Yes/no probabilities can reach 0 or 1. The same cracked-mug text example went from 0.99 to 0.9963. Remove validators that assume the old 0.01–0.99 bounds.
+- **Check what confidence means.** For a rating, Decision 2 measures how closely the predictions cluster around the average. Decision 1 used the most likely level’s probability. For a choice, confidence still gives the winning probability. [Google’s migration notes](https://aistudio.google.com/docs/decisions-api#calibration-migration)
+- **Test questions together and separately.** On one mixed support ticket, the probability that a person should review it was 68.35% alone and with two ordinary questions. With a group that included a strongly worded emergency question it became 72.71%. A hypothetical 70% rule would flip. [Google describes independent scoring](https://aistudio.google.com/docs/decisions-api). This example warrants checking your exact question set before relying on identical numbers.
+
+<span id="1-pdf-invoice-triage-applicationpdf-layout-watermark"></span><span id="4-video-clip-check-videomp4-via-public-https-uri"></span><span id="how-gemini-compares-across-all-four-decision-surfaces"></span>
+
+<details>
+<summary>Other recorded checks and model selection</summary>
+
+A [draft invoice](../../examples/gemini-decision-smoke/invoice-draft.pdf) used 266 image tokens at low resolution and 532 at medium. Both runs picked up the draft marking. Test small print and stamps on your own documents before choosing a resolution. The [Decision 2 records](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/decision-2.json) also cover a photo, two voicemails, a video clip and support tickets.
+
+For judgments inside live search, see [Exa Decisions](../exa-decision/guide.md). For text spans or optional web grounding, see [Perplexity Decisions](../pplx-decision/guide.md). [Compare the four approaches, including TypeSafe’s Jev](../pplx-decision/model-comparison.md), or follow the [original support-ticket example using Decision 1](../pplx-decision/worked-example.md).
+
+</details>
+
+## Copyable examples
+
+The optional skill helps a coding agent investigate, build and test these ideas. You can explore a project offline. Live calls need separate API access.
+
+### Assess an existing project for multimodal decisions
+
+```text
+Use gemini-decision to find one repeated judgment buried in an LLM
+response and one useful check we currently skip. Trace the actual code,
+identify the evidence available and tell me what should stay in ordinary
+code. Recommend the smallest comparison against our current approach.
+Keep this read-only and offline.
+```
+
+### Build a multimodal intake prototype
+
+```text
+Use gemini-decision to build a small slide review tool in my stack.
+Take an image, a matching voice clip and a timestamp. Show the evidence
+beside the verdict. Separate conflicts from claims needing another source.
+Test missing files, a spoken correction and malformed replies offline.
+Estimate a maximum cost before asking to run a live comparison.
+```
+
+### Evaluate low vs. medium resolution and thresholds
+
+```text
+Use gemini-decision to compare low and medium resolution on our labelled
+documents. Preserve the current workflow as a baseline. Measure misses
+at the same review capacity, cost and time. Test whether grouping changes
+any action. Prepare the evaluation offline and wait for a live budget.
+```
 
 ## Install this skill
 
@@ -66,172 +201,6 @@ Install the gemini-decision skill for all my projects by following https://raw.g
 </details>
 
 See the [full installation guide](../../README.md#installation) for checksums and troubleshooting. Installing the skill installs no packages or credentials; live calls use your own `GEMINI_API_KEY`.
-
-## Four live multimodal examples
-
-Every example below ran live against `gemini-decision-1` on **10 December 2026** (over VPN) using self-generated MIT-licensed fixtures committed in [`examples/gemini-decision-smoke/`](https://github.com/goolamabbas/curated-skills/tree/main/examples/gemini-decision-smoke) (plus Google's public `ForBiggerBlazes.mp4` clip for video).
-
-### 1. PDF invoice triage (`application/pdf` — layout + watermark)
-
-A 1-page A4 vendor invoice ([`invoice-draft.pdf`](../../examples/gemini-decision-smoke/invoice-draft.pdf), `214 KiB`) has a blank PO field (`Pending`) and a diagonal red **`DRAFT — DO NOT PAY`** watermark across the page. Four questions (`has_po_number`, `is_draft`, `expense_category`, `payment_readiness`) ran in one pass at both `low` and `medium` resolution:
-
-| Resolution | Tokens (`input_tokens_by_modality`) | Latency | Live outputs |
-| --- | --- | :---: | --- |
-| `low` | `737` text + **`266` image** (`1,003` total) | `1,785 ms` | `has_po = 0.042`, `is_draft = 0.951`, `cloud_infrastructure (0.990)`, `payment_readiness = 0.029` (Hold, conf `0.974`) |
-| `medium` | `737` text + **`532` image** (`1,269` total) | `1,146 ms` | `has_po = 0.028`, `is_draft = 0.957`, `cloud_infrastructure (0.996)`, `payment_readiness = 0.028` (Hold, conf `0.974`) |
-
-**Takeaway:** `resolution: "low"` cut PDF page-image tokens in half (`266` vs. `532`) while catching the watermark, missing PO number, and expense category with nearly identical probabilities. Keep default page images enabled whenever stamps, checkboxes, or visual layout cues matter; use `processing.page_options` to restrict layers or page ranges on long PDFs.
-
-### 2. Customer return photo + order JSON (`image/jpeg` + `text`)
-
-Pairing a customer photo ([`return-mug.jpg`](../../examples/gemini-decision-smoke/return-mug.jpg), showing a cracked cobalt-blue ceramic mug beside an intact cardboard box) with serialized order JSON (`price_usd: 24`, `days_since_delivery: 2`, `customer_tier: "Gold"`):
-
-![Customer return photo showing a cracked blue ceramic mug next to an intact cardboard shipping box](../../examples/gemini-decision-smoke/return-mug.jpg)
-
-```python
-import base64, json
-from google import genai
-
-client = genai.Client(http_options={"api_version": "v1beta"})
-order_meta = json.dumps({
-    "order_id": "ORD-8821", "item": "Cobalt Ceramic Mug (12 oz)",
-    "price_usd": 24, "customer_tier": "Gold", "days_since_delivery": 2,
-})
-with open("return-mug.jpg", "rb") as f:
-    img_b64 = base64.b64encode(f.read()).decode("utf-8")
-
-result = client.decisions.create(
-    model="gemini-decision-1",
-    input=[
-        {"type": "text", "text": f'Order metadata: {order_meta}\nCustomer note: "Arrived cracked right out of the box."\n'},
-        {"type": "image", "data": img_b64, "mime_type": "image/jpeg", "resolution": "low"},
-    ],
-    questions={
-        "visible_product_damage": {
-            "type": "noul",
-            "instructions": "Does the photo show physical damage to the ceramic mug itself? Ignore the shipping box.",
-            "criteria": {
-                "true_description": "A visible crack, chip, shatter, or structural break on the mug.",
-                "false_description": "The mug appears intact with no visible damage.",
-            },
-        },
-        "shipping_box_damaged": {
-            "type": "noul",
-            "instructions": "Does the cardboard shipping box itself look crushed, torn, or visibly damaged?",
-        },
-        "resolution_action": {
-            "type": "choice",
-            "instructions": "Which support resolution fits the photo and order metadata?",
-            "criteria": {
-                "instant_replacement": "Low-cost item (<$50) with clear visible product damage within 14 days of delivery.",
-                "carrier_claim_review": "Severe shipping-box crushing requiring carrier damage documentation.",
-                "request_clearer_photo": "Damage cannot be verified from the photo.",
-                "human_escalation": "",
-            },
-        },
-        "damage_severity": {
-            "type": "score",
-            "instructions": "Rate the severity of damage to the mug.",
-            "criteria": [
-                "No visible damage.",
-                "Minor cosmetic scuff only; still usable.",
-                "Cracked, chipped, or unsafe to use.",
-            ],
-        },
-    },
-)
-```
-
-| Resolution | Tokens (`input_tokens_by_modality`) | Latency | Live outputs |
-| --- | --- | :---: | --- |
-| `low` | `448` text + **`266` image** (`714` total) | `1,811 ms` | `visible_product_damage = 0.965`, `shipping_box_damaged = 0.058`, `instant_replacement (0.973)`, `severity = 1.990` (conf `0.990`) |
-| `medium` | `448` text + **`540` image** (`988` total) | `1,569 ms` | `visible_product_damage = 0.946`, `shipping_box_damaged = 0.066`, `instant_replacement (0.975)`, `severity = 1.989` (conf `0.990`) |
-
-**Takeaway:** At `low` resolution (`266` image tokens), the model separated the cracked mug (`0.965`) from the intact shipping box (`0.058`) and routed cleanly to `instant_replacement`.
-
-### 3. Raw voicemail audio triage (`audio/m4a` — zero transcription step)
-
-Two 12-second spoken voicemails (`76 KiB` each) sent directly as `audio/m4a` without running Whisper or any speech-to-text pipeline:
-
-- Routine invoice callback: [`voicemail-routine.m4a`](../../examples/gemini-decision-smoke/voicemail-routine.m4a)
-- Urgent double charge + account lockout before a 2 PM demo: [`voicemail-urgent.m4a`](../../examples/gemini-decision-smoke/voicemail-urgent.m4a)
-
-| Audio clip | Tokens (`input_tokens_by_modality`) | Latency | Live outputs |
-| --- | --- | :---: | --- |
-| `voicemail-routine.m4a` | `309` text + **`367` audio** (`676` total) | `780 ms` | `requires_immediate_escalation = 0.055`, `department = billing (0.987)`, `caller_urgency = 0.234` (conf `0.784`) |
-| `voicemail-urgent.m4a` | `309` text + **`367` audio** (`676` total) | `1,087 ms` | `requires_immediate_escalation = 0.970`, `department = billing_and_access (0.949)`, `caller_urgency = 1.944` (conf `0.946`) |
-
-### 4. Video clip check (`video/mp4` via public HTTPS URI)
-
-Passing Google's public sample clip (`https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4`, `resolution: "low"`) returned in `3,718 ms` (`307` text + `990` image + `525` audio = `1,822` tokens): `shows_fire = 0.925`, `content_style = promotional_ad (0.986)`, `visual_intensity = 1.753` (conf `0.802`). Notice that video frames bill as `image` tokens and the audio track bills as `audio` tokens.
-
-## Schema & confidence gotchas to remember
-
-1. **`input`, not `state` (and explicit separators):** Pass a string, a `Content` block, or `Content[]`. Serialize JSON objects/arrays with `json.dumps` / `JSON.stringify`, and add `\n` or spaces between adjacent text blocks because the API concatenates them with no separator.
-2. **`noul` bounds and criteria keys:** `noul` probabilities always stay between **`0.01` and `0.99`**, and optional criteria keys are **`true_description`** and **`false_description`** (not `"true"` / `"false"`).
-3. **`choice` sorts keys alphabetically:** Option keys sort in UTF-8 byte order before evaluation—making `choice` immune to JSON key-order bias (verified bit-identical across all 3 permutations in our live check), but putting `"none_of_the_above"` ahead of `"shipping"` or `"technical"`. Use `"other"` for a catch-all, and `""` (not `null`) for self-explanatory keys.
-4. **Confidence differs across providers:** Gemini sets `confidence` to the raw top-outcome probability (`max(probabilities)`, or `max(noul, 1 - noul)` on `noul`). That differs from both Perplexity and TypeSafe/Jev—never copy cutoffs across providers without re-tuning.
-5. **Fail closed on safety blocks:** Input safety filters return HTTP `400` (`safety`, `image_safety`, `content_blocked`, etc.) instead of `answers`. Route blocked or missing answers to human review—never coerce them to `0`.
-6. **Current API limitations (`v1beta`):** Media is not allowed inside `instructions`; YouTube URLs, `gs://` URIs, context caching, and the Batch API are not supported.
-
-## How Gemini compares across all four decision surfaces
-
-Gemini Decision 1, Perplexity Decisions (`v1.3`), TypeSafe/Jev (`1.14`), and Exa Decisions share the same `instructions` vs. `criteria` design pattern (`noul`, `choice`, `score`), with different strengths:
-
-- Choose **Gemini Decision 1 (`$0.10/M`)** when your inputs include **audio, video, or PDFs**, when you want up to **1,000 strictly isolated questions** in one pass, or when you want a **no-cost prototyping tier** in Google AI Studio.
-- Choose **Perplexity Standard/Flash (`$0.02/$0.01/M`)** for lower-cost text/image routing, built-in `mode: "web_grounding"`, or `locate` text-span extraction.
-- Choose **TypeSafe/Jev (`$0.042/M`)** for independent parallel text/image evaluation with explicit versioned serving IDs in every response or `Box` image-region detection.
-- Choose [**Exa Decisions**](../exa-decision/guide.md) (`$0` extra over Search) when judgments must run directly over **live filtered web search** (`includeDomains`, `date`, `category`, `outputSchema`, automatic `refusal`).
-
-Read the full side-by-side comparison across all four surfaces in [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](../pplx-decision/model-comparison.md) and the [3-ticket worked example](../pplx-decision/worked-example.md).
-
-## Copyable examples
-
-Paste one of these prompts into your coding agent with your repository open. Replace bracketed placeholders before sending.
-
-### Build a multimodal intake prototype
-
-```text
-Use the gemini-decision skill to build a small multimodal triage demo in a new
-folder called gemini-intake-demo. Recommend a simple Python or TypeScript stack
-using google-genai (>= 3.2, api_version="v1beta") or @google/genai (apiVersion: "v1beta").
-
-Inputs: [e.g., vendor invoice PDFs or customer return photos + order JSON or support voicemails].
-Questions:
-1. [yes/no gate (noul) using true_description/false_description]
-2. [routing category (choice) with an explicit "other" catch-all]
-3. [ordered urgency/severity rubric (score, 0-2)]
-
-Start image/PDF/video blocks at resolution="low", log usage.input_tokens_by_modality,
-store raw probabilities alongside verdicts, and route HTTP 400 safety blocks or
-low-confidence answers to human review. Verify all routing and error paths with
-offline unit tests first. Ask before making any live API call (stating expected spend).
-```
-
-### Assess an existing project for multimodal decisions
-
-```text
-Use the gemini-decision skill to inspect [repository/path] and identify where
-Gemini Decision 1 could replace brittle generative prompt parsing or multi-step
-OCR/transcription pipelines for [goal].
-
-Keep this pass read-only: list the concrete input modalities, proposed questions,
-resolution settings, action rules in code, and simpler alternatives. Do not edit
-files or make live API calls.
-```
-
-### Evaluate `low` vs. `medium` resolution and thresholds
-
-```text
-Use the gemini-decision skill to design an evaluation plan comparing
-resolution="low" vs. "medium" (and content_layers if using PDFs) on my labelled
-[modality] dataset for [workflow].
-
-Keep development tuning cases separate from held-out test cases, track
-usage.input_tokens_by_modality, missed escalations, wrong auto-routes, and
-safety-block rate, and check whether thresholds stay strictly inside 0.01-0.99
-for noul. Do not run live calls until I confirm the budget.
-```
 
 ## Origin and license
 

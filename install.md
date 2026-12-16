@@ -10,7 +10,7 @@ Available skills in this repository:
 - `agents-md-author` — Draft, audit, or prune `AGENTS.md` project instructions.
 - `github-pages-guide` — Build or refine educational GitHub Pages sites from repository content.
 - `pplx-decision` — Build, evaluate, or port applications using Perplexity Decisions (`/v1/decisions`).
-- `gemini-decision` — Build and evaluate multimodal decision-model apps using Google's Gemini Decisions API (`gemini-decision-1`).
+- `gemini-decision` — Build and evaluate multimodal decision-model apps using Google's Gemini Decisions API (`gemini-decision-2`).
 - `exa-decision` — Build web-grounded decision workflows using Exa Decisions (`POST /search` `decisions` + `outputSchema` and hosted Exa MCP `web_search_advanced_exa`).
 
 Each skill installs instructions and reference material only. None of these skills install runtime packages, create accounts, store credentials, or run paid API calls.

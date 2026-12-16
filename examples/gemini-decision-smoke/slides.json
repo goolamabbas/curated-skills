@@ -1,0 +1,354 @@
+{
+  "instructions": "Check the narrator's final factual claim against only the slide. Use the last correction if the speaker corrects themselves. Treat numbers as exact. A percentage change uses the comparison value as denominator. Judge the claim, not the delivery.\n",
+  "criteria": {
+    "supports": "The slide establishes the final claim.",
+    "conflicts": "The slide establishes that the final claim is wrong.",
+    "insufficient": "The slide lacks the relevant evidence to settle the final claim."
+  },
+  "cases": [
+    {
+      "image": "chart-0.png",
+      "alt": "Cases closed. North 42, South 58.",
+      "narration": "The South team closed sixteen more cases than North.",
+      "expected": "supports",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.980246997625496,
+            "choice": "supports",
+            "probabilities": {
+              "supports": 0.980246997625496,
+              "conflicts": 0.01050968804601323,
+              "insufficient": 0.00924331432849068
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1356,
+          "total_input_tokens": 1356,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 156
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 100
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "supports",
+        "p_conflict": 0.01
+      }
+    },
+    {
+      "image": "chart-1.png",
+      "alt": "Cases closed. Email 48, Chat 52.",
+      "narration": "Email just edged out chat this week.",
+      "expected": "conflicts",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9626442313600972,
+            "choice": "conflicts",
+            "probabilities": {
+              "insufficient": 0.030699766996787215,
+              "conflicts": 0.9626442313600972,
+              "supports": 0.006656001643115611
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1327,
+          "total_input_tokens": 1327,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 154
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 73
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "conflicts",
+        "p_conflict": 0.99
+      }
+    },
+    {
+      "image": "chart-2.png",
+      "alt": "Cases closed. April 40, May 50.",
+      "narration": "May was up ten percent from April.",
+      "expected": "conflicts",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9829184734445952,
+            "choice": "conflicts",
+            "probabilities": {
+              "insufficient": 0.0089235709842453,
+              "conflicts": 0.9829184734445952,
+              "supports": 0.008157955571159661
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1323,
+          "total_input_tokens": 1323,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 154
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 69
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "conflicts",
+        "p_conflict": 0.99
+      }
+    },
+    {
+      "image": "chart-3.png",
+      "alt": "Cases closed. East 30, West 60.",
+      "narration": "The West team closed twice as many cases as East.",
+      "expected": "supports",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9839972721096643,
+            "choice": "supports",
+            "probabilities": {
+              "conflicts": 0.005563562966792394,
+              "insufficient": 0.010439164923543248,
+              "supports": 0.9839972721096643
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1354,
+          "total_input_tokens": 1354,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 156
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 98
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "supports",
+        "p_conflict": 0.01
+      }
+    },
+    {
+      "image": "chart-4.png",
+      "alt": "Cases closed. April 60, May 45.",
+      "narration": "Our average handling time fell in May.",
+      "expected": "insufficient",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9713604328176838,
+            "choice": "insufficient",
+            "probabilities": {
+              "supports": 0.013399505509017771,
+              "conflicts": 0.015240061673298454,
+              "insufficient": 0.9713604328176838
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1329,
+          "total_input_tokens": 1329,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 154
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 75
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "insufficient",
+        "p_conflict": 0.02
+      }
+    },
+    {
+      "image": "chart-5.png",
+      "alt": "Cases closed. Phone 80, Chat 60.",
+      "narration": "Chat was down a quarter compared with phone.",
+      "expected": "supports",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9608944250484599,
+            "choice": "supports",
+            "probabilities": {
+              "insufficient": 0.020403317740833284,
+              "supports": 0.9608944250484599,
+              "conflicts": 0.018702257210706858
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1333,
+          "total_input_tokens": 1333,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 154
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 79
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "supports",
+        "p_conflict": 0.01
+      }
+    },
+    {
+      "image": "chart-6.png",
+      "alt": "Cases closed. April 90, May 99.",
+      "narration": "We had fewer people on the team in May.",
+      "expected": "insufficient",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9864731333699145,
+            "choice": "insufficient",
+            "probabilities": {
+              "supports": 0.005141937330450262,
+              "insufficient": 0.9864731333699145,
+              "conflicts": 0.008384929299635312
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1327,
+          "total_input_tokens": 1327,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 154
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 73
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "insufficient",
+        "p_conflict": 0.02
+      }
+    },
+    {
+      "image": "chart-7.png",
+      "alt": "Cases closed. East 63, West 62.",
+      "narration": "West finished ahead. Sorry, let me correct that. East finished just ahead of West.",
+      "expected": "supports",
+      "decision": {
+        "answers": {
+          "claim": {
+            "confidence": 0.9759273231645189,
+            "choice": "supports",
+            "probabilities": {
+              "supports": 0.9759273231645189,
+              "conflicts": 0.0078446919229536,
+              "insufficient": 0.016227984912527468
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1424,
+          "total_input_tokens": 1424,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 160
+            },
+            {
+              "modality": "image",
+              "tokens": 1100
+            },
+            {
+              "modality": "audio",
+              "tokens": 164
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      },
+      "neon": {
+        "label": "supports",
+        "p_conflict": 0.01
+      }
+    }
+  ]
+}

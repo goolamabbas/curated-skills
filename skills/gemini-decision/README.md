@@ -1,8 +1,8 @@
 # Gemini Decisions
 
-An agent skill for building and evaluating multimodal applications using Google's Gemini Decisions API (`gemini-decision-1`, `v1beta`) for yes/no (`noul`), choice (`choice`), and rubric-scoring (`score`) judgments across text, images, audio, video, and PDFs. It does not provide API credentials or run live calls without your confirmation.
+Find judgments inside existing LLM workflows and test whether Gemini Decision 2 can handle them directly. The skill helps design, implement and evaluate checks on text, photos, slides, recordings, video and PDFs. It also covers migration from Decision 1.
 
-Covers Google's Gemini Developer API (`v1beta`, `gemini-decision-1`), checked **8 December 2026**; verify live pricing and rate limits if upgrading or after 30 days.
+The guide includes eight narrated slide checks and a comparison with Gemini 4 Neon. Installation supplies instructions. Live calls need separate API access.
 
 ## Install and use
 
@@ -19,8 +19,8 @@ For manual installation, copy the complete `gemini-decision/` folder (`SKILL.md`
 Once installed, open your project and ask in plain English:
 
 ```text
-Use the gemini-decision skill to assess where Gemini Decision 1 could replace
-fragile prompt parsing or separate OCR/transcription steps in this project.
+Use the gemini-decision skill to find one judgment in our current LLM workflow
+and one useful check we skip. Compare Gemini Decision 2 with what we do today.
 Keep this pass read-only and do not make live API calls.
 ```
 

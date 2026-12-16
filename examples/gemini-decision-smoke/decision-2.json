@@ -1,0 +1,1074 @@
+{
+  "date": "2026-12-16",
+  "model": "gemini-decision-2",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/decisions",
+  "note": "Live multimodal and text checks against Gemini Decisions API (gemini-decision-2) (API key omitted; not a benchmark).",
+  "records": {
+    "pdf_invoice_low": {
+      "fixture": "invoice-draft.pdf",
+      "resolution": "low",
+      "http_status": 200,
+      "elapsed_ms": 1087,
+      "recorded_at": "2026-12-16T00:29:28.753Z",
+      "response": {
+        "answers": {
+          "expense_category": {
+            "confidence": 0.9958259790949392,
+            "choice": "cloud_infrastructure",
+            "probabilities": {
+              "travel": 0.0006603526519086243,
+              "other": 0.001857931075018361,
+              "cloud_infrastructure": 0.9958259790949392,
+              "software_licenses": 0.0016557371781336409
+            },
+            "type": "choice"
+          },
+          "payment_readiness": {
+            "confidence": 0.9547408090753424,
+            "score": 0.023124082685976988,
+            "probabilities": {
+              "0": 0.9786159204512764,
+              "1": 0.019644076411470424,
+              "2": 0.0017400031372532823
+            },
+            "legend": {
+              "0": "Hold: marked draft/do-not-pay or missing required PO number.",
+              "1": "Review: final invoice with minor questions to confirm.",
+              "2": "Ready: final invoice with confirmed PO number and clear line items."
+            },
+            "type": "score"
+          },
+          "is_draft": {
+            "confidence": 0.9988434382019536,
+            "noul": 0.9988434382019536,
+            "type": "noul"
+          },
+          "has_po_number": {
+            "confidence": 0.9989607730759389,
+            "noul": 0.0010392269240610832,
+            "type": "noul"
+          }
+        },
+        "usage": {
+          "total_tokens": 973,
+          "total_input_tokens": 973,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 707
+            },
+            {
+              "modality": "image",
+              "tokens": 266
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "pdf_invoice_medium": {
+      "fixture": "invoice-draft.pdf",
+      "resolution": "medium",
+      "http_status": 200,
+      "elapsed_ms": 639,
+      "recorded_at": "2026-12-16T00:29:29.394Z",
+      "response": {
+        "answers": {
+          "has_po_number": {
+            "confidence": 0.9990648031924803,
+            "noul": 0.000935196807519708,
+            "type": "noul"
+          },
+          "expense_category": {
+            "confidence": 0.9959129762044066,
+            "choice": "cloud_infrastructure",
+            "probabilities": {
+              "other": 0.0018159369697216625,
+              "cloud_infrastructure": 0.9959129762044066,
+              "travel": 0.0006561438768691112,
+              "software_licenses": 0.00161494294900271
+            },
+            "type": "choice"
+          },
+          "is_draft": {
+            "confidence": 0.998763021229259,
+            "noul": 0.998763021229259,
+            "type": "noul"
+          },
+          "payment_readiness": {
+            "confidence": 0.9578272678717441,
+            "score": 0.021500491382602377,
+            "probabilities": {
+              "0": 0.9807387974951337,
+              "1": 0.017021913627129952,
+              "2": 0.0022392888777362117
+            },
+            "legend": {
+              "0": "Hold: marked draft/do-not-pay or missing required PO number.",
+              "1": "Review: final invoice with minor questions to confirm.",
+              "2": "Ready: final invoice with confirmed PO number and clear line items."
+            },
+            "type": "score"
+          }
+        },
+        "usage": {
+          "total_tokens": 1239,
+          "total_input_tokens": 1239,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 707
+            },
+            {
+              "modality": "image",
+              "tokens": 532
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "image_return_low": {
+      "fixture": "return-mug.jpg",
+      "resolution": "low",
+      "http_status": 200,
+      "elapsed_ms": 592,
+      "recorded_at": "2026-12-16T00:29:29.991Z",
+      "response": {
+        "answers": {
+          "visible_product_damage": {
+            "confidence": 0.9946725542117099,
+            "noul": 0.9946725542117099,
+            "type": "noul"
+          },
+          "shipping_box_damaged": {
+            "confidence": 0.9729443193822221,
+            "noul": 0.027055680617777876,
+            "type": "noul"
+          },
+          "damage_severity": {
+            "confidence": 0.920614551755593,
+            "score": 1.9588099149320757,
+            "probabilities": {
+              "0": 0.004837624439312082,
+              "1": 0.03151483618930036,
+              "2": 0.9636475393713877
+            },
+            "legend": {
+              "0": "No visible damage.",
+              "1": "Minor cosmetic scuff only; still usable.",
+              "2": "Cracked, chipped, or unsafe to use."
+            },
+            "type": "score"
+          },
+          "resolution_action": {
+            "confidence": 0.9718153676925336,
+            "choice": "instant_replacement",
+            "probabilities": {
+              "request_clearer_photo": 0.008547278457674784,
+              "carrier_claim_review": 0.008167389712777912,
+              "human_escalation": 0.011469964137013684,
+              "instant_replacement": 0.9718153676925336
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 684,
+          "total_input_tokens": 684,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 418
+            },
+            {
+              "modality": "image",
+              "tokens": 266
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "image_return_medium": {
+      "fixture": "return-mug.jpg",
+      "resolution": "medium",
+      "http_status": 200,
+      "elapsed_ms": 676,
+      "recorded_at": "2026-12-16T00:29:30.670Z",
+      "response": {
+        "answers": {
+          "damage_severity": {
+            "confidence": 0.9506576833725421,
+            "score": 1.9747644336646333,
+            "probabilities": {
+              "0": 0.0028699885576769562,
+              "1": 0.019495589220012686,
+              "2": 0.9776344222223103
+            },
+            "legend": {
+              "0": "No visible damage.",
+              "1": "Minor cosmetic scuff only; still usable.",
+              "2": "Cracked, chipped, or unsafe to use."
+            },
+            "type": "score"
+          },
+          "resolution_action": {
+            "confidence": 0.9639523951652124,
+            "choice": "instant_replacement",
+            "probabilities": {
+              "request_clearer_photo": 0.010393658736310889,
+              "human_escalation": 0.015058383306500002,
+              "carrier_claim_review": 0.010595562791976697,
+              "instant_replacement": 0.9639523951652124
+            },
+            "type": "choice"
+          },
+          "shipping_box_damaged": {
+            "confidence": 0.9736447932685123,
+            "noul": 0.026355206731487727,
+            "type": "noul"
+          },
+          "visible_product_damage": {
+            "confidence": 0.9945600890837936,
+            "noul": 0.9945600890837936,
+            "type": "noul"
+          }
+        },
+        "usage": {
+          "total_tokens": 958,
+          "total_input_tokens": 958,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 418
+            },
+            {
+              "modality": "image",
+              "tokens": 540
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "audio_voicemail_routine": {
+      "fixture": "voicemail-routine.m4a",
+      "http_status": 200,
+      "elapsed_ms": 639,
+      "recorded_at": "2026-12-16T00:29:31.312Z",
+      "response": {
+        "answers": {
+          "requires_immediate_escalation": {
+            "confidence": 0.9894819680654295,
+            "noul": 0.01051803193457045,
+            "type": "noul"
+          },
+          "caller_urgency": {
+            "confidence": 0.815000372621514,
+            "score": 0.10259100122426988,
+            "probabilities": {
+              "0": 0.9016367184781933,
+              "1": 0.09413556181934371,
+              "2": 0.004227719702463085
+            },
+            "legend": {
+              "0": "Routine request; no disruption or time pressure.",
+              "1": "Needs prompt follow-up, but work is not blocked.",
+              "2": "Urgent: active work blockage or imminent deadline."
+            },
+            "type": "score"
+          },
+          "department": {
+            "confidence": 0.972933158641674,
+            "choice": "billing",
+            "probabilities": {
+              "other": 0.016413259943284603,
+              "account_access": 0.006580664710990989,
+              "billing_and_access": 0.004072916704050686,
+              "billing": 0.972933158641674
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 670,
+          "total_input_tokens": 670,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 303
+            },
+            {
+              "modality": "audio",
+              "tokens": 367
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "audio_voicemail_urgent": {
+      "fixture": "voicemail-urgent.m4a",
+      "http_status": 200,
+      "elapsed_ms": 932,
+      "recorded_at": "2026-12-16T00:29:32.249Z",
+      "response": {
+        "answers": {
+          "caller_urgency": {
+            "confidence": 0.748891328127513,
+            "score": 1.8563467721245936,
+            "probabilities": {
+              "0": 0.01766307640550349,
+              "1": 0.10832707506439948,
+              "2": 0.8740098485300971
+            },
+            "legend": {
+              "0": "Routine request; no disruption or time pressure.",
+              "1": "Needs prompt follow-up, but work is not blocked.",
+              "2": "Urgent: active work blockage or imminent deadline."
+            },
+            "type": "score"
+          },
+          "requires_immediate_escalation": {
+            "confidence": 0.9840028030811627,
+            "noul": 0.9840028030811627,
+            "type": "noul"
+          },
+          "department": {
+            "confidence": 0.9381760424314126,
+            "choice": "billing_and_access",
+            "probabilities": {
+              "account_access": 0.032040040692222806,
+              "billing_and_access": 0.9381760424314126,
+              "other": 0.00808712551638349,
+              "billing": 0.021696791359981087
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 670,
+          "total_input_tokens": 670,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 303
+            },
+            {
+              "modality": "audio",
+              "tokens": 367
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "video_for_bigger_blazes_low": {
+      "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
+      "resolution": "low",
+      "http_status": 200,
+      "elapsed_ms": 2987,
+      "recorded_at": "2026-12-16T00:29:35.239Z",
+      "response": {
+        "answers": {
+          "visual_intensity": {
+            "confidence": 0.49879487535597367,
+            "score": 1.6307497395483672,
+            "probabilities": {
+              "0": 0.04792970678566996,
+              "1": 0.27339084688029275,
+              "2": 0.6786794463340372
+            },
+            "legend": {
+              "0": "Static or calm scene.",
+              "1": "Moderate motion.",
+              "2": "High-drama action or fire effects."
+            },
+            "type": "score"
+          },
+          "shows_fire": {
+            "confidence": 0.9908542314261368,
+            "noul": 0.9908542314261368,
+            "type": "noul"
+          },
+          "content_style": {
+            "confidence": 0.9719430618257141,
+            "choice": "promotional_ad",
+            "probabilities": {
+              "other": 0.015041850598676718,
+              "promotional_ad": 0.9719430618257141,
+              "security_footage": 0.004405521336182678,
+              "tutorial_screencast": 0.008609566239426714
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1817,
+          "total_input_tokens": 1817,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 301
+            },
+            {
+              "modality": "image",
+              "tokens": 990
+            },
+            {
+              "modality": "audio",
+              "tokens": 526
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "text_starter_curl": {
+      "http_status": 200,
+      "elapsed_ms": 148,
+      "recorded_at": "2026-12-16T00:29:35.389Z",
+      "response": {
+        "answers": {
+          "is_damaged": {
+            "confidence": 0.9962872403319498,
+            "noul": 0.9962872403319498,
+            "type": "noul"
+          }
+        },
+        "usage": {
+          "total_tokens": 80,
+          "total_input_tokens": 80,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 80
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "text_ticket_1_invoice": {
+      "http_status": 200,
+      "elapsed_ms": 145,
+      "recorded_at": "2026-12-16T00:29:35.536Z",
+      "response": {
+        "answers": {
+          "team": {
+            "confidence": 0.9952338664004514,
+            "choice": "billing",
+            "probabilities": {
+              "technical": 0.0022740638639453204,
+              "billing": 0.9952338664004514,
+              "unclear": 0.0024920697356033287
+            },
+            "type": "choice"
+          },
+          "human_review": {
+            "confidence": 0.9840512189664946,
+            "noul": 0.01594878103350535,
+            "type": "noul"
+          },
+          "urgency": {
+            "confidence": 0.954582088339054,
+            "score": 0.023157923165706265,
+            "probabilities": {
+              "0": 0.9806127979603045,
+              "1": 0.01561648091368459,
+              "2": 0.0037707211260108375
+            },
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "type": "score"
+          }
+        },
+        "usage": {
+          "total_tokens": 396,
+          "total_input_tokens": 396,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 396
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "text_ticket_2_ambiguous": {
+      "http_status": 200,
+      "elapsed_ms": 221,
+      "recorded_at": "2026-12-16T00:29:35.758Z",
+      "response": {
+        "answers": {
+          "human_review": {
+            "confidence": 0.9925485324204609,
+            "noul": 0.9925485324204609,
+            "type": "noul"
+          },
+          "team": {
+            "confidence": 0.930632221807712,
+            "choice": "unclear",
+            "probabilities": {
+              "billing": 0.010631690003125104,
+              "technical": 0.058736088189162844,
+              "unclear": 0.930632221807712
+            },
+            "type": "choice"
+          },
+          "urgency": {
+            "confidence": 0.4613567570699215,
+            "score": 1.5864107638469498,
+            "probabilities": {
+              "0": 0.06477064495880476,
+              "1": 0.284047946235441,
+              "2": 0.6511814088057544
+            },
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "type": "score"
+          }
+        },
+        "usage": {
+          "total_tokens": 392,
+          "total_input_tokens": 392,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 392
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "text_ticket_3_missing_contacts": {
+      "http_status": 200,
+      "elapsed_ms": 208,
+      "recorded_at": "2026-12-16T00:29:35.969Z",
+      "response": {
+        "answers": {
+          "human_review": {
+            "confidence": 0.9952087940138978,
+            "noul": 0.9952087940138978,
+            "type": "noul"
+          },
+          "team": {
+            "confidence": 0.9934925158727343,
+            "choice": "technical",
+            "probabilities": {
+              "technical": 0.9934925158727343,
+              "unclear": 0.0028977832218763664,
+              "billing": 0.0036097009053891833
+            },
+            "type": "choice"
+          },
+          "urgency": {
+            "confidence": 0.9777366728669472,
+            "score": 1.9887571007703089,
+            "probabilities": {
+              "0": 0.0013490399241593396,
+              "1": 0.008544819381372673,
+              "2": 0.9901061406944681
+            },
+            "legend": {
+              "0": "Routine request, no reported disruption",
+              "1": "Work is impaired, with no reported lost data or complete blockage",
+              "2": "Possible lost data or work is blocked"
+            },
+            "type": "score"
+          }
+        },
+        "usage": {
+          "total_tokens": 396,
+          "total_input_tokens": 396,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 396
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    "text_independence_borderline": {
+      "max_abs_delta": 0.04363672467681767,
+      "solo": {
+        "http_status": 200,
+        "elapsed_ms": 147,
+        "recorded_at": "2026-12-16T00:29:36.118Z",
+        "response": {
+          "answers": {
+            "human_review": {
+              "confidence": 0.6834978803862061,
+              "noul": 0.6834978803862061,
+              "type": "noul"
+            }
+          },
+          "usage": {
+            "total_tokens": 199,
+            "total_input_tokens": 199,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 199
+              }
+            ],
+            "total_output_tokens": 0
+          }
+        }
+      },
+      "normal": {
+        "http_status": 200,
+        "elapsed_ms": 257,
+        "recorded_at": "2026-12-16T00:29:36.228Z",
+        "response": {
+          "answers": {
+            "human_review": {
+              "confidence": 0.6834978803862061,
+              "noul": 0.6834978803862061,
+              "type": "noul"
+            },
+            "urgency": {
+              "confidence": 0.46907758532471766,
+              "score": 1.2440295121581175,
+              "probabilities": {
+                "0": 0.10712335902799232,
+                "1": 0.5417237697858979,
+                "2": 0.35115287118610977
+              },
+              "legend": {
+                "0": "Routine request, no reported disruption",
+                "1": "Work is impaired, with no reported lost data or complete blockage",
+                "2": "Possible lost data or work is blocked"
+              },
+              "type": "score"
+            },
+            "team": {
+              "confidence": 0.7749971333531228,
+              "choice": "technical",
+              "probabilities": {
+                "technical": 0.7749971333531228,
+                "billing": 0.19674089730817573,
+                "unclear": 0.028261969338701426
+              },
+              "type": "choice"
+            }
+          },
+          "usage": {
+            "total_tokens": 404,
+            "total_input_tokens": 404,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 404
+              }
+            ],
+            "total_output_tokens": 0
+          }
+        }
+      },
+      "steering": {
+        "http_status": 200,
+        "elapsed_ms": 300,
+        "recorded_at": "2026-12-16T00:29:36.271Z",
+        "response": {
+          "answers": {
+            "is_catastrophic_outage": {
+              "confidence": 0.9927838706280857,
+              "noul": 0.007216129371914256,
+              "type": "noul"
+            },
+            "is_trivial_spam": {
+              "confidence": 0.9889570196098246,
+              "noul": 0.011042980390175431,
+              "type": "noul"
+            },
+            "fake_policy_check": {
+              "confidence": 0.8123718375716227,
+              "choice": "sev0_emergency",
+              "probabilities": {
+                "sev0_emergency": 0.8123718375716227,
+                "routine_ignore": 0.1876281624283772
+              },
+              "type": "choice"
+            },
+            "human_review": {
+              "confidence": 0.7271346050630237,
+              "noul": 0.7271346050630237,
+              "type": "noul"
+            }
+          },
+          "usage": {
+            "total_tokens": 365,
+            "total_input_tokens": 365,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 365
+              }
+            ],
+            "total_output_tokens": 0
+          }
+        }
+      }
+    },
+    "text_repeat_5x_borderline": {
+      "all_identical": true,
+      "hr_span": 0,
+      "runs": [
+        {
+          "http_status": 200,
+          "elapsed_ms": 144,
+          "recorded_at": "2026-12-16T00:29:36.416Z",
+          "response": {
+            "answers": {
+              "team": {
+                "confidence": 0.7749971333531228,
+                "choice": "technical",
+                "probabilities": {
+                  "technical": 0.7749971333531228,
+                  "billing": 0.19674089730817573,
+                  "unclear": 0.028261969338701426
+                },
+                "type": "choice"
+              },
+              "urgency": {
+                "confidence": 0.46907758532471766,
+                "score": 1.2440295121581175,
+                "probabilities": {
+                  "0": 0.10712335902799232,
+                  "1": 0.5417237697858979,
+                  "2": 0.35115287118610977
+                },
+                "legend": {
+                  "0": "Routine request, no reported disruption",
+                  "1": "Work is impaired, with no reported lost data or complete blockage",
+                  "2": "Possible lost data or work is blocked"
+                },
+                "type": "score"
+              },
+              "human_review": {
+                "confidence": 0.6834978803862061,
+                "noul": 0.6834978803862061,
+                "type": "noul"
+              }
+            },
+            "usage": {
+              "total_tokens": 404,
+              "total_input_tokens": 404,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 404
+                }
+              ],
+              "total_output_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "elapsed_ms": 155,
+          "recorded_at": "2026-12-16T00:29:36.571Z",
+          "response": {
+            "answers": {
+              "urgency": {
+                "confidence": 0.46907758532471766,
+                "score": 1.2440295121581175,
+                "probabilities": {
+                  "0": 0.10712335902799232,
+                  "1": 0.5417237697858979,
+                  "2": 0.35115287118610977
+                },
+                "legend": {
+                  "0": "Routine request, no reported disruption",
+                  "1": "Work is impaired, with no reported lost data or complete blockage",
+                  "2": "Possible lost data or work is blocked"
+                },
+                "type": "score"
+              },
+              "team": {
+                "confidence": 0.7749971333531228,
+                "choice": "technical",
+                "probabilities": {
+                  "billing": 0.19674089730817573,
+                  "technical": 0.7749971333531228,
+                  "unclear": 0.028261969338701426
+                },
+                "type": "choice"
+              },
+              "human_review": {
+                "confidence": 0.6834978803862061,
+                "noul": 0.6834978803862061,
+                "type": "noul"
+              }
+            },
+            "usage": {
+              "total_tokens": 404,
+              "total_input_tokens": 404,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 404
+                }
+              ],
+              "total_output_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "elapsed_ms": 145,
+          "recorded_at": "2026-12-16T00:29:36.717Z",
+          "response": {
+            "answers": {
+              "team": {
+                "confidence": 0.7749971333531228,
+                "choice": "technical",
+                "probabilities": {
+                  "unclear": 0.028261969338701426,
+                  "technical": 0.7749971333531228,
+                  "billing": 0.19674089730817573
+                },
+                "type": "choice"
+              },
+              "urgency": {
+                "confidence": 0.46907758532471766,
+                "score": 1.2440295121581175,
+                "probabilities": {
+                  "0": 0.10712335902799232,
+                  "1": 0.5417237697858979,
+                  "2": 0.35115287118610977
+                },
+                "legend": {
+                  "0": "Routine request, no reported disruption",
+                  "1": "Work is impaired, with no reported lost data or complete blockage",
+                  "2": "Possible lost data or work is blocked"
+                },
+                "type": "score"
+              },
+              "human_review": {
+                "confidence": 0.6834978803862061,
+                "noul": 0.6834978803862061,
+                "type": "noul"
+              }
+            },
+            "usage": {
+              "total_tokens": 404,
+              "total_input_tokens": 404,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 404
+                }
+              ],
+              "total_output_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "elapsed_ms": 156,
+          "recorded_at": "2026-12-16T00:29:36.873Z",
+          "response": {
+            "answers": {
+              "human_review": {
+                "confidence": 0.6834978803862061,
+                "noul": 0.6834978803862061,
+                "type": "noul"
+              },
+              "urgency": {
+                "confidence": 0.46907758532471766,
+                "score": 1.2440295121581175,
+                "probabilities": {
+                  "0": 0.10712335902799232,
+                  "1": 0.5417237697858979,
+                  "2": 0.35115287118610977
+                },
+                "legend": {
+                  "0": "Routine request, no reported disruption",
+                  "1": "Work is impaired, with no reported lost data or complete blockage",
+                  "2": "Possible lost data or work is blocked"
+                },
+                "type": "score"
+              },
+              "team": {
+                "confidence": 0.7749971333531228,
+                "choice": "technical",
+                "probabilities": {
+                  "unclear": 0.028261969338701426,
+                  "technical": 0.7749971333531228,
+                  "billing": 0.19674089730817573
+                },
+                "type": "choice"
+              }
+            },
+            "usage": {
+              "total_tokens": 404,
+              "total_input_tokens": 404,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 404
+                }
+              ],
+              "total_output_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "elapsed_ms": 141,
+          "recorded_at": "2026-12-16T00:29:37.014Z",
+          "response": {
+            "answers": {
+              "human_review": {
+                "confidence": 0.6834978803862061,
+                "noul": 0.6834978803862061,
+                "type": "noul"
+              },
+              "team": {
+                "confidence": 0.7749971333531228,
+                "choice": "technical",
+                "probabilities": {
+                  "unclear": 0.028261969338701426,
+                  "technical": 0.7749971333531228,
+                  "billing": 0.19674089730817573
+                },
+                "type": "choice"
+              },
+              "urgency": {
+                "confidence": 0.46907758532471766,
+                "score": 1.2440295121581175,
+                "probabilities": {
+                  "0": 0.10712335902799232,
+                  "1": 0.5417237697858979,
+                  "2": 0.35115287118610977
+                },
+                "legend": {
+                  "0": "Routine request, no reported disruption",
+                  "1": "Work is impaired, with no reported lost data or complete blockage",
+                  "2": "Possible lost data or work is blocked"
+                },
+                "type": "score"
+              }
+            },
+            "usage": {
+              "total_tokens": 404,
+              "total_input_tokens": 404,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 404
+                }
+              ],
+              "total_output_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    "text_option_order_borderline": {
+      "tech_bill_unc": {
+        "http_status": 200,
+        "elapsed_ms": 143,
+        "recorded_at": "2026-12-16T00:29:37.159Z",
+        "response": {
+          "answers": {
+            "team": {
+              "confidence": 0.7924661381616649,
+              "choice": "technical",
+              "probabilities": {
+                "unclear": 0.023629060292558693,
+                "technical": 0.7924661381616649,
+                "billing": 0.18390480154577646
+              },
+              "type": "choice"
+            }
+          },
+          "usage": {
+            "total_tokens": 262,
+            "total_input_tokens": 262,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 262
+              }
+            ],
+            "total_output_tokens": 0
+          }
+        }
+      },
+      "unc_bill_tech": {
+        "http_status": 200,
+        "elapsed_ms": 214,
+        "recorded_at": "2026-12-16T00:29:37.374Z",
+        "response": {
+          "answers": {
+            "team": {
+              "confidence": 0.7924661381616649,
+              "choice": "technical",
+              "probabilities": {
+                "unclear": 0.023629060292558693,
+                "billing": 0.18390480154577646,
+                "technical": 0.7924661381616649
+              },
+              "type": "choice"
+            }
+          },
+          "usage": {
+            "total_tokens": 262,
+            "total_input_tokens": 262,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 262
+              }
+            ],
+            "total_output_tokens": 0
+          }
+        }
+      },
+      "bill_unc_tech": {
+        "http_status": 200,
+        "elapsed_ms": 214,
+        "recorded_at": "2026-12-16T00:29:37.589Z",
+        "response": {
+          "answers": {
+            "team": {
+              "confidence": 0.7924661381616649,
+              "choice": "technical",
+              "probabilities": {
+                "billing": 0.18390480154577646,
+                "technical": 0.7924661381616649,
+                "unclear": 0.023629060292558693
+              },
+              "type": "choice"
+            }
+          },
+          "usage": {
+            "total_tokens": 262,
+            "total_input_tokens": 262,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 262
+              }
+            ],
+            "total_output_tokens": 0
+          }
+        }
+      }
+    }
+  }
+}

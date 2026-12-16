@@ -27,12 +27,12 @@ For teams maintaining coding-agent instructions and clear educational documentat
 
 ## Decision models
 
-Stop asking prose generators for brittle JSON when you just need a calibrated score. Three sibling playbooks for yes/no, choice, and rubric judgments across supplied text, native media, and live filtered web search.
+Which judgments in your app could you express as a fixed set of choices? Three sibling playbooks for yes/no, choice, and rubric judgments across supplied text, native media, and live filtered web search.
 
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **Perplexity Decisions** | Compare all four decision-model surfaces and build apps using Perplexity's Decisions API (`noul`, `choice`, `score`, `locate`). | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
-| **Gemini Decisions** | Build multimodal apps using Google's Gemini Decisions API (`gemini-decision-1`) across text, images, audio, video, and PDFs. | [Use Gemini Decisions](docs/gemini-decision/guide.md) | [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip) |
+| **Gemini Decisions** | Check spoken claims against slides and test Gemini Decision 2 on text, images, audio, video and PDFs. | [Use Gemini Decisions](docs/gemini-decision/guide.md) | [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip) |
 | **Exa Decisions** | Compare options against the same requirements, check supporting passages and decide what needs review. Includes examples for chat and code. | [Use Exa Decisions](docs/exa-decision/guide.md) | [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) |
 
 ## Installation

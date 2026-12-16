@@ -1,17 +1,35 @@
-# Gemini Decisions (`gemini-decision-1`) Live Smoke Artifacts
+# Gemini Decisions test records
+
+## Decision 2 · 16 December 2026
+
+- [Slides](slides.json) pairs the eight original chart images with the spoken text, preassigned labels, Decisions responses and structured Neon results. The first slide on the website is `chart-2.png`. Site playback reads the words in a browser voice. The test used synthetic English WAV files made with macOS Samantha at 157 words per minute and converted to 24 kHz mono. Recreate a clip locally or record the listed words yourself. New audio can change scores.
+- [Returns](returns.json) contains the eight responses for the [mug photo](return-mug.jpg). The `action` field shows the initial application rule before checking for missing attachments. It incorrectly proposed replacements for `noVoice` and `noOrder`. No actions were taken.
+- [Decision 2 smoke results](decision-2.json) include 22 HTTP calls in 14 named records using the original fixture set. The [runner](../../scripts/run-gemini-smoke.mjs) now defaults to Decision 2. With an authorised key in the environment, use `node scripts/run-gemini-smoke.mjs --out /tmp/gemini-check.json` from the repository root for a separate paid rerun. This runner excludes the slides and returns studies.
+
+### Compare a slide and a recording
+
+One claim per case. Send the chart then the recording as inline PNG and WAV blocks with the shared `instructions` and `criteria` from [slides.json](slides.json) in a single `choice` question called `claim`. [Runnable example](../../docs/gemini-decision/guide.md#where-would-it-fit-in-your-app). We gave Gemini 4 Neon Low the same source files through the native viewer in fresh Antigravity CLI sessions. We asked for the same labels and an estimated probability of conflict in structured JSON. Both models saw the policy and options. Neither was given the transcript or expected answer. The Neon numbers are generated estimates. Both put the same two conflicts ahead of the other six cases. No claim of calibration or relative service performance follows from this test.
+
+### Returns with missing inputs
+
+The base case supplied a blue ceramic mug order as JSON text, the JPEG at low resolution and a WAV voice message. The caller first considered a refund, then asked for another mug. The second message reversed that preference. The other variants changed the order to red, omitted individual inputs or reversed the block order. Separate choice questions asked for the final wish, visible damage and agreement between the item and order colour. Each offered an unknown option. Check the presence of required inputs before using any label.
+
+Run `node --test scripts/check-gemini.test.mjs` offline to verify the recorded comparison and example.
+
+## Decision 1 · historical checks
 
 Recorded **10 December 2026** against `POST https://generativelanguage.googleapis.com/v1beta/decisions` (`gemini-decision-1`, run over VPN). API credentials are omitted; every fixture in this folder is self-generated and MIT-licensed (with Google's public `ForBiggerBlazes.mp4` referenced by HTTPS URL for video).
 
 These 14 recorded checks verify the documented `v1beta` contract across all five modalities (`text`, `document`/PDF, `image`, `audio`, `video`), `resolution: "low"` vs. `"medium"` token savings, the single-question starter `curl`, question independence (`solo` vs. `3q` vs. `4q` steering), 5x repeat stability (`all_identical: true`), and alphabetical `choice` key sorting. They are small live checks (`n = 1` per case), not a benchmark.
 
-## Fixtures in this folder
+### Fixtures in this folder
 
 - [`invoice-draft.pdf`](invoice-draft.pdf) — 1-page A4 vendor invoice (`214 KiB`) with a missing PO number and a red `"DRAFT — DO NOT PAY"` watermark.
 - [`return-mug.jpg`](return-mug.jpg) — Customer-return photo (`248 KiB`) showing a cracked cobalt-blue ceramic mug beside an intact cardboard shipping box.
 - [`voicemail-routine.m4a`](voicemail-routine.m4a) — 12-second calm voicemail (`76 KiB`, `12.07 s`) requesting a November invoice copy.
 - [`voicemail-urgent.m4a`](voicemail-urgent.m4a) — 12-second urgent voicemail (`76 KiB`, `12.04 s`) reporting a double charge and active account lockout before a 2 PM client demo.
 
-## Summary of recorded live calls (10 December 2026)
+### Summary of recorded live calls (10 December 2026)
 
 | Record | Modality & setup | Tokens (`input_tokens_by_modality`) | Latency | Key live output |
 | --- | --- | --- | :---: | --- |
@@ -30,4 +48,4 @@ These 14 recorded checks verify the documented `v1beta` contract across all five
 | `text_repeat_5x_borderline` | 5 identical 3q calls | `413` text each | — | `human_review = 0.927644` (`all_identical: true`, `0.000000` span) |
 | `text_option_order_borderline` | 3 key permutations | `280` text each | — | Bit-identical across all 3 orders (`technical = 0.640272`) |
 
-Full response bodies live in [`smoke-results.json`](smoke-results.json) and can be refreshed via `GEMINI_API_KEY=... node scripts/run-gemini-smoke.mjs`.
+Full response bodies live in [`smoke-results.json`](smoke-results.json) and remain a dated Decision 1 record.
