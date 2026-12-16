@@ -1,0 +1,6248 @@
+{
+  "date": "2026-12-17",
+  "models": {
+    "decision": "gemini-decision-2",
+    "flash": "gemini-3.5-flash-lite (minimal, 128 token cap)"
+  },
+  "instructions": [
+    "Tap the red star.",
+    "Tap the blue moon.",
+    "Tap the yellow sun.",
+    "Tap the green heart."
+  ],
+  "question": {
+    "type": "choice",
+    "instructions": "How many separate tiles in the picture match the spoken or written instruction? Count every matching tile, regardless of size. Use only supplied evidence. If the picture or the instruction is missing, choose unknown.",
+    "criteria": {
+      "one": "Exactly one tile matches.",
+      "many": "At least two tiles match.",
+      "none": "The picture and instruction are present and no tile matches.",
+      "unknown": "The picture or instruction is absent or unclear."
+    }
+  },
+  "hashes": {
+    "b0.png": "e3a083ff74c8138e8c6d2071248d969874eafa1fa54e1378debc04932cb18192",
+    "b1.png": "3d520ee30655307f355bd413e49d2874822f4c2161b123e0b7a0f881abafcd2b",
+    "b2.png": "f0014c77bcc09f074eeb2cdc1bd3e621c52436add2d005b37786ea3b778d80dd",
+    "b3.png": "2e4260fc25b30156c452efe1380c631e0ebca21c1d7dd5485a9ee8aa26f82545",
+    "b4.png": "e5354661c3ef4c7d2f60c813741b7316fcf1d9820708119ecf20299d1d2decd9",
+    "b5.png": "a1b4b0fe39b8bc102d10cfbad5f5b3ffd9af5fbdf8dfa782297ac894691d1ce2",
+    "b6.png": "456ef4336101c06dfb4751592dd13bcf40ead6f3ffa0b3bed2a31619361cf851",
+    "b7.png": "1555b5c3388cc715e7282d8d9c020f1a065cb9f3725b799ce9b6e9b75363a82c",
+    "a0.wav": "006958ec34315d6893e848e5906c418ed1178effa2676d725cd5c90897b41b34",
+    "a1.wav": "0bdfe5b24a4f18b88ff7efed4dc33cd5960645e3f1e976ba57b9f3994bedd783",
+    "a2.wav": "fd7d62d712256b5f4adb74ee96af2fa7c26ccff99c81bcc760b07985b7f9c3c7",
+    "a3.wav": "cf23c6e568d766ad52760ddfea5a6fb255fb2af6fb3d0e5f5e944effc63cca52"
+  },
+  "notes": "b and a are zero-based board and prompt IDs. Each pair received PNG and WAV. scriptImage used the exact spoken words and PNG. The remaining controls provided only the named input. USD estimates use standard Google rates. Time includes network and parsing.",
+  "results": [
+    {
+      "b": 0,
+      "a": 0,
+      "key": "many",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9868799110477052,
+        "choice": "many",
+        "probabilities": {
+          "one": 0.009893893604044173,
+          "unknown": 0.0011954196230177503,
+          "many": 0.9868799110477052,
+          "none": 0.002030775725232677
+        },
+        "type": "choice"
+      },
+      "ms": 1093,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 0,
+      "a": 0,
+      "key": "many",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "many"
+      },
+      "ms": 1436,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 0,
+      "a": 1,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1413,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 0,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9930663943464105,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0025983599923629806,
+          "unknown": 0.001396349191774842,
+          "many": 0.0029388964694517404,
+          "one": 0.9930663943464105
+        },
+        "type": "choice"
+      },
+      "ms": 1035,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 0,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9946009798727915,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9946009798727915,
+          "many": 0.0024756843360389702,
+          "unknown": 0.0010907569766898141,
+          "none": 0.0018325788144796283
+        },
+        "type": "choice"
+      },
+      "ms": 905,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 0,
+      "a": 2,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 3102,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 0,
+      "a": 3,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1230,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 0,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.991500561220693,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.991500561220693,
+          "unknown": 0.0017418120318993654,
+          "many": 0.002670825479914983,
+          "one": 0.004086801267492557
+        },
+        "type": "choice"
+      },
+      "ms": 877,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 1,
+      "a": 0,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9934946142109615,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9934946142109615,
+          "none": 0.0023268370045327756,
+          "unknown": 0.0012659193205755068,
+          "many": 0.0029126294639301867
+        },
+        "type": "choice"
+      },
+      "ms": 438,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 1,
+      "a": 0,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1506,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 1,
+      "a": 1,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1062,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 1,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9900343716647884,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9900343716647884,
+          "unknown": 0.0020829077443022155,
+          "none": 0.0037912623786032387,
+          "many": 0.004091458212306249
+        },
+        "type": "choice"
+      },
+      "ms": 514,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 1,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9925458381501719,
+        "choice": "one",
+        "probabilities": {
+          "unknown": 0.0013735108277113488,
+          "many": 0.0033831457159626157,
+          "none": 0.002697505306154198,
+          "one": 0.9925458381501719
+        },
+        "type": "choice"
+      },
+      "ms": 615,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 1,
+      "a": 2,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1342,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 1,
+      "a": 3,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1107,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 1,
+      "a": 3,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.992100275014064,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.0035912273265359283,
+          "unknown": 0.0016167244037992934,
+          "one": 0.992100275014064,
+          "none": 0.0026917732556008714
+        },
+        "type": "choice"
+      },
+      "ms": 468,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 2,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9914050644852201,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9914050644852201,
+          "unknown": 0.0016252157579007963,
+          "many": 0.00262305406227847,
+          "one": 0.004346665694600703
+        },
+        "type": "choice"
+      },
+      "ms": 434,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 2,
+      "a": 0,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1186,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 2,
+      "a": 1,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 997,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 2,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9928744555430234,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9928744555430234,
+          "unknown": 0.0015297963863595873,
+          "none": 0.0028264687885898995,
+          "many": 0.002769279282026959
+        },
+        "type": "choice"
+      },
+      "ms": 722,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 2,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.993700555803492,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.0028284637764691106,
+          "none": 0.002240971334917133,
+          "unknown": 0.001230009085121826,
+          "one": 0.993700555803492
+        },
+        "type": "choice"
+      },
+      "ms": 429,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 2,
+      "a": 2,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1017,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 2,
+      "a": 3,
+      "key": "many",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "many"
+      },
+      "ms": 966,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 2,
+      "a": 3,
+      "key": "many",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9852617076576259,
+        "choice": "many",
+        "probabilities": {
+          "one": 0.009705076742375066,
+          "none": 0.003322613318385121,
+          "many": 0.9852617076576259,
+          "unknown": 0.0017106022816138476
+        },
+        "type": "choice"
+      },
+      "ms": 493,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 3,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9924499786425928,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9924499786425928,
+          "many": 0.002471791055243537,
+          "unknown": 0.0016521454905666152,
+          "one": 0.0034260848115970897
+        },
+        "type": "choice"
+      },
+      "ms": 592,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 3,
+      "a": 0,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1442,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 3,
+      "a": 1,
+      "key": "many",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "many"
+      },
+      "ms": 2657,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 3,
+      "a": 1,
+      "key": "many",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9862231664798295,
+        "choice": "many",
+        "probabilities": {
+          "one": 0.007173105237901086,
+          "unknown": 0.002755311651144496,
+          "many": 0.9862231664798295,
+          "none": 0.003848416631124903
+        },
+        "type": "choice"
+      },
+      "ms": 1679,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 3,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9944892299447708,
+        "choice": "one",
+        "probabilities": {
+          "unknown": 0.0010584184794679413,
+          "many": 0.002537096922368156,
+          "none": 0.0019152546533930809,
+          "one": 0.9944892299447708
+        },
+        "type": "choice"
+      },
+      "ms": 597,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 3,
+      "a": 2,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 2512,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 3,
+      "a": 3,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1164,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 3,
+      "a": 3,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9938094484418744,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9938094484418744,
+          "many": 0.002945922892331031,
+          "none": 0.0020176271833998484,
+          "unknown": 0.001227001482394707
+        },
+        "type": "choice"
+      },
+      "ms": 458,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 4,
+      "a": 0,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9960920464336891,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.0018597779901411643,
+          "one": 0.9960920464336891,
+          "none": 0.0013273044338445394,
+          "unknown": 0.0007208711423250055
+        },
+        "type": "choice"
+      },
+      "ms": 517,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 4,
+      "a": 0,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 2615,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 4,
+      "a": 1,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 3312,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 4,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9848396898211901,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9848396898211901,
+          "none": 0.0072662199371560975,
+          "many": 0.0046656261946620954,
+          "unknown": 0.003228464046991697
+        },
+        "type": "choice"
+      },
+      "ms": 1790,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 4,
+      "a": 2,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9913237448948237,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.004060101444867655,
+          "unknown": 0.002069745413547743,
+          "many": 0.002546408246761061,
+          "none": 0.9913237448948237
+        },
+        "type": "choice"
+      },
+      "ms": 479,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 4,
+      "a": 2,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1204,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003879
+    },
+    {
+      "b": 4,
+      "a": 3,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 2821,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 1233,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003831
+    },
+    {
+      "b": 4,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9908675482737619,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.005046103124313189,
+          "none": 0.9908675482737619,
+          "many": 0.0024347849309226447,
+          "unknown": 0.0016515636710022342
+        },
+        "type": "choice"
+      },
+      "ms": 700,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 5,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9867762506375106,
+        "choice": "none",
+        "probabilities": {
+          "many": 0.00428036587808626,
+          "one": 0.005894316580655252,
+          "none": 0.9867762506375106,
+          "unknown": 0.003049066903747962
+        },
+        "type": "choice"
+      },
+      "ms": 1859,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 5,
+      "a": 0,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1991,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 5,
+      "a": 1,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 2033,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 5,
+      "a": 1,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.8076610817490889,
+        "choice": "none",
+        "probabilities": {
+          "many": 0.005859665178596946,
+          "unknown": 0.005546909541053903,
+          "none": 0.8076610817490889,
+          "one": 0.18093234353126036
+        },
+        "type": "choice"
+      },
+      "ms": 606,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 5,
+      "a": 2,
+      "key": "many",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9664778142386449,
+        "choice": "many",
+        "probabilities": {
+          "unknown": 0.002536746618710711,
+          "many": 0.9664778142386449,
+          "one": 0.024871946819094378,
+          "none": 0.006113492323550029
+        },
+        "type": "choice"
+      },
+      "ms": 1007,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 5,
+      "a": 2,
+      "key": "many",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "many"
+      },
+      "ms": 2123,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 5,
+      "a": 3,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 2138,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 5,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9872248193033883,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.00845361761488226,
+          "unknown": 0.0015047102575238692,
+          "many": 0.002816852824205553,
+          "none": 0.9872248193033883
+        },
+        "type": "choice"
+      },
+      "ms": 865,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 6,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.990851063262812,
+        "choice": "none",
+        "probabilities": {
+          "unknown": 0.001480306054352411,
+          "one": 0.005369595107643945,
+          "many": 0.0022990355751917524,
+          "none": 0.990851063262812
+        },
+        "type": "choice"
+      },
+      "ms": 549,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 6,
+      "a": 0,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 2015,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1249,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003989
+    },
+    {
+      "b": 6,
+      "a": 1,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1866,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 6,
+      "a": 1,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9899761742090685,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.005795449796899659,
+          "unknown": 0.0015435082020396655,
+          "many": 0.0026848677919923242,
+          "none": 0.9899761742090685
+        },
+        "type": "choice"
+      },
+      "ms": 477,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 6,
+      "a": 2,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9685704107092269,
+        "choice": "none",
+        "probabilities": {
+          "unknown": 0.0025446701830320463,
+          "one": 0.025201920613799656,
+          "none": 0.9685704107092269,
+          "many": 0.0036829984939416604
+        },
+        "type": "choice"
+      },
+      "ms": 452,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 6,
+      "a": 2,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 2101,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 6,
+      "a": 3,
+      "key": "one",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "one"
+      },
+      "ms": 1687,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 6,
+      "a": 3,
+      "key": "one",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9922503277338484,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.002673043661476914,
+          "unknown": 0.0015489847464488584,
+          "one": 0.9922503277338484,
+          "many": 0.003527643858225847
+        },
+        "type": "choice"
+      },
+      "ms": 513,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 7,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9883423473622253,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.006989901051712157,
+          "unknown": 0.001400312576534484,
+          "none": 0.9883423473622253,
+          "many": 0.0032674390095280424
+        },
+        "type": "choice"
+      },
+      "ms": 490,
+      "usage": {
+        "total_tokens": 1316,
+        "total_input_tokens": 1316,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001316
+    },
+    {
+      "b": 7,
+      "a": 0,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 942,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 1244,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 58
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003864
+    },
+    {
+      "b": 7,
+      "a": 1,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1136,
+      "usage": {
+        "promptTokenCount": 1252,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1263,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 72
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004031
+    },
+    {
+      "b": 7,
+      "a": 1,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9847488677179415,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9847488677179415,
+          "unknown": 0.002184999350968002,
+          "many": 0.0035144898720830876,
+          "one": 0.009551643059007622
+        },
+        "type": "choice"
+      },
+      "ms": 793,
+      "usage": {
+        "total_tokens": 1330,
+        "total_input_tokens": 1330,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.000133
+    },
+    {
+      "b": 7,
+      "a": 2,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9789393962721398,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.01548663718627059,
+          "none": 0.9789393962721398,
+          "many": 0.003882555800911439,
+          "unknown": 0.001691410740678148
+        },
+        "type": "choice"
+      },
+      "ms": 771,
+      "usage": {
+        "total_tokens": 1322,
+        "total_input_tokens": 1322,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 155
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001322
+    },
+    {
+      "b": 7,
+      "a": 2,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1117,
+      "usage": {
+        "promptTokenCount": 1243,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1254,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 63
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0004004
+    },
+    {
+      "b": 7,
+      "a": 3,
+      "key": "none",
+      "model": "flash",
+      "cond": "pair",
+      "answer": {
+        "choice": "none"
+      },
+      "ms": 1203,
+      "usage": {
+        "promptTokenCount": 1227,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 1238,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 47
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 0.0003956
+    },
+    {
+      "b": 7,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "pair",
+      "answer": {
+        "confidence": 0.9867342342001054,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9867342342001054,
+          "unknown": 0.0013284297012012166,
+          "many": 0.003670102419950034,
+          "one": 0.008267233678743316
+        },
+        "type": "choice"
+      },
+      "ms": 1390,
+      "usage": {
+        "total_tokens": 1299,
+        "total_input_tokens": 1299,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001299
+    },
+    {
+      "b": 0,
+      "a": 0,
+      "key": "many",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9878196997325667,
+        "choice": "many",
+        "probabilities": {
+          "many": 0.9878196997325667,
+          "none": 0.0023330213823415467,
+          "one": 0.00878852294431765,
+          "unknown": 0.0010587559407741003
+        },
+        "type": "choice"
+      },
+      "ms": 233,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 0,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9965075268795,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9965075268795,
+          "many": 0.0017659747496099197,
+          "unknown": 0.0005960201856421526,
+          "none": 0.0011304781852479863
+        },
+        "type": "choice"
+      },
+      "ms": 770,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 0,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9959267270367218,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0011758729962840127,
+          "many": 0.0019288720317841043,
+          "unknown": 0.0009685279352101396,
+          "one": 0.9959267270367218
+        },
+        "type": "choice"
+      },
+      "ms": 529,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 0,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9950051113201986,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9950051113201986,
+          "one": 0.0019051771840379894,
+          "unknown": 0.001582526178192801,
+          "many": 0.0015071853175708677
+        },
+        "type": "choice"
+      },
+      "ms": 1891,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 1,
+      "a": 0,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9942552336713388,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0021504427756446017,
+          "unknown": 0.001011443394351887,
+          "many": 0.002582880158664668,
+          "one": 0.9942552336713388
+        },
+        "type": "choice"
+      },
+      "ms": 645,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 1,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9949368812855861,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0017814487664114876,
+          "unknown": 0.0011059305016382142,
+          "one": 0.9949368812855861,
+          "many": 0.0021757394463642224
+        },
+        "type": "choice"
+      },
+      "ms": 237,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 1,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9941292055547171,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.0027138021139736313,
+          "one": 0.9941292055547171,
+          "unknown": 0.001111287044677439,
+          "none": 0.002045705286631717
+        },
+        "type": "choice"
+      },
+      "ms": 841,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 1,
+      "a": 3,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9958597043281032,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.001473636800877201,
+          "many": 0.001953137997484503,
+          "one": 0.9958597043281032,
+          "unknown": 0.0007135208735349893
+        },
+        "type": "choice"
+      },
+      "ms": 411,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 2,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9938697445884495,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9938697445884495,
+          "many": 0.001716526796211326,
+          "unknown": 0.001608804309552394,
+          "one": 0.0028049243057868592
+        },
+        "type": "choice"
+      },
+      "ms": 634,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 2,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9954579997764912,
+        "choice": "one",
+        "probabilities": {
+          "unknown": 0.0008111300381517624,
+          "one": 0.9954579997764912,
+          "none": 0.001528205313921395,
+          "many": 0.0022026648714356255
+        },
+        "type": "choice"
+      },
+      "ms": 492,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 2,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9962276591684017,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.0017492181444948385,
+          "none": 0.001321548193645985,
+          "one": 0.9962276591684017,
+          "unknown": 0.0007015744934575658
+        },
+        "type": "choice"
+      },
+      "ms": 607,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 2,
+      "a": 3,
+      "key": "many",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9837546971560877,
+        "choice": "many",
+        "probabilities": {
+          "one": 0.011684216452416556,
+          "unknown": 0.0011445133859744106,
+          "many": 0.9837546971560877,
+          "none": 0.0034165730055214253
+        },
+        "type": "choice"
+      },
+      "ms": 675,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 3,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9936520427689507,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.0022073033991177166,
+          "many": 0.00187693349591402,
+          "unknown": 0.0022637203360175886,
+          "none": 0.9936520427689507
+        },
+        "type": "choice"
+      },
+      "ms": 576,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 3,
+      "a": 1,
+      "key": "many",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9873895993845729,
+        "choice": "many",
+        "probabilities": {
+          "many": 0.9873895993845729,
+          "unknown": 0.0018848342941217451,
+          "none": 0.00258966831819567,
+          "one": 0.008135898003109461
+        },
+        "type": "choice"
+      },
+      "ms": 704,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 3,
+      "a": 2,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9961854532792497,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.001352590994307718,
+          "many": 0.0018377017963752838,
+          "one": 0.9961854532792497,
+          "unknown": 0.0006242539300673214
+        },
+        "type": "choice"
+      },
+      "ms": 591,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 3,
+      "a": 3,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9966481768336337,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9966481768336337,
+          "unknown": 0.0005905872123174944,
+          "none": 0.0011304479566006044,
+          "many": 0.0016307879974482857
+        },
+        "type": "choice"
+      },
+      "ms": 671,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 4,
+      "a": 0,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9964799052519607,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.9964799052519607,
+          "unknown": 0.0006138492354154148,
+          "none": 0.001223407307969266,
+          "many": 0.001682838204654469
+        },
+        "type": "choice"
+      },
+      "ms": 758,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 4,
+      "a": 1,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.994367637419878,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0024644670892211866,
+          "unknown": 0.0009407129715765599,
+          "one": 0.994367637419878,
+          "many": 0.0022271825193243794
+        },
+        "type": "choice"
+      },
+      "ms": 703,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 4,
+      "a": 2,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9938521093744518,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9938521093744518,
+          "one": 0.002577296392328666,
+          "unknown": 0.0017059014696728858,
+          "many": 0.0018646927635467977
+        },
+        "type": "choice"
+      },
+      "ms": 670,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 4,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9921685680348016,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9921685680348016,
+          "unknown": 0.001496649641038619,
+          "many": 0.001985001424568693,
+          "one": 0.004349780899590926
+        },
+        "type": "choice"
+      },
+      "ms": 412,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 5,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9923577506691198,
+        "choice": "none",
+        "probabilities": {
+          "unknown": 0.0024031303264123462,
+          "many": 0.002200379389220797,
+          "one": 0.0030387396152469575,
+          "none": 0.9923577506691198
+        },
+        "type": "choice"
+      },
+      "ms": 970,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 5,
+      "a": 1,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9473622885543755,
+        "choice": "none",
+        "probabilities": {
+          "none": 0.9473622885543755,
+          "many": 0.004232904968033207,
+          "one": 0.045170140561555196,
+          "unknown": 0.0032346659160361023
+        },
+        "type": "choice"
+      },
+      "ms": 1233,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 5,
+      "a": 2,
+      "key": "many",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9663640561843785,
+        "choice": "many",
+        "probabilities": {
+          "many": 0.9663640561843785,
+          "unknown": 0.0015105953978721322,
+          "one": 0.0282595186508256,
+          "none": 0.0038658297669237483
+        },
+        "type": "choice"
+      },
+      "ms": 827,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 5,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9918150792752495,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.004962559255369688,
+          "none": 0.9918150792752495,
+          "many": 0.00204361885483247,
+          "unknown": 0.0011787426145485115
+        },
+        "type": "choice"
+      },
+      "ms": 758,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 6,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9927473830849985,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.004195558048515064,
+          "unknown": 0.0013419966946435786,
+          "many": 0.0017150621718429247,
+          "none": 0.9927473830849985
+        },
+        "type": "choice"
+      },
+      "ms": 433,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 6,
+      "a": 1,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9920233523862478,
+        "choice": "none",
+        "probabilities": {
+          "many": 0.0021142535089486254,
+          "unknown": 0.0014684752854930733,
+          "one": 0.0043939188193105536,
+          "none": 0.9920233523862478
+        },
+        "type": "choice"
+      },
+      "ms": 577,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 6,
+      "a": 2,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.978636722743765,
+        "choice": "none",
+        "probabilities": {
+          "many": 0.0029675389872351487,
+          "none": 0.978636722743765,
+          "unknown": 0.002057578235486784,
+          "one": 0.016338160033513186
+        },
+        "type": "choice"
+      },
+      "ms": 669,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 6,
+      "a": 3,
+      "key": "one",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9952259237088485,
+        "choice": "one",
+        "probabilities": {
+          "unknown": 0.0007725000746398329,
+          "one": 0.9952259237088485,
+          "many": 0.0023055950902397724,
+          "none": 0.0016959811262720018
+        },
+        "type": "choice"
+      },
+      "ms": 407,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 7,
+      "a": 0,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9875412269688005,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.007009536499248262,
+          "none": 0.9875412269688005,
+          "unknown": 0.0022638143717804513,
+          "many": 0.0031854221601707927
+        },
+        "type": "choice"
+      },
+      "ms": 395,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 7,
+      "a": 1,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9903302532342668,
+        "choice": "none",
+        "probabilities": {
+          "unknown": 0.001711059833565125,
+          "none": 0.9903302532342668,
+          "many": 0.0025549968692052715,
+          "one": 0.005403690062962885
+        },
+        "type": "choice"
+      },
+      "ms": 1095,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 7,
+      "a": 2,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.9834395749037764,
+        "choice": "none",
+        "probabilities": {
+          "one": 0.010854946245261777,
+          "none": 0.9834395749037764,
+          "many": 0.003269425777443915,
+          "unknown": 0.002436053073517979
+        },
+        "type": "choice"
+      },
+      "ms": 283,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "b": 7,
+      "a": 3,
+      "key": "none",
+      "model": "decision",
+      "cond": "scriptImage",
+      "answer": {
+        "confidence": 0.984385573267443,
+        "choice": "none",
+        "probabilities": {
+          "unknown": 0.002077769131536627,
+          "many": 0.0033971368326875273,
+          "one": 0.010139520768332572,
+          "none": 0.984385573267443
+        },
+        "type": "choice"
+      },
+      "ms": 609,
+      "usage": {
+        "total_tokens": 1242,
+        "total_input_tokens": 1242,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 154
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001242
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 0,
+      "answer": {
+        "confidence": 0.5855983425974782,
+        "choice": "unknown",
+        "probabilities": {
+          "many": 0.3411408891233823,
+          "one": 0.054405479128430356,
+          "none": 0.018855289150709137,
+          "unknown": 0.5855983425974782
+        },
+        "type": "choice"
+      },
+      "ms": 386,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 1,
+      "answer": {
+        "confidence": 0.572874289169114,
+        "choice": "unknown",
+        "probabilities": {
+          "none": 0.052743423871739054,
+          "many": 0.019726604006866485,
+          "one": 0.35465568295228045,
+          "unknown": 0.572874289169114
+        },
+        "type": "choice"
+      },
+      "ms": 902,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 2,
+      "answer": {
+        "confidence": 0.5515429317613066,
+        "choice": "unknown",
+        "probabilities": {
+          "none": 0.026638370178463457,
+          "many": 0.23448465943434216,
+          "unknown": 0.5515429317613066,
+          "one": 0.18733403862588777
+        },
+        "type": "choice"
+      },
+      "ms": 695,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 3,
+      "answer": {
+        "confidence": 0.7019038231773338,
+        "choice": "unknown",
+        "probabilities": {
+          "unknown": 0.7019038231773338,
+          "one": 0.05961523893783998,
+          "none": 0.022564210732770148,
+          "many": 0.21591672715205598
+        },
+        "type": "choice"
+      },
+      "ms": 683,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 4,
+      "answer": {
+        "confidence": 0.42263492801083175,
+        "choice": "many",
+        "probabilities": {
+          "unknown": 0.2784960931224206,
+          "one": 0.25738262096030967,
+          "many": 0.42263492801083175,
+          "none": 0.041486357906438086
+        },
+        "type": "choice"
+      },
+      "ms": 226,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 5,
+      "answer": {
+        "confidence": 0.7902972400913634,
+        "choice": "unknown",
+        "probabilities": {
+          "many": 0.10490581060256014,
+          "unknown": 0.7902972400913634,
+          "none": 0.012771404302260198,
+          "one": 0.09202554500381631
+        },
+        "type": "choice"
+      },
+      "ms": 643,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 6,
+      "answer": {
+        "confidence": 0.36654403673631186,
+        "choice": "unknown",
+        "probabilities": {
+          "none": 0.04682394277652292,
+          "unknown": 0.36654403673631186,
+          "one": 0.3252582435588449,
+          "many": 0.26137377692832037
+        },
+        "type": "choice"
+      },
+      "ms": 602,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "image",
+      "key": "unknown",
+      "b": 7,
+      "answer": {
+        "confidence": 0.5883728018562562,
+        "choice": "unknown",
+        "probabilities": {
+          "one": 0.34361661228028667,
+          "none": 0.039731394325340244,
+          "unknown": 0.5883728018562562,
+          "many": 0.0282791915381169
+        },
+        "type": "choice"
+      },
+      "ms": 713,
+      "usage": {
+        "total_tokens": 1237,
+        "total_input_tokens": 1237,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 149
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001237
+    },
+    {
+      "model": "decision",
+      "cond": "audio",
+      "key": "unknown",
+      "a": 0,
+      "answer": {
+        "confidence": 0.8065774774315291,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.10292084278613253,
+          "unknown": 0.011296996258218768,
+          "one": 0.8065774774315291,
+          "none": 0.07920468352411966
+        },
+        "type": "choice"
+      },
+      "ms": 1116,
+      "usage": {
+        "total_tokens": 226,
+        "total_input_tokens": 226,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.26e-05
+    },
+    {
+      "model": "decision",
+      "cond": "audio",
+      "key": "unknown",
+      "a": 1,
+      "answer": {
+        "confidence": 0.8302011735061295,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.07870413180884445,
+          "one": 0.8302011735061295,
+          "unknown": 0.01613250281288243,
+          "none": 0.07496219187214365
+        },
+        "type": "choice"
+      },
+      "ms": 573,
+      "usage": {
+        "total_tokens": 240,
+        "total_input_tokens": 240,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.4e-05
+    },
+    {
+      "model": "decision",
+      "cond": "audio",
+      "key": "unknown",
+      "a": 2,
+      "answer": {
+        "confidence": 0.8834806799177628,
+        "choice": "one",
+        "probabilities": {
+          "unknown": 0.010530416522997169,
+          "many": 0.05037808134254365,
+          "none": 0.055610822216696325,
+          "one": 0.8834806799177628
+        },
+        "type": "choice"
+      },
+      "ms": 564,
+      "usage": {
+        "total_tokens": 232,
+        "total_input_tokens": 232,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 153
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.32e-05
+    },
+    {
+      "model": "decision",
+      "cond": "audio",
+      "key": "unknown",
+      "a": 3,
+      "answer": {
+        "confidence": 0.8419612137521476,
+        "choice": "one",
+        "probabilities": {
+          "many": 0.07261921933824637,
+          "one": 0.8419612137521476,
+          "none": 0.0698702631218107,
+          "unknown": 0.015549303787795326
+        },
+        "type": "choice"
+      },
+      "ms": 399,
+      "usage": {
+        "total_tokens": 209,
+        "total_input_tokens": 209,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 151
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.09e-05
+    },
+    {
+      "model": "decision",
+      "cond": "script",
+      "key": "unknown",
+      "a": 0,
+      "answer": {
+        "confidence": 0.6244888017403722,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0917202748868792,
+          "unknown": 0.1969149686227539,
+          "one": 0.6244888017403722,
+          "many": 0.08687595474999459
+        },
+        "type": "choice"
+      },
+      "ms": 142,
+      "usage": {
+        "total_tokens": 152,
+        "total_input_tokens": 152,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 152
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.52e-05
+    },
+    {
+      "model": "decision",
+      "cond": "script",
+      "key": "unknown",
+      "a": 1,
+      "answer": {
+        "confidence": 0.45544065394127153,
+        "choice": "unknown",
+        "probabilities": {
+          "none": 0.06886480666758225,
+          "many": 0.05675468455831032,
+          "unknown": 0.45544065394127153,
+          "one": 0.4189398548328358
+        },
+        "type": "choice"
+      },
+      "ms": 146,
+      "usage": {
+        "total_tokens": 152,
+        "total_input_tokens": 152,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 152
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.52e-05
+    },
+    {
+      "model": "decision",
+      "cond": "script",
+      "key": "unknown",
+      "a": 2,
+      "answer": {
+        "confidence": 0.6315086435604136,
+        "choice": "one",
+        "probabilities": {
+          "one": 0.6315086435604136,
+          "none": 0.05295182300245917,
+          "many": 0.03034741550780936,
+          "unknown": 0.2851921179293179
+        },
+        "type": "choice"
+      },
+      "ms": 147,
+      "usage": {
+        "total_tokens": 152,
+        "total_input_tokens": 152,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 152
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.52e-05
+    },
+    {
+      "model": "decision",
+      "cond": "script",
+      "key": "unknown",
+      "a": 3,
+      "answer": {
+        "confidence": 0.8137197980912704,
+        "choice": "one",
+        "probabilities": {
+          "none": 0.0760821500242722,
+          "one": 0.8137197980912704,
+          "unknown": 0.05867802050738614,
+          "many": 0.05152003137707137
+        },
+        "type": "choice"
+      },
+      "ms": 150,
+      "usage": {
+        "total_tokens": 152,
+        "total_input_tokens": 152,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 152
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.52e-05
+    }
+  ],
+  "followup": {
+    "tile1": {
+      "type": "choice",
+      "instructions": "Does the first white tile from the LEFT match the spoken instruction? Check this tile alone. BOTH its color and its shape must match, regardless of size.",
+      "criteria": {
+        "yes": "Both the color and the shape on this tile match.",
+        "no": "The color or the shape or both differ."
+      }
+    },
+    "tile2": {
+      "type": "choice",
+      "instructions": "Does the second white tile from the LEFT match the spoken instruction? Check this tile alone. BOTH its color and its shape must match, regardless of size.",
+      "criteria": {
+        "yes": "Both the color and the shape on this tile match.",
+        "no": "The color or the shape or both differ."
+      }
+    },
+    "tile3": {
+      "type": "choice",
+      "instructions": "Does the third white tile from the LEFT match the spoken instruction? Check this tile alone. BOTH its color and its shape must match, regardless of size.",
+      "criteria": {
+        "yes": "Both the color and the shape on this tile match.",
+        "no": "The color or the shape or both differ."
+      }
+    },
+    "tile4": {
+      "type": "choice",
+      "instructions": "Does the fourth white tile from the LEFT match the spoken instruction? Check this tile alone. BOTH its color and its shape must match, regardless of size.",
+      "criteria": {
+        "yes": "Both the color and the shape on this tile match.",
+        "no": "The color or the shape or both differ."
+      }
+    }
+  },
+  "tiles": [
+    {
+      "b": 0,
+      "a": 0,
+      "key": "many",
+      "expected": [
+        "tile1",
+        "tile3"
+      ],
+      "actual": [
+        "tile1",
+        "tile3"
+      ],
+      "match": true,
+      "count": "many",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9954784875250275,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9954784875250275,
+            "no": 0.00452151247497249
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9970956529195282,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0029043470804717367,
+            "no": 0.9970956529195282
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9950593600122144,
+          "choice": "yes",
+          "probabilities": {
+            "no": 0.004940639987785718,
+            "yes": 0.9950593600122144
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9967263570653132,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9967263570653132,
+            "yes": 0.0032736429346868203
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 1155,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 0,
+      "a": 1,
+      "key": "one",
+      "expected": [
+        "tile2"
+      ],
+      "actual": [
+        "tile2"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile2": {
+          "confidence": 0.9954995484924867,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9954995484924867,
+            "no": 0.004500451507513472
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9969478515995619,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9969478515995619,
+            "yes": 0.0030521484004380184
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9966862135476743,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0033137864523257506,
+            "no": 0.9966862135476743
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9966569371188583,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9966569371188583,
+            "yes": 0.003343062881141724
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 887,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 0,
+      "a": 2,
+      "key": "one",
+      "expected": [
+        "tile4"
+      ],
+      "actual": [
+        "tile4"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile2": {
+          "confidence": 0.9962666251572957,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9962666251572957,
+            "yes": 0.0037333748427043037
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9969246587818712,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0030753412181287864,
+            "no": 0.9969246587818712
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9973889560940787,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0026110439059212377,
+            "no": 0.9973889560940787
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9961346500202561,
+          "choice": "yes",
+          "probabilities": {
+            "no": 0.0038653499797438122,
+            "yes": 0.9961346500202561
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 958,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 0,
+      "a": 3,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9957729432676223,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9957729432676223,
+            "yes": 0.004227056732377761
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9956985169465165,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0043014830534835805,
+            "no": 0.9956985169465165
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9956853851818175,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9956853851818175,
+            "yes": 0.0043146148181825664
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9955887830856887,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.00441121691431134,
+            "no": 0.9955887830856887
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 1710,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 1,
+      "a": 0,
+      "key": "one",
+      "expected": [
+        "tile2"
+      ],
+      "actual": [
+        "tile2"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9968314639007125,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9968314639007125,
+            "yes": 0.0031685360992874233
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9954065023377148,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9954065023377148,
+            "no": 0.0045934976622851115
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9963376867751983,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.003662313224801812,
+            "no": 0.9963376867751983
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9968437492224185,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9968437492224185,
+            "yes": 0.0031562507775814495
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 711,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 1,
+      "a": 1,
+      "key": "one",
+      "expected": [
+        "tile4"
+      ],
+      "actual": [
+        "tile4"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile4": {
+          "confidence": 0.9942926254893395,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9942926254893395,
+            "no": 0.005707374510660604
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9952964860939766,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9952964860939766,
+            "yes": 0.004703513906023426
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9960150978678294,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9960150978678294,
+            "yes": 0.00398490213217061
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9963409007965307,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9963409007965307,
+            "yes": 0.0036590992034691515
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 715,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 1,
+      "a": 2,
+      "key": "one",
+      "expected": [
+        "tile1"
+      ],
+      "actual": [
+        "tile1"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9958942891935105,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9958942891935105,
+            "yes": 0.004105710806489518
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9946256965998257,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9946256965998257,
+            "no": 0.005374303400174356
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9956533779456976,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9956533779456976,
+            "yes": 0.004346622054302391
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9948500400578743,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9948500400578743,
+            "yes": 0.005149959942125777
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 512,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 1,
+      "a": 3,
+      "key": "one",
+      "expected": [
+        "tile3"
+      ],
+      "actual": [
+        "tile3"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9944883378865691,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9944883378865691,
+            "no": 0.005511662113430835
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9960736978891669,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9960736978891669,
+            "yes": 0.003926302110833183
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9965722462602716,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9965722462602716,
+            "yes": 0.0034277537397283072
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9954397484932812,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004560251506718692,
+            "no": 0.9954397484932812
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 522,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 2,
+      "a": 0,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9956266840242256,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004373315975774291,
+            "no": 0.9956266840242256
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9958207131751485,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0041792868248515126,
+            "no": 0.9958207131751485
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9964765087897678,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964765087897678,
+            "yes": 0.0035234912102321786
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9956095753744356,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004390424625564439,
+            "no": 0.9956095753744356
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 459,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 2,
+      "a": 1,
+      "key": "one",
+      "expected": [
+        "tile1"
+      ],
+      "actual": [
+        "tile1"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9963899066808807,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9963899066808807,
+            "yes": 0.0036100933191193043
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9933962910053169,
+          "choice": "yes",
+          "probabilities": {
+            "no": 0.006603708994683201,
+            "yes": 0.9933962910053169
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9971816201838014,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9971816201838014,
+            "yes": 0.002818379816198696
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9965210482452782,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.003478951754721689,
+            "no": 0.9965210482452782
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 465,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 2,
+      "a": 2,
+      "key": "one",
+      "expected": [
+        "tile3"
+      ],
+      "actual": [
+        "tile3"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9970124469470955,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0029875530529046273,
+            "no": 0.9970124469470955
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.996895524098112,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.996895524098112,
+            "yes": 0.0031044759018878814
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.996251327577783,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.003748672422216992,
+            "no": 0.996251327577783
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9874238648473287,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9874238648473287,
+            "no": 0.012576135152671267
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 576,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 2,
+      "a": 3,
+      "key": "many",
+      "expected": [
+        "tile2",
+        "tile4"
+      ],
+      "actual": [
+        "tile2",
+        "tile4"
+      ],
+      "match": true,
+      "count": "many",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9969413731158229,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9969413731158229,
+            "yes": 0.003058626884177066
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.994770813201166,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.994770813201166,
+            "no": 0.0052291867988338465
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9954391872532028,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9954391872532028,
+            "no": 0.004560812746797321
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9964591763221874,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964591763221874,
+            "yes": 0.003540823677812546
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 1112,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 3,
+      "a": 0,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile4": {
+          "confidence": 0.9960254106671765,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9960254106671765,
+            "yes": 0.003974589332823325
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9964856788183053,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.00351432118169459,
+            "no": 0.9964856788183053
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9953600296636478,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9953600296636478,
+            "yes": 0.004639970336352304
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9958191738681331,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9958191738681331,
+            "yes": 0.004180826131866796
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 472,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 3,
+      "a": 1,
+      "key": "many",
+      "expected": [
+        "tile3",
+        "tile4"
+      ],
+      "actual": [
+        "tile3",
+        "tile4"
+      ],
+      "match": true,
+      "count": "many",
+      "answers": {
+        "tile4": {
+          "confidence": 0.9906787005873817,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9906787005873817,
+            "no": 0.009321299412618143
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.99103336839806,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.99103336839806,
+            "no": 0.008966631601940054
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9973700671793844,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9973700671793844,
+            "yes": 0.002629932820615581
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9962101734385606,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9962101734385606,
+            "yes": 0.003789826561439505
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 435,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 3,
+      "a": 2,
+      "key": "one",
+      "expected": [
+        "tile2"
+      ],
+      "actual": [
+        "tile2"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile4": {
+          "confidence": 0.996670775355716,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.003329224644283878,
+            "no": 0.996670775355716
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9957953950494192,
+          "choice": "yes",
+          "probabilities": {
+            "no": 0.004204604950580741,
+            "yes": 0.9957953950494192
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9964994584458892,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964994584458892,
+            "yes": 0.0035005415541108495
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9963832666760533,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.003616733323946803,
+            "no": 0.9963832666760533
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 687,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 3,
+      "a": 3,
+      "key": "one",
+      "expected": [
+        "tile1"
+      ],
+      "actual": [
+        "tile1"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile1": {
+          "confidence": 0.994774177227249,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.994774177227249,
+            "no": 0.0052258227727508474
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.996494232268159,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.996494232268159,
+            "yes": 0.0035057677318409883
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9966874553499006,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9966874553499006,
+            "yes": 0.003312544650099461
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9971794583567494,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9971794583567494,
+            "yes": 0.0028205416432506352
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 410,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 4,
+      "a": 0,
+      "key": "one",
+      "expected": [
+        "tile2"
+      ],
+      "actual": [
+        "tile2"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile4": {
+          "confidence": 0.9979485728780458,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9979485728780458,
+            "yes": 0.0020514271219543097
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9978197328349327,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9978197328349327,
+            "yes": 0.00218026716506717
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9976066685056054,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9976066685056054,
+            "no": 0.002393331494394625
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9973288440056015,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0026711559943983776,
+            "no": 0.9973288440056015
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 389,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 4,
+      "a": 1,
+      "key": "one",
+      "expected": [
+        "tile4"
+      ],
+      "actual": [
+        "tile4"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9965290540189955,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.003470945981004463,
+            "no": 0.9965290540189955
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9968670552024461,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9968670552024461,
+            "yes": 0.003132944797553823
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9970633906520124,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0029366093479875678,
+            "no": 0.9970633906520124
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9942527426605301,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9942527426605301,
+            "no": 0.0057472573394698415
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 748,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 4,
+      "a": 2,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9943127336333296,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.005687266366670493,
+            "no": 0.9943127336333296
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9954114626847572,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004588537315242711,
+            "no": 0.9954114626847572
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9953935170426153,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004606482957384808,
+            "no": 0.9953935170426153
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9957765787257133,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9957765787257133,
+            "yes": 0.004223421274286559
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 1896,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 4,
+      "a": 3,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9937337665436496,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.00626623345635034,
+            "no": 0.9937337665436496
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9957009673572718,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9957009673572718,
+            "yes": 0.004299032642728159
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9952126835724665,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.00478731642753341,
+            "no": 0.9952126835724665
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9958507309400181,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9958507309400181,
+            "yes": 0.004149269059981844
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 719,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 5,
+      "a": 0,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9943579000185797,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9943579000185797,
+            "yes": 0.005642099981420367
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9953940496389224,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9953940496389224,
+            "yes": 0.004605950361077525
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9953411144190419,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9953411144190419,
+            "yes": 0.004658885580958088
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9942968557485858,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.005703144251414107,
+            "no": 0.9942968557485858
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 1572,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 5,
+      "a": 1,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9922481036381087,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9922481036381087,
+            "yes": 0.007751896361891261
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9199321406777671,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9199321406777671,
+            "yes": 0.08006785932223281
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9953672842853827,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004632715714617172,
+            "no": 0.9953672842853827
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9916712353715057,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.008328764628494299,
+            "no": 0.9916712353715057
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 488,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 5,
+      "a": 2,
+      "key": "many",
+      "expected": [
+        "tile2",
+        "tile3"
+      ],
+      "actual": [
+        "tile2",
+        "tile3"
+      ],
+      "match": true,
+      "count": "many",
+      "answers": {
+        "tile4": {
+          "confidence": 0.9965437218600047,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9965437218600047,
+            "yes": 0.003456278139995229
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9940899946701305,
+          "choice": "yes",
+          "probabilities": {
+            "yes": 0.9940899946701305,
+            "no": 0.005910005329869624
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9916620290499328,
+          "choice": "yes",
+          "probabilities": {
+            "no": 0.008337970950067173,
+            "yes": 0.9916620290499328
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9964039658717949,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964039658717949,
+            "yes": 0.0035960341282049975
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 1044,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 5,
+      "a": 3,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile4": {
+          "confidence": 0.996187640698905,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.996187640698905,
+            "yes": 0.0038123593010950165
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9938461988837275,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9938461988837275,
+            "yes": 0.0061538011162725545
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9944106216142915,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9944106216142915,
+            "yes": 0.005589378385708396
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.995486447167361,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.995486447167361,
+            "yes": 0.004513552832639063
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 931,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 6,
+      "a": 0,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9968622788509691,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9968622788509691,
+            "yes": 0.0031377211490309395
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9961767665536795,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0038232334463204933,
+            "no": 0.9961767665536795
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9952842554796796,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9952842554796796,
+            "yes": 0.00471574452032044
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9962983579313143,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0037016420686857812,
+            "no": 0.9962983579313143
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 630,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 6,
+      "a": 1,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile4": {
+          "confidence": 0.99429597081155,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.005704029188450026,
+            "no": 0.99429597081155
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9951056141252435,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9951056141252435,
+            "yes": 0.004894385874756437
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9951775428587181,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004822457141281958,
+            "no": 0.9951775428587181
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9960511371574932,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.00394886284250672,
+            "no": 0.9960511371574932
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 732,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 6,
+      "a": 2,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9960752494188362,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9960752494188362,
+            "yes": 0.003924750581163786
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9941107462089287,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9941107462089287,
+            "yes": 0.005889253791071298
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9953157418554675,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9953157418554675,
+            "yes": 0.004684258144532492
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9920199597979246,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9920199597979246,
+            "yes": 0.007980040202075316
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 654,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 6,
+      "a": 3,
+      "key": "one",
+      "expected": [
+        "tile1"
+      ],
+      "actual": [
+        "tile1"
+      ],
+      "match": true,
+      "count": "one",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9964160146463459,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964160146463459,
+            "yes": 0.003583985353654129
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9961245980815377,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9961245980815377,
+            "yes": 0.003875401918462265
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9957201024537831,
+          "choice": "yes",
+          "probabilities": {
+            "no": 0.004279897546217033,
+            "yes": 0.9957201024537831
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9963493814025234,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0036506185974766957,
+            "no": 0.9963493814025234
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 504,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    },
+    {
+      "b": 7,
+      "a": 0,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9956876378191953,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9956876378191953,
+            "yes": 0.0043123621808047515
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9954636883613723,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9954636883613723,
+            "yes": 0.0045363116386277985
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9964645826192717,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964645826192717,
+            "yes": 0.003535417380728228
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.996012811585591,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.996012811585591,
+            "yes": 0.0039871884144089655
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 411,
+      "usage": {
+        "total_tokens": 1548,
+        "total_input_tokens": 1548,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 73
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001548
+    },
+    {
+      "b": 7,
+      "a": 1,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile1": {
+          "confidence": 0.9957842245665468,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9957842245665468,
+            "yes": 0.004215775433453341
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9951693165658747,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9951693165658747,
+            "yes": 0.004830683434125388
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9951438401286006,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9951438401286006,
+            "yes": 0.004856159871399313
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9931996994668931,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0068003005331068594,
+            "no": 0.9931996994668931
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 881,
+      "usage": {
+        "total_tokens": 1562,
+        "total_input_tokens": 1562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 87
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001562
+    },
+    {
+      "b": 7,
+      "a": 2,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile3": {
+          "confidence": 0.9950734701022714,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9950734701022714,
+            "yes": 0.004926529897728661
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9952139098225808,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004786090177419186,
+            "no": 0.9952139098225808
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9970056148982424,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.0029943851017575716,
+            "no": 0.9970056148982424
+          },
+          "type": "choice"
+        },
+        "tile4": {
+          "confidence": 0.9963839196553127,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9963839196553127,
+            "yes": 0.00361608034468742
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 556,
+      "usage": {
+        "total_tokens": 1554,
+        "total_input_tokens": 1554,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 387
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 79
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001554
+    },
+    {
+      "b": 7,
+      "a": 3,
+      "key": "none",
+      "expected": [],
+      "actual": [],
+      "match": true,
+      "count": "none",
+      "answers": {
+        "tile4": {
+          "confidence": 0.9956276637337961,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9956276637337961,
+            "yes": 0.004372336266203909
+          },
+          "type": "choice"
+        },
+        "tile2": {
+          "confidence": 0.9964248045029371,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9964248045029371,
+            "yes": 0.0035751954970629444
+          },
+          "type": "choice"
+        },
+        "tile3": {
+          "confidence": 0.9958576378767712,
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.004142362123228763,
+            "no": 0.9958576378767712
+          },
+          "type": "choice"
+        },
+        "tile1": {
+          "confidence": 0.9966648459157644,
+          "choice": "no",
+          "probabilities": {
+            "no": 0.9966648459157644,
+            "yes": 0.0033351540842357034
+          },
+          "type": "choice"
+        }
+      },
+      "ms": 452,
+      "usage": {
+        "total_tokens": 1531,
+        "total_input_tokens": 1531,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 385
+          },
+          {
+            "modality": "image",
+            "tokens": 1088
+          },
+          {
+            "modality": "audio",
+            "tokens": 58
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 0.0001531
+    }
+  ]
+}

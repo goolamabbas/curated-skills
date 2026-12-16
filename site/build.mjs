@@ -75,22 +75,20 @@ const skills = [
     group: 'decisions',
     guideSource: 'docs/pplx-decision/guide.md',
     name: 'Perplexity Decisions',
-    category: 'Text, spans & grounding',
-    hook: 'Can a model find the right words and still miss the problem?',
-    summary:
-      'Pick the sentence that matters in a customer message, then see how four models handled the same report and review policy.',
-    sampleAsk: 'Use the pplx-decision skill to assess this project',
+    category: 'Text · Find the exact words',
+    hook: 'Should you still remind Mina to send the slides?',
+    summary: 'Add a reply and watch a reminder disappear. Then try to find the right message when two people make the same promise.',
+    sampleAsk: 'Use the pplx-decision skill to show the promise behind each reminder.',
   },
   {
     id: 'gemini-decision',
     group: 'decisions',
     guideSource: 'docs/gemini-decision/guide.md',
     name: 'Gemini Decisions',
-    category: 'Native multimodal',
-    hook: 'Does the narration agree with the slide?',
-    summary:
-      'Read or listen to a claim, check the chart and compare your judgment with Gemini’s. See how Decision 2 and Gemini 4 Neon performed on eight examples.',
-    sampleAsk: 'Use the gemini-decision skill to check a narrated slide',
+    category: 'Picture and sound',
+    hook: '“I tapped the red star. Why did I get it wrong?”',
+    summary: 'Play a listening game. Then see which broken lessons slipped past Gemini and what changed when we gave it the script.',
+    sampleAsk: 'Use the gemini-decision skill to check a spoken instruction against a picture.',
   },
   {
     id: 'exa-decision',
@@ -126,6 +124,9 @@ const documentationPages = new Map([
 ]);
 
 const publishedMedia = new Map([
+  ...fs.readdirSync(path.join(root, 'docs/gemini-decision/assets'))
+    .filter(name => /^(b[0-7]\.png|(?:a|alt)[0-3]\.wav|alternate\.json|clip[0-3][0-2]\.mp4|screen-results\.json|screen\.vtt|cue-[0-9]{2}\.wav|cues\.json|results\.json)$/.test(name))
+    .map(name => [`docs/gemini-decision/assets/${name}`, `skills/gemini-decision/assets/${name}`]),
   ['examples/gemini-decision-smoke/invoice-draft.pdf', 'skills/gemini-decision/assets/invoice-draft.pdf'],
   ['examples/gemini-decision-smoke/return-mug.jpg', 'skills/gemini-decision/assets/return-mug.jpg'],
   ['examples/gemini-decision-smoke/voicemail-routine.m4a', 'skills/gemini-decision/assets/voicemail-routine.m4a'],
@@ -400,7 +401,7 @@ function renderSkillCard(s, current = 'index.html') {
     <h3><a href="${href}">${esc(s.name)}</a></h3>
     <p class="card-hook">${esc(s.hook)}</p>
     <p>${esc(s.summary)}</p>
-    <div class="sample-ask"><span>Try:</span> “${esc(s.sampleAsk)}”</div>
+    ${s.group === 'decisions' ? '' : `<div class="sample-ask"><span>Try:</span> “${esc(s.sampleAsk)}”</div>`}
     <div class="card-links">
       <a href="${href}">Read guide &amp; examples <span aria-hidden="true">→</span></a>
     </div>
@@ -691,8 +692,13 @@ for (const s of details) {
     'pplx-decision': 'choose-a-starting-point',
     'exa-decision': 'build-a-workflow',
   }[s.id];
+  const codeTarget = {
+    'pplx-decision': 'build-a-reminder-you-can-inspect',
+    'gemini-decision': 'how-does-a-judgment-reach-the-editor',
+  }[s.id];
+  const codeLink = codeTarget ? `<a href="#${codeTarget}">See the code ↓</a>` : '';
   const heroActions = decisionGuide
-    ? `<a href="#${builderTarget}">${s.id === 'pplx-decision' ? 'Choose a prompt' : 'Build a workflow'} ↓</a>
+    ? `${codeLink}<a href="#${builderTarget}">${s.id === 'pplx-decision' ? 'Choose a prompt' : 'Build a workflow'} ↓</a>
        <a href="#install-this-skill">Install ↓</a>`
     : `<a class="button" href="#try-it">Copy a prompt <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>

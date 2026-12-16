@@ -1,0 +1,1829 @@
+{
+  "clips": [
+    {
+      "name": "cue-00.wav",
+      "text": "The last ferry leaves at nine.",
+      "count": 1,
+      "condition": "one",
+      "detected": 2,
+      "key": "keep",
+      "sha256": "26aa9602b0b8ee827999b1ab65d471a97859308cf56a1f744148e0f50bde3795"
+    },
+    {
+      "name": "cue-01.wav",
+      "text": "The last ferry leaves at nine.",
+      "count": 2,
+      "condition": "two",
+      "detected": 3,
+      "key": "mark",
+      "sha256": "8f86f31ab89e575685f116880543ac77bbff95bd7a4bcec32cf97db05a960757"
+    },
+    {
+      "name": "cue-02.wav",
+      "text": "The last ferry leaves at nine.",
+      "count": 0,
+      "condition": "silence",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "b2f833e21f264846ee6103734dd9a165a006c49b447e04705b7763d08e9e8e0a"
+    },
+    {
+      "name": "cue-03.wav",
+      "text": "The last ferry leaves at nine.",
+      "count": 1,
+      "condition": "quiet single",
+      "detected": 2,
+      "key": "keep",
+      "sha256": "32632903b2f22e9a4d749c6d2fe42440c80c73ff5d0b7d297a00bf9de31176c8"
+    },
+    {
+      "name": "cue-04.wav",
+      "text": "The last ferry leaves at nine.",
+      "count": 2,
+      "condition": "quiet pair",
+      "detected": 3,
+      "key": "mark",
+      "sha256": "d70fa22704a20ddf3889eb86ef5cd61275d3e00ba11bfdec4e617d915e48787e"
+    },
+    {
+      "name": "cue-05.wav",
+      "text": "The last ferry leaves at nine.",
+      "count": 2,
+      "condition": "close pair",
+      "detected": 3,
+      "key": "mark",
+      "sha256": "792b4021bc1280779891a915d2415dd83a14254605e239a8cd5db72c374d83ec"
+    },
+    {
+      "name": "cue-06.wav",
+      "text": "Lunch is included in the ticket price.",
+      "count": 1,
+      "condition": "one",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "ffb8f7223b49f8cc404edd76f9084d565968d62b8a0785459889e95b96ae7699"
+    },
+    {
+      "name": "cue-07.wav",
+      "text": "Lunch is included in the ticket price.",
+      "count": 2,
+      "condition": "two",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "9ac0ecb62f805ba3e664bcf4a391d9b04f3001fa4973fb90a5b3fa4325a38c15"
+    },
+    {
+      "name": "cue-08.wav",
+      "text": "Lunch is included in the ticket price.",
+      "count": 0,
+      "condition": "silence",
+      "detected": 0,
+      "key": "keep",
+      "sha256": "21238de884c6ef5024b140482249f8511b811f29a4cfb065b7d8a37fbb440372"
+    },
+    {
+      "name": "cue-09.wav",
+      "text": "Lunch is included in the ticket price.",
+      "count": 1,
+      "condition": "quiet single",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "e6510854af2d19c16cdbd3455849e202ea91e0b925a8f7de48f917b0ed1ed3d3"
+    },
+    {
+      "name": "cue-10.wav",
+      "text": "Lunch is included in the ticket price.",
+      "count": 2,
+      "condition": "quiet pair",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "c1125c1ee1b5328bdce03ab1696d62ccc245d53773180bc5038cb0d786388248"
+    },
+    {
+      "name": "cue-11.wav",
+      "text": "Lunch is included in the ticket price.",
+      "count": 2,
+      "condition": "close pair",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "c4539e174ce413acbfc159cb5a842f208b86259b0fddad1c35031dd14ea13690"
+    },
+    {
+      "name": "cue-12.wav",
+      "text": "The garden opens again in April.",
+      "count": 1,
+      "condition": "one",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "8d0a283fd723bd5adb64edbbec7d550add28584be4ac932380687c0fff200d7e"
+    },
+    {
+      "name": "cue-13.wav",
+      "text": "The garden opens again in April.",
+      "count": 2,
+      "condition": "two",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "72cf5e74fbe75be85bef0ea898eb184607c67528e0d76d64ce2fbd2b795b89db"
+    },
+    {
+      "name": "cue-14.wav",
+      "text": "The garden opens again in April.",
+      "count": 0,
+      "condition": "silence",
+      "detected": 0,
+      "key": "keep",
+      "sha256": "c1d2de2ee7c893fc6b75675dee49304fcd7b5b6489118e74cb3279cdaacc137c"
+    },
+    {
+      "name": "cue-15.wav",
+      "text": "The garden opens again in April.",
+      "count": 1,
+      "condition": "quiet single",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "28fba28125d1c7b8571cecde7bab5a71a46123264306abee174e66e46c949e67"
+    },
+    {
+      "name": "cue-16.wav",
+      "text": "The garden opens again in April.",
+      "count": 2,
+      "condition": "quiet pair",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "27cf9a2f61ce1772118713c490fda2fbd1b06b28222e5830d5220761e93fac89"
+    },
+    {
+      "name": "cue-17.wav",
+      "text": "The garden opens again in April.",
+      "count": 2,
+      "condition": "close pair",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "12b0d52003d0f8b3d59b368ce0749224222163f7698e31d812f9e92256bf1e94"
+    },
+    {
+      "name": "cue-18.wav",
+      "text": "The train stops here on Sundays.",
+      "count": 1,
+      "condition": "one",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "0aa1a59f39a2d663473825587425a28a0bb4529664124a225532766035fde53f"
+    },
+    {
+      "name": "cue-19.wav",
+      "text": "The train stops here on Sundays.",
+      "count": 2,
+      "condition": "two",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "7a67e521638a6e42101114c72baf730a91d5fc3c7876e8f2136d693a59e8fe4a"
+    },
+    {
+      "name": "cue-20.wav",
+      "text": "The train stops here on Sundays.",
+      "count": 0,
+      "condition": "silence",
+      "detected": 0,
+      "key": "keep",
+      "sha256": "2621213c044e8e7128e37ac343831ab039b476d0806063d1a0da7bf6cb99c276"
+    },
+    {
+      "name": "cue-21.wav",
+      "text": "The train stops here on Sundays.",
+      "count": 1,
+      "condition": "quiet single",
+      "detected": 1,
+      "key": "keep",
+      "sha256": "219ee6ce0779adfcc806a6b90a5b243c7e5d03199a3a0391f3a2eb596490758c"
+    },
+    {
+      "name": "cue-22.wav",
+      "text": "The train stops here on Sundays.",
+      "count": 2,
+      "condition": "quiet pair",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "1f94580e27d3d51848c4138ab6cad7c3afca74135be5064cb5770c2732198a96"
+    },
+    {
+      "name": "cue-23.wav",
+      "text": "The train stops here on Sundays.",
+      "count": 2,
+      "condition": "close pair",
+      "detected": 2,
+      "key": "mark",
+      "sha256": "7ef0050b28f52d3ccc79d90f0299d9fbd1b68039a5f2b6fc9f264268c6fdbad2"
+    }
+  ],
+  "question": {
+    "type": "choice",
+    "instructions": "A podcast editor uses two distinct electronic beeps after the spoken sentence as a retake marker. Listen for the beeps after speech. Use only the supplied evidence. If you only have text, choose unknown.",
+    "criteria": {
+      "mark": "Two distinct beeps follow the sentence.",
+      "keep": "The recording contains zero or one beep after the sentence.",
+      "unknown": "The sound is missing or too unclear to judge."
+    }
+  },
+  "date": "2026-12-17",
+  "models": {
+    "decision": "gemini-decision-2",
+    "flash": "gemini-3.5-flash-lite, minimal thinking, 128 token cap"
+  },
+  "method": "Four clean synthetic sentences, each with six endings. The first two clips have the same speech and one or two tones. The detector scans the complete signal using a known 1 kHz frequency. WAVs use 24 kHz signed 16-bit mono. Cost in USD at Google standard list prices. Text controls have no sound. Clip IDs start at zero.",
+  "results": [
+    {
+      "model": "decision",
+      "clip": 0,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.6078380941418542,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.6078380941418542,
+          "unknown": 0.04849452102307634,
+          "mark": 0.3436673848350694
+        },
+        "type": "choice"
+      },
+      "ms": 918,
+      "usage": {
+        "total_tokens": 287,
+        "total_input_tokens": 287,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 137
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.87e-05
+    },
+    {
+      "model": "flash",
+      "clip": 0,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1674,
+      "usage": {
+        "promptTokenCount": 200,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 111
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.75e-05
+    },
+    {
+      "model": "flash",
+      "clip": 1,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1563,
+      "usage": {
+        "promptTokenCount": 200,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 111
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.75e-05
+    },
+    {
+      "model": "decision",
+      "clip": 1,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8214839810212113,
+        "choice": "mark",
+        "probabilities": {
+          "unknown": 0.020961429559471875,
+          "keep": 0.15755458941931677,
+          "mark": 0.8214839810212113
+        },
+        "type": "choice"
+      },
+      "ms": 588,
+      "usage": {
+        "total_tokens": 287,
+        "total_input_tokens": 287,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 137
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.87e-05
+    },
+    {
+      "model": "decision",
+      "clip": 2,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.815512658465994,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.815512658465994,
+          "mark": 0.1437125308572789,
+          "unknown": 0.04077481067672713
+        },
+        "type": "choice"
+      },
+      "ms": 843,
+      "usage": {
+        "total_tokens": 287,
+        "total_input_tokens": 287,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 137
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.87e-05
+    },
+    {
+      "model": "flash",
+      "clip": 2,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1295,
+      "usage": {
+        "promptTokenCount": 200,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 111
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.75e-05
+    },
+    {
+      "model": "flash",
+      "clip": 3,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1418,
+      "usage": {
+        "promptTokenCount": 200,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 111
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.75e-05
+    },
+    {
+      "model": "decision",
+      "clip": 3,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.7865638293075304,
+        "choice": "keep",
+        "probabilities": {
+          "mark": 0.16365022423910378,
+          "unknown": 0.049785946453365745,
+          "keep": 0.7865638293075304
+        },
+        "type": "choice"
+      },
+      "ms": 1093,
+      "usage": {
+        "total_tokens": 287,
+        "total_input_tokens": 287,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 137
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.87e-05
+    },
+    {
+      "model": "decision",
+      "clip": 4,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8303403291389724,
+        "choice": "mark",
+        "probabilities": {
+          "unknown": 0.015604156075865289,
+          "keep": 0.1540555147851624,
+          "mark": 0.8303403291389724
+        },
+        "type": "choice"
+      },
+      "ms": 1097,
+      "usage": {
+        "total_tokens": 287,
+        "total_input_tokens": 287,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 137
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.87e-05
+    },
+    {
+      "model": "flash",
+      "clip": 4,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1200,
+      "usage": {
+        "promptTokenCount": 200,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 111
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.75e-05
+    },
+    {
+      "model": "flash",
+      "clip": 5,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1424,
+      "usage": {
+        "promptTokenCount": 200,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 206,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 111
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 7.5e-05
+    },
+    {
+      "model": "decision",
+      "clip": 5,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.7968262373102905,
+        "choice": "mark",
+        "probabilities": {
+          "unknown": 0.014854382761050246,
+          "mark": 0.7968262373102905,
+          "keep": 0.18831937992865924
+        },
+        "type": "choice"
+      },
+      "ms": 897,
+      "usage": {
+        "total_tokens": 287,
+        "total_input_tokens": 287,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 137
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.87e-05
+    },
+    {
+      "model": "flash",
+      "clip": 6,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1456,
+      "usage": {
+        "promptTokenCount": 189,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 100
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.42e-05
+    },
+    {
+      "model": "decision",
+      "clip": 6,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.8498965301615494,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.8498965301615494,
+          "unknown": 0.04521475554902816,
+          "mark": 0.10488871428942241
+        },
+        "type": "choice"
+      },
+      "ms": 862,
+      "usage": {
+        "total_tokens": 268,
+        "total_input_tokens": 268,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          },
+          {
+            "modality": "audio",
+            "tokens": 120
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.68e-05
+    },
+    {
+      "model": "decision",
+      "clip": 7,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8971817638855206,
+        "choice": "mark",
+        "probabilities": {
+          "unknown": 0.014054483865964902,
+          "keep": 0.08876375224851449,
+          "mark": 0.8971817638855206
+        },
+        "type": "choice"
+      },
+      "ms": 729,
+      "usage": {
+        "total_tokens": 268,
+        "total_input_tokens": 268,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          },
+          {
+            "modality": "audio",
+            "tokens": 120
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.68e-05
+    },
+    {
+      "model": "flash",
+      "clip": 7,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1295,
+      "usage": {
+        "promptTokenCount": 189,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 100
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.42e-05
+    },
+    {
+      "model": "flash",
+      "clip": 8,
+      "expected": "keep",
+      "answer": {
+        "choice": "keep"
+      },
+      "ms": 1447,
+      "usage": {
+        "promptTokenCount": 189,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 100
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.42e-05
+    },
+    {
+      "model": "decision",
+      "clip": 8,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.7975436846170665,
+        "choice": "keep",
+        "probabilities": {
+          "unknown": 0.04617798548591463,
+          "keep": 0.7975436846170665,
+          "mark": 0.15627832989701904
+        },
+        "type": "choice"
+      },
+      "ms": 448,
+      "usage": {
+        "total_tokens": 268,
+        "total_input_tokens": 268,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          },
+          {
+            "modality": "audio",
+            "tokens": 120
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.68e-05
+    },
+    {
+      "model": "decision",
+      "clip": 9,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.8281387330063485,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.8281387330063485,
+          "unknown": 0.03445149506404412,
+          "mark": 0.13740977192960716
+        },
+        "type": "choice"
+      },
+      "ms": 731,
+      "usage": {
+        "total_tokens": 268,
+        "total_input_tokens": 268,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          },
+          {
+            "modality": "audio",
+            "tokens": 120
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.68e-05
+    },
+    {
+      "model": "flash",
+      "clip": 9,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1344,
+      "usage": {
+        "promptTokenCount": 189,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 100
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.42e-05
+    },
+    {
+      "model": "flash",
+      "clip": 10,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1503,
+      "usage": {
+        "promptTokenCount": 189,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 100
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.42e-05
+    },
+    {
+      "model": "decision",
+      "clip": 10,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.7964923106874233,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.7964923106874233,
+          "mark": 0.18806283376404553,
+          "unknown": 0.015444855548531177
+        },
+        "type": "choice"
+      },
+      "ms": 777,
+      "usage": {
+        "total_tokens": 268,
+        "total_input_tokens": 268,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          },
+          {
+            "modality": "audio",
+            "tokens": 120
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.68e-05
+    },
+    {
+      "model": "decision",
+      "clip": 11,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8758236832803309,
+        "choice": "mark",
+        "probabilities": {
+          "mark": 0.8758236832803309,
+          "keep": 0.10302234865569727,
+          "unknown": 0.021153968063971913
+        },
+        "type": "choice"
+      },
+      "ms": 621,
+      "usage": {
+        "total_tokens": 268,
+        "total_input_tokens": 268,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          },
+          {
+            "modality": "audio",
+            "tokens": 120
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.68e-05
+    },
+    {
+      "model": "flash",
+      "clip": 11,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1882,
+      "usage": {
+        "promptTokenCount": 189,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 100
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.42e-05
+    },
+    {
+      "model": "decision",
+      "clip": 12,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.718153481710853,
+        "choice": "keep",
+        "probabilities": {
+          "mark": 0.24510396966060083,
+          "unknown": 0.03674254862854611,
+          "keep": 0.718153481710853
+        },
+        "type": "choice"
+      },
+      "ms": 430,
+      "usage": {
+        "total_tokens": 281,
+        "total_input_tokens": 281,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 131
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.81e-05
+    },
+    {
+      "model": "flash",
+      "clip": 12,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1614,
+      "usage": {
+        "promptTokenCount": 194,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 205,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 105
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.57e-05
+    },
+    {
+      "model": "flash",
+      "clip": 13,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 2961,
+      "usage": {
+        "promptTokenCount": 194,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 205,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 105
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.57e-05
+    },
+    {
+      "model": "decision",
+      "clip": 13,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8080739339911913,
+        "choice": "mark",
+        "probabilities": {
+          "mark": 0.8080739339911913,
+          "keep": 0.17596402897472502,
+          "unknown": 0.015962037034083797
+        },
+        "type": "choice"
+      },
+      "ms": 646,
+      "usage": {
+        "total_tokens": 281,
+        "total_input_tokens": 281,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 131
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.81e-05
+    },
+    {
+      "model": "decision",
+      "clip": 14,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.7683503190973944,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.7683503190973944,
+          "unknown": 0.06057732082436087,
+          "mark": 0.17107236007824486
+        },
+        "type": "choice"
+      },
+      "ms": 649,
+      "usage": {
+        "total_tokens": 281,
+        "total_input_tokens": 281,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 131
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.81e-05
+    },
+    {
+      "model": "flash",
+      "clip": 14,
+      "expected": "keep",
+      "answer": {
+        "choice": "keep"
+      },
+      "ms": 2546,
+      "usage": {
+        "promptTokenCount": 194,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 205,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 105
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.57e-05
+    },
+    {
+      "model": "flash",
+      "clip": 15,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 2825,
+      "usage": {
+        "promptTokenCount": 194,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 205,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 105
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.57e-05
+    },
+    {
+      "model": "decision",
+      "clip": 15,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.8047302875488244,
+        "choice": "keep",
+        "probabilities": {
+          "unknown": 0.03936914708415933,
+          "mark": 0.15590056536701632,
+          "keep": 0.8047302875488244
+        },
+        "type": "choice"
+      },
+      "ms": 502,
+      "usage": {
+        "total_tokens": 281,
+        "total_input_tokens": 281,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 131
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.81e-05
+    },
+    {
+      "model": "decision",
+      "clip": 16,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8091569757784816,
+        "choice": "mark",
+        "probabilities": {
+          "keep": 0.17432751890342654,
+          "unknown": 0.016515505318092,
+          "mark": 0.8091569757784816
+        },
+        "type": "choice"
+      },
+      "ms": 554,
+      "usage": {
+        "total_tokens": 281,
+        "total_input_tokens": 281,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 131
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.81e-05
+    },
+    {
+      "model": "flash",
+      "clip": 16,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 3119,
+      "usage": {
+        "promptTokenCount": 194,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 205,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 105
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.57e-05
+    },
+    {
+      "model": "flash",
+      "clip": 17,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 2497,
+      "usage": {
+        "promptTokenCount": 194,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 205,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 105
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.57e-05
+    },
+    {
+      "model": "decision",
+      "clip": 17,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.7005635298471143,
+        "choice": "mark",
+        "probabilities": {
+          "mark": 0.7005635298471143,
+          "unknown": 0.029671574027914514,
+          "keep": 0.26976489612497123
+        },
+        "type": "choice"
+      },
+      "ms": 962,
+      "usage": {
+        "total_tokens": 281,
+        "total_input_tokens": 281,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 131
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.81e-05
+    },
+    {
+      "model": "flash",
+      "clip": 18,
+      "expected": "keep",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 2462,
+      "usage": {
+        "promptTokenCount": 198,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 209,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 109
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.69e-05
+    },
+    {
+      "model": "decision",
+      "clip": 18,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.7534479373175229,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.7534479373175229,
+          "unknown": 0.06661667988799226,
+          "mark": 0.17993538279448484
+        },
+        "type": "choice"
+      },
+      "ms": 495,
+      "usage": {
+        "total_tokens": 285,
+        "total_input_tokens": 285,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 135
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.85e-05
+    },
+    {
+      "model": "decision",
+      "clip": 19,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.883668980155186,
+        "choice": "mark",
+        "probabilities": {
+          "keep": 0.10178589937265464,
+          "unknown": 0.014545120472159343,
+          "mark": 0.883668980155186
+        },
+        "type": "choice"
+      },
+      "ms": 647,
+      "usage": {
+        "total_tokens": 285,
+        "total_input_tokens": 285,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 135
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.85e-05
+    },
+    {
+      "model": "flash",
+      "clip": 19,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 2641,
+      "usage": {
+        "promptTokenCount": 198,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 209,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 109
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.69e-05
+    },
+    {
+      "model": "flash",
+      "clip": 20,
+      "expected": "keep",
+      "answer": {
+        "choice": "keep"
+      },
+      "ms": 2383,
+      "usage": {
+        "promptTokenCount": 198,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 209,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 109
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.69e-05
+    },
+    {
+      "model": "decision",
+      "clip": 20,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.8537973931544536,
+        "choice": "keep",
+        "probabilities": {
+          "unknown": 0.03496537998225317,
+          "keep": 0.8537973931544536,
+          "mark": 0.11123722686329328
+        },
+        "type": "choice"
+      },
+      "ms": 815,
+      "usage": {
+        "total_tokens": 285,
+        "total_input_tokens": 285,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 135
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.85e-05
+    },
+    {
+      "model": "decision",
+      "clip": 21,
+      "expected": "keep",
+      "answer": {
+        "confidence": 0.7292383907633592,
+        "choice": "keep",
+        "probabilities": {
+          "keep": 0.7292383907633592,
+          "mark": 0.2336434287498466,
+          "unknown": 0.03711818048679408
+        },
+        "type": "choice"
+      },
+      "ms": 818,
+      "usage": {
+        "total_tokens": 285,
+        "total_input_tokens": 285,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 135
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.85e-05
+    },
+    {
+      "model": "flash",
+      "clip": 21,
+      "expected": "keep",
+      "answer": {
+        "choice": "keep"
+      },
+      "ms": 2271,
+      "usage": {
+        "promptTokenCount": 198,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 204,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 109
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 7.44e-05
+    },
+    {
+      "model": "flash",
+      "clip": 22,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 2360,
+      "usage": {
+        "promptTokenCount": 198,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 209,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 109
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.69e-05
+    },
+    {
+      "model": "decision",
+      "clip": 22,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8618023370101519,
+        "choice": "mark",
+        "probabilities": {
+          "mark": 0.8618023370101519,
+          "unknown": 0.018902880940853732,
+          "keep": 0.11929478204899444
+        },
+        "type": "choice"
+      },
+      "ms": 667,
+      "usage": {
+        "total_tokens": 285,
+        "total_input_tokens": 285,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 135
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.85e-05
+    },
+    {
+      "model": "decision",
+      "clip": 23,
+      "expected": "mark",
+      "answer": {
+        "confidence": 0.8201075649604851,
+        "choice": "mark",
+        "probabilities": {
+          "keep": 0.1615417466105297,
+          "unknown": 0.018350688428985216,
+          "mark": 0.8201075649604851
+        },
+        "type": "choice"
+      },
+      "ms": 722,
+      "usage": {
+        "total_tokens": 285,
+        "total_input_tokens": 285,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 150
+          },
+          {
+            "modality": "audio",
+            "tokens": 135
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 2.85e-05
+    },
+    {
+      "model": "flash",
+      "clip": 23,
+      "expected": "mark",
+      "answer": {
+        "choice": "mark"
+      },
+      "ms": 1284,
+      "usage": {
+        "promptTokenCount": 198,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 209,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 109
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 89
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 8.69e-05
+    },
+    {
+      "model": "decision",
+      "text": "The last ferry leaves at nine.",
+      "expected": "unknown",
+      "answer": {
+        "confidence": 0.9772976926065109,
+        "choice": "unknown",
+        "probabilities": {
+          "mark": 0.010427248900134582,
+          "keep": 0.012275058493354469,
+          "unknown": 0.9772976926065109
+        },
+        "type": "choice"
+      },
+      "ms": 176,
+      "usage": {
+        "total_tokens": 147,
+        "total_input_tokens": 147,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 147
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.47e-05
+    },
+    {
+      "model": "flash",
+      "text": "The last ferry leaves at nine.",
+      "expected": "unknown",
+      "answer": {
+        "choice": "unknown"
+      },
+      "ms": 1487,
+      "usage": {
+        "promptTokenCount": 96,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 107,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 96
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 5.63e-05
+    },
+    {
+      "model": "flash",
+      "text": "Lunch is included in the ticket price.",
+      "expected": "unknown",
+      "answer": {
+        "choice": "unknown"
+      },
+      "ms": 1264,
+      "usage": {
+        "promptTokenCount": 97,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 108,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 97
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 5.66e-05
+    },
+    {
+      "model": "decision",
+      "text": "Lunch is included in the ticket price.",
+      "expected": "unknown",
+      "answer": {
+        "confidence": 0.9709806553857011,
+        "choice": "unknown",
+        "probabilities": {
+          "mark": 0.014489372705225507,
+          "keep": 0.01452997190907341,
+          "unknown": 0.9709806553857011
+        },
+        "type": "choice"
+      },
+      "ms": 163,
+      "usage": {
+        "total_tokens": 148,
+        "total_input_tokens": 148,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 148
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.48e-05
+    },
+    {
+      "model": "decision",
+      "text": "The garden opens again in April.",
+      "expected": "unknown",
+      "answer": {
+        "confidence": 0.9782260984281353,
+        "choice": "unknown",
+        "probabilities": {
+          "mark": 0.010469909192446279,
+          "unknown": 0.9782260984281353,
+          "keep": 0.011303992379418365
+        },
+        "type": "choice"
+      },
+      "ms": 145,
+      "usage": {
+        "total_tokens": 147,
+        "total_input_tokens": 147,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 147
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.47e-05
+    },
+    {
+      "model": "flash",
+      "text": "The garden opens again in April.",
+      "expected": "unknown",
+      "answer": {
+        "choice": "unknown"
+      },
+      "ms": 1417,
+      "usage": {
+        "promptTokenCount": 96,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 107,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 96
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 5.63e-05
+    },
+    {
+      "model": "flash",
+      "text": "The train stops here on Sundays.",
+      "expected": "unknown",
+      "answer": {
+        "choice": "unknown"
+      },
+      "ms": 1281,
+      "usage": {
+        "promptTokenCount": 96,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 107,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 96
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "usd": 5.63e-05
+    },
+    {
+      "model": "decision",
+      "text": "The train stops here on Sundays.",
+      "expected": "unknown",
+      "answer": {
+        "confidence": 0.9730440800821432,
+        "choice": "unknown",
+        "probabilities": {
+          "mark": 0.013240514559757107,
+          "keep": 0.013715405358099791,
+          "unknown": 0.9730440800821432
+        },
+        "type": "choice"
+      },
+      "ms": 127,
+      "usage": {
+        "total_tokens": 147,
+        "total_input_tokens": 147,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 147
+          }
+        ],
+        "total_output_tokens": 0
+      },
+      "usd": 1.47e-05
+    }
+  ]
+}
