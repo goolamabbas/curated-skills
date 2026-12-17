@@ -1,0 +1,120 @@
+<link rel="stylesheet" href="notice.css">
+<article class="mail">
+<div class="breadcrumb"><a href="../../index.html#skills-decisions">← Decision guides</a> &nbsp; / &nbsp; <a href="../../understanding-decision-models/index.html">Understanding Decision Models</a></div>
+<header class="mh"><small>Perplexity Decisions &nbsp; / &nbsp; A guide for builders</small>
+<h1>Will your newsletter<br>still go out?</h1>
+<p>On 20 February, you scheduled your newsletter for 10 March. Start on the free plan. Today your email service announces that from 1 March, free accounts can no longer schedule emails.</p>
+<p><strong>What happens to the one you’ve already scheduled?</strong></p></header>
+<div class="mailbox">
+<div class="ticket"><small>Your outbox</small><h3>The March edition</h3>
+<div class="track"><span>20 Feb<br>Scheduled</span><span>1 Mar<br>Policy changes</span><span>10 Mar<br>Due to send</span></div>
+<label for="plan">Your subscription</label> <select id="plan"><option>Free</option><option>Paid</option><option>Unknown to the app</option></select>
+</div>
+<div class="letter"><small>From your email service &nbsp; · &nbsp; Effective 1 March</small>
+<blockquote>“The free plan retires timed delivery.<span id="ending"></span>”</blockquote>
+<label for="version">Try a different ending</label>
+<select id="version"><option value="10">The announcement ends here</option><option value="9">Add a promise to deliver</option><option value="11">Add a cancellation</option></select></div>
+<div class="question"><strong>What should your app do about this newsletter?</strong>
+<div id="vote"><button data-v="quiet">Leave me alone</button><button data-v="review">Ask me to check</button><button data-v="alert">Warn me to act</button></div>
+<div id="answer" aria-live="polite"></div></div></div>
+<noscript>For a free account, Perplexity chose review when the announcement said nothing about existing emails. It chose quiet when they were protected and alert when they were cancelled. Switch on JavaScript to try each version and inspect the records.</noscript>
+<p class="caption">We wrote these fictional notices and sent each version to Perplexity Decider Standard v1.3 for three account types. You’re replaying recorded answers. Nothing goes to a model as you read.</p>
+<section><p>Try switching to the paid plan. In all three versions, Perplexity chose quiet for paying customers. The restriction only affects free accounts.</p><p>You can read one announcement yourself. Now imagine you’ve built a service that watches for changes across all the tools your customers use. Which messages deserve to interrupt someone’s day?</p>
+<p>A <strong>decision model</strong> lets your app ask a question and specify the answers it can use. Here, Perplexity picks one of three labels. You decide what each label does in your app.</p></section>
+<nav class="mnav"><a href="#asking">01 &nbsp; Ask about one email</a><a href="#reuse">02 &nbsp; Serve many accounts</a><a href="#proof">03 &nbsp; Show the evidence</a></nav>
+<section id="asking"><small>01 &nbsp; / &nbsp; One newsletter</small><h2>When should the app interrupt you?</h2>
+<p>Start with the shortest notice, “The free plan retires timed delivery.” It tells you what you can do from March onwards. It leaves out what will happen to your March edition.</p>
+<p>We gave Perplexity a rule for that gap. If the change might affect this email and you can’t tell what will happen, choose <strong>review</strong>.</p>
+<div class="rules"><div><b>Quiet</b>Delivery is protected or the change doesn’t apply. Do nothing.</div><div><b>Review</b>There’s a real question. Put it on a list for someone to check.</div><div><b>Alert</b>The email won’t go out without help. Warn the sender now.</div></div>
+<p>Even an alert won’t send another copy. Imagine the embarrassment if your subscribers received the same newsletter twice.</p>
+<h3>What did we send and get back?</h3>
+<p>We sent the request below to <code>POST https://api.perplexity.ai/v1/decisions</code>. You can compare the complete request and response here. The <code>state</code> gives it the dates, our rule, the plan and the announcement. Under <code>questions</code> we named the question <code>action</code>. Its <code>instructions</code> say what to decide and its <code>criteria</code> list the possible answers.</p>
+</section>
+<div class="pair" id="direct"></div>
+<section><p>The answer to our question is in <code>answers.action.choice</code>. For this free account it was <code>review</code>. The model assigned that option about 62.5% of the probability, ahead of alert at 35.3% and quiet at 2.2%. The API also returns a separate confidence value. Our app uses the chosen label alone.</p>
+<pre><code>const action = response.answers.action.choice
+if (action === "review") {
+  addToReviewList(newsletter)
+}</code></pre>
+<p class="caption">Here <code>addToReviewList</code> stands for the code you’d write to save an item in your app.</p>
+<h3>Could the app interrupt the wrong person?</h3>
+<p>We kept the newsletter and dates, switched to a paid account and tried a notice about something else entirely.</p>
+<blockquote>“All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.”</blockquote>
+<p>I’d leave the newsletter alone. Perplexity chose <strong>alert</strong>. The word “all” covers every plan, but the announcement is about social posts. Your newsletter is an email.</p>
+<p>We tried asking two questions in the same request. The first asks about scope (inside, outside or unknown). The second asks about the effect on delivery (safe, blocked or unclear). Our code combines those answers into the same three actions you tried above.</p>
+<div class="slip"><div>Does this account fall under a change to newsletter scheduling or pending mail?<b>Outside the scope</b></div><div>What happens to this newsletter?<b>Safe or unaffected</b></div><div>What did our code do?<b>No alert</b></div></div>
+<details><summary>Compare both requests and their recorded answers</summary><p>The direct question returned alert. In the second request the model returned two choices together. Here’s the code for the two answers.</p><pre><code>function combine(scope, effect) {
+  if (scope === "outside") {
+    return effect === "blocked" ? "review" : "quiet"
+  }
+  if (effect === "safe") return "quiet"
+  if (scope === "unknown") return "review"
+  return effect === "blocked" ? "alert" : "review"
+}</code></pre><div class="pair" id="wrong"></div><div class="pair" id="split"></div>
+<p>Outside the scope means quiet unless the model also says blocked, in which case we ask for review. For unknown scope we review unless the email is safe. For an account in scope, blocked means alert, unclear means review and safe means quiet.</p></details>
+</section>
+<section id="reuse"><small>02 &nbsp; / &nbsp; Many accounts</small><h2>Would you ask the same question 10,000 times?</h2>
+<p>Suppose 10,000 customers have a newsletter booked on the same day for the same delivery date. The only difference that matters here is their subscription plan.</p>
+<p>Go back to the notice that started this guide.</p><blockquote>“The free plan retires timed delivery.”</blockquote>
+<p>Instead of sending a request for every customer, we asked about both plans in one request. Here’s what came back.</p>
+</section>
+<div class="flow"><small>One announcement &nbsp; · &nbsp; One request</small><div class="branches"><div>Free plan<strong>Unclear</strong>Queue for review</div><div>Paid plan<strong>Safe</strong>Leave alone</div></div>
+<label for="volume">Customers with the same dates</label> <output id="count">10,000</output>
+<input id="volume" type="range" min="2" max="10000" value="10000">
+<div class="branches"><div>Ask for each customer<strong id="many">10,000 requests</strong></div><div>Ask about both plans<strong>1 request</strong></div></div></div>
+<p class="caption">This is a calculation, not a load test. We tested three profiles. If a change depends on the booking date, region or list size, you’ll need those facts before you can reuse an answer.</p>
+<section><h3>What if you don’t know the customer’s plan?</h3>
+<p>Here the free and paid answers differ. Our app asks someone to check. But suppose the notice adds “Anything in its outbox will go out as planned.” Now both plans are safe. You can leave the sender alone without ever looking up their plan.</p>
+<p>When we asked Perplexity directly about that unknown account, it still chose review. By comparing the two answers ourselves, we spared someone a needless check.</p>
+<h3>How to build that check</h3>
+<p>We changed <code>Plan: free</code> in the state to <code>Plan: evaluate each plan separately</code>. The notice, dates and policy stayed the same.</p><p>Look at the names under <code>questions</code>. We replaced <code>action</code> with <code>free</code> and <code>paid</code>. The reply uses those same names, so your code can look up the result for either plan.</p></section>
+<div class="pair" id="both"></div>
+<section><pre><code>function decide(answers, plan) {
+  const free = answers.free.choice
+  const paid = answers.paid.choice
+  if (plan === "free") return free
+  if (plan === "paid") return paid
+  return free === paid ? free : "unclear"
+}</code></pre>
+<p>Our app maps <code>safe</code> to quiet, <code>blocked</code> to alert and <code>unclear</code> to review. Only reuse this result for the same notice, policy, booking date and send date. If the notice mentions a region, group customers by region too. A correction from the provider means you need to check again.</p><p>The model interprets the announcement once. Your code does the rest for everyone who shares those circumstances.</p>
+<aside class="download"><h3>Run it on your machine</h3><p>Download the example, unzip it and open the folder in a terminal with Node.js 22. The first command replays all three endings. The second shows the full requests and responses for the announcement that promises delivery.</p>
+<a href="newsletter.zip" download>Download the code and recordings ↓</a>
+<pre><code>node app.mjs
+node app.mjs --inspect 9</code></pre><p>No key or network needed. The README also explains how to make a paid request with your own key.</p></aside>
+<h3>What did we save?</h3>
+<p>We tested 32 notices against three profiles each. Before the tests, we wrote down what we thought the app should do in all 96 cases. Here’s how often Perplexity Standard agreed with us.</p></section>
+<div class="measures"><div><small>Ask for the action</small><strong>89 of 96</strong>96 requests · 3 extra alerts</div><div><small>Ask about scope and effect</small><strong>92 of 96</strong>96 requests · 1 extra alert</div><div><small>Ask once for both plans</small><strong>92 of 96</strong>32 requests · 0 extra alerts</div></div>
+<section><p>Asking about both plans cost $0.000159 across all 32 notices, down from $0.000380 for the direct approach. Both bills came to less than a tenth of a cent.</p>
+<p><strong>I’d pay closer attention to the review list.</strong> We expected 29 items. Reusing the answers gave us 33. All four disagreements put extra work on someone’s desk.</p>
+<p>Here’s one of them. “Free accounts: queued emails need no reconfirmation and will go out.” The model said the free account was safe but was unsure about the paid account. That put both the paid and unknown profiles on the list. We thought the notice gave neither a reason to worry.</p>
+<details><summary>How did the other six models compare?</summary>
+<p>Each number counts agreements out of 96. “Direct” asks for one action. “Split” asks about scope and effect in one request. “Reuse” asks for the outcomes for both plans together.</p>
+<table><thead><tr><th>Model</th><th>Direct</th><th>Split</th><th>Reuse</th></tr></thead><tbody>
+<tr><th>Perplexity Standard v1.3</th><td>89</td><td>92</td><td>92</td></tr>
+<tr><th>Perplexity Flash v1.3</th><td>78</td><td>81</td><td>79</td></tr>
+<tr><th>Gemini Decision 2</th><td>91</td><td>90</td><td>89</td></tr>
+<tr><th>Liquid D1.3</th><td>84</td><td>85</td><td>90</td></tr>
+<tr><th>TypeSafe Jev 1.16</th><td>85</td><td>84</td><td>84</td></tr>
+<tr><th>GPT-6 Luna Decisions</th><td>78</td><td>84</td><td>81</td></tr>
+<tr><th>Gemini 3.5 Flash-Lite</th><td>66</td><td>71</td><td>70</td></tr>
+</tbody></table>
+<p>All seven direct approaches caught the 22 cases we marked alert. Perplexity Flash raised 14 extra alerts, compared with three for Standard. Reuse helped Liquid. With Luna, the app missed three necessary alerts when it reused answers.</p>
+<p>These fictional cases share wording and we tried each combination once. Eight pilot notices are excluded. We used the same policy across providers, adapting the format for Flash-Lite to return JSON. A simple keyword check matched 64 of 96.</p>
+<p>We flagged two ambiguous notices before testing. Does “new scheduling is ending” leave existing emails untouched? If you assume it does instead of asking for review, Liquid’s reuse result rises to 93 and Perplexity Standard’s drops to 89. The models haven’t changed. Our expectations have.</p>
+<a href="study.csv" download>Inspect all 40 notices, our labels and the recorded actions (CSV) ↓</a></details></section>
+<section id="proof"><small>03 &nbsp; / &nbsp; Evidence</small><h2>What would you show the person checking?</h2>
+<p>Imagine opening the review list and seeing only “Check your newsletter.” You’d still have to find the announcement and work out which part matters. Could the app take you straight to the relevant sentence?</p>
+<div class="letter"><small>One of our test notices</small><blockquote>All queued social media posts will be cancelled. <mark>All queued newsletters will be cancelled.</mark> Previously scheduled webinars will proceed as planned.</blockquote></div>
+<p>Perplexity’s <code>locate</code> question can return the matching words and their positions in the original text. Your app can use those positions to highlight a passage. We also tried a simpler approach. Give each sentence a number and ask a <code>choice</code> question. The app already has the words.</p>
+<p>Our first test had a flaw. The sentence we wanted was always last. So we moved each of six sentences to the beginning, middle and end of a notice like this one.</p>
+<p>Perplexity Standard returned the exact sentence <strong>13 times out of 18</strong> with <code>locate</code>. Five times it returned no passage. With numbered sentences, it selected the one we wanted <strong>all 18 times</strong>.</p>
+<details><summary>See both requests for the highlighted sentence</summary><div class="pair" id="loc"></div><div class="pair" id="numbered"></div><p>Perplexity Flash found 12 of 18 exact passages and chose all 18 sentence IDs. Gemini 3.5 Flash-Lite chose all 18 IDs and quoted all 18 sentences exactly. We checked the words and positions for locate. An exact match doesn’t establish that the app chose the right action.</p></details>
+<p>For these short notices I’d use sentence numbers. If you need to highlight a few words inside a long paragraph, I’d test <code>locate</code> on examples of that job.</p></section>
+<section class="download"><h2>What lands in your inbox?</h2>
+<p>Pick a service whose updates you usually skim. Find one announcement you acted on and one you ignored. What did you know about your own setup that made the difference?</p>
+<p>If you use a coding assistant, the <a href="SKILL.html">Perplexity Decision skill</a> gives it instructions for building checks like these. After <a href="../../index.html#installation">installing the skill</a>, try this prompt.</p>
+<pre><code>Use the pplx-decision skill to look at my app. Find one change a service provider could announce that would affect some customers but leave others alone. Show me the announcement, the questions you’d ask and what the app would do with each answer. Which answers can we reuse? Start with fictional examples. Don’t make paid calls or change my code.</code></pre>
+<p><a href="earlier.html">Read the earlier guide about reminders and exact wording →</a></p>
+<a href="../../understanding-decision-models/index.html">Return to Understanding Decision Models →</a></section>
+</article>
+<script>window.mailOld=OLD_IDS</script><script src="notice.js"></script>

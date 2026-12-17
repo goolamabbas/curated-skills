@@ -75,10 +75,10 @@ const skills = [
     group: 'decisions',
     guideSource: 'docs/pplx-decision/guide.md',
     name: 'Perplexity Decisions',
-    category: 'Text · Find the exact words',
-    hook: 'Should you still remind Mina to send the slides?',
-    summary: 'Add a reply and watch a reminder disappear. Then try to find the right message when two people make the same promise.',
-    sampleAsk: 'Use the pplx-decision skill to show the promise behind each reminder.',
+    category: 'Text · Personalised alerts',
+    hook: 'Will your newsletter still go out?',
+    summary: 'Change one sentence in a service announcement. See who needs a warning and how one request can serve many readers.',
+    sampleAsk: 'Use the pplx-decision skill to check which customers need an alert about a service change.',
   },
   {
     id: 'gemini-decision',
@@ -156,6 +156,12 @@ const pageFor = (rel) =>
 const relLink = (current, dest) => path.posix.relative(path.posix.dirname(current), dest) || path.posix.basename(dest);
 
 function write(dest, data) {
+  if (typeof data === 'string' && dest.endsWith('.html')) {
+    data = data.replaceAll('href="skills/pplx-decision/index.html#','href="skills/pplx-decision/earlier.html#');
+    if (['earlier.html','model-comparison.html','worked-example.html'].some(file => dest === 'skills/pplx-decision/'+file)) {
+      data = data.replaceAll('href="index.html#','href="earlier.html#');
+    }
+  }
   fs.mkdirSync(path.dirname(path.join(out, dest)), { recursive: true });
   fs.writeFileSync(path.join(out, dest), data);
 }
@@ -782,6 +788,14 @@ ${header}
     write(dir + '/lesson.js', 'const lessonData = ' + data + ';\n' + read('lesson.js'));
     write(dir + '/lesson.css', read('lesson.css'));
     write(current, shell(s.name, read('lesson.html').toString(), current, s.summary));
+  } else if (s.id === 'pplx-decision') {
+    const dir = path.posix.dirname(current);
+    const earlier = dir + '/earlier.html';
+    write(earlier, shell(s.name, content, earlier, introPlain));
+    const read = file => fs.readFileSync(path.join(root, 'docs/pplx-decision',file));
+    for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
+    const ids = [...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+    write(current,shell(s.name,read('notice.html').toString().replace('OLD_IDS',JSON.stringify(ids)),current,s.summary));
   } else {
     write(current, shell(s.name, content, current, introPlain));
   }
