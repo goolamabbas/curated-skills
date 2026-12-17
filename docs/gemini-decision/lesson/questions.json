@@ -1,0 +1,30 @@
+{
+  "order": {
+    "type": "choice",
+    "instructions": "From the visuals alone, which mug first came to a stable rest on the table? Ignore entry into view, release of handles, sound and spoken directions. Require observable placements of both mugs.",
+    "criteria": {
+      "blue": "Blue rested first.",
+      "red": "Red rested first.",
+      "together": "Both came to rest simultaneously within about 0.2 seconds.",
+      "unknown": "Order not visible, e.g. already placed, missing placement, still image, ambiguous or cut."
+    }
+  },
+  "speech": {
+    "type": "choice",
+    "instructions": "Which mug does the spoken instruction ask to put down first? Use audio alone.",
+    "criteria": {
+      "blue": "Blue first.",
+      "red": "Red first.",
+      "unknown": "Speech missing or unclear."
+    }
+  },
+  "match": {
+    "type": "choice",
+    "instructions": "Does the visible order of placing the two mugs match the spoken instruction? Only compare which came to stable rest on the table first, not entry or hand release. Require visible placement of both and a clear spoken instruction.",
+    "criteria": {
+      "yes": "The required mug rests before the other.",
+      "no": "Reverse order or both settle together within about 0.2 seconds.",
+      "unknown": "Missing or ambiguous speech or placement, including already present mugs or a still image."
+    }
+  }
+}
