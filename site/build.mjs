@@ -1,3 +1,4 @@
+import { homepage } from './home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -158,6 +159,7 @@ const relLink = (current, dest) => path.posix.relative(path.posix.dirname(curren
 function write(dest, data) {
   if (dest === 'ATTRIBUTION.html') data = data.replace('skills/minto/index.html#origin-and-adaptations','skills/minto/earlier.html#origin-and-adaptations');
   if (typeof data === 'string' && dest.endsWith('.html')) {
+    data = data.replaceAll('href="../../index.html#installation"', 'href="../../install.html"');
     data = data.replaceAll('href="skills/pplx-decision/index.html#','href="skills/pplx-decision/earlier.html#');
     if (['earlier.html','model-comparison.html','worked-example.html'].some(file => dest === 'skills/pplx-decision/'+file)) {
       data = data.replaceAll('href="index.html#','href="earlier.html#');
@@ -354,6 +356,7 @@ function shell(
   <meta name="twitter:image" content="${siteUrl}og-card.png">
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="${lesson ? 'lesson.css' : asset('style.css')}">
+  ${current === 'index.html' ? '<link rel="stylesheet" href="home.css">' : ''}
   <script src="${lesson ? 'lesson.js' : asset('app.js')}" defer></script>
   ${current === 'index.html' || current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-guide.css')}">` : ''}
   ${current === introductionPage ? `<script src="${asset('decision-guide.js')}" defer></script>` : ''}
@@ -364,9 +367,9 @@ function shell(
     <header class="header">
       <a class="brand" href="${home}"><span class="mark" aria-hidden="true">c.</span>Curated Skills</a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="${home}#example">Before &amp; after</a>
-        <a href="${home}#skills">Skills</a>
-        <a href="${home}#installation">Install</a>
+        <a href="${home}#skills">Guides</a>
+        <a href="${home}#about">About</a>
+        <a href="${asset('install.html')}">Install</a>
       </nav>
     </header>
     <main id="main">${body}</main>
@@ -419,8 +422,6 @@ function renderSkillCard(s, current = 'index.html') {
   </article>`;
 }
 
-const everydayCards = details.filter((s) => s.group === 'everyday').map(s => renderSkillCard(s)).join('\n');
-const craftCards = details.filter((s) => s.group === 'craft').map(s => renderSkillCard(s)).join('\n');
 function decisionCards(current) {
   const cards = details
     .filter(s => ['pplx-decision', 'gemini-decision'].includes(s.id))
@@ -449,7 +450,7 @@ const cmdCliBlock = render(
 
 const searchGuide = searchRooms.split('#')[0];
 const searchSection = `<section id="skills-search" class="dm-feature search-feature" aria-labelledby="search-title">
-   <div><span class="dm-tag">Living guide · Web search</span>
+   <div><span class="dm-tag">Searching the web</span>
    <h3 id="search-title"><a href="${searchGuide}" target="_blank" rel="noopener noreferrer">Separate Intelligence and Search</a></h3>
    <p>Keep the AI assistant you already use. See how changing its search engine changes what it finds and what it can check for you.</p>
 
@@ -458,106 +459,12 @@ const searchSection = `<section id="skills-search" class="dm-feature search-feat
    <span class="dm-quote">What happens when a search engine uses a decision model?</span>
    <span class="dm-link">Read more ↗</span></a>
  </section>`;
-const homeBody = `
-<section class="hero">
-  <p class="eyebrow">Curated skills by Yusuf Goolamabbas</p>
-  <h1>Give your AI<br><em>sharper habits.</em></h1>
-  <p class="lead">Most “prompt libraries” break the moment you need them—you copy a long prompt out of a notes app, forget the one guardrail that keeps AI from inventing numbers, and lose everything when you switch apps. An Agent Skill is a small folder of plain-text instructions (no executable code, no tracking, no extra account) that loads once and travels across Claude, Codex, OpenCode, Command Code, Google Antigravity, Grok Build (formerly Cursor), and any Agent Skills app.</p>
-  <div class="actions">
-    <a class="button" href="#example">See a before &amp; after <span aria-hidden="true">↓</span></a>
-    <a class="text-link" href="#skills">Browse the skills <span aria-hidden="true">↓</span></a>
-    <a class="text-link" href="#installation">Install in 1 minute <span aria-hidden="true">↓</span></a>
-  </div>
-  <div class="audience-jumps" aria-label="Jump by audience">
-    <span class="jump-label">Jump to:</span>
-    <a class="jump-pill" href="#skills-everyday">Everyday writing &amp; reading <span aria-hidden="true">↓</span></a>
-    <a class="jump-pill" href="#skills-craft">Agent &amp; site craft <span aria-hidden="true">↓</span></a>
-    <a class="jump-pill" href="#skills-decisions">Decision models &amp; APIs <span aria-hidden="true">↓</span></a>
-    <a class="jump-pill" href="#skills-search">Web search <span aria-hidden="true">↓</span></a>
-  </div>
-</section>
-
-<section class="section" id="example">
-  <div class="section-head">
-    <p class="eyebrow">Single observed run · 29 November 2026 (n = 1)</p>
-    <h2>What a structured playbook changes in one pass.</h2>
-    <p>Here is a realistic workplace email (fictional company details) before and after running the <strong>Minto</strong> skill: it moved the decision to Sentence 1, grouped the evidence into two parallel branches, and kept every caveat intact without inventing new facts or numbers.</p>
-  </div>
-
-  <div class="compare-grid">
-    <article class="compare-card compare-before">
-      <p class="eyebrow">Before · Messy draft</p>
-      <div class="compare-body">${render(beforePart, 'skills/minto/README.md', 'index.html').html}</div>
-    </article>
-    <article class="compare-card compare-after">
-      <p class="eyebrow">After · With the Minto skill</p>
-      <div class="compare-body">${render(afterPart, 'skills/minto/README.md', 'index.html').html}</div>
-    </article>
-  </div>
-
-  <div class="callout">
-    <p><strong>What Minto changed</strong></p>
-    ${render(changedPart, 'skills/minto/README.md', 'index.html').html}
-  </div>
-
-  <p class="section-cta"><a href="skills/minto/index.html">Explore the Minto guide &amp; prompts <span aria-hidden="true">→</span></a></p>
-</section>
-
-<section class="section" id="skills">
-  <div class="section-head">
-    <p class="eyebrow">The collection</p>
-    <h2>Pick the skill for the job.</h2>
-    <p>Every skill stands on its own. Start with the one problem you want your AI to handle better, whether you write memos for a living or ship software with coding agents.</p>
-  </div>
-
-  <div class="skill-group" id="skills-everyday">
-    <div class="group-head">
-      <h3>Everyday writing &amp; critical reading</h3>
-      <p>Useful for founders, analysts, managers, and writers. No coding required.</p>
-    </div>
-    <div class="cards cards-3">
-      ${everydayCards}
-    </div>
-  </div>
-
-  <div class="skill-group" id="skills-craft">
-    <div class="group-head">
-      <h3>Agent &amp; site craft</h3>
-      <p>For developers and teams maintaining standing agent instructions and educational GitHub Pages sites.</p>
-    </div>
-    <div class="cards cards-2">
-      ${craftCards}
-    </div>
-  </div>
-
-  <div class="skill-group decision-family" id="skills-decisions">
-    <section class="dm-feature" aria-labelledby="dm-title">
-    <div><span class="dm-tag">Living guide · Decision models</span>
-    <h3 id="dm-title"><a href="${introductionPage}">Understanding Decision Models</a></h3>
-    <p>Think of an app you’ve built. Where does it ask AI to make a decision? Try one yourself, then see how five models handled it.</p>
-    <p class="dm-wonder">If each check cost a fraction of a cent, what would you start checking?</p>
-    <a class="dm-go" href="${introductionPage}">Read the guide <span aria-hidden="true">→</span></a></div>
-    <a class="dm-ticket" href="${introductionPage}">
-    <span class="dm-tag">Your event listing</span>
-    <span class="dm-quote">“You can join online.”</span>
-    <span class="dm-rule"></span>
-    <span class="dm-tag">The organiser’s update</span>
-    <span class="update">“Register online for the conference. A link to your booking will arrive by email.”</span>
-    <strong>Would you keep the claim, change it or find out more?</strong>
-    <span class="dm-link">Try this decision →</span></a>
-    </section>
-    <h3 class="dm-sub" id="specialists">Explore the specialist guides</h3>
-    ${decisionCards('index.html')}
-  </div>
-
-</section>
-
-${searchSection}
+const installBody = `
 <section class="section" id="installation">
   <span id="install"></span>
   <div class="section-head">
-    <p class="eyebrow">Install in under a minute</p>
-    <h2>Two easy ways to add a skill.</h2>
+    <p class="eyebrow">All skills and downloads</p>
+    <h1>Install a skill</h1>
     <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs from code you build still uses your own API key).</p>
   </div>
 
@@ -657,27 +564,12 @@ ${searchSection}
     </article>
   </div>
 </section>
-
-
-<section class="section next-section">
-  <div class="next-cards">
-    <a class="next-card" href="skills/minto/index.html">
-      <p class="eyebrow">Best first test</p>
-      <h3>Start with Minto</h3>
-      <p>Drop in a messy email or proposal and watch it turn into a crisp top-down argument in one prompt.</p>
-      <span class="next-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="next-card" href="#skills">
-      <p class="eyebrow">Browse again</p>
-      <h3>Back to the skills</h3>
-      <p>Compare everyday writing and critical reading skills alongside builder and agent workflows.</p>
-      <span class="next-arrow" aria-hidden="true">↑</span>
-    </a>
-  </div>
-</section>
 `;
 
-write('index.html', shell('Curated Skills · Give your AI sharper habits', homeBody, 'index.html'));
+write('home.css', fs.readFileSync(path.join(root, 'site/home.css'), 'utf8'));
+write('index.html', shell('Curated Skills · What else could you do with AI?', homepage(searchSection),
+  'index.html', 'Explore writing, decision models, web search and building with AI through worked examples and reusable skills.'));
+write('install.html', shell('Install a skill', installBody, 'install.html'));
 
 // Render each skill guide in natural source order (no duplicate prompts or orphaned paragraphs).
 for (const s of details) {
