@@ -28,3 +28,5 @@ Historical experiment records remain in `examples/pplx-question-grouping/`, with
 The Gemini video lesson uses the shared shell with dedicated content, CSS and JavaScript in `docs/gemini-decision/lesson.*`. The build copies only the selected files from `lesson/` and creates the downloadable request from the same MP4 and questions used on the page. The earlier Markdown guide remains available at `skills/gemini-decision/earlier.html`. Existing bookmarks to its sections redirect there. Test the new guide over HTTP so the full request can load. Check the ZIP with Node.js 22 or later by running `node test.mjs` in the extracted gemini-mugs directory.
 
 The Minto guide uses docs/minto/email.html and email.css. The before and after emails still come from skills/minto/README.md, which also renders at skills/minto/earlier.html for existing bookmarks.
+
+The homepage directory and editorial copy live in `site/home.mjs` and `site/home.css`. The shared navigation, Search panel, and separate `install.html` page are assembled by `site/build.mjs`. Keep installation guidance in sync with `install.md`.

@@ -1,0 +1,79 @@
+.collection{color:#183e33;line-height:1.52}
+.collection small{font:720 12px/1.45 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#486756}
+.collection h1,.collection h2,.collection h3,.collection strong{text-wrap:balance}
+.collection h1{font-size:clamp(46px,5.6vw,73px);letter-spacing:-.049em;line-height:1.05;margin:12px auto 18px;max-width:none}
+.collection i{color:#8d512e}
+.collection .intro{padding:50px 0 34px}
+.intro p{font-size:20px;line-height:1.48;max-width:680px;margin:0;color:#354c42;text-wrap:pretty}
+.collection .intro{text-align:center}
+.collection .intro p{margin:auto}
+.minor{font-size:15px;margin-top:15px;color:#506358}
+.minor a{margin-left:6px;font-weight:650}
+.directory,.case,.duo,.endcap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.directory a{background:#f3e6d3;color:#59351e;position:relative;text-decoration:none;display:flex;align-items:center;gap:24px;padding:26px 42px 26px 24px;min-height:168px;border-radius:15px;box-shadow:inset 0 0 0 1px #18271d13}
+.directory a:nth-child(2){background:#dfebd9;color:#224a37}
+.directory a:nth-child(3){background:#dce9f2;color:#21435c}
+.directory a:nth-child(4){background:#e9e5ef;color:#493b5a}
+.directory a:hover{box-shadow:inset 0 0 0 2px currentColor}
+.directory svg{flex:none;width:24%}
+.directory b{position:absolute;top:14px;right:18px;font-size:21px}
+.directory strong{font:normal 30px/1.12 Georgia;letter-spacing:-.035em;display:block;margin-bottom:9px}
+.directory span{display:block;font-size:16px;line-height:1.4}
+.go{font-size:16px;font-weight:680;text-decoration:none}
+.go:hover{text-decoration:underline}
+.collection .chapter{margin:62px 0}
+.case{align-items:center;gap:7%;margin-bottom:36px}
+.collection h2{font-size:clamp(32px,3.6vw,46px);line-height:1.08;margin:12px 0 18px;letter-spacing:-.034em}
+.collection h3{font-size:clamp(26px,2.5vw,32px);line-height:1.12;margin:10px 0 14px}
+.collection .dm-feature h2,.collection .search-feature h3{font-size:clamp(38px,4.7vw,56px);line-height:1.03}
+.collection .dm-feature small{color:#c4debd}
+.subject{padding:26px 32px;background:#fffef9;border:1px solid #d5d8c8;border-radius:12px;box-shadow:0 6px 20px #39443209}
+.subject p{font:25px/1.24 Georgia;margin:6px 0 0}
+.subject p:first-of-type{padding-bottom:17px;border-bottom:1px solid #d9dfd2;margin-bottom:17px}
+.subject mark{background:linear-gradient(transparent 54%,#fae1a3 54%);color:inherit}
+.duo>div{background:#fffef9;border:1px solid #d5dccc;border-radius:12px;padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.duo p,.case p,.endcap p{color:#354c42}
+.duo a{margin-top:auto}
+.specialists{padding:22px}
+.slip,.specialists img{width:100%;height:165px;margin:auto 0 20px;border-radius:8px;object-fit:cover;object-position:50% 62%}
+.slip{display:grid;align-content:center;background:#f5eddb;padding:22px;font:25px/1.2 Georgia}
+.slip small{margin-bottom:10px}
+.collection .search-feature{margin:60px 0}
+.endcap{gap:7%;padding:44px 0;border-top:1px solid #bccbbb}
+.collection .endcap h2{font-size:34px}
+@media(max-width:940px){
+.directory a{padding:18px 28px 18px 14px;gap:14px}
+.directory strong{font-size:25px}
+.directory b{top:7px;right:10px}
+}
+@media(max-width:760px){
+.header{flex-direction:row;align-items:center;gap:6px;padding:12px 0}
+.nav{gap:11px}
+.nav a{padding:0;font-size:13px}
+.brand{font-size:16px;gap:7px}
+.mark{width:29px;height:29px;font-size:18px}
+.directory,.case,.duo,.endcap{grid-template-columns:1fr;gap:16px}
+.collection .intro{display:block;padding:27px 0 23px;text-align:left}
+.collection .intro h1{font-size:clamp(41px,10.5vw,55px);margin:8px 0 14px;max-width:17ch}
+.collection .intro p{font-size:17px}
+.minor{font-size:14px;margin-top:11px}
+.minor a{margin:0}
+.directory{gap:10px}
+.directory a{min-height:100px;gap:13px;padding:14px 27px 14px 10px;border-radius:11px}
+.directory svg{width:19%}
+.directory strong{font-size:22px;margin-bottom:4px}
+.directory span{font-size:14px;line-height:1.33}
+.directory b{font-size:17px}
+.collection .chapter,.collection .search-feature{margin:40px 0}
+.collection .case{gap:24px;margin-bottom:20px}
+.subject{padding:18px}
+.subject p{font-size:21px}
+.duo>div{padding:20px}
+.specialists{padding:12px}
+.collection .dm-feature h2,.collection .search-feature h3{font-size:36px}
+.endcap{gap:34px;padding:30px 0}
+}
+@media(max-width:370px){.wrap{padding:0 12px}
+.nav{gap:8px}
+.brand{font-size:15px}
+.collection .dm-feature h2{font-size:31px}}
