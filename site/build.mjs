@@ -85,9 +85,9 @@ const skills = [
     group: 'decisions',
     guideSource: 'docs/gemini-decision/guide.md',
     name: 'Gemini Decisions',
-    category: 'Picture and sound',
-    hook: '“I tapped the red star. Why did I get it wrong?”',
-    summary: 'Play a listening game. Then see which broken lessons slipped past Gemini and what changed when we gave it the script.',
+    category: 'Video and sound',
+    hook: 'Did the demonstration follow the spoken instruction?',
+    summary: 'Watch five seconds of video. Then change the soundtrack and see whether two models change their answers about what they saw.',
     sampleAsk: 'Use the gemini-decision skill to check a spoken instruction against a picture.',
   },
   {
@@ -296,6 +296,9 @@ function render(text, source, current) {
             : docs.has(target)
               ? relLink(current, pageFor(target))
               : relLink(current, target);
+      if (fragment && target === 'docs/gemini-decision/guide.md') {
+        url = relLink(current, 'skills/gemini-decision/earlier.html');
+      }
       if (fragment) url += '#' + fragment;
       else if (target === 'README.md' && label.trim() === 'Back to all skills') url += '#skills';
       return `<a href="${esc(url)}">${label}</a>`;
@@ -315,6 +318,7 @@ function shell(
   current = 'index.html',
   description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, pre-publish audits, cleaner AGENTS.md rules, GitHub Pages sites, and decision-model apps.'
 ) {
+  const lesson = current === 'skills/gemini-decision/index.html';
   const home = relLink(current, 'index.html');
   const asset = (n) => relLink(current, n);
   const canonicalPath = current.replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith('/') ? '/' : ''));
@@ -342,8 +346,8 @@ function shell(
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${siteUrl}og-card.png">
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
-  <link rel="stylesheet" href="${asset('style.css')}">
-  <script src="${asset('app.js')}" defer></script>
+  <link rel="stylesheet" href="${lesson ? 'lesson.css' : asset('style.css')}">
+  <script src="${lesson ? 'lesson.js' : asset('app.js')}" defer></script>
   ${current === 'index.html' || current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-guide.css')}">` : ''}
   ${current === introductionPage ? `<script src="${asset('decision-guide.js')}" defer></script>` : ''}
 </head>
@@ -754,7 +758,33 @@ ${header}
   </article>
 </div>`;
 
-  write(current, shell(s.name, content, current, introPlain));
+  if (s.id === 'gemini-decision') {
+    // Keep the previous reader guide and its inbound links alongside the video lesson.
+    const dir = path.posix.dirname(current);
+    const earlier = dir + '/earlier.html';
+    write(earlier, shell(s.name, content, earlier, introPlain));
+    const source = path.join(root, 'docs/gemini-decision');
+    const read = file => fs.readFileSync(path.join(source, file));
+    const recorded = JSON.parse(read('lesson/narrated.json'));
+    const questions = JSON.parse(read('lesson/questions.json'));
+    const request = {
+      model: 'gemini-decision-2',
+      input: [{ type: 'video', mime_type: 'video/mp4', resolution: 'low',
+        data: read('lesson/overlap.mp4').toString('base64') }],
+      questions,
+    };
+    for (const file of ['still.jpg', 'blue.mp4', 'red.mp4', 'overlap.mp4', 'silent.mp4', 'gemini-mugs.zip', 'narrated.json']) {
+      write(dir + '/lesson/' + file, read('lesson/' + file));
+    }
+    write(dir + '/lesson/request.json', JSON.stringify(request, null, 2));
+    const oldIds = [...content.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+    const data = JSON.stringify({ questions, recorded, oldIds });
+    write(dir + '/lesson.js', 'const lessonData = ' + data + ';\n' + read('lesson.js'));
+    write(dir + '/lesson.css', read('lesson.css'));
+    write(current, shell(s.name, read('lesson.html').toString(), current, s.summary));
+  } else {
+    write(current, shell(s.name, content, current, introPlain));
+  }
 }
 
 // Render supporting pages, SKILL.html files, reference pages, and Attribution with proper parent breadcrumbs.

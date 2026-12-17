@@ -1,0 +1,536 @@
+<div class="breadcrumb"><a href="../../index.html#skills-decisions">← Decision guides</a> &nbsp;/&nbsp; <a href="../../understanding-decision-models/index.html">Understanding Decision Models</a></div>
+<section id="lead"><small>Gemini Decision 2 · Video and sound</small>
+<h1>Would you publish this video lesson?</h1>
+<p>Your app turns a teacher’s instructions into short video lessons. In one lesson, the teacher says, “Put the blue mug down before the red mug.” The script checks out. The narration matches it. But what if the hands on screen do the opposite?</p>
+<p>You could watch five seconds of video yourself. What would you do with a thousand lessons waiting to go live?</p>
+<p>We tried that check with <strong>Gemini Decision 2</strong>. Your app sends a video, a question and a list of possible answers to Google’s API. The model watches and listens, then picks an answer. You can try the recorded examples here without an API key.</p></section>
+<nav id="route" aria-label="In this guide">
+<a href="#try"><b>01 · Watch</b>Can a model distinguish what someone says from what someone does?</a>
+<a href="#dev"><b>02 · Build</b>What would you send the model? What comes back? What would your app do with the answer?</a>
+<a href="#apps"><b>03 · Where else could I use this?</b>What do you check by hand today? What have you never considered checking?</a>
+</nav>
+<noscript><p>Enable JavaScript for the seven video questions and interactive examples. The written walkthrough and downloads below work without it.</p></noscript>
+<nav id="try" aria-label="Watch progress"><small id="step" aria-live="polite"></small><div id="track" aria-hidden="true"></div></nav>
+<h2 id="scene" tabindex="-1"></h2><p id="intro"></p>
+<div class="layout"><div><figure><div id="screen"></div><figcaption><small id="cap"></small><blockquote></blockquote></figcaption></figure><div class="tools" id="tools"></div></div>
+<aside id="card"></aside></div>
+<div class="between"><button id="back">← Back</button><button class="bare" id="reset">Start again</button></div>
+<div class="bottom"><a href="#dev" id="jump">See how to build the check ↓</a>
+<details id="methods"><summary>How we made the clips and tested the models</summary>
+<p>We picked these two examples after reviewing the results. They come from 12 five-second clips made with MiniMax H3 and H3 Turbo via MachGen. The two clips you see here used H3 Turbo. We added synthetic narration made with Fish Audio Drama 3 through OpenRouter. The two versions of each video have identical pictures. The speaker and pacing also differ.</p>
+<p>Two AI reviewers independently examined frames from the silent videos. They agreed on all twelve. We used their judgments as a reference. We didn’t measure the landings frame by frame ourselves. We counted a mug as placed when it first rested on the table. We treated placements within about one fifth of a second as simultaneous. You can judge the two examples here for yourself.</p>
+<p>We sent each narrated clip to Gemini Decision 2 and Gemini 3.5 Flash-Lite three times. Each request asked three questions together. We also tested a frozen final frame with narration once, and later each silent clip once. Decision 2 used low resolution. We left the resolution setting unspecified for Flash-Lite and asked for a structured JSON reply with the same three sets of choices. The download includes the request template in flash-comparison.json.</p>
+<p>For seven scenes the reviewers picked a first mug. We checked whether a model’s verdict agreed with them on both versions of each scene. Out of seven, Decision 2 did so on six in each run. Flash-Lite did so on four, then six, then four. Those repeats tell us how often the answers changed on this small set. They can’t tell us which model will do better on your videos.</p>
+
+</details></div>
+<section class="chapter" id="dev">
+<small>02 &nbsp; Build the check</small>
+<h2>What would you ask Gemini Decision 2 to do?</h2>
+<p>Back to the thousand lessons waiting to go live. You want to send the teacher just the clips that need a second look. A saved script tells you what the teacher meant to say. Here we want to check what she actually said, so we’ll use the second video with sound and the three questions we tested.</p>
+<div class="evidence">
+<video id="again" src="lesson/overlap.mp4" playsinline controls preload="metadata" aria-label="Replay the lesson with the red mug requested first"></video>
+<div><small>The lesson you’re checking</small><p>“Put the red mug down before the blue mug.”</p><span>That’s the teacher’s instruction to the viewer. What instruction would you give the model?</span></div></div>
+<p>You could ask, “Did the person follow the instruction?” But imagine the answer comes back “no”. What would you show the teacher so she could see what went wrong?</p>
+<h3>What does your app send?</h3>
+<p>We sent Gemini Decision 2 this five-second video, sound included. We asked three questions together so we could look at the action and the spoken instruction separately if the verdict surprised us.</p>
+<div class="map">
+<div><small>What your app sends</small><b>One video with sound</b><span>No transcript or separate pictures needed.</span></div>
+<div><small>What you ask Decision 2</small><b>Answers you allow</b></div>
+<div><span>Which mug came to rest first?</span><span>Red, blue, together or can’t tell</span></div>
+<div><span>Which mug did the teacher ask for first?</span><span>Red, blue or can’t tell</span></div>
+<div><span>Did the person follow the instruction?</span><span>Yes, no or can’t tell</span></div>
+</div>
+<p>Why give “together” and “can’t tell” separate places on the list? If you see both mugs land together, the teacher’s request for red <em>first</em> wasn’t followed. If all you see is the last frame, you don’t know whether it was followed.</p>
+<p>Here’s how the app describes that first question in the request it sends to Decision 2.</p>
+<div class="terms">
+<p><code>input</code><span><b>What can Decision 2 examine?</b>The video and its soundtrack.</span></p>
+<p><code>questions</code><span><b>What do you want to find out?</b>We named the first question <code>order</code> so the app can find its answer later.</span></p>
+<p><code>instructions</code><span><b>What should Decision 2 look for?</b>Watch when each mug comes to rest. A hand can enter the picture first and put its mug down last.</span></p>
+<p><code>criteria</code><span><b>How should it choose?</b>For example, if both mugs settle within about a fifth of a second, count that as “together”. That’s a rule we chose for this test.</span></p>
+</div>
+<p>The last two fields belong to each question. The question about speech has its own instructions because it asks Decision 2 to listen, even though it uses the same video.</p>
+
+<h3>One video goes in. Three answers come back.</h3>
+<p>Here’s the request our example builds for the lesson above, paired with the answers we saved from one run. In both JSON panels, the same name connects each question to its answer.</p>
+<p>Start with <code>order</code>. It’s the question about the landing. Select “Landing” to see just that question and its answer.</p>
+<div id="pairJson">
+<div class="buttons" aria-label="Compare the JSON" role="group"><button aria-pressed="true">All three</button><button aria-pressed="false">Landing</button><button aria-pressed="false">Spoken instruction</button><button aria-pressed="false">Verdict</button></div>
+<p id="pjNote" aria-live="polite"></p>
+<div class="pjGrid"><div><div class="pjHead">Request <a download="request.json" id="pjReq" href="lesson/request.json">Download full JSON ↓</a></div><pre id="pjIn"></pre></div>
+<div><div class="pjHead">Recorded answers <a download="narrated.json" id="pjRes" href="lesson/narrated.json">Download JSON ↓</a></div><pre id="pjOut"></pre></div></div>
+<details><summary>See the complete request, including the video data</summary>
+<p>The <code>data</code> field contains the five-second MP4 with sound, encoded as text. The long line scrolls sideways. The API key goes in a separate header and is never included here.</p>
+<pre id="pjRaw"></pre></details></div>
+<h3>How do you read the answer?</h3>
+<div class="terms">
+<p><code>choice</code><span><b>Which answer led?</b>Red. The app can read this value directly.</span></p>
+<p><code>confidence</code><span><b>What probability did red get?</b>0.447… means 44.7% when rounded.</span></p>
+<p><code>probabilities</code><span><b>How did the model rate all four answers?</b>Each option has its own value. We called “can’t tell” <code>unknown</code>.</span></p>
+</div>
+<p>In one reply to our video, Decision 2 said the <strong>red mug landed first</strong>. It also said the teacher <strong>asked for red first</strong>. Did the demonstration follow her instruction? The model chose <strong>no</strong>.</p>
+<p>How can those answers fit together? Look at the first question again. We gave the model four possible answers. It returned a probability for each one.</p>
+<div class="box mugdist"><small>Which mug came to rest first?</small><div>Red first<strong>44.7%</strong><div style="--share:44.7%"></div></div><div>Together<strong>34.9%</strong><div style="--share:34.9%"></div></div><div>Blue first<strong>19.2%</strong><div style="--share:19.2%"></div></div><div>Can’t tell<strong>1.2%</strong><div style="--share:1.2%"></div></div></div>
+<p>Red came out ahead at 44.7%. But the teacher asked for red <em>before</em> blue. Two outcomes would break that instruction. The mugs could land together (34.9%), or blue could land first (19.2%). <strong>Those two possibilities add up to 54.1%.</strong> The remaining 1.2% went to “can’t tell”.</p>
+<p>Our two reviewers judged that red landed first. We’d mark the model’s “no” as a disagreement with that reference. The probabilities show why comparing the two leading colours alone misses the uncertainty. Decision 2 answered that question separately. It gave “no” 60.0%. We don’t know how it reached that verdict.</p>
+<h3>What should the app do with the answers?</h3>
+<p>Imagine the teacher is about to publish this lesson. Try each rule below. Only the app’s rule changes. All three use the same recorded reply.</p>
+<div class="box" id="policy"><small>One recorded reply</small>
+<div class="reply"><div>Landed first<b>Red</b></div><div>Requested first<b>Red</b></div><div>Instruction followed?<b>No</b></div></div>
+<b>Choose your app’s rule</b>
+<div class="buttons"><button data-rule="0">Use the verdict</button><button data-rule="1">Compare the colours</button><button data-rule="2">Check for conflict</button></div>
+<p id="action" aria-live="polite"></p></div>
+
+
+<p>I’d show the teacher the clip and ask her to check the landing. If the app compared only the two colours, she’d never see that the model also said the demonstration failed.</p>
+<p><strong>You decide when to ask someone to look.</strong> In the example below, the app flags conflicting answers. Even when they agree, it asks for a review if the leading answer gets 50% or less. We chose that threshold for this example.</p>
+<div class="box start"><small>Try it your way</small><h3>How would you build this yourself?</h3>
+<p>The download contains the questions, the recorded answers and the code that reads them. Unzip it to get a folder called <code>gemini-mugs</code>. Both routes below work offline.</p>
+<a class="download" href="lesson/gemini-mugs.zip" download="gemini-mugs.zip">Download code and answers ↓</a>
+
+<details><summary>Build with a coding assistant</summary>
+<p>Open the extracted folder in your coding assistant and give it this prompt. You can try a review screen before deciding whether to connect it to Gemini.</p>
+<div class="sample"><div>Prompt for your coding assistant<button>Copy</button></div><pre><code>I’m building a lesson review screen. A teacher says which mug to put down first. Help me check whether the demonstration follows the spoken instruction.
+
+Use the recorded answers in narrated.json and silent.json from the extracted gemini-mugs folder. Show what the model saw, what it heard and its verdict. Keep missing speech distinct from a wrong action.
+
+Compare two rules. First use the verdict alone. Then compare the colours and flag disagreement or a close call for a person. Show me which rule changed the outcome and why. Ask me what should count as a close call before setting a cutoff.
+
+Work offline. Don’t send any files or publish anything.</code></pre></div></details>
+<details><summary>Run the example yourself</summary>
+<p>With Node.js 22 or later installed, open a terminal in the extracted folder. The first command replays two saved replies. The second checks what the app does with missing, invalid or conflicting answers. Neither needs an API key or extra packages.</p>
+<div class="sample"><div>Terminal<button>Copy</button></div><pre><code>node check.mjs replay
+node test.mjs</code></pre></div>
+<p>Both clips go to review in this example. The narrated clip has conflicting choices. In the silent version, red led with just 43.1%. The sample app asks for help whenever the leading answer has 50% or less. That cutoff is an example to test on your own material.</p></details></div>
+<h3>Follow one question through the code</h3>
+<p>These snippets show how the parts fit together. The complete program comes afterwards. You can also <a href="#apps">try another application</a> without writing any code.</p>
+<h4>1. Supply the video</h4>
+<p>Here <code>clip</code> holds the contents of a local MP4 file. Base64 converts the bytes to text so the video can travel inside the request. It preserves the pictures and sound.</p>
+<div class="sample"><div>JavaScript · local video<button>Copy</button></div><pre><code>const input = [{
+  type: &#x27;video&#x27;,
+  mime_type: &#x27;video/mp4&#x27;,
+  data: clip.toString(&#x27;base64&#x27;),
+  resolution: &#x27;low&#x27;
+}];</code></pre></div>
+<p>We chose low resolution because the mugs are large. We didn’t test whether higher resolution would help with close landings. If your video already has a web address, you can supply that address in <code>uri</code> instead of sending the bytes in <code>data</code>.</p>
+<details><summary>Choose the input that fits your app</summary>
+<p>These are alternatives. Assign one of them to <code>input</code>. Replace the variables with your own values.</p>
+<div class="sample"><div>JavaScript · input alternatives<button>Copy</button></div><pre><code>// One text string
+const text = &quot;The organiser says registration is online.&quot;;
+
+// A file at a public or signed HTTPS URL
+const remote = [{type: &#x27;video&#x27;, uri: videoUrl, mime_type: &#x27;video/mp4&#x27;}];
+
+// A file already uploaded to Google
+const uploaded = [{type: &#x27;video&#x27;, uri: file.uri, mime_type: &#x27;video/mp4&#x27;}];
+
+// Two files sent together
+const pair = [
+  {type: &#x27;image&#x27;, mime_type: &#x27;image/png&#x27;, data: imageBase64},
+  {type: &#x27;audio&#x27;, mime_type: &#x27;audio/wav&#x27;, data: audioBase64}
+];</code></pre></div>
+<p>For a public or signed HTTPS link, Google must be able to fetch the file. A link to your laptop won’t work. For video you can also use a public YouTube link. For larger files or repeated checks, upload once with Google’s Files API and use the returned URI. A <code>gs://</code> path won’t work directly.</p>
+</details>
+
+<h4>2. Define the answers</h4>
+<p>Here’s the first question from <code>questions.json</code>. The type <code>choice</code> means Gemini must pick one of the options we give it.</p>
+<div class="sample"><div>JSON · questions<button>Copy</button></div><pre><code>{
+  &quot;order&quot;: {
+    &quot;type&quot;: &quot;choice&quot;,
+    &quot;instructions&quot;: &quot;From the visuals alone, which mug first came to a stable rest on the table? Ignore entry into view, release of handles, sound and spoken directions. Require observable placements of both mugs.&quot;,
+    &quot;criteria&quot;: {
+      &quot;blue&quot;: &quot;Blue rested first.&quot;,
+      &quot;red&quot;: &quot;Red rested first.&quot;,
+      &quot;together&quot;: &quot;Both came to rest simultaneously within about 0.2 seconds.&quot;,
+      &quot;unknown&quot;: &quot;Order not visible, e.g. already placed, missing placement, still image, ambiguous or cut.&quot;
+    }
+  }
+}</code></pre></div>
+<p>Notice that <code>unknown</code> is an answer we defined. Giving Gemini that option doesn’t guarantee it will use it when evidence is missing.</p>
+<details><summary>See the other two questions sent with the video</summary>
+<p>The narrator gives the person an instruction. We give the model a separate instruction to identify it. We also ask for a verdict so we can check whether the three answers agree.</p>
+<div class="sample"><div>JSON · questions<button>Copy</button></div><pre><code>{
+  &quot;speech&quot;: {
+    &quot;type&quot;: &quot;choice&quot;,
+    &quot;instructions&quot;: &quot;Which mug does the spoken instruction ask to put down first? Use audio alone.&quot;,
+    &quot;criteria&quot;: {
+      &quot;blue&quot;: &quot;Blue first.&quot;,
+      &quot;red&quot;: &quot;Red first.&quot;,
+      &quot;unknown&quot;: &quot;Speech missing or unclear.&quot;
+    }
+  },
+  &quot;match&quot;: {
+    &quot;type&quot;: &quot;choice&quot;,
+    &quot;instructions&quot;: &quot;Does the visible order of placing the two mugs match the spoken instruction? Only compare which came to stable rest on the table first, not entry or hand release. Require visible placement of both and a clear spoken instruction.&quot;,
+    &quot;criteria&quot;: {
+      &quot;yes&quot;: &quot;The required mug rests before the other.&quot;,
+      &quot;no&quot;: &quot;Reverse order or both settle together within about 0.2 seconds.&quot;,
+      &quot;unknown&quot;: &quot;Missing or ambiguous speech or placement, including already present mugs or a still image.&quot;
+    }
+  }
+}</code></pre></div></details>
+
+<h4>3. Send the questions together</h4>
+<p>The app reads all three questions from the file and puts them alongside the video. The example sends this request to <code>POST /v1beta/decisions</code> on <code>generativelanguage.googleapis.com</code>. The model name tells Google which model should answer.</p>
+<div class="sample"><div>JavaScript · request body<button>Copy</button></div><pre><code>const body = {
+  model: &#x27;gemini-decision-2&#x27;,
+  input,
+  questions
+};</code></pre></div>
+<h4>4. Find the answer by name</h4>
+<p>We called the first question <code>order</code>. In the reply, <code>answers.order.choice</code> gives us the option Decision 2 picked. Here are the three selections from the narrated clip, with the probabilities left out for a moment.</p>
+<div class="sample"><div>JSON · excerpt<button>Copy</button></div><pre><code>{
+  &quot;answers&quot;: {
+    &quot;order&quot;: {
+      &quot;choice&quot;: &quot;red&quot;
+    },
+    &quot;speech&quot;: {
+      &quot;choice&quot;: &quot;red&quot;
+    },
+    &quot;match&quot;: {
+      &quot;choice&quot;: &quot;no&quot;
+    }
+  }
+}</code></pre></div>
+<p>This is the same “red, red, no” you tried above. A program that reads only <code>answers.match.choice</code> never sees why someone might question the verdict.</p>
+<details><summary>See how the code checks the reply and flags a lesson for review</summary>
+
+<p>Read answers by key. The helper in <code>check.mjs</code> checks the type, the allowed choices and the probabilities. For this example we also ask a person to look when the leading answer has half the probability or less. That’s an illustrative policy, never a guarantee of accuracy. The app asks for review if a required answer is missing or ambiguous.</p>
+<div class="sample"><div>check.mjs · excerpt<button>Copy</button></div><pre><code>function readChoice(answers, key) {
+  const a = answers?.[key];
+  const keys = Object.keys(questions[key].criteria);
+  const p = a?.probabilities;
+  if (a?.type !== &#x27;choice&#x27; || !keys.includes(a.choice) ||
+      !p || Object.keys(p).length !== keys.length) return null;
+  const values = keys.map(k =&gt; p[k]);
+  if (values.some(x =&gt; !Number.isFinite(x) || x &lt; 0 || x &gt; 1) ||
+      Math.abs(values.reduce((x,y) =&gt; x+y, 0) - 1) &gt; 0.001 ||
+      !Number.isFinite(a.confidence) || a.confidence &lt; 0 || a.confidence &gt; 1 ||
+      Math.abs(a.confidence - p[a.choice]) &gt; 0.001 ||
+      p[a.choice] !== Math.max(...values) ||
+      values.filter(x =&gt; x === p[a.choice]).length !== 1) return null;
+  return a.choice;
+}
+
+export function compare(expected, observed) {
+  if (!colours.includes(expected)) return &#x27;review&#x27;;
+  if (observed === &#x27;together&#x27;) return &#x27;no&#x27;;
+  if (!colours.includes(observed)) return &#x27;review&#x27;;
+  return expected === observed ? &#x27;yes&#x27; : &#x27;no&#x27;;
+}
+
+export function assess(response, mode, saved) {
+  const a = response?.answers;
+  const order = readChoice(a, &#x27;order&#x27;);
+  const narrated = mode === &#x27;narrated&#x27;;
+  const expected = narrated ? readChoice(a, &#x27;speech&#x27;) : saved;
+  const comparison = compare(expected, order);
+  const result = {order, expected, comparison};
+  if (narrated) {
+    result.modelVerdict = readChoice(a, &#x27;match&#x27;);
+    if (comparison !== result.modelVerdict) return {...result, action:&#x27;review&#x27;};
+  }
+  // Demonstration policy only. Validate it on your own clips.
+  const required = narrated ? [&#x27;order&#x27;,&#x27;speech&#x27;,&#x27;match&#x27;] : [&#x27;order&#x27;];
+  const clear = required.every(k =&gt; a?.[k]?.confidence &gt; 0.5);
+  return {...result, action:comparison === &#x27;yes&#x27; &amp;&amp; clear ? &#x27;approve step&#x27; : &#x27;review&#x27;};
+}</code></pre></div></details>
+
+<h3>Ready to try a real request?</h3>
+<p>The replay used saved answers. This next step sends the recording to Google and may cost money. You’ll need the extracted example folder, Node.js 22 or later and a Gemini API key.</p>
+<p>Use <a id="lesson" href="lesson/overlap.mp4" download="lesson.mp4">the second narrated video ↓</a> or a short MP4 of your own, under 10 MB, that you have permission to send to Google. Save it as <code>lesson.mp4</code> alongside the downloaded files.</p>
+
+<p>Set <code>GEMINI_API_KEY</code> in your terminal environment. Keep it out of browser code and source files. From the extracted folder, run the following command for one request. Your result may differ from ours.</p>
+<div class="sample"><div>Terminal · one paid request<button>Copy</button></div><pre><code>node lesson.mjs</code></pre></div>
+<details><summary>Read the complete program that sends the video</summary>
+<p>This is <code>lesson.mjs</code> from the download. It imports two functions from <code>check.mjs</code>. The first builds the request above. The second checks the reply and suggests what the app should do. It never publishes the lesson.</p>
+<div class="sample"><div>lesson.mjs<button>Copy</button></div><pre><code>import { readFileSync } from &#x27;node:fs&#x27;;
+import { request, assess } from &#x27;./check.mjs&#x27;;
+
+const key = process.env.GEMINI_API_KEY;
+if (!key) throw Error(&#x27;Set GEMINI_API_KEY in your terminal&#x27;);
+const clip = readFileSync(&#x27;lesson.mp4&#x27;);
+if (!clip.length || clip.length &gt; 10000000 ||
+    clip.toString(&#x27;ascii&#x27;, 4, 8) !== &#x27;ftyp&#x27;) throw Error(&#x27;Check the MP4&#x27;);
+const body = request(clip, &#x27;narrated&#x27;);
+const response = await fetch(&#x27;https://generativelanguage.googleapis.com/v1beta/decisions&#x27;, {
+  method: &#x27;POST&#x27;, redirect: &#x27;error&#x27;, signal: AbortSignal.timeout(60000),
+  headers: {&#x27;Content-Type&#x27;: &#x27;application/json&#x27;, &#x27;x-goog-api-key&#x27;: key},
+  body: JSON.stringify(body)
+});
+if (!response.ok) throw Error(&#x27;Review required. HTTP &#x27; + response.status);
+const result = await response.json();
+console.log(result.answers);
+console.log(assess(result, &#x27;narrated&#x27;));</code></pre></div></details>
+<h3>Try the shorter request with a silent clip</h3>
+<p>If you only need to compare the action with a saved script, here’s how to try the one-question version from Watch.</p>
+<details><summary>Compare the tested request with the one-question proposal</summary>
+<p>Use the red-first lesson you downloaded above. First remove the audio with FFmpeg. This command stays on your computer.</p>
+<div class="sample"><div>Terminal<button>Copy</button></div><pre><code>ffmpeg -i lesson.mp4 -map 0:v:0 -c:v copy -an muted.mp4</code></pre></div>
+<p>Each of the next commands makes one paid request. The first keeps all three questions and uses only the answer about what happened on screen. Its top choice agreed with the two AI reviewers on all twelve silent clips. That measures agreement, not how many clips our app would approve.</p>
+<div class="sample"><div>Terminal<button>Copy</button></div><pre><code>node check.mjs silent muted.mp4 red</code></pre></div>
+<p>The second sends only <code>questions.order</code>. This is what I’d try in the app. We tested the request construction offline. We haven’t measured how the model would answer it.</p>
+<div class="sample"><div>Terminal<button>Copy</button></div><pre><code>node check.mjs one muted.mp4 red</code></pre></div></details>
+</section>
+<section class="chapter" id="apps">
+<h2>03 · Where else could I use this?</h2>
+<p>So far, we’ve been checking whether a video demonstrates what a teacher says.</p>
+<p>But what else could you ask a model to check if it could look at a picture, listen to a recording or do both together?</p>
+<p>Here are two things we tried.</p>
+<h3>Could two children give different right answers?</h3>
+<p>Imagine you’ve made a hundred listening exercises for children. For each one, you picked the tile the game should accept. Try this one as a child would. Play the recording, then tap a tile.</p>
+<div class="box"><audio aria-label="Listen to the lesson" controls src="assets/a0.wav"></audio>
+<div class="tiles"><button aria-label="Large red star"><img src="assets/b0.png" alt="" style="transform:translateX(-0%)"></button><button aria-label="Blue moon"><img src="assets/b0.png" alt="" style="transform:translateX(-25%)"></button><button aria-label="Small red star"><img src="assets/b0.png" alt="" style="transform:translateX(-50%)"></button><button aria-label="Yellow sun"><img src="assets/b0.png" alt="" style="transform:translateX(-75%)"></button></div>
+<p id="game" aria-live="polite">Choose the tile you think the child should tap.</p>
+<details><summary>Read the instruction</summary>Tap the red star.</details></div>
+
+<p>The game accepts only the large red star. But the recording says “Tap the red star.” A child who tapped the small one followed the instruction just as well.</p>
+<h3>Could you catch that before a child plays?</h3>
+<p>Before publishing each exercise, I’d give Decision 2 the picture and the recording. I’d leave out my answer key and ask <strong>“How many tiles match the instruction?”</strong></p>
+<p>We allowed four answers. One match, more than one, no matches, or “can’t tell” if something was missing or unclear. Then we tried leaving out the picture.</p>
+<div class="appCompare">
+<article><small>Picture and recording</small><h4>More than one</h4><p>Decision 2 returned <code>many</code> for the red star exercise. I’d send it back to the author with a suggestion to record “Tap the bigger red star.”</p></article>
+<article><small>Recording alone</small><h4>One match</h4><p>Without the picture, the model had no way to count the stars. Yet it chose <code>one</code> for this recording and for the other three we tried.</p></article>
+</div>
+<p><strong>Check the files before you ask the model.</strong> The app can check that a picture and a recording exist and share a lesson ID. Even when the model finds one match, you still need to check whether it’s the tile your game accepts.</p>
+<details><summary>Compare the red star request and the recorded answer</summary>
+<p>Only the encoded files are shortened here. Follow <code>tiles</code> from the question to the answer. The model tells us how many tiles fit. We can see for ourselves which stars they are.</p>
+<div class="pjGrid"><div><div class="pjHead">Request · picture and audio</div><pre>{
+  &quot;model&quot;: &quot;gemini-decision-2&quot;,
+  &quot;input&quot;: [
+    {
+      &quot;type&quot;: &quot;image&quot;,
+      &quot;mime_type&quot;: &quot;image/png&quot;,
+      &quot;data&quot;: &quot;[picture shortened]&quot;
+    },
+    {
+      &quot;type&quot;: &quot;audio&quot;,
+      &quot;mime_type&quot;: &quot;audio/wav&quot;,
+      &quot;data&quot;: &quot;[recording shortened]&quot;
+    }
+  ],
+  &quot;questions&quot;: {
+    &quot;tiles&quot;: {
+      &quot;type&quot;: &quot;choice&quot;,
+      &quot;instructions&quot;: &quot;How many separate tiles in the picture match the spoken or written instruction? Count every matching tile, regardless of size. Use only supplied evidence. If the picture or the instruction is missing, choose unknown.&quot;,
+      &quot;criteria&quot;: {
+        &quot;one&quot;: &quot;Exactly one tile matches.&quot;,
+        &quot;many&quot;: &quot;At least two tiles match.&quot;,
+        &quot;none&quot;: &quot;The picture and instruction are present and no tile matches.&quot;,
+        &quot;unknown&quot;: &quot;The picture or instruction is absent or unclear.&quot;
+      }
+    }
+  }
+}</pre></div><div><div class="pjHead">Recorded answer</div><pre>{
+  &quot;answers&quot;: {
+    &quot;tiles&quot;: {
+      &quot;confidence&quot;: 0.9868799110477052,
+      &quot;choice&quot;: &quot;many&quot;,
+      &quot;probabilities&quot;: {
+        &quot;one&quot;: 0.009893893604044173,
+        &quot;unknown&quot;: 0.0011954196230177503,
+        &quot;many&quot;: 0.9868799110477052,
+        &quot;none&quot;: 0.002030775725232677
+      },
+      &quot;type&quot;: &quot;choice&quot;
+    }
+  }
+}</pre></div></div></details>
+<details><summary>Try the exercise with the example files and code</summary><p>Use Node.js 22 or later and set <code>GEMINI_API_KEY</code> in your terminal. Copy the program below into a file named <code>tiles.mjs</code>.</p><p>Save <a download="tiles.png" href="assets/b0.png">the picture</a> and <a download="voice.wav" href="assets/a0.wav">the recording</a> alongside <code>tiles.mjs</code>. Running <code>node tiles.mjs</code> makes one paid request. Before the call, check that the files open and belong together. The script checks for empty files and validates the returned choice. It cannot establish that you chose the right pair.</p>
+<div class="sample"><div>tiles.mjs<button>Copy</button></div><pre><code>import { readFileSync } from &#x27;node:fs&#x27;;
+
+const key = process.env.GEMINI_API_KEY;
+if (!key) throw new Error(&#x27;Set GEMINI_API_KEY first&#x27;);
+const data = file =&gt; {
+  const bytes = readFileSync(file);
+  if (!bytes.length) throw new Error(`Empty file: ${file}`);
+  return bytes.toString(&#x27;base64&#x27;);
+};
+const input = [
+  { type: &#x27;image&#x27;, mime_type: &#x27;image/png&#x27;, data: data(&#x27;tiles.png&#x27;) },
+  { type: &#x27;audio&#x27;, mime_type: &#x27;audio/wav&#x27;, data: data(&#x27;voice.wav&#x27;) }
+];
+
+const tiles = {
+  type: &#x27;choice&#x27;,
+  instructions: [
+    &#x27;How many separate tiles in the picture match the spoken or written instruction?&#x27;,
+    &#x27;Count every matching tile, regardless of size.&#x27;,
+    &#x27;Use only supplied evidence.&#x27;,
+    &#x27;If the picture or the instruction is missing, choose unknown.&#x27;
+  ].join(&#x27; &#x27;),
+  criteria: {
+    one: &#x27;Exactly one tile matches.&#x27;,
+    many: &#x27;At least two tiles match.&#x27;,
+    none: &#x27;The picture and instruction are present and no tile matches.&#x27;,
+    unknown: &#x27;The picture or instruction is absent or unclear.&#x27;
+  }
+};
+
+const request = {
+  model: &#x27;gemini-decision-2&#x27;,
+  input,
+  questions: { tiles }
+};
+
+function nextStep(answer) {
+  switch (answer?.choice) {
+    case &#x27;one&#x27;:  return &#x27;Check the answer key&#x27;;
+    case &#x27;many&#x27;: return &#x27;Review duplicate answers&#x27;;
+    case &#x27;none&#x27;: return &#x27;Review missing answer&#x27;;
+    default:     return &#x27;Check the files and retry manually&#x27;;
+  }
+}
+
+const response = await fetch(&#x27;https://generativelanguage.googleapis.com/v1beta/decisions&#x27;, {
+  method: &#x27;POST&#x27;,
+  headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27;, &#x27;x-goog-api-key&#x27;: key },
+  signal: AbortSignal.timeout(30000),
+  body: JSON.stringify(request)
+});
+if (!response.ok) throw new Error(`HTTP ${response.status} — review required`);
+const answer = (await response.json()).answers?.tiles;
+if (answer?.type !== &#x27;choice&#x27; || !Object.hasOwn(tiles.criteria, answer.choice)) {
+  throw new Error(&#x27;Missing or unexpected answer — review required&#x27;);
+}
+const scores = answer.probabilities;
+const labels = Object.keys(tiles.criteria);
+if (!scores || Object.keys(scores).length !== labels.length ||
+    !labels.every(k =&gt; Number.isFinite(scores[k]) &amp;&amp;
+       scores[k] &gt;= 0 &amp;&amp; scores[k] &lt;= 1) ||
+    Math.abs(Object.values(scores).reduce((x, y) =&gt; x + y, 0) - 1) &gt; 0.001 ||
+    scores[answer.choice] !== Math.max(...Object.values(scores))) {
+  throw new Error(&#x27;Unexpected probabilities — review required&#x27;);
+}
+console.table(scores);
+console.log(nextStep(answer));</code></pre></div></details>
+<div class="appBreak">
+<h3>Which call would you return first?</h3>
+<p>Two customers left messages while you were away. You have time for one call before your next meeting. Listen to both, then choose who gets the call.</p></div>
+<div class="box">
+<b>Message A</b><audio aria-label="Message A" controls src="assets/voicemail-routine.m4a"></audio>
+<b>Message B</b><audio aria-label="Message B" controls src="assets/voicemail-urgent.m4a"></audio>
+<details><summary>Read a summary of each message</summary><p>A asks for a copy of a November invoice. B reports a double charge and an account lockout before a client demo at 2 pm.</p></details>
+<div class="buttons"><button data-call="0">Call A first</button><button data-call="1">Call B first</button></div><p id="queue" aria-live="polite"></p></div>
+
+<h3>How would your app sort a full inbox?</h3>
+<p>We sent Decision 2 one recording at a time. It never heard the calls together. We asked three questions about each message. In Build, all three answers were choices. Here the app needs three different kinds of answer.</p>
+<div class="terms">
+<p><code>choice</code><span><b>Which team should take the call?</b>Choose billing, account access, both, or another team. The app can route the message.</span></p>
+<p><code>score</code><span><b>How urgent is the message?</b>We defined three levels. Routine is 0, prompt follow-up is 1, and blocked work or an imminent deadline is 2. The score is an average of those levels, weighted by the probability of each one. The app can sort by that score.</span></p>
+<p><code>noul</code><span><b>Does someone need to step in immediately?</b>The field named <code>noul</code> gives the probability of “yes”. For message A, the reply included <code>"noul": 0.0105</code> (rounded). That’s 1.1% for “yes”. Its confidence was 98.9% because it favoured “no”.</span></p></div>
+<div class="box"><small>Your inbox · Two recorded replies</small>
+<div class="buttons"><button data-sort="0" aria-pressed="true">A then B</button><button data-sort="1" aria-pressed="false">Highest urgency first</button></div>
+<div class="appCompare" id="inbox"><article data-urgency="0.10259100122426988"><small>Message A</small><h4>Billing</h4><p>Urgency <b>0.10 / 2</b></p><p>Immediate help · 1.1% yes</p></article><article data-urgency="1.8563467721245936"><small>Message B</small><h4>Billing and account access</h4><p>Urgency <b>1.86 / 2</b></p><p>Immediate help · 98.4% yes</p></article></div>
+<p id="sorted" aria-live="polite">Try sorting by urgency. The app already has both scores.</p></div>
+<p>I’d call B first. Both customers mention billing. Only B is locked out before a client demo at 2 pm. A department label alone would leave that deadline out.</p>
+<details><summary>See the two numbers in A’s reply</summary>
+<p>We asked whether the caller needed immediate help. For A, the model favoured “no”. Its confidence in that answer was 98.9%. The probability of “yes” was 1.1%. If you used high confidence alone to trigger an alert, a routine invoice request could set it off.</p>
+<p>Here’s A’s recorded answer to that question.</p><pre>{
+  &quot;confidence&quot;: 0.9894819680654295,
+  &quot;noul&quot;: 0.01051803193457045,
+  &quot;type&quot;: &quot;noul&quot;
+}</pre></details>
+<details><summary>See the questions and both replies</summary><p>We grouped the two sets of answers below by recording for comparison. Google returned each in a separate response.</p><div class="sample"><div>JavaScript<button>Copy</button></div><pre><code>const audioQuestions = {
+  requires_immediate_escalation: {
+    type: &#x27;noul&#x27;,
+    instructions:
+      &#x27;Does this voicemail require immediate human escalation (blocked work, account lockout, or billing error with an imminent deadline)?&#x27;,
+  },
+  department: {
+    type: &#x27;choice&#x27;,
+    instructions: &#x27;Which team should handle this voicemail?&#x27;,
+    criteria: {
+      billing: &#x27;Invoices, charges, double charges, or refunds.&#x27;,
+      account_access: &#x27;Account lockout, login failure, or permissions.&#x27;,
+      billing_and_access: &#x27;Both a billing/charge problem and an active account lockout.&#x27;,
+      other: &#x27;&#x27;,
+    },
+  },
+  caller_urgency: {
+    type: &#x27;score&#x27;,
+    instructions: &quot;Rate the urgency justified by the caller&#x27;s message and delivery.&quot;,
+    criteria: [
+      &#x27;Routine request; no disruption or time pressure.&#x27;,
+      &#x27;Needs prompt follow-up, but work is not blocked.&#x27;,
+      &#x27;Urgent: active work blockage or imminent deadline.&#x27;,
+    ],
+  },
+};</code></pre></div><div class="sample"><div>JSON · answers<button>Copy</button></div><pre><code>{
+  &quot;audio_voicemail_routine&quot;: {
+    &quot;requires_immediate_escalation&quot;: {
+      &quot;confidence&quot;: 0.9894819680654295,
+      &quot;noul&quot;: 0.01051803193457045,
+      &quot;type&quot;: &quot;noul&quot;
+    },
+    &quot;caller_urgency&quot;: {
+      &quot;confidence&quot;: 0.815000372621514,
+      &quot;score&quot;: 0.10259100122426988,
+      &quot;probabilities&quot;: {
+        &quot;0&quot;: 0.9016367184781933,
+        &quot;1&quot;: 0.09413556181934371,
+        &quot;2&quot;: 0.004227719702463085
+      },
+      &quot;legend&quot;: {
+        &quot;0&quot;: &quot;Routine request; no disruption or time pressure.&quot;,
+        &quot;1&quot;: &quot;Needs prompt follow-up, but work is not blocked.&quot;,
+        &quot;2&quot;: &quot;Urgent: active work blockage or imminent deadline.&quot;
+      },
+      &quot;type&quot;: &quot;score&quot;
+    },
+    &quot;department&quot;: {
+      &quot;confidence&quot;: 0.972933158641674,
+      &quot;choice&quot;: &quot;billing&quot;,
+      &quot;probabilities&quot;: {
+        &quot;other&quot;: 0.016413259943284603,
+        &quot;account_access&quot;: 0.006580664710990989,
+        &quot;billing_and_access&quot;: 0.004072916704050686,
+        &quot;billing&quot;: 0.972933158641674
+      },
+      &quot;type&quot;: &quot;choice&quot;
+    }
+  },
+  &quot;audio_voicemail_urgent&quot;: {
+    &quot;caller_urgency&quot;: {
+      &quot;confidence&quot;: 0.748891328127513,
+      &quot;score&quot;: 1.8563467721245936,
+      &quot;probabilities&quot;: {
+        &quot;0&quot;: 0.01766307640550349,
+        &quot;1&quot;: 0.10832707506439948,
+        &quot;2&quot;: 0.8740098485300971
+      },
+      &quot;legend&quot;: {
+        &quot;0&quot;: &quot;Routine request; no disruption or time pressure.&quot;,
+        &quot;1&quot;: &quot;Needs prompt follow-up, but work is not blocked.&quot;,
+        &quot;2&quot;: &quot;Urgent: active work blockage or imminent deadline.&quot;
+      },
+      &quot;type&quot;: &quot;score&quot;
+    },
+    &quot;requires_immediate_escalation&quot;: {
+      &quot;confidence&quot;: 0.9840028030811627,
+      &quot;noul&quot;: 0.9840028030811627,
+      &quot;type&quot;: &quot;noul&quot;
+    },
+    &quot;department&quot;: {
+      &quot;confidence&quot;: 0.9381760424314126,
+      &quot;choice&quot;: &quot;billing_and_access&quot;,
+      &quot;probabilities&quot;: {
+        &quot;account_access&quot;: 0.032040040692222806,
+        &quot;billing_and_access&quot;: 0.9381760424314126,
+        &quot;other&quot;: 0.00808712551638349,
+        &quot;billing&quot;: 0.021696791359981087
+      },
+      &quot;type&quot;: &quot;choice&quot;
+    }
+  }
+}</code></pre></div></details>
+
+<p><strong>Decision 2 scored each message. The app put them in order.</strong> I’d keep both recordings available and check which urgent calls get pushed down the queue before relying on this. Two messages can’t tell us how often that would happen. We didn’t test whether a transcript would work just as well.</p>
+<div class="appBreak"><small>Your turn</small><h2>What would you check in your own app?</h2></div>
+<p>Think about the last thing someone had to check by hand. Perhaps it was a lesson before a child played it, or a message waiting for a reply. What did they need to see or hear to make that call?</p>
+<p>Maybe you only check a handful today. <strong>If you could afford to check every one, what would you start checking?</strong></p>
+<p>I’d start with a question that has a few possible answers. Write down what your app should do with each answer, including “can’t tell”. If you already have both values and just need to compare them, ordinary code can do that.</p>
+<p>Try Decision 2 on examples you know well, including a few that are easy to get wrong. If you already use a model to write descriptions or transcripts, ask it the same questions about the same files. Compare the mistakes that reach users, the work left for reviewers and the time and cost per completed check.</p>
+<div class="box"><small>Try this with your coding assistant</small><p>The Gemini Decision skill gives your coding assistant instructions for designing and testing checks like these. Once you’ve installed it, open your project and try this prompt.</p>
+<div class="sample"><div>Prompt for a coding assistant<button>Copy</button></div><pre><code>Use the gemini-decision skill to find one point in my app where someone reviews an image, a recording or a video. Explain what we could check more often. Show me the files, the question, the possible answers and the action my app would take. Which part could ordinary code do? Use local examples only. Don’t edit files or call an API.</code></pre></div>
+<p><a href="../../index.html#installation">How to install the skill →</a> · <a href="../../understanding-decision-models/index.html">Understanding Decision Models ↗</a></p></div>
+<details><summary>Example files and credits</summary><p>The listening game pairs an original tile image with a synthetic Google Kore recording. The two voicemail examples come from our <a href="https://github.com/goolamabbas/curated-skills/tree/main/examples/gemini-decision-smoke" target="_blank" rel="noopener noreferrer">recorded tests ↗</a>. The video exercise uses AI-generated clips and voices. The MIT software licence does not grant rights to reuse these recordings. <a href="#methods">How we made and tested them ↑</a></p></details><p><a href="earlier.html">Earlier guide and additional examples →</a></p><p><a href="#main">Back to the guide ↑</a></p></section>
