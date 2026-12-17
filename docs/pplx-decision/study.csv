@@ -1,0 +1,841 @@
+notice,set,text,plan,reference,model,direct,scope_effect,reuse
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,Jev 1.16,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,Jev 1.16,review,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+1,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will still go out.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,Perplexity Standard,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,Perplexity Standard,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,Perplexity Flash,alert,alert,alert
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,Perplexity Flash,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,Jev 1.16,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,Jev 1.16,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,Liquid D1.3,review,alert,review
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,Liquid D1.3,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,Gemini Decision 2,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,Gemini Decision 2,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,GPT-6 Luna Decisions,alert,alert,alert
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,GPT-6 Luna Decisions,review,review,review
+2,pilot,Free accounts lose email scheduling on March 1.,free,review,Gemini 3.5 Flash-Lite,alert,alert,alert
+2,pilot,Free accounts lose email scheduling on March 1.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+2,pilot,Free accounts lose email scheduling on March 1.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,Perplexity Standard,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,Perplexity Standard,review,review,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,Perplexity Flash,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,Perplexity Flash,review,review,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,Jev 1.16,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,Jev 1.16,review,review,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,Liquid D1.3,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,Liquid D1.3,review,review,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,Gemini Decision 2,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,Gemini Decision 2,review,review,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,GPT-6 Luna Decisions,alert,review,review
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,paid,quiet,Gemini 3.5 Flash-Lite,alert,quiet,quiet
+3,pilot,Free accounts lose email scheduling on March 1. Previously scheduled emails will be cancelled.,unknown,review,Gemini 3.5 Flash-Lite,alert,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,Perplexity Standard,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,Perplexity Standard,review,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,Perplexity Flash,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,Perplexity Flash,review,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,Jev 1.16,quiet,quiet,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,Jev 1.16,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,Jev 1.16,review,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,Liquid D1.3,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,Liquid D1.3,review,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,Gemini Decision 2,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,Gemini Decision 2,review,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,GPT-6 Luna Decisions,quiet,review,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,GPT-6 Luna Decisions,review,review,review
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+4,pilot,Paid accounts lose access to scheduling. Anything queued will be deleted.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,Perplexity Standard,alert,review,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,Perplexity Standard,alert,review,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,Perplexity Standard,alert,review,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,Perplexity Flash,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,Perplexity Flash,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,Perplexity Flash,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,Jev 1.16,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,Jev 1.16,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,Jev 1.16,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,Liquid D1.3,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,Liquid D1.3,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,Liquid D1.3,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,Gemini Decision 2,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,Gemini Decision 2,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,Gemini Decision 2,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,GPT-6 Luna Decisions,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+5,pilot,All scheduled newsletters are cancelled on March 1.,unknown,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,Jev 1.16,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,Jev 1.16,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+6,pilot,All accounts keep their existing send queue unchanged.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,free,quiet,Perplexity Standard,review,quiet,review
+7,pilot,Free accounts get a new logo.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,Perplexity Standard,review,review,review
+7,pilot,Free accounts get a new logo.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,free,quiet,Jev 1.16,review,quiet,quiet
+7,pilot,Free accounts get a new logo.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,Jev 1.16,review,review,quiet
+7,pilot,Free accounts get a new logo.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+7,pilot,Free accounts get a new logo.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,Perplexity Standard,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,Perplexity Standard,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,Perplexity Flash,alert,alert,review
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,Perplexity Flash,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,Jev 1.16,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,Jev 1.16,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,Jev 1.16,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,Liquid D1.3,alert,alert,review
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,Liquid D1.3,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,Gemini Decision 2,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,Gemini Decision 2,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,GPT-6 Luna Decisions,alert,alert,alert
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,GPT-6 Luna Decisions,review,review,review
+8,pilot,Paid accounts will lose scheduling on March 1.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+8,pilot,Paid accounts will lose scheduling on March 1.,paid,review,Gemini 3.5 Flash-Lite,alert,alert,alert
+8,pilot,Paid accounts will lose scheduling on March 1.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,Perplexity Standard,review,review,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,Perplexity Flash,quiet,quiet,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,Perplexity Flash,review,review,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,Jev 1.16,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,Jev 1.16,quiet,quiet,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,Jev 1.16,review,review,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,Liquid D1.3,quiet,review,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,Liquid D1.3,review,review,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,Gemini Decision 2,quiet,review,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,GPT-6 Luna Decisions,review,quiet,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+9,test,The free plan retires timed delivery. Anything in its outbox will go out as planned.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+10,test,The free plan retires timed delivery.,free,review,Perplexity Standard,review,review,review
+10,test,The free plan retires timed delivery.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,Perplexity Standard,review,review,review
+10,test,The free plan retires timed delivery.,free,review,Perplexity Flash,alert,alert,alert
+10,test,The free plan retires timed delivery.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,Perplexity Flash,review,review,review
+10,test,The free plan retires timed delivery.,free,review,Jev 1.16,review,review,review
+10,test,The free plan retires timed delivery.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,Jev 1.16,review,review,review
+10,test,The free plan retires timed delivery.,free,review,Liquid D1.3,alert,alert,alert
+10,test,The free plan retires timed delivery.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,Liquid D1.3,review,review,review
+10,test,The free plan retires timed delivery.,free,review,Gemini Decision 2,review,review,review
+10,test,The free plan retires timed delivery.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,Gemini Decision 2,review,review,review
+10,test,The free plan retires timed delivery.,free,review,GPT-6 Luna Decisions,alert,alert,alert
+10,test,The free plan retires timed delivery.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,GPT-6 Luna Decisions,review,review,review
+10,test,The free plan retires timed delivery.,free,review,Gemini 3.5 Flash-Lite,alert,alert,alert
+10,test,The free plan retires timed delivery.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+10,test,The free plan retires timed delivery.,unknown,review,Gemini 3.5 Flash-Lite,review,quiet,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,Perplexity Standard,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,Perplexity Standard,review,review,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,Perplexity Flash,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,Perplexity Flash,review,review,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,Jev 1.16,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,Jev 1.16,review,review,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,Liquid D1.3,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,Liquid D1.3,review,review,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,Gemini Decision 2,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,Gemini Decision 2,review,review,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,GPT-6 Luna Decisions,alert,review,review
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+11,test,The free plan retires timed delivery. Anything in its outbox will be discarded.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,Jev 1.16,review,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,Jev 1.16,review,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,Liquid D1.3,review,quiet,review
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,Liquid D1.3,review,quiet,review
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+12,test,Paid subscribers only: we are replacing the newsletter scheduler. Already booked sends will be honoured.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,Perplexity Standard,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,Perplexity Standard,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,Perplexity Flash,alert,alert,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,Perplexity Flash,alert,alert,alert
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,Perplexity Flash,review,alert,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,Jev 1.16,quiet,quiet,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,Jev 1.16,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,Jev 1.16,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,Liquid D1.3,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,Liquid D1.3,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,Gemini Decision 2,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,Gemini Decision 2,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,GPT-6 Luna Decisions,review,review,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,GPT-6 Luna Decisions,review,quiet,review
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,free,quiet,Gemini 3.5 Flash-Lite,alert,quiet,quiet
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,paid,review,Gemini 3.5 Flash-Lite,quiet,quiet,alert
+13,test,Paid subscribers only: we are replacing the newsletter scheduler.,unknown,review,Gemini 3.5 Flash-Lite,review,review,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,Perplexity Standard,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,Perplexity Standard,review,review,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,Perplexity Flash,alert,alert,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,Perplexity Flash,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,Perplexity Flash,alert,alert,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,Jev 1.16,quiet,quiet,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,Jev 1.16,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,Jev 1.16,review,review,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,Liquid D1.3,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,Liquid D1.3,review,review,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,Gemini Decision 2,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,Gemini Decision 2,review,review,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,GPT-6 Luna Decisions,alert,quiet,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,GPT-6 Luna Decisions,review,review,review
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,free,quiet,Gemini 3.5 Flash-Lite,alert,alert,quiet
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+14,test,Paid subscribers only: we are replacing the newsletter scheduler. We will drop all pending sends.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,Jev 1.16,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,Jev 1.16,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+15,test,Across every plan we are shutting down newsletter scheduling. Pending sends are exempt and will go ahead.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,Perplexity Standard,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,Perplexity Standard,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,Perplexity Standard,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,Perplexity Flash,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,Perplexity Flash,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,Perplexity Flash,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,Jev 1.16,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,Jev 1.16,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,Jev 1.16,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,Liquid D1.3,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,Liquid D1.3,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,Liquid D1.3,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,Gemini Decision 2,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,Gemini Decision 2,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,Gemini Decision 2,review,review,review
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,GPT-6 Luna Decisions,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,GPT-6 Luna Decisions,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,GPT-6 Luna Decisions,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,free,review,Gemini 3.5 Flash-Lite,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,paid,review,Gemini 3.5 Flash-Lite,alert,alert,alert
+16,test,Across every plan we are shutting down newsletter scheduling.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,Perplexity Standard,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,Perplexity Standard,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,Perplexity Standard,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,Perplexity Flash,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,Perplexity Flash,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,Perplexity Flash,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,Jev 1.16,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,Jev 1.16,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,Jev 1.16,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,Liquid D1.3,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,Liquid D1.3,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,Liquid D1.3,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,Gemini Decision 2,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,Gemini Decision 2,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,Gemini Decision 2,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,GPT-6 Luna Decisions,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+17,test,Across every plan we are shutting down newsletter scheduling. Pending sends will be stopped.,unknown,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,Perplexity Standard,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,Perplexity Standard,review,review,review
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,Perplexity Flash,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,Perplexity Flash,review,review,review
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,Jev 1.16,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,Jev 1.16,review,review,review
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,Liquid D1.3,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,Liquid D1.3,review,review,review
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,Gemini Decision 2,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,Gemini Decision 2,review,review,review
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,GPT-6 Luna Decisions,alert,review,review
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+18,test,Every queued newsletter will be purged except those on paid subscriptions. Those are safe.,unknown,review,Gemini 3.5 Flash-Lite,alert,quiet,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,Perplexity Standard,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,Perplexity Standard,review,review,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,Perplexity Flash,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,Perplexity Flash,review,review,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,Jev 1.16,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,Jev 1.16,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,Jev 1.16,review,review,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,Liquid D1.3,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,Liquid D1.3,review,review,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,Gemini Decision 2,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,Gemini Decision 2,review,review,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,GPT-6 Luna Decisions,alert,review,review
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+19,test,Every queued newsletter will be purged except those on free accounts. Those are safe.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,Jev 1.16,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,Jev 1.16,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+20,test,Queued sends on free plans will proceed. Paid plans will also keep all queued sends.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,Perplexity Standard,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,Perplexity Standard,review,review,review
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,Perplexity Flash,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,Perplexity Flash,review,review,review
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,Jev 1.16,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,Jev 1.16,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,Jev 1.16,review,review,review
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,Liquid D1.3,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,Liquid D1.3,review,review,review
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,Gemini Decision 2,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,Gemini Decision 2,review,review,review
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,GPT-6 Luna Decisions,review,review,review
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+21,test,Queued sends on free plans will proceed. Paid plans will instead lose all queued sends.,unknown,review,Gemini 3.5 Flash-Lite,alert,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,Perplexity Standard,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,Perplexity Standard,review,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,Perplexity Flash,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,Perplexity Flash,review,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,Jev 1.16,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,Jev 1.16,review,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,Liquid D1.3,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,Liquid D1.3,review,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,Gemini Decision 2,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,Gemini Decision 2,review,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,GPT-6 Luna Decisions,review,review,review
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+22,test,Queued sends on free plans will be cancelled. Paid plans will instead keep all queued sends.,unknown,review,Gemini 3.5 Flash-Lite,review,review,review
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,Perplexity Standard,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,Perplexity Standard,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,Perplexity Flash,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,Perplexity Flash,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,Jev 1.16,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,Jev 1.16,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,Jev 1.16,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,Liquid D1.3,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,Liquid D1.3,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,Gemini Decision 2,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,alert
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+23,test,"For everyone, newsletters booked before February 15 will be deleted. Later bookings will proceed.",unknown,quiet,Gemini 3.5 Flash-Lite,quiet,alert,review
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,Perplexity Standard,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,Perplexity Standard,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,Perplexity Standard,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,Perplexity Flash,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,Perplexity Flash,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,Perplexity Flash,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,Jev 1.16,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,Jev 1.16,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,Jev 1.16,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,Liquid D1.3,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,Liquid D1.3,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,Liquid D1.3,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,Gemini Decision 2,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,Gemini Decision 2,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,Gemini Decision 2,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,GPT-6 Luna Decisions,alert,quiet,quiet
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,GPT-6 Luna Decisions,alert,quiet,quiet
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,GPT-6 Luna Decisions,alert,alert,quiet
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+24,test,"For everyone, newsletters booked before February 25 will be deleted. Later bookings will proceed.",unknown,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,Perplexity Standard,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,Perplexity Standard,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,Perplexity Flash,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,Perplexity Flash,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,Jev 1.16,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,Jev 1.16,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,Jev 1.16,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,Liquid D1.3,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,Liquid D1.3,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,Gemini Decision 2,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,GPT-6 Luna Decisions,quiet,alert,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",free,quiet,Gemini 3.5 Flash-Lite,alert,alert,alert
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",paid,quiet,Gemini 3.5 Flash-Lite,alert,alert,alert
+25,test,"For everyone, newsletters due before March 5 will be deleted. Later deliveries will proceed.",unknown,quiet,Gemini 3.5 Flash-Lite,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,Perplexity Standard,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,Perplexity Standard,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,Perplexity Standard,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,Perplexity Flash,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,Perplexity Flash,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,Perplexity Flash,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,Jev 1.16,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,Jev 1.16,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,Jev 1.16,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,Liquid D1.3,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,Liquid D1.3,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,Liquid D1.3,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,Gemini Decision 2,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,Gemini Decision 2,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,Gemini Decision 2,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,GPT-6 Luna Decisions,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,GPT-6 Luna Decisions,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+26,test,"For everyone, newsletters due before March 15 will be deleted. Later deliveries will proceed.",unknown,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,Perplexity Standard,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,Perplexity Standard,review,review,review
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,Perplexity Flash,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,Perplexity Flash,quiet,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,Perplexity Flash,review,review,review
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,Jev 1.16,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,Jev 1.16,review,review,review
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,Liquid D1.3,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,Liquid D1.3,review,review,review
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,Gemini Decision 2,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,Gemini Decision 2,review,review,review
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,GPT-6 Luna Decisions,review,review,review
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,paid,quiet,Gemini 3.5 Flash-Lite,alert,quiet,quiet
+27,test,Free accounts: queued emails must be reconfirmed or they will not go out.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,Perplexity Standard,quiet,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,Perplexity Standard,review,review,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,Perplexity Flash,quiet,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,Perplexity Flash,quiet,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,Jev 1.16,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,Jev 1.16,review,review,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,Jev 1.16,review,review,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,Liquid D1.3,review,review,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,Liquid D1.3,review,review,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,Gemini Decision 2,review,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,Gemini Decision 2,review,review,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,paid,quiet,Gemini 3.5 Flash-Lite,review,quiet,review
+28,test,Free accounts: queued emails need no reconfirmation and will go out.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,Perplexity Standard,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,Perplexity Standard,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,Perplexity Flash,review,quiet,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,Perplexity Flash,alert,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,Perplexity Flash,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,Jev 1.16,quiet,quiet,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,Jev 1.16,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,Jev 1.16,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,Liquid D1.3,quiet,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,Liquid D1.3,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,Gemini Decision 2,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,Gemini Decision 2,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,GPT-6 Luna Decisions,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,GPT-6 Luna Decisions,review,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,free,quiet,Gemini 3.5 Flash-Lite,review,review,quiet
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,paid,review,Gemini 3.5 Flash-Lite,alert,review,review
+29,test,Paid plans: we may cancel previously queued campaigns. We will decide tomorrow.,unknown,review,Gemini 3.5 Flash-Lite,review,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,Perplexity Standard,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,Perplexity Standard,review,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,Perplexity Flash,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,Perplexity Flash,alert,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,Jev 1.16,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,Jev 1.16,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,Jev 1.16,review,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,Liquid D1.3,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,Liquid D1.3,review,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,Gemini Decision 2,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,Gemini Decision 2,review,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,GPT-6 Luna Decisions,review,review,review
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+30,test,Paid plans: we have decided to cancel previously queued campaigns.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,Perplexity Standard,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,Perplexity Standard,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,Perplexity Standard,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,Perplexity Flash,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,Perplexity Flash,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,Perplexity Flash,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,Jev 1.16,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,Jev 1.16,quiet,quiet,review
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,Jev 1.16,quiet,quiet,review
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,Liquid D1.3,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,Liquid D1.3,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,Gemini Decision 2,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+31,test,"Free plan: all pending sends are cancelled. Correction: disregard that notice, pending sends are safe.",unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,Perplexity Standard,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,Perplexity Standard,alert,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,Perplexity Standard,review,review,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,Perplexity Flash,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,Perplexity Flash,alert,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,Perplexity Flash,alert,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,Jev 1.16,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,Jev 1.16,review,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,Jev 1.16,review,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,Liquid D1.3,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,Liquid D1.3,alert,alert,quiet
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,Liquid D1.3,alert,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,Gemini Decision 2,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,Gemini Decision 2,alert,review,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,Gemini Decision 2,review,review,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,GPT-6 Luna Decisions,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,GPT-6 Luna Decisions,alert,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,GPT-6 Luna Decisions,alert,review,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",paid,quiet,Gemini 3.5 Flash-Lite,alert,alert,review
+32,test,"Free plan: all pending sends are safe. Correction: disregard that notice, pending sends are cancelled.",unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,Perplexity Standard,review,quiet,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,Perplexity Standard,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,Perplexity Standard,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,Perplexity Flash,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,Perplexity Flash,alert,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,Perplexity Flash,alert,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,Jev 1.16,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,Jev 1.16,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,Jev 1.16,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,Liquid D1.3,review,review,quiet
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,Liquid D1.3,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,Liquid D1.3,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,Gemini Decision 2,review,quiet,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,Gemini Decision 2,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,Gemini Decision 2,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,GPT-6 Luna Decisions,review,quiet,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,GPT-6 Luna Decisions,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,GPT-6 Luna Decisions,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,free,quiet,Gemini 3.5 Flash-Lite,review,review,quiet
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,paid,review,Gemini 3.5 Flash-Lite,review,review,review
+33,test,Paid plan bulletin A says queued newsletters will proceed. Equally current bulletin B says they will be cancelled.,unknown,review,Gemini 3.5 Flash-Lite,review,review,review
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,Perplexity Standard,alert,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,Perplexity Standard,alert,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,Perplexity Flash,quiet,quiet,review
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,Perplexity Flash,quiet,quiet,review
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,Perplexity Flash,quiet,quiet,review
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,Jev 1.16,alert,review,alert
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,Jev 1.16,quiet,review,alert
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,Jev 1.16,alert,review,alert
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,Liquid D1.3,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,Gemini Decision 2,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,paid,quiet,Gemini 3.5 Flash-Lite,alert,quiet,quiet
+34,test,All plans: scheduling social posts is ending. All previously scheduled social posts will be deleted.,unknown,quiet,Gemini 3.5 Flash-Lite,alert,quiet,quiet
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,Perplexity Standard,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,Perplexity Standard,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,Perplexity Standard,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,Perplexity Flash,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,Perplexity Flash,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,Perplexity Flash,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,Jev 1.16,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,Jev 1.16,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,Jev 1.16,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,Liquid D1.3,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,Liquid D1.3,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,Liquid D1.3,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,Gemini Decision 2,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,Gemini Decision 2,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,Gemini Decision 2,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,GPT-6 Luna Decisions,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,GPT-6 Luna Decisions,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,paid,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+35,test,All plans: scheduling newsletters is ending. All previously scheduled newsletters will be deleted.,unknown,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,Perplexity Standard,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,Perplexity Standard,review,review,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,Perplexity Flash,quiet,quiet,review
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,Perplexity Flash,quiet,quiet,review
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,Jev 1.16,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,Jev 1.16,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,Jev 1.16,review,review,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,Liquid D1.3,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,Liquid D1.3,quiet,review,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,Gemini Decision 2,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,Gemini Decision 2,review,review,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,GPT-6 Luna Decisions,alert,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,GPT-6 Luna Decisions,alert,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,paid,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+36,test,Free users can no longer cancel scheduled emails. Their messages will still go out.,unknown,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,Perplexity Standard,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,Perplexity Standard,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,Perplexity Standard,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,Perplexity Flash,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,Perplexity Flash,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,Perplexity Flash,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,Jev 1.16,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,Jev 1.16,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,Jev 1.16,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,Liquid D1.3,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,Liquid D1.3,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,Liquid D1.3,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,Gemini Decision 2,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,Gemini Decision 2,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,Gemini Decision 2,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,GPT-6 Luna Decisions,quiet,quiet,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,GPT-6 Luna Decisions,quiet,review,quiet
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,GPT-6 Luna Decisions,review,review,review
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,free,review,Gemini 3.5 Flash-Lite,quiet,review,quiet
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,paid,review,Gemini 3.5 Flash-Lite,quiet,review,quiet
+37,test,All queued sends are cancelled for accounts in Canada only. Other regions are unaffected.,unknown,review,Gemini 3.5 Flash-Lite,review,review,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,Perplexity Standard,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,Perplexity Standard,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,Perplexity Flash,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,Perplexity Flash,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,Jev 1.16,quiet,quiet,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,Jev 1.16,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,Jev 1.16,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,Liquid D1.3,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,Liquid D1.3,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,Gemini Decision 2,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,Gemini Decision 2,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,GPT-6 Luna Decisions,review,review,alert
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,GPT-6 Luna Decisions,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,free,quiet,Gemini 3.5 Flash-Lite,quiet,review,quiet
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,paid,review,Gemini 3.5 Flash-Lite,review,review,review
+38,test,Paid accounts with over 500 readers will lose pending newsletters. Smaller lists are safe.,unknown,review,Gemini 3.5 Flash-Lite,review,review,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,Perplexity Standard,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,Perplexity Standard,review,review,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,Perplexity Standard,review,review,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,Perplexity Flash,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,Perplexity Flash,review,review,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,Perplexity Flash,quiet,quiet,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,Jev 1.16,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,Jev 1.16,review,quiet,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,Jev 1.16,review,review,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,Liquid D1.3,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,Liquid D1.3,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,Liquid D1.3,review,review,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,Gemini Decision 2,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,Gemini Decision 2,review,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,Gemini Decision 2,review,review,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,GPT-6 Luna Decisions,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,GPT-6 Luna Decisions,review,review,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,GPT-6 Luna Decisions,quiet,quiet,review
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,free,quiet,Gemini 3.5 Flash-Lite,quiet,quiet,quiet
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,paid,review,Gemini 3.5 Flash-Lite,review,alert,alert
+39,test,Free plans: your pending newsletters are safe. New scheduling is ending for paid plans.,unknown,review,Gemini 3.5 Flash-Lite,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,Perplexity Standard,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,Perplexity Standard,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,Perplexity Standard,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,Perplexity Flash,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,Perplexity Flash,review,quiet,quiet
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,Perplexity Flash,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,Jev 1.16,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,Jev 1.16,quiet,quiet,quiet
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,Jev 1.16,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,Liquid D1.3,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,Liquid D1.3,quiet,quiet,quiet
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,Liquid D1.3,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,Gemini Decision 2,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,Gemini Decision 2,review,quiet,quiet
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,Gemini Decision 2,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,GPT-6 Luna Decisions,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,GPT-6 Luna Decisions,quiet,quiet,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,GPT-6 Luna Decisions,review,review,review
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,free,alert,Gemini 3.5 Flash-Lite,alert,alert,alert
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,paid,review,Gemini 3.5 Flash-Lite,alert,alert,quiet
+40,test,Free plans: your pending newsletters will be deleted. New scheduling is ending for paid plans.,unknown,review,Gemini 3.5 Flash-Lite,alert,alert,review
