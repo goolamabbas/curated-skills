@@ -156,6 +156,7 @@ const pageFor = (rel) =>
 const relLink = (current, dest) => path.posix.relative(path.posix.dirname(current), dest) || path.posix.basename(dest);
 
 function write(dest, data) {
+  if (dest === 'ATTRIBUTION.html') data = data.replace('skills/minto/index.html#origin-and-adaptations','skills/minto/earlier.html#origin-and-adaptations');
   if (typeof data === 'string' && dest.endsWith('.html')) {
     data = data.replaceAll('href="skills/pplx-decision/index.html#','href="skills/pplx-decision/earlier.html#');
     if (['earlier.html','model-comparison.html','worked-example.html'].some(file => dest === 'skills/pplx-decision/'+file)) {
@@ -796,6 +797,29 @@ ${header}
     for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
     const ids = [...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
     write(current,shell(s.name,read('notice.html').toString().replace('OLD_IDS',JSON.stringify(ids)),current,s.summary));
+  } else if (s.id === 'minto') {
+    const dir = path.posix.dirname(current);
+    const earlier = dir + '/earlier.html';
+    write(earlier, shell(s.name, content, earlier, introPlain));
+    const read = file => fs.readFileSync(path.join(root, 'docs/minto',file),'utf8');
+    const ids = [...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+    write(dir+'/email.css',read('email.css'));
+    const md = text => render(text,'skills/minto/README.md',current).html;
+    const promptBox = text => md('```text\n'+text+'\n```');
+    const email = read('email.html').replace('<!-- before -->',md(beforePart)).replace('<!-- after -->',md(afterPart))
+      .replace('<!-- method -->',extLink('https://www.barbaraminto.com/concept','Barbara Minto’s explanation'))
+      .replace('<!-- origin -->',extLink('https://www.mckinsey.com/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it','recalled in an interview'))
+      .replace('<!-- notes -->',promptBox(`Use the minto skill to help me develop an argument from these notes. Group related facts and tell me what each group suggests. What can I recommend, and what would I need to check first? If several options are possible, show me the choice before drafting.
+
+My reader and their question:
+My notes:`))
+      .replace('<!-- prompt -->',promptBox(`Use the minto skill to rewrite this draft. First tell me what you think I’m asking the reader to do. Put that request up front and group the facts that support each reason. Keep my voice and flag anything I’m assuming. If my request is unclear, ask me before rewriting.
+
+My reader and what I want them to do:
+My draft:`))
+      .replace('<!-- review -->',promptBox('Use the minto skill to review this draft. What question is my reader likely to ask? Show me my answer, the reasons behind it and any gaps in the evidence. Leave the wording to me.\n\nMy reader and draft:'));
+    const bookmarks = `<script>if (${JSON.stringify(ids)}.includes(location.hash.slice(1)) && !document.getElementById(location.hash.slice(1))) location.replace('earlier.html'+location.hash)</script>`;
+    write(current,shell(s.name,email+bookmarks,current,'When to use Barbara Minto’s Pyramid Principle, how it changes an email and how to try it on your own writing.'));
   } else {
     write(current, shell(s.name, content, current, introPlain));
   }
