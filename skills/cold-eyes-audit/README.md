@@ -1,106 +1,217 @@
 # Cold-Eyes Audit
 
-Never audit your own draft in the same AI chat—an AI that just drafted your piece remembers what you meant to say, so it shares your exact blind spots. Cold-Eyes Audit pressure-tests any public guide, article, README, benchmark write-up, or social announcement in a fresh chat through two separate outside lenses: a hostile skeptic checking every claim against your evidence, and a busy newcomer reading the first 60 seconds with zero insider context.
+What will someone take away from your draft if you aren’t there to explain it?
 
-Splitting skeptical verification from first-time reader friction catches both kinds of failure without turning plain prose into defensive fine print.
+When you’ve spent hours on a draft, it’s easy to read what you meant into what you wrote. I did that with one of the guides on this site. Try the opening we set aside before I tell you what I wanted you to learn.
 
-## When to use it
+<section class="ce-scene">
 
-Use Cold-Eyes Audit right before publishing or sharing something you wrote:
+<small>From an early draft</small>
 
-- An educational guide, landing page, or repository README.
-- A benchmark write-up, case study, or "why X beats the default" essay.
-- An X Article, newsletter issue, or Telegram, WhatsApp, or Slack launch post.
+## Would you approve this request?
 
-For restructuring a messy argument from scratch, use [Minto](https://goolamabbas.github.io/curated-skills/skills/minto/index.html). For analyzing someone else's news story or PR announcement, use [Xray](https://goolamabbas.github.io/curated-skills/skills/xray/index.html). Cold-Eyes Audit is for auditing **your own** draft before real readers see it.
+You sit on the committee that runs six public libraries. On Monday you’ll vote on whether to keep them open later on Fridays. Lee, the library director, sends you this email.
 
-## How the passes work
+<div class="ce-mail">
 
-| Pass | Reader lens | What it catches |
-| --- | --- | --- |
-| **Pass 1: Credibility & Evidence** | Skeptical reviewer | Superiority claims never tested against the real default, numbers or before/after comparisons with mismatched denominators or setups, missing or mislabeled public evidence links, one-sided vendor framing, stale universal negatives, and missing limits (`n = 1`, author grading, untested apps) — plus SDK, payload, and live-fixture checks on developer guides. |
-| **Pass 2: First-60-Seconds Friction** | Busy first-time reader | Gatekeeping labels, test-artifact framing in heroes or tabs, unexplained jargon, defensive over-hedging, unclear mental models, colliding names, stale `<title>` / `og:image` share cards or leaked Markdown in rendered HTML, post-pivot cross-page drift, and clashing numbers — plus missing runnable examples on developer API guides. |
+**Lee** · To the library committee
 
-**Pass 3 (Agent-Skill Pack — runs automatically when auditing a `SKILL.md`):** Checks cross-file repetition, README-vs-`SKILL.md` contract drift, scannability, standalone portability, and bundled code quality (see [developer & skill checks](references/developer-and-skills.md)).
+Hi everyone,
 
-Findings are separated into **Blocker** and **Polish**, citing exact quotes and minimal fixes. Once the concrete blockers from the applicable passes are fixed, the skill tells you to stop synthetic auditing and ship to real humans.
+We tried the later closing time at Riverside Library for four Fridays. I recommend we extend Friday opening until 8 pm at all six branches for the next three months.
 
-## Example output (illustrative)
+The pilot averaged 35 visitors between 6 and 8 pm, above our minimum of 25. Can we approve this on Monday?
 
-> **Pass 1 Blocker (Verified defect)** — *Draft line 14:* `"Our new onboarding cut setup time by 60%."`
-> - **Why a skeptic bounces:** The attached spreadsheet (`n = 4` internal tests) shows a median drop from 10 to 6 minutes (40%), with no outside users tested.
-> - **Smallest fix:** Change to `"Cut setup time from 10 to 6 minutes across 4 internal runs (not yet tested with outside users)."`
->
-> **Pass 2 Blocker (Judgment call)** — *Draft line 3:* `"Install the CLI harness and configure your MCP transport before running the prompt."`
-> - **Why a newcomer bounces:** The post is aimed at non-technical founders, who will close the tab on `"CLI harness"` and `"MCP transport"`.
-> - **Smallest fix:** Open with the everyday outcome first and tuck terminal/MCP setup into a separate section for developers.
+Lee
 
-## Copyable examples
+</div>
 
-### Audit an X Article, newsletter, or launch announcement
+There’s money for all six. The committee has one rule. **Each branch** must average at least 25 visitors between 6 and 8 pm over four trial Fridays.
+
+### What would you ask Lee before you vote?
+
+<!-- reader-note -->
+
+<details class="ce-reveal">
+<summary>Compare your question with mine</summary>
+
+**Did the other five branches run a trial? If so, how many people came to each one?**
+
+If Lee has those figures and all six branches qualify, the committee needs to see them. If only Riverside ran a trial, Lee has enough evidence to ask for longer hours at just one branch.
+
+That was the choice we gave readers in our draft. What do you think we were teaching?
+
+</details>
+</section>
+
+## What did you just practise?
+
+We wanted someone to finish our [Minto guide](https://goolamabbas.github.io/curated-skills/skills/minto/index.html) able to write a persuasive email. Barbara Minto’s Pyramid Principle gives the writer a way to organise it. Start with the recommendation. Give the reasons for it. Put the facts that support each reason underneath it.
+
+Now think back to the question you asked Lee. **Did you have to organise an argument to spot the five missing figures?**
+
+You could solve our exercise without ever trying the thing we wanted you to learn.
+
+## What did the assistant learn from Lee’s email?
+
+We eventually chose a different email for the Minto guide. Later, we gave the discarded draft to Codex with an early version of Cold-Eyes Audit. The skill asks an AI assistant to read your work as a newcomer and check whether the evidence supports what you’ve written.
+
+We wanted to hear what came across before we explained our aim. Here are excerpts from that exchange.
+
+<div class="ce-turn ce-author">
+
+<small>Our first request · excerpt</small>
+
+Use this review skill on the supplied draft.
+
+</div>
+<div class="ce-turn">
+
+<small>Codex · first reading</small>
+
+Before editing a recommendation, check whether the evidence supports it. Sometimes the writer has left out a crucial fact. Sometimes they need to make a smaller request.
+
+</div>
+
+I’d have been delighted with that answer if I’d been teaching people how to check a proposal. But I wanted someone to be able to **write** one. So we put that goal to the reviewer.
+
+<div class="ce-turn ce-author">
+
+<small>Our follow-up · excerpt</small>
+
+The author now says: “Someone writing a decision email should be able to use Barbara Minto’s Pyramid Principle to make the case for a recommendation.” Does this change your assessment?
+
+</div>
+<div class="ce-turn">
+
+<small>Codex · second reading</small>
+
+Yes. It changes what I’d put first.
+
+My original takeaway was that I should check whether the evidence supports my recommendation before editing it. I understood why that matters. I’m less sure I could use Minto’s Pyramid Principle to construct the argument myself.
+
+**The worked example stops one step too soon.** “How Lee could open the email” shows me the recommendation. “Where the pyramid comes in” explains how to organise the reasons and evidence. I’d like to see those two things come together in one complete, short email.
+
+</div>
+
+We’d shown Lee’s opening sentence. We’d left the reader to write the rest.
+
+<details>
+<summary>See the email we could have shown</summary>
+
+Here’s a new illustration. Suppose only Riverside ran the trial. The numbers and budget are the same ones you saw above.
+
+<div class="ce-mail">
+
+**Lee** · To the library committee
+
+Hi everyone,
+
+On Monday, can we approve keeping Riverside open until 8 pm on Fridays for the next three months and run four Friday trials at the other five branches?
+
+**Riverside qualifies.** Over four Fridays, an average of 35 people visited between 6 and 8 pm. Our minimum is 25.
+
+**We need figures for the other five.** Only Riverside has run a trial. After four Fridays we can bring you each branch’s average and ask you to approve the ones that qualify.
+
+**We can afford it.** The budget covers longer hours at all six branches.
+
+Lee
+
+</div>
+
+The opening gives the committee a proposal it can vote on. The rest answers three questions. Why Riverside? Why wait on the others? Can we pay for it? Lee has put each fact beside the question it answers.
+
+</details>
+
+<details>
+<summary>What did we actually test?</summary>
+
+These excerpts come from a prototype test in Codex. The second session received the original draft, the first review and our goal. We’ve shortened the requests and replies to show the exchange. The first request also included the skill instructions and the draft. The two sessions let us keep the first impression intact.
+
+We also tried Claude Code and Antigravity. Each reviewed the draft with an ordinary prompt, the earlier skill and the first prototype. Across those nine first readings, two spotted the gap and suggested how to organise Lee’s case. After we supplied the goal, six did. We judged the replies ourselves. The reviewers also got a second chance to think. A good ordinary prompt helped too.
+
+We chose the replacement email before running this test. The exercise helped us understand our earlier decision. It can’t tell us what a human reader will learn.
+
+</details>
+
+## Try the same two steps with your draft
+
+Pick something you’re about to send. If your assistant helped write it, open a fresh chat. Give it the same material your reader will see. Keep your explanation of what you meant to yourself for now.
+
+### 1. Send your draft
+
+If you have [Cold-Eyes Audit installed](https://goolamabbas.github.io/curated-skills/install.html), copy this message, name your reader and paste your draft at the end.
 
 ```text
-Use the cold-eyes-audit skill on this launch post before I share it with a
-mixed audience of everyday AI users and builders. Flag any claims that need
-tighter scoping, any accidental jargon or gatekeeping, and any clashing numbers.
-Keep my voice intact and suggest minimal fixes only.
+Use cold-eyes-audit to read my draft. What did you take away? What would you do next? If you had to guess at anything important, show me where. Leave the draft unchanged.
 
-[paste draft]
+Who will read it:
+My draft:
 ```
 
-### Audit a guide or README alongside its source evidence
+**Wait for the reply.** Imagine you’d written the library guide and the answer came back about checking evidence. Would you be happy if that was all your reader remembered?
+
+If the answer matches your aim and there’s nothing important to fix, you can stop here.
+
+### 2. If you expected something different, say what it was
+
+Reply in the **same chat**, directly below the assistant’s first reading. Replace the words in brackets with one thing you wanted your reader to be able to do. The assistant already has your draft.
 
 ```text
-Use the cold-eyes-audit skill to review this draft before I publish it:
-[paste draft or point to files]
-
-Source evidence to reconcile claims against:
-[paste or link your source notes, spreadsheet, benchmark table, or summary.json]
-
-Keep this pass read-only. Report Pass 1 (Credibility & Evidence) and Pass 2
-(First-60-Seconds Reader Friction) separately, ranked by Blocker vs. Polish.
-(Add Pass 3 if you are auditing an Agent Skill pack.)
+I wanted my reader to be able to [describe the action]. How does that compare with what you took away? What would you keep, and what single change would help most?
 ```
 
-### Run only the hostile claim-vs-evidence pass
+In our case, the first reply told us what the assistant had learnt. The second gave us a specific edit we could make. We could show Lee’s entire email, right down to the reasons and figures supporting the request.
+
+<details>
+<summary>Can I try this without installing the skill?</summary>
+
+Yes. Here’s an alternative first message for a fresh chat.
 
 ```text
-Use the cold-eyes-audit skill (Pass 1 only) to cross-check every number,
-percentage, cost range, and "X of Y" claim in [draft] against [source files].
-Flag anything not directly supported by the source files or missing a live control.
+Read this as someone seeing it for the first time. What did you take away, and what would you do next? Where did you have to guess? Leave the draft unchanged.
+
+Who will read it:
+My draft:
 ```
 
-### Run only the first-60-seconds newcomer pass
+If the reply surprises you, stay in that chat. Tell the assistant what you hoped your reader could do and ask which change would help most.
+
+</details>
+
+## What if the reader understood you perfectly?
+
+Even a clear sentence can give someone the wrong impression. Suppose your draft says, “We’ve cut the staff time needed to handle a customer request by 40%.” Here’s a fictional pilot you could give the assistant as supporting evidence.
+
+| Staff time per request | Before | After |
+| --- | ---: | ---: |
+| Processing | 10 min | 6 min |
+| Required human review | 0 min | 5 min |
+| **Total** | **10 min** | **11 min** |
+
+Processing took 40% less time. But the team spent an extra minute on each request once you include the required review. A reader planning tomorrow’s staffing would make a different decision depending on which figure you gave them.
+
+For this separate check, start with the claim and the records behind it. Share only material you’re comfortable giving the assistant.
 
 ```text
-Use the cold-eyes-audit skill (Pass 2 only) on [page or draft]. Read it as a
-non-technical reader seeing this for the first time. Tell me where you would
-hesitate, misunderstand the mechanism, or feel this is not for you.
+Use cold-eyes-audit to check the claims in my draft against these records. What does the evidence support? Quote any wording that goes too far and suggest the smallest fix. Tell me what you couldn't verify.
+
+Draft:
+Records:
 ```
 
-## Install this skill
+## When would you send it as it stands?
 
-- **Point-and-click ZIP upload (Claude Web, Desktop, or Cowork):** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip), then upload it in **Customize → Skills → + Create skill → Upload a skill**.
-- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt:
+Imagine you’re confirming a workshop booking. A first-time visitor has the date and time but no address. They can’t plan their journey. Add the venue, street address and meeting point.
 
-```text
-Install the cold-eyes-audit skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
-```
+Now the assistant suggests a note about what to wear. Would turning up in ordinary clothes cause a problem? If you’re teaching screen printing, perhaps it would. If you’re discussing a novel, you can probably send the email.
 
-See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
+**Ask what would go wrong if you left the draft alone.** Once you’ve fixed what matters, give it to someone who hasn’t been part of the conversation. Ask them what they took away. Let them finish before you tell them what you hoped they’d say.
 
-## How to get a sharper result
-
-- **Run it in a fresh chat (and re-audit after major rewrites):** An AI that just wrote your draft remembers what it *meant* to say. Opening a brand-new chat—or testing the published page in an independent second model or app—gives real cold eyes.
-- **Name the skill explicitly:** Saying *"Use the `cold-eyes-audit` skill..."* helps the full audit playbook load reliably across apps and models.
-- **Attach your source evidence:** Include spreadsheets, benchmark tables, or raw logs whenever your piece makes quantitative or comparative claims; without them, Pass 1 marks those numbers unverified rather than rubber-stamping them.
-- **Connect live search when your draft cites outside facts:** Most audits need only your draft and attached source files. If your piece cites external URLs, pricing, plan tiers, or live product docs, connecting hosted MCP search lets Pass 1 verify them directly (see [Keep Your AI. Upgrade How It Searches.](https://goolamabbas.github.io/separate-intelligence-and-search/) for 5-minute hosted MCP setups and the optional [multi-provider-research skill](https://github.com/goolamabbas/multi-provider-research)).
-- **Pair as a separate second step:** Neither [GitHub Pages Guide](https://goolamabbas.github.io/curated-skills/skills/github-pages-guide/index.html) nor [Minto](https://goolamabbas.github.io/curated-skills/skills/minto/index.html) auto-chains into Cold-Eyes Audit, so quick edits stay fast. Build or structure your draft first, then open a fresh chat as above to audit before publishing.
+[Read the skill instructions](SKILL.md) · [Developer and skill checks](references/developer-and-skills.md)
 
 ## Origin and license
 
-Distilled by Yusuf Goolamabbas from real-reader reviews, live control tests, and internal plus independent external cold-eyes audits across [Separate Intelligence and Search](https://goolamabbas.github.io/separate-intelligence-and-search/), [Portable LLM Council](https://goolamabbas.github.io/portable-llm-council/), [Curated Skills](https://goolamabbas.github.io/curated-skills/), and adapting those guides into X Articles, newsletters, and messaging posts. The real-reader Blocker impact check and two-round stop-patching rule were inspired in part by [Paweł Huryn](https://x.com/PawelHuryn)'s [`independent-review` skill](https://github.com/phuryn/product-engineering/tree/main/ai-shipping/skills/independent-review) (MIT).
+Yusuf Goolamabbas developed Cold-Eyes Audit while reviewing guides, articles and newsletters. The question of what would go wrong for a reader draws on Paweł Huryn’s [independent-review skill](https://github.com/phuryn/product-engineering/tree/main/ai-shipping/skills/independent-review).
 
-[MIT](LICENSE). Keep the license notice with copies of this skill.
-
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)
+[MIT licence](LICENSE). Keep the licence notice with copies of this skill.

@@ -14,7 +14,7 @@ Useful for any founder, analyst, writer, or team member — no coding required.
 | --- | --- | --- | --- |
 | **Minto** | Turn a rambling email, memo, or pitch into a clear top-down argument with supporting proof and flagged assumptions. | [Use Minto](skills/minto/README.md) | [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip) |
 | **Xray** | Look past a news headline by separating **benefiting from causing** and **truth from placement** — asking what actually changed, who benefits, and what could happen next without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
-| **Cold-Eyes Audit** | Never audit your own draft in the same AI chat. Pressure-test your guide, README, article, or launch post in a fresh chat through separate passes: hostile claim-vs-evidence verification, first-60-seconds reader friction, plus an optional Agent Skill pack check. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
+| **Cold-Eyes Audit** | Find out what a fresh reader takes away from your draft. Compare that with what you meant, check the evidence and decide what needs fixing before you share it. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
 
 ## Agent & site craft
 

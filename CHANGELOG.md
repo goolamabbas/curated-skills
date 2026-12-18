@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.0
+
+- Try Cold-Eyes Audit on a discarded Minto draft. Compare a fresh reader’s takeaway with the author’s goal, then try the two messages on your own draft.
+- The skill now separates necessary fixes from optional suggestions and revisits the first reading when you explain your aim. Evidence checks and guidance for API guides and skill packages remain available.
+
 ## v0.8.6
 
 - Compare Gemini Decision 2 and Gemini 4 Neon High and Low across 72 direct API calls. The narrated charts show round one. Published timings and usage cover all three rounds.
