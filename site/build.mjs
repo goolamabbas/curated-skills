@@ -58,7 +58,7 @@ const skills = [
     category: 'Agent instructions',
     hook: 'Keep the rules agents actually follow.',
     summary:
-      'Stops AGENTS.md files from bloating into 400 lines of pasted runbooks and linter rules agents ignore—applying three pruning rules: code beats prose, pointers at the right moment, and clear safety gates.',
+      'Try changing a homepage card and see what a fresh assistant can learn from a single project instruction.',
     sampleAsk: 'Use the agents-md-author skill to audit AGENTS.md',
   },
   {
@@ -576,7 +576,10 @@ for (const s of details) {
 
   // Preserve previously shared section anchors across all guides.
   const aliases =
-    s.id === 'cold-eyes-audit' ? {
+    s.id === 'agents-md-author' ? {
+      'try-it-on-your-project':['install-and-invoke','try-it','copyable-examples','audit-before-editing','apply-a-focused-cleanup','draft-guidance-from-project-evidence','sort-lessons-into-named-destinations','what-belongs-where','what-a-cleanup-looks-like-illustrative'],
+      'did-your-instructions-make-a-difference':['did-the-next-assistant-get-the-message','how-to-get-a-better-result','what-to-expect']
+    } : s.id === 'cold-eyes-audit' ? {
       'try-the-same-two-steps-with-your-draft': ['try-it-on-something-youre-about-to-send','try-it','copyable-examples','install-this-skill','install-and-invoke','when-to-use-it','how-to-get-a-sharper-result'],
       'what-did-the-assistant-learn-from-lees-email': ['what-a-fresh-reader-picked-up','how-the-passes-work','example-output-illustrative']
     } : s.id === 'pplx-decision'
@@ -716,6 +719,18 @@ My explanation or question:`,
     write(dir+'/xray.css',read('xray.css'));
     write(dir+'/xray.js',read('xray.js'));
     write(current,shell(s.name,bodyText,current,'Read a story with Xray. Check the claim, the explanation and the evidence for who helped it spread.'));
+  } else if (s.id === 'agents-md-author') {
+    const dir = path.posix.dirname(current);
+    for (const asset of ['author.css','author.js']) write(dir+'/'+asset,fs.readFileSync(path.join(root,'site',asset)));
+    const story = rendered.html.replace('<summary>About this skill', '<summary id="origin">About this skill').replace('<p><a href="SKILL.html">', '<p id="license"><a href="SKILL.html">').replace('<!-- file-choice -->', `<div class="aa-controls" hidden>
+      <p>Choose a file to see both descriptions after a simulated rebuild.</p>
+      <div class="aa-buttons"><button type="button" aria-pressed="false">site/build.mjs</button><button type="button" aria-pressed="false">site/home.mjs</button></div>
+      <div role="status" aria-atomic="true" hidden><strong></strong><small>Homepage card</small><p></p><small>Catalogue entry</small><p></p></div></div>`);
+    write(current,shell(s.name,`<link rel="stylesheet" href="author.css"><article class="aa">
+    <header><small>AGENTS.md Author &nbsp; / &nbsp; Project instructions</small>
+    <h1>${esc(s.intro)}</h1></header>${story}
+    <footer><a href="../../install.html">Installation options</a> · <a href="${releaseBase}/agents-md-author.zip">Latest published ZIP ↓</a></footer>
+    </article><script src="author.js" defer></script>`,current,s.intro));
   } else if (s.id === 'cold-eyes-audit') {
     const dir = path.posix.dirname(current);
     const story = rendered.html.replace('<!-- reader-note -->',
