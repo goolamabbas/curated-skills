@@ -46,9 +46,9 @@ const skills = [
     group: 'everyday',
     name: 'Cold-Eyes Audit',
     category: 'Pre-publish audit',
-    hook: 'Never audit your own draft in the same AI chat.',
+    hook: 'What will someone take away from your draft?',
     summary:
-      'Pressure-tests your guide, README, article, or launch post in a fresh chat through separate outside lenses: a hostile skeptic checking claims against raw evidence, a busy newcomer reading the first 60 seconds, plus an optional Agent Skill pack check.',
+      'Read the email we left out of a guide and see what a fresh reader taught us about our own writing.',
     sampleAsk: 'Use the cold-eyes-audit skill on this draft before I publish',
   },
   {
@@ -576,7 +576,10 @@ for (const s of details) {
 
   // Preserve previously shared section anchors across all guides.
   const aliases =
-    s.id === 'pplx-decision'
+    s.id === 'cold-eyes-audit' ? {
+      'try-the-same-two-steps-with-your-draft': ['try-it-on-something-youre-about-to-send','try-it','copyable-examples','install-this-skill','install-and-invoke','when-to-use-it','how-to-get-a-sharper-result'],
+      'what-did-the-assistant-learn-from-lees-email': ['what-a-fresh-reader-picked-up','how-the-passes-work','example-output-illustrative']
+    } : s.id === 'pplx-decision'
       ? {
           'choose-a-starting-point': ['try-it', 'copyable-examples', 'what-to-provide', 'what-to-expect'],
           'perplexity-decisions-and-typesafejev': ['jev-typesafe-and-perplexity-decisions'],
@@ -713,6 +716,16 @@ My explanation or question:`,
     write(dir+'/xray.css',read('xray.css'));
     write(dir+'/xray.js',read('xray.js'));
     write(current,shell(s.name,bodyText,current,'Read a story with Xray. Check the claim, the explanation and the evidence for who helped it spread.'));
+  } else if (s.id === 'cold-eyes-audit') {
+    const dir = path.posix.dirname(current);
+    const story = rendered.html.replace('<!-- reader-note -->',
+      '<label class="ce-note"><span>Your question, if you’d like to jot it down</span><textarea rows="2" autocomplete="off" spellcheck="false" placeholder="Lee, …"></textarea><span>For your eyes only. This page doesn’t send or save your note.</span></label>');
+    write(dir+'/audit.css',fs.readFileSync(path.join(root,'site/audit.css')));
+    const guide = `<link rel="stylesheet" href="audit.css"><article class="ce">
+    <header><small>Cold-Eyes Audit &nbsp; / &nbsp; Review your writing</small>
+    <h1>${esc(s.intro)}</h1></header>${story}
+    <footer><a href="../../install.html">How to install the skill</a> · <a href="${releaseBase}/cold-eyes-audit.zip">Download Cold-Eyes Audit (ZIP) ↓</a></footer></article>`;
+    write(current,shell(s.name,guide,current,s.intro));
   } else if (s.id === 'minto') {
     const dir = path.posix.dirname(current);
     const read = file => fs.readFileSync(path.join(root, 'docs/minto',file),'utf8');

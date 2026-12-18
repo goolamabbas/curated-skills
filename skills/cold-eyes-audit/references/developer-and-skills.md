@@ -1,50 +1,17 @@
-# Developer, API guide, and Agent Skill pack checks
+# Developer and skill checks
 
-Read this reference when auditing a **developer/API guide** or an **installable
-Agent Skill pack** (`SKILL.md` and `references/`).
+Use only the checks that matter for this draft. Report issues with the main review, in order of consequence.
 
-## Pass 1 additions: Developer and API guides
+## Can someone build what the guide promises?
 
-- **Verify published SDKs and packages directly:** Inspect published SDK type
-  definitions (PyPI, npm, or official references) for missing parameters or
-  response fields rather than trusting wrapper prose.
-- **Verify displayed payload parity:** Confirm that displayed request snippets
-  (`curl`, JSON, SDK calls) match committed smoke-test artifacts byte-for-byte.
-  Never allow a payload trimmed for readability to stay paired with token counts
-  or responses from an untrimmed run.
-- **Check live outputs against teaching fixtures:** Flag fictional fixtures that
-  contradict recorded live outputs on the recommended default model, and flag
-  fragile `n = 1` starter examples that should be verified across multiple runs.
+Follow one complete example from the reader's starting point to an observable result. Identify the prerequisites they actually need at each step. Check that they can distinguish a local replay from a live request, see what leaves their machine and tell when charges begin. Don't initiate paid calls, run untrusted code or expose secrets while reviewing.
 
-## Pass 2 additions: Developer and API guides
+Reconstruct the request and response from what the reader sees. Compare fields, defaults, units, model and version with the recorded run. Verify important SDK behaviour in primary documentation when authorised. If snippets are shortened, check that the omitted material cannot change the reported result or cost. Mark proposed workflows separately from tested ones. Check that the reader can trace a returned value through the app's rule to the resulting action.
 
-- **Demand a runnable first-screen payoff:** For guides written specifically for
-  programmers integrating an API or CLI, flag openings that bury a runnable
-  command (`curl` or minimal code + real output) behind theory or collapsed
-  drawers, or copyable prompts that universally forbid live calls even as an
-  opt-in low-cost smoke check.
-- **Match install ordering to the skill's environment:** Skills that inspect or
-  edit local repositories should lead with local coding-agent install and scope
-  web-only upload paths honestly.
+## Does the evidence support the comparison?
 
-## Pass 3: Agent-Skill pack effectiveness
+Check the source records for the same inputs, instructions, alternatives, time window and baseline. Identify consequential differences. Keep agreement with a reviewer distinct from correctness. Say what the sample supports. Don't demand an experiment for a claim the author never made.
 
-Run this pass whenever the target includes `SKILL.md` and optional `references/`:
+## Can the reader use the package?
 
-- **Cut cross-file repetition and tiny-file overhead:** Flag cross-cutting rules
-  restated across `SKILL.md` and multiple references (state once in `SKILL.md`
-  and specialize references). Flag tiny reference files (under about 100 words)
-  that force an extra file-read round-trip for a few lines that belong inline.
-- **Check `README.md`-vs-`SKILL.md` contract parity and triggers:** Verify that
-  every output format, mode, or action taxonomy promised in `README.md` is
-  actually specified in `SKILL.md`, and that triggers and exclusions are
-  unambiguous.
-- **Check directive scannability and project overfitting:** Flag 120+ word
-  wall-of-text paragraphs packing unrelated rules into one block (causing
-  mid-paragraph attention drop), and flag past-project anecdotes hardcoded into
-  general normative checklists where they bias agents on unrelated tasks.
-- **API-skill specifics (when applicable):** Flag conflicting local-snapshot vs
-  live-doc fetch directives (prefer snapshot-first with explicit live-refresh
-  triggers). Audit and bug-check bundled code snippets for real production
-  defects (such as silent opt-in guards, unbounded retry deadlines, or overly
-  defensive boilerplate validators instead of practical client patterns).
+Compare the guide's promises and prompts with the skill description, actual instructions and shipped files. Check relative links, required references and scripts from a standalone copy when available. Look for missing dependencies, contradictory directions, secret exposure, unintended writes and commands that incur costs by default. Check that readers can distinguish an optional step from a requirement. State what you inspected and what you could not test if that affects the verdict.
