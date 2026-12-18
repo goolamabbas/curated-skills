@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.1
+
+- AGENTS.md Author keeps inferred permissions out of drafts and distinguishes receiving a rule from acting on it. The guide follows one homepage edit through a working miniature site.
+
 ## v0.9.0
 
 - Try Cold-Eyes Audit on a discarded Minto draft. Compare a fresh reader’s takeaway with the author’s goal, then try the two messages on your own draft.

@@ -1,100 +1,182 @@
 # AGENTS.md Author
 
-Most `AGENTS.md` files stop working after a month—bloating into 400 lines of pasted runbooks, one-off notes, and Prettier rules that coding agents start ignoring. Draft, audit, or prune your project instructions so agents actually follow the rules that matter.
+Why does your AI have to keep learning the same thing?
 
-Many coding agents read `AGENTS.md` at the start of a session to learn a repo's build commands, boundaries, and conventions. Use this skill to start a clean `AGENTS.md`, prune an overgrown one, or sort lessons from recent work into the right home using three pruning rules:
+I want to shorten a sentence on the Curated Skills homepage. I know exactly which file to change. Tomorrow, when I open a fresh chat, how will my coding assistant know?
 
-1. **Code beats prose:** Drop style rules already enforced by a linter, formatter, or automated test.
-2. **Pointers at the right moment:** Move long runbooks into normal docs behind a one-line pointer saying when to read them.
-3. **Clear safety gates over constant nagging:** Let agents run routine local edits and tests directly, and gate only high-impact actions like force-pushes, schema drops, or production deploys.
+An `AGENTS.md` file is a place to leave instructions for the next assistant working on your project. When you move part of a page into a new file, it’s easy to forget to update those instructions.
 
-## What belongs where?
+<section class="aa-demo">
 
-Put recurring working rules, hard project constraints, and essential build or test commands in `AGENTS.md`. Keep long architecture docs or runbooks in normal documentation files with a one-line pointer explaining when to read them. Keep temporary progress in task notes or a handoff.
+<small>Try it · A miniature version of this site</small>
 
-You can override these defaults with your own files and boundaries. Keep in mind that naming a custom file does not guarantee an app will auto-load it.
+## Which file would you change?
 
-### What a cleanup looks like (illustrative)
+This project produces a homepage and a separate catalogue of skills. Each has its own description of Cold-Eyes Audit. Here’s the homepage card.
 
-| Before (bloated `AGENTS.md`) | Action | After |
-| --- | --- | --- |
-| *"Always use 2-space indentation, double quotes, and sorted imports."* (already enforced by Prettier/ESLint) | **Drop** | Removed—the repo's formatter enforces this automatically. |
-| 60-line step-by-step production deployment runbook pasted inline | **Move** | Moved to `docs/deploy.md`; replaced with a 1-line pointer (*"Before deploying, read `docs/deploy.md`."*). |
-| *"Ask for approval before running any shell command or editing files."* | **Tighten** | *"Run local tests and edits directly; confirm before force-pushes, schema drops, or production deploys."* |
+<div class="aa-card">
+<strong>Cold-Eyes Audit</strong>
+<p>The assistant that helped write your draft knows what you meant. Give it to a fresh chat and see where a newcomer gets lost.</p>
+</div>
 
-## Copyable examples
+I’d like to change only the homepage card. The new description should say **“See what a new reader takes away from your draft.”**
 
-Replace any bracketed placeholders (`[path]`) with your repository's real filenames before pasting.
+Our `AGENTS.md` says “Homepage layout and skill cards live in `site/build.mjs`.” But a search for “Cold-Eyes Audit” turns up two descriptions. Compare the words in each file with the card above.
 
-### Audit before editing
+<div class="aa-files">
+<div><code>site/build.mjs</code><p>Read the email we left out of a guide and see what a fresh reader taught us about our own writing.</p></div>
+<div><code>site/home.mjs</code><p>The assistant that helped write your draft knows what you meant. Give it to a fresh chat and see where a newcomer gets lost.</p></div>
+</div>
 
-```text
-Use the agents-md-author skill to audit this project's AGENTS.md.
-Recommend which rules to keep, tighten, merge, move, or drop, with reasons.
-Check for unnecessary prerequisite reading and repeated approval requests.
-Do not change any files yet.
-```
+<!-- file-choice -->
 
-### Apply a focused cleanup
+<details class="aa-fallback">
+<summary>What happens if you change site/build.mjs?</summary>
 
-```text
-Use the agents-md-author skill to clean up this project's AGENTS.md.
-Apply the edits, preserve explicit project constraints, and explain substantive
-changes. Keep the scope to this file and check any command guidance you change
-against the project sources.
-```
+The catalogue gets the new sentence. The homepage still shows the original description. The file that puts the site together gets the card from somewhere else.
 
-### Draft guidance from project evidence
+</details>
+<details class="aa-fallback">
+<summary>What happens if you change site/home.mjs?</summary>
 
-```text
-Use the agents-md-author skill to draft an AGENTS.md for this project.
-Inspect relevant project documentation and scripts. Include only useful recurring
-rules and commands supported by the project. Save the draft for my review;
-do not change application code or configuration.
-```
+The new sentence appears on the homepage. The catalogue keeps its own description. That’s the change I wanted.
 
-### Sort lessons into named destinations
+</details>
 
-```text
-Use the agents-md-author skill to review the lessons from this task.
-Put durable working rules in AGENTS.md, operational details in [docs/operations.md],
-and unresolved findings in [notes/open-issues.md]. Apply the relevant documentation changes.
-Keep hypotheses distinct from established lessons and add reading pointers
-only where they help future work.
-```
+</section>
 
-## Install this skill
+## What should the next assistant know?
 
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt (omit `for all my projects` to install only in the current repository):
+Both files mention Cold-Eyes Audit. The difference is where the words end up. `site/build.mjs` writes the catalogue and puts the homepage together. It takes the homepage cards from `site/home.mjs`.
+
+I’d correct the part that sends the assistant to the wrong file. I’d keep the warning about `_site/`. That folder holds the finished pages, so any changes made there would disappear the next time we build the site.
+
+<div class="aa-rule">
+
+<small>Before · AGENTS.md</small>
+
+Homepage layout and skill cards live in `site/build.mjs`. Never edit `_site/` directly.
+
+</div>
+<div class="aa-rule aa-new">
+
+<small>After · AGENTS.md</small>
+
+To change a homepage card, edit `site/home.mjs`. The skill descriptions in `site/build.mjs` go to the catalogue. Never edit `_site/` directly.
+
+</div>
+
+**AGENTS.md Author** is a skill you can give your coding assistant. Ask it to check the project instructions against the files that actually produce the page. Here, it can trace the card back to its source and suggest a correction you can review.
+
+## Could the assistant find the card on its own?
+
+We asked Claude Code to shorten the description on the Cold-Eyes Audit card in two fresh chats. We gave it the same new sentence both times.
+
+**We limited the tools it could use.** Claude Code could open a file by name, but it couldn’t list the files in a folder or search the project. Without a clue about where to look, it had to guess filenames.
+
+In one copy of the project there was no `AGENTS.md`. In the other, we asked Claude Code to read the corrected instructions first.
+
+After each edit, we rebuilt the site. Both times the homepage showed the new sentence and the catalogue stayed the same. **How much looking around did it take to get there?**
+
+<figure class="aa-reads">
+<figcaption>Each square is one attempt to read a file or folder, including guesses that led nowhere.</figcaption>
+<div class="aa-comparison">
+<div><span>Without AGENTS.md</span><b>35</b> read attempts<div class="aa-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div><span>With AGENTS.md</span><b>3</b> read attempts<div class="aa-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+</div>
+</figure>
+
+Without the instructions, Claude Code tried names like `build.py` and `index.html`. Neither existed. With the instructions, its three reads were `AGENTS.md` itself, `site/home.mjs` for the card and `site/build.mjs` for the catalogue.
+
+We tried each version once. An assistant with a search tool might have found the card much sooner. What mattered here was that the corrected instruction gave Claude Code a place to start.
+
+<span id="when-would-you-leave-the-instructions-alone"></span>
+
+## Does every mistake need a new rule?
+
+Imagine your assistant has just changed the description of the Cold-Eyes Audit card.
+
+Before publishing, it follows an existing instruction in your `AGENTS.md` file.
+
+<div class="aa-rule aa-new">
+
+Check how the homepage looks on both desktop and mobile.
+
+</div>
+
+During that check, the assistant discovers that the last few words of the new description are cut off on a phone. It fixes the layout, checks both versions again and confirms that the entire description is visible.
+
+Would you now add another instruction to `AGENTS.md` saying, “Make sure the text fits inside every card”?
+
+I wouldn’t. The existing instruction did exactly what it was supposed to do.
+
+Before adding a new rule, ask yourself **what would the assistant have done differently if that rule had been there yesterday?**
+
+## Try it on your project
+
+What does your assistant keep having to rediscover? Open your project in your coding assistant. Add your own example to the end of the review prompt below.
+
+<details id="install-this-skill">
+<summary>Need to install AGENTS.md Author first?</summary>
+
+[See the installation options](https://goolamabbas.github.io/curated-skills/install.html) or give this prompt to your coding assistant.
 
 ```text
 Install the agents-md-author skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-- **Claude Web, Desktop, or Cowork ZIP upload:** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to review a pasted `AGENTS.md` in Claude Web, or use Cowork / synced Claude Code. To inspect and edit a local repository directly, use a coding agent with local file access above.
+</details>
 
-See the [full installation steps](https://goolamabbas.github.io/curated-skills/#installation) for manual folder paths and CLI commands.
+```text
+Use the agents-md-author skill to review one thing I keep explaining. Check the relevant project files and any existing instructions. Would a future assistant know what to do? Show me the smallest change you’d recommend, if any, and why. Leave all files unchanged.
 
-## How to get a better result
+Here’s what I keep explaining:
+```
 
-Name the target file or project, say whether you want recommendations first or direct edits, and list any hard rules that must stay untouched.
+If the assistant suggests a change, read just the lines it wants to put in the file. Would you be comfortable giving those instructions to every new assistant? For example, telling it where to edit a card doesn’t give it permission to publish the site.
 
-For every rule, the skill checks whether it has recurring value, whether it belongs in code (a test, script, or hook) rather than prose, whether pointers fire at the right task moment, and whether upkeep cost is justified. It also checks completion and approval rules so agents neither pause unnecessarily during authorized work nor spin in unbounded review-and-fix loops, while preserving explicit safety gates.
+<details>
+<summary>Starting with a blank file or cleaning up a long one?</summary>
 
-## What to expect
+### Draft a first file
 
-Audits return specific `keep / tighten / merge / move / drop` recommendations with target destinations and concrete reasons. Cleanup runs update the file, verify any referenced commands against project scripts without running destructive or deploy commands, and summarize what moved or changed.
+```text
+Use the agents-md-author skill to draft an AGENTS.md for this project. Find the choices a new assistant could easily get wrong. Verify any commands and paths against the project. Show me the draft here and list unresolved questions separately. Don’t change any files.
+```
 
-Skip this skill for ordinary prose edits or routine session summaries that do not affect standing instructions.
+### Review an existing file
 
-## Origin
+```text
+Use the agents-md-author skill to audit AGENTS.md. Which rules would you keep, tighten, merge, move or drop? Show me the evidence for each proposed change. Preserve approval requirements and flag conflicts with other instructions. Don’t edit anything yet.
+```
 
-An original skill maintained by Yusuf Goolamabbas as part of this collection. It emphasizes user-chosen destinations, evidence-backed conventions, task-moment reading pointers, prose-vs-code discipline, and clear completion boundaries. The prose-vs-code test, task-moment fire-point routing, unbounded review-loop check, single-source `@AGENTS.md` loading checks, and post-task root-cause taxonomy were inspired in part by [Paweł Huryn](https://x.com/PawelHuryn)'s [`agent-instructions`](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/agent-instructions) and [`retro`](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/retro) skills (MIT).
+Keep the decisions a new assistant faces regularly in the file. A long procedure can stay in the project documentation with a short instruction about when to read it. Yesterday’s progress can stay in your notes.
 
-The skill authors `AGENTS.md` (flagging conflicts if sibling tool-specific files like `CLAUDE.md` exist) and checks the active app's loading rules rather than assuming one tool's behavior.
+</details>
 
-## License
+## Did your instructions make a difference?
 
-[MIT](LICENSE). Keep the license notice with copies of this skill.
+If you’re happy with the proposed wording, save it in `AGENTS.md` in a private copy of your project. Open a fresh chat in that copy. Give your assistant a similar task and leave out the detail you usually have to explain.
 
-[Read the agent instructions (SKILL.md)](SKILL.md) · [Back to all skills](https://goolamabbas.github.io/curated-skills/#skills)
+On our homepage, I’d try the Xray card next. Here’s the whole request I’d send.
+
+<div class="aa-request">
+
+Change the description on the Xray homepage card to “Find out who benefits from a news story and what the evidence shows.” Leave the catalogue alone. Show me a private preview.
+
+</div>
+
+I’ve left out the file name. If your app shows which files the assistant opens, watch where it starts. Then check the preview and the catalogue. Did the new sentence appear only where I wanted it?
+
+If the assistant still has to hunt around, ask it to read `AGENTS.md` and tell you where it would look. If it can now point straight to the right file, the wording may already be clear. I’d check whether the app gave it the instructions in the first place.
+
+**Can you ask for the edit now without explaining where to make it?**
+
+<details>
+<summary>About this skill and its origins</summary>
+
+AGENTS.md Author is an original skill maintained by Yusuf Goolamabbas. Its approach to pruning instructions, checking how they reach assistants and learning from completed tasks draws on [Paweł Huryn](https://x.com/PawelHuryn)’s [agent-instructions](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/agent-instructions) and [retro](https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/retro) skills (MIT).
+
+</details>
+
+[Read the skill instructions](SKILL.md) · [MIT licence](LICENSE)
