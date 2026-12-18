@@ -84,4 +84,4 @@ Each skill guide includes copy-paste prompts and what to expect.
 
 Each skill guide records its upstream origin and adaptations; see [ATTRIBUTION.md](ATTRIBUTION.md). Attribution does not imply endorsement by the original author.
 
-Licensed under [MIT](LICENSE). Every skill folder includes its own copy of `LICENSE` so it travels with standalone installations.
+Licensed under [MIT](LICENSE). Third-party images are excluded. See [image credits](ATTRIBUTION.md#third-party-images). Every skill folder includes its own copy of `LICENSE` so it travels with standalone installations.

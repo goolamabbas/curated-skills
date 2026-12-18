@@ -689,6 +689,35 @@ ${header}
     for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
     const ids = [...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
     write(current,shell(s.name,read('notice.html').toString().replace('OLD_IDS',JSON.stringify(ids)),current,s.summary));
+  } else if (s.id === 'xray') {
+    const dir = path.posix.dirname(current);
+    const earlier = dir + '/earlier.html';
+    write(earlier, shell(s.name, content, earlier, introPlain));
+    const read = file => fs.readFileSync(path.join(root,'docs/xray',file),'utf8');
+    const records = JSON.parse(read('records.json'));
+    const prompts = {
+      prompt: `Use the xray skill to examine this story. What changed? Who could benefit from the event, and who could benefit just from people believing the headline? Compare my explanation with the strongest alternative. What evidence would help tell them apart? Link to the sources you used and tell me what you couldn’t check.
+
+Article and date:
+My explanation or question:`,
+      pair: 'Use multi-provider-research to trace the February 2024 Gmail shutdown screenshot. Look for early public posts, an account from whoever made it and the original Google Analytics email, if it exists. Link to what you find. Flag reports that repeat the same source.\n\nThen use xray to answer two questions separately. What evidence tells us how the image was made? What evidence, if any, connects a rival email service to its spread? Tell me what you couldn’t verify.',
+      quick: 'Use the xray skill for a quick take. Use only the text below. In under 200 words, explain what it establishes, what it suggests and what you’d need to check elsewhere.\n\nArticle and date:',
+      placed: 'Use the xray skill to assess whether someone arranged this coverage. Check the factual claim separately. Could the articles be reporting the same announcement or reprinting one story? Show me the evidence for each conclusion.\n\nArticles and dates:',
+      predict: 'Use the xray skill in predict mode. What would I expect to see if this explanation is right? Give me a date to check back, an observable outcome and something that would weaken the explanation. If the evidence is too thin, tell me why.\n\nStory, date and explanation:'
+    };
+    const md = text=>render(text,'skills/xray/README.md',current).html;
+    const bodyText = read('story.html')
+      .replace(/<a([^>]*) data-src="(\d)">(.*?)<\/a>/g, (_,attrs,n,label)=>extLink(records.links[n],label,attrs?'cite':''))
+      .replace(/{{(\w+)}}/g,(_,k)=>{
+        if (prompts[k]) return md('```text\n'+prompts[k]+'\n```');
+        const r=records[k];
+        return `<div class="record"><small>Our request with Xray</small><p class="request">${esc(r.request)}</p><small>Full recorded reply</small>${md(r.reply)}</div>`;
+      });
+    const ids=[...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+    write(dir+'/message.png',fs.readFileSync(path.join(root,'docs/xray/message.png')));
+    write(dir+'/xray.css',read('xray.css'));
+    write(dir+'/xray.js',`if (${JSON.stringify(ids)}.includes(location.hash.slice(1)) && !document.getElementById(location.hash.slice(1))) location.replace('earlier.html'+location.hash);\n`+read('xray.js'));
+    write(current,shell(s.name,bodyText,current,'Read a story with Xray. Check the claim, the explanation and the evidence for who helped it spread.'));
   } else if (s.id === 'minto') {
     const dir = path.posix.dirname(current);
     const earlier = dir + '/earlier.html';

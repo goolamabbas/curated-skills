@@ -30,3 +30,5 @@ The Gemini video lesson uses the shared shell with dedicated content, CSS and Ja
 The Minto guide uses docs/minto/email.html and email.css. The before and after emails still come from skills/minto/README.md, which also renders at skills/minto/earlier.html for existing bookmarks.
 
 The homepage directory and editorial copy live in `site/home.mjs` and `site/home.css`. The shared navigation, Search panel, and separate `install.html` page are assembled by `site/build.mjs`. Keep installation guidance in sync with `install.md`.
+
+The Xray guide uses `docs/xray/story.html`, `records.json`, `xray.css` and `xray.js`. The site builder renders the skill README at `skills/xray/earlier.html` and redirects its older bookmarks. The screenshot in `docs/xray/message.png` is excluded from the MIT licence. See [image credits](../ATTRIBUTION.md#third-party-images).

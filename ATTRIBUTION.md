@@ -16,3 +16,9 @@ Curated and maintained by Yusuf Goolamabbas.
 - **Exa Decisions:** Authored and maintained by Yusuf Goolamabbas as part of this collection, grounded in Exa's official [Decisions](https://exa.ai/docs/search/decisions) and [MCP](https://exa.ai/docs/reference/exa-mcp) documentation, live verification runs, and operational notes from [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research). See [its guide](docs/exa-decision/guide.md#origin-and-license). This is an independent guide, not an official Exa or TypeSafe publication.
 
 Permissions above apply to these adaptations; they do not assert that all upstream work is MIT-licensed. Attribution does not imply endorsement of the collection.
+
+## Third-party images
+
+The repository’s MIT licence excludes third-party images. Rights remain with their respective holders.
+
+The Xray guide uses a screenshot of @SHL0MS’s 22 February 2024 post on X showing the fabricated “Google is sunsetting Gmail” notice. The [screenshot](https://9to5google.com/wp-content/uploads/sites/4/2024/02/gmail-sunsetting-hoax-2.png) comes from [Kyle Bradshaw’s “No, Gmail is not ‘sunsetting’”, 9to5Google](https://9to5google.com/2024/02/22/no-gmail-is-not-sunsetting/). The guide shows the notice and enlarges its sender line for critical commentary. [Bill McCarthy’s investigation for AFP Fact Check](https://factcheck.afp.com/doc.afp.com.34K27DW) reports the artist’s account of how the notice was made.
