@@ -157,13 +157,8 @@ const pageFor = (rel) =>
 const relLink = (current, dest) => path.posix.relative(path.posix.dirname(current), dest) || path.posix.basename(dest);
 
 function write(dest, data) {
-  if (dest === 'ATTRIBUTION.html') data = data.replace('skills/minto/index.html#origin-and-adaptations','skills/minto/earlier.html#origin-and-adaptations');
   if (typeof data === 'string' && dest.endsWith('.html')) {
     data = data.replaceAll('href="../../index.html#installation"', 'href="../../install.html"');
-    data = data.replaceAll('href="skills/pplx-decision/index.html#','href="skills/pplx-decision/earlier.html#');
-    if (['earlier.html','model-comparison.html','worked-example.html'].some(file => dest === 'skills/pplx-decision/'+file)) {
-      data = data.replaceAll('href="index.html#','href="earlier.html#');
-    }
   }
   fs.mkdirSync(path.dirname(path.join(out, dest)), { recursive: true });
   fs.writeFileSync(path.join(out, dest), data);
@@ -305,9 +300,6 @@ function render(text, source, current) {
             : docs.has(target)
               ? relLink(current, pageFor(target))
               : relLink(current, target);
-      if (fragment && target === 'docs/gemini-decision/guide.md') {
-        url = relLink(current, 'skills/gemini-decision/earlier.html');
-      }
       if (fragment) url += '#' + fragment;
       else if (target === 'README.md' && label.trim() === 'Back to all skills') url += '#skills';
       return `<a href="${esc(url)}">${label}</a>`;
@@ -657,11 +649,21 @@ ${header}
   </article>
 </div>`;
 
-  if (s.id === 'gemini-decision') {
-    // Keep the previous reader guide and its inbound links alongside the video lesson.
+  // Keep former URLs usable without publishing a second reader guide.
+  if (['gemini-decision', 'pplx-decision', 'minto', 'xray'].includes(s.id)) {
     const dir = path.posix.dirname(current);
-    const earlier = dir + '/earlier.html';
-    write(earlier, shell(s.name, content, earlier, introPlain));
+    write(dir + '/earlier.html', `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>${esc(s.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${new URL(dir + '/', siteUrl).href}">
+<meta property="og:image" content="${siteUrl}og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0;url=./">
+</head><body><a href="./">Open ${esc(s.name)}</a></body></html>`);
+  }
+  if (s.id === 'gemini-decision') {
+    const dir = path.posix.dirname(current);
     const source = path.join(root, 'docs/gemini-decision');
     const read = file => fs.readFileSync(path.join(source, file));
     const recorded = JSON.parse(read('lesson/narrated.json'));
@@ -676,23 +678,17 @@ ${header}
       write(dir + '/lesson/' + file, read('lesson/' + file));
     }
     write(dir + '/lesson/request.json', JSON.stringify(request, null, 2));
-    const oldIds = [...content.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
-    const data = JSON.stringify({ questions, recorded, oldIds });
+    const data = JSON.stringify({ questions, recorded });
     write(dir + '/lesson.js', 'const lessonData = ' + data + ';\n' + read('lesson.js'));
     write(dir + '/lesson.css', read('lesson.css'));
     write(current, shell(s.name, read('lesson.html').toString(), current, s.summary));
   } else if (s.id === 'pplx-decision') {
     const dir = path.posix.dirname(current);
-    const earlier = dir + '/earlier.html';
-    write(earlier, shell(s.name, content, earlier, introPlain));
     const read = file => fs.readFileSync(path.join(root, 'docs/pplx-decision',file));
     for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
-    const ids = [...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
-    write(current,shell(s.name,read('notice.html').toString().replace('OLD_IDS',JSON.stringify(ids)),current,s.summary));
+    write(current,shell(s.name,read('notice.html').toString(),current,s.summary));
   } else if (s.id === 'xray') {
     const dir = path.posix.dirname(current);
-    const earlier = dir + '/earlier.html';
-    write(earlier, shell(s.name, content, earlier, introPlain));
     const read = file => fs.readFileSync(path.join(root,'docs/xray',file),'utf8');
     const records = JSON.parse(read('records.json'));
     const prompts = {
@@ -713,17 +709,13 @@ My explanation or question:`,
         const r=records[k];
         return `<div class="record"><small>Our request with Xray</small><p class="request">${esc(r.request)}</p><small>Full recorded reply</small>${md(r.reply)}</div>`;
       });
-    const ids=[...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
     write(dir+'/message.png',fs.readFileSync(path.join(root,'docs/xray/message.png')));
     write(dir+'/xray.css',read('xray.css'));
-    write(dir+'/xray.js',`if (${JSON.stringify(ids)}.includes(location.hash.slice(1)) && !document.getElementById(location.hash.slice(1))) location.replace('earlier.html'+location.hash);\n`+read('xray.js'));
+    write(dir+'/xray.js',read('xray.js'));
     write(current,shell(s.name,bodyText,current,'Read a story with Xray. Check the claim, the explanation and the evidence for who helped it spread.'));
   } else if (s.id === 'minto') {
     const dir = path.posix.dirname(current);
-    const earlier = dir + '/earlier.html';
-    write(earlier, shell(s.name, content, earlier, introPlain));
     const read = file => fs.readFileSync(path.join(root, 'docs/minto',file),'utf8');
-    const ids = [...content.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
     write(dir+'/email.css',read('email.css'));
     const md = text => render(text,'skills/minto/README.md',current).html;
     const promptBox = text => md('```text\n'+text+'\n```');
@@ -739,8 +731,7 @@ My notes:`))
 My reader and what I want them to do:
 My draft:`))
       .replace('<!-- review -->',promptBox('Use the minto skill to review this draft. What question is my reader likely to ask? Show me my answer, the reasons behind it and any gaps in the evidence. Leave the wording to me.\n\nMy reader and draft:'));
-    const bookmarks = `<script>if (${JSON.stringify(ids)}.includes(location.hash.slice(1)) && !document.getElementById(location.hash.slice(1))) location.replace('earlier.html'+location.hash)</script>`;
-    write(current,shell(s.name,email+bookmarks,current,'When to use Barbara Minto’s Pyramid Principle, how it changes an email and how to try it on your own writing.'));
+    write(current,shell(s.name,email,current,'When to use Barbara Minto’s Pyramid Principle, how it changes an email and how to try it on your own writing.'));
   } else {
     write(current, shell(s.name, content, current, introPlain));
   }

@@ -25,10 +25,12 @@ Short skill READMEs link to the published documentation so installed copies do n
 
 Historical experiment records remain in `examples/pplx-question-grouping/`, with the retired narrative in `records/pplx-question-grouping/`. Neither directory is an input to the published site. Preserve those records and their hashes when editing the reader guides. The build clears generated `_site/` before rendering so removed pages and evidence downloads cannot survive a local rebuild. Only explicitly selected documentation, skill files, and site assets are published.
 
-The Gemini video lesson uses the shared shell with dedicated content, CSS and JavaScript in `docs/gemini-decision/lesson.*`. The build copies only the selected files from `lesson/` and creates the downloadable request from the same MP4 and questions used on the page. The earlier Markdown guide remains available at `skills/gemini-decision/earlier.html`. Existing bookmarks to its sections redirect there. Test the new guide over HTTP so the full request can load. Check the ZIP with Node.js 22 or later by running `node test.mjs` in the extracted gemini-mugs directory.
+The Gemini video lesson uses the shared shell with dedicated content, CSS and JavaScript in `docs/gemini-decision/lesson.*`. The build copies only the selected files from `lesson/` and creates the downloadable request from the same MP4 and questions used on the page. Test the new guide over HTTP so the full request can load. Check the ZIP with Node.js 22 or later by running `node test.mjs` in the extracted gemini-mugs directory.
 
-The Minto guide uses docs/minto/email.html and email.css. The before and after emails still come from skills/minto/README.md, which also renders at skills/minto/earlier.html for existing bookmarks.
+The Minto guide uses docs/minto/email.html and email.css. The before and after emails still come from skills/minto/README.md.
 
 The homepage directory and editorial copy live in `site/home.mjs` and `site/home.css`. The shared navigation, Search panel, and separate `install.html` page are assembled by `site/build.mjs`. Keep installation guidance in sync with `install.md`.
 
-The Xray guide uses `docs/xray/story.html`, `records.json`, `xray.css` and `xray.js`. The site builder renders the skill README at `skills/xray/earlier.html` and redirects its older bookmarks. The screenshot in `docs/xray/message.png` is excluded from the MIT licence. See [image credits](../ATTRIBUTION.md#third-party-images).
+The Xray guide uses `docs/xray/story.html`, `records.json`, `xray.css` and `xray.js`. The screenshot in `docs/xray/message.png` is excluded from the MIT licence. See [image credits](../ATTRIBUTION.md#third-party-images).
+
+Keep one current reader guide per skill. Preserve previous versions in Git. Never link to an archived guide from the site. For Minto, Xray, Gemini and Perplexity, the old `earlier.html` URLs only redirect to the current guide. Perplexity uses `docs/pplx-decision/notice.html` with its own CSS and JavaScript.

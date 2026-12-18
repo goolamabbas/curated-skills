@@ -84,7 +84,7 @@ node app.mjs --inspect 9</code></pre><p>No key or network needed. The README als
 <h3>What did we save?</h3>
 <p>We tested 32 notices against three profiles each. Before the tests, we wrote down what we thought the app should do in all 96 cases. Here’s how often Perplexity Standard agreed with us.</p></section>
 <div class="measures"><div><small>Ask for the action</small><strong>89 of 96</strong>96 requests · 3 extra alerts</div><div><small>Ask about scope and effect</small><strong>92 of 96</strong>96 requests · 1 extra alert</div><div><small>Ask once for both plans</small><strong>92 of 96</strong>32 requests · 0 extra alerts</div></div>
-<section><p>Asking about both plans cost $0.000159 across all 32 notices, down from $0.000380 for the direct approach. Both bills came to less than a tenth of a cent.</p>
+<section id="cost"><p>Asking about both plans cost $0.000159 across all 32 notices, down from $0.000380 for the direct approach. Both bills came to less than a tenth of a cent.</p>
 <p><strong>I’d pay closer attention to the review list.</strong> We expected 29 items. Reusing the answers gave us 33. All four disagreements put extra work on someone’s desk.</p>
 <p>Here’s one of them. “Free accounts: queued emails need no reconfirmation and will go out.” The model said the free account was safe but was unsure about the paid account. That put both the paid and unknown profiles on the list. We thought the notice gave neither a reason to worry.</p>
 <details><summary>How did the other six models compare?</summary>
@@ -114,7 +114,6 @@ node app.mjs --inspect 9</code></pre><p>No key or network needed. The README als
 <p>Pick a service whose updates you usually skim. Find one announcement you acted on and one you ignored. What did you know about your own setup that made the difference?</p>
 <p>If you use a coding assistant, the <a href="SKILL.html">Perplexity Decision skill</a> gives it instructions for building checks like these. After <a href="../../index.html#installation">installing the skill</a>, try this prompt.</p>
 <pre><code>Use the pplx-decision skill to look at my app. Find one change a service provider could announce that would affect some customers but leave others alone. Show me the announcement, the questions you’d ask and what the app would do with each answer. Which answers can we reuse? Start with fictional examples. Don’t make paid calls or change my code.</code></pre>
-<p><a href="earlier.html">Read the earlier guide about reminders and exact wording →</a></p>
 <a href="../../understanding-decision-models/index.html">Return to Understanding Decision Models →</a></section>
 </article>
-<script>window.mailOld=OLD_IDS</script><script src="notice.js"></script>
+<script src="notice.js"></script>
