@@ -140,6 +140,9 @@ for (const [file, info] of parsed.entries()) {
   }
 
   for (const href of info.links) {
+    if (/(^|\/)earlier[.]html([?#]|$)/.test(href)) {
+      errors.push(`${rel}: link to retired guide ${href}`);
+    }
     if (
       href.startsWith('http://') ||
       href.startsWith('https://') ||

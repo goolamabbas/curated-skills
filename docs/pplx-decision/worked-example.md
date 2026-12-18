@@ -18,7 +18,7 @@ The application may suggest a team or flag a ticket. It never automatically repl
 
 ## Supply the evidence as state
 
-Include the customer's words, product context, and triage policy in `state`, distinguishing reported claims from verified facts. In production, retrieval might add account details or incident status; Perplexity's optional web grounding can fetch public evidence (like a status page), while private account records need an authorised data source ([where evidence comes from](guide.md#where-does-the-evidence-come-from)).
+Include the customer's words, product context, and triage policy in `state`, distinguishing reported claims from verified facts. In production, retrieval might add account details or incident status; Perplexity's optional web grounding can fetch public evidence (like a status page), while private account records need an authorised data source ([where evidence comes from](../../skills/pplx-decision/references/web-grounding.md)).
 
 | Customer message | Expected policy outcome |
 | --- | --- |
@@ -152,14 +152,14 @@ Three tickets demonstrate the mechanics; they cannot validate production thresho
 
 ## Which model should you try first?
 
-**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#what-a-small-workflow-might-cost)). Compare **TypeSafe/Jev** for independent parallel evaluation or `Box` image detection, [**Gemini Decision 2**](../gemini-decision/guide.md) for new integrations when tickets include audio, video, or PDF attachments, or [**Exa Decisions**](../exa-decision/guide.md) when decisions require live filtered web search.
+**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#cost)). Compare **TypeSafe/Jev** for independent parallel evaluation or `Box` image detection, [**Gemini Decision 2**](../gemini-decision/guide.md) for new integrations when tickets include audio, video, or PDF attachments, or [**Exa Decisions**](../exa-decision/guide.md) when decisions require live filtered web search.
 
-For optional source-text highlighting, see [the locate example](guide.md#extract-matching-text-with-locate) (uses a separate string `state` because `locate` does not accept this walkthrough’s object `state`).
+For optional source-text highlighting, see [the locate example](guide.md#proof) (uses a separate string `state` because `locate` does not accept this walkthrough’s object `state`).
 
 ## Build a small version
 
 Start with a small UI or CLI that accepts a message, displays suggested ownership and urgency, and explains the application's review decision. Test action rules and error paths offline with saved fixtures first, then run live smoke checks and evaluate on a labelled set within an agreed budget.
 
-[Use the filled-in build prompt](guide.md#a-filled-in-example) or [plan an evaluation](guide.md#evaluate-an-existing-workflow).
+[Plan an evaluation](../../skills/pplx-decision/references/evaluation.md).
 
 [Back to the guide](guide.md) · [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md)

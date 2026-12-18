@@ -1,7 +1,3 @@
-// Keep bookmarks to the original specialist guide working.
-if (lessonData.oldIds.includes(location.hash.slice(1)) && !document.getElementById(location.hash.slice(1))) {
-  location.replace('earlier.html' + location.hash)
-}
 const assets={"still": "lesson/still.jpg", "blue": "lesson/blue.mp4", "red": "lesson/red.mp4", "overlap": "lesson/overlap.mp4", "silent": "lesson/silent.mp4"};
 const $=s=>document.querySelector(s),blue='“Put the blue mug down before the red mug.”',red='“Put the red mug down before the blue mug.”'
 const pages=[
