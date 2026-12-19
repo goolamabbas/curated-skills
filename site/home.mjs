@@ -28,9 +28,9 @@ const specialists=`<div class="duo specialists" id="specialists">
 <div>
   <small>Perplexity Decisions</small>
   <h3>Will your newsletter still go out?</h3>
-  <p>You scheduled it for 10 March. Your email service changes the rules on 1 March.</p>
+  <p>You’re on the free plan. On 20 February you scheduled your newsletter for 10 March. Then your email service sent this notice, effective 1 March.</p>
   <div class="slip">
-  <small>Notice to subscribers</small>“The free plan retires timed delivery.”</div>${skill('pplx-decision','Change the announcement')}</div>
+  <small>Notice to subscribers</small>“The free plan retires timed delivery.”</div>${skill('pplx-decision','Try three versions of the notice')}</div>
 <div>
   <small>Gemini Decisions</small>
   <h3>Which mug went down first?</h3>
@@ -61,8 +61,8 @@ export function homepage(search) {
   const lead=`<header class="intro">
   <small>Guides by Yusuf Goolamabbas</small>
   <h1>What else could you do with <i>AI?</i></h1>
-<p>Pick a question that interests you. Try the examples as you read, then use the skills with your own AI assistant.</p>
-  <div class="minor">You can read every guide without installing anything. <a href="#basics">What’s a skill?</a></div></header>
+<p>Pick a question and try an example. If you like the approach, a skill lets your AI assistant reuse it.</p>
+  <div class="minor">Read any guide without installing anything. <a href="#basics">What’s a skill?</a></div></header>
 <nav id="skills" aria-label="Browse the guides" class="directory">${guides.map(([id,title,q],i)=>`<a href="#skills-${id}">${art(i)}<div><strong>${title}</strong><span>${q}</span></div><b aria-hidden="true">↓</b></a>`).join('')}</nav>`
   const writing=`<section class="chapter" id="skills-everyday"><span id="example"></span>
   <div class="case">
