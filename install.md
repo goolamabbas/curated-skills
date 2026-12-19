@@ -8,7 +8,6 @@ Available skills in this repository:
 - `xray` — Analyze public news for incentives, evidence, competing explanations, and forecasts.
 - `cold-eyes-audit` — Run a pre-publication audit (hostile claim-vs-evidence check, first-60-seconds reader friction, plus an optional Agent Skill pack check) on any public draft.
 - `agents-md-author` — Draft, audit, or prune `AGENTS.md` project instructions.
-- `github-pages-guide` — Build or refine educational GitHub Pages sites from repository content.
 - `pplx-decision` — Build, evaluate, or port applications using Perplexity Decisions (`/v1/decisions`).
 - `gemini-decision` — Build and evaluate multimodal decision-model apps using Google's Gemini Decisions API (`gemini-decision-2`).
 - `exa-decision` — Build web-grounded decision workflows using Exa Decisions (`POST /search` `decisions` + `outputSchema` and hosted Exa MCP `web_search_advanced_exa`).
@@ -17,7 +16,7 @@ Each skill installs instructions and reference material only. None of these skil
 
 ## Choose the skill and destination scope
 
-1. Identify which skill(s) the user requested (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, `gemini-decision`, `exa-decision`, or all eight). If the user did not name a skill, ask which skill they want before downloading.
+1. Identify which skill(s) the user requested (`minto`, `xray`, `cold-eyes-audit`, `agents-md-author`, `pplx-decision`, `gemini-decision`, `exa-decision`, or all skills). If the user did not name a skill, ask which skill they want before downloading.
 2. Honor the scope requested by the user or project instructions:
    - Treat **"for all my projects"** (or "globally" / "personally") as a personal installation for the **current application** only (do not write into every application on the machine).
    - For project-only installation, use the current application's project skills folder:
