@@ -36,18 +36,18 @@ const specialists=`<div class="duo specialists" id="specialists">
   <h3>Which mug went down first?</h3>
   <p>Watch five seconds of video. Change only the soundtrack. Does the model still see the same thing?</p>
   <img src="skills/gemini-decision/lesson/still.jpg" alt="Red and blue mugs from the demonstration" loading="lazy">${skill('gemini-decision','Watch the demonstration')}</div></div>`
-const craft=`<section id="skills-craft" class="chapter">
-  <small>Building with AI</small>
-  <h2>Who needs to understand your project?</h2>
-<div class="duo">
-  <div>
-  <small>Your coding assistant</small>
-  <h3>What belongs in AGENTS.md?</h3>
-  <p>Some rules belong in a test. Others, like when to ask before publishing, belong where your assistant will see them.</p>${skill('agents-md-author','Review your project instructions')}</div>
+const craft=`<section id="skills-craft" class="chapter case">
 <div>
-  <small>Your next reader</small>
-  <h3>Could someone use what you built?</h3>
-  <p>Turn a README into a guide that walks people through their first useful task. This collection is one example of what that can look like.</p>${skill('github-pages-guide','Build a GitHub Pages guide')}</div></div></section>`
+  <small>Building with AI &nbsp; / &nbsp; AGENTS.md Author</small>
+  <h2>What belongs in AGENTS.md?</h2>
+  <p>You want to change the description of Cold-Eyes Audit on the homepage. Your assistant finds two files that describe the skill. Would you trust the project instructions?</p>
+  ${skill('agents-md-author','Try the homepage edit')}</div>
+<div class="subject">
+  <small>The project instructions</small>
+  <p>“Homepage layout and skill cards live in <code>site/build.mjs</code>.”</p>
+  <small>The other file your assistant found</small>
+  <p><code>site/home.mjs</code></p>
+</div></section>`
 const end=`<section id="installation" class="endcap">
   <div id="install">
   <small id="basics">Getting started</small>

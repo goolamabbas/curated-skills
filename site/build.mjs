@@ -62,16 +62,6 @@ const skills = [
     sampleAsk: 'Use the agents-md-author skill to audit AGENTS.md',
   },
   {
-    id: 'github-pages-guide',
-    group: 'craft',
-    name: 'GitHub Pages Guide',
-    category: 'Documentation sites',
-    hook: 'Turn a repo into a readable guide.',
-    summary:
-      'Builds or refines an educational GitHub Pages site from your maintained Markdown so newcomers understand what you built and take the right next step.',
-    sampleAsk: 'Use the github-pages-guide skill to build a site',
-  },
-  {
     id: 'pplx-decision',
     group: 'decisions',
     guideSource: 'docs/pplx-decision/guide.md',
@@ -317,7 +307,7 @@ function shell(
   title,
   body,
   current = 'index.html',
-  description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, pre-publish audits, cleaner AGENTS.md rules, GitHub Pages sites, and decision-model apps.'
+  description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, pre-publish audits, cleaner AGENTS.md rules, and decision-model apps.'
 ) {
   const lesson = current === 'skills/gemini-decision/index.html';
   const home = relLink(current, 'index.html');
@@ -341,7 +331,7 @@ function shell(
   <meta property="og:image" content="${siteUrl}og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Curated Skills: 8 open-source Agent Skills under MIT">
+  <meta property="og:image:alt" content="Curated Skills: open-source AI skills for writing, decision models, web search and building with AI">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -482,7 +472,7 @@ const installBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>github-pages-guide</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, or <code>all eight skills</code>.</p>
+      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
@@ -559,6 +549,18 @@ const installBody = `
 `;
 
 write('home.css', fs.readFileSync(path.join(root, 'site/home.css'), 'utf8'));
+// Preserve inbound bookmarks without listing the retired skill as a current download.
+for (const page of ['index.html', 'SKILL.html', 'references/implementation.html', 'references/project-lessons.html']) {
+  const current = 'skills/github-pages-guide/' + page;
+  const body = `<section class="section">
+    <h1>GitHub Pages Guide has been retired</h1>
+    <p>This skill is no longer maintained or included in Curated Skills.</p>
+    <p><a href="${relLink(current, 'index.html')}">Browse the current collection →</a></p>
+  </section>`;
+  write(current, shell('GitHub Pages Guide retired', body, current, 'This skill has been retired from Curated Skills.')
+    .replace('<head>', '<head>\n  <meta name="robots" content="noindex">'));
+}
+
 write('index.html', shell('Curated Skills · What else could you do with AI?', homepage(searchSection),
   'index.html', 'Explore writing, decision models, web search and building with AI through worked examples and reusable skills.'));
 write('install.html', shell('Install a skill', installBody, 'install.html'));

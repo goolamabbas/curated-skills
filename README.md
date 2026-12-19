@@ -16,14 +16,13 @@ Useful for any founder, analyst, writer, or team member — no coding required.
 | **Xray** | Look past a news headline by separating **benefiting from causing** and **truth from placement** — asking what actually changed, who benefits, and what could happen next without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
 | **Cold-Eyes Audit** | Find out what a fresh reader takes away from your draft. Compare that with what you meant, check the evidence and decide what needs fixing before you share it. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
 
-## Agent & site craft
+## Building with AI
 
-For teams maintaining coding-agent instructions and clear educational documentation sites.
+For people who want their coding assistant to understand how a project works.
 
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **AGENTS.md Author** | Draft, audit, or prune `AGENTS.md` project rules so coding agents actually follow them. | [Use AGENTS.md Author](skills/agents-md-author/README.md) | [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) |
-| **GitHub Pages Guide** | Turn a repository into a clear, readable educational website on GitHub Pages. | [Use GitHub Pages Guide](skills/github-pages-guide/README.md) | [`github-pages-guide.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/github-pages-guide.zip) |
 
 ## Decision models
 
@@ -56,7 +55,7 @@ Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Ant
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `github-pages-guide`, `pplx-decision`, `gemini-decision`, `exa-decision`, or `all eight skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
+Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `pplx-decision`, `gemini-decision`, `exa-decision`, or `all skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
 
 ### Manual folder copy & CLI shortcuts
 
