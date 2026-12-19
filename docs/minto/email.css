@@ -14,10 +14,6 @@
 .maya li+li{margin-top:12px}
 .maya .source,.maya footer{font-size:15px;color:#536359}
 .maya .map{max-width:920px;margin:42px auto;padding:clamp(18px,3vw,40px)}
-.maya .sequence{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
-.maya .sequence>*{font:650 14px/1.4 system-ui;border-radius:5px;padding:9px;background:#deece0}
-.maya .sequence b,.maya .fork>div+div{background:#fbe9bc}
-.maya .sequence em,.maya .top{background:#183f34;color:white}
 .maya .map>p{margin-bottom:32px}
 .maya .top{font: bold 27px/1.25 Georgia,serif;max-width:540px;margin:20px auto 0;text-align:center;border-radius:12px;padding:19px;text-wrap:balance}
 .maya .fork{position:relative;padding-top:36px}
@@ -30,14 +26,27 @@
 .maya summary{cursor:pointer;color:#254e38;font-weight:700}
 .maya pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){.maya .letters,.maya .fork{grid-template-columns:1fr}.maya .letters{max-width:704px;margin:auto}.maya .fork:before,.maya .fork:after{display:none}.maya .fork{padding-top:15px;gap:14px}.maya .fork>div{padding:17px}.maya .top{font-size:23px}.maya{font-size:18px}.maya .sequence{display:grid;grid-template-columns:1fr 1fr}}
-.maya .principle{max-width:800px;background:#fffefa;border:1px solid #cdd7cc;border-radius:18px;padding:24px 32px;display:grid;grid-template-columns:42% 1fr;gap:34px;align-items:center;margin:32px auto}
-.maya .principle svg{width:100%;display:block}
-.maya figcaption div{padding:16px 0}
-.maya figcaption div+div{border-top:1px solid #d5ddd6}
-.maya .principle h3{margin:5px 0 0;text-wrap:balance}
-.maya .story p+h2,.maya #copyable-examples h3{margin-top:42px}
+.maya header{margin:24px auto 32px}
+.maya .back{margin-bottom:18px}
 .maya .mail small+p{min-height:3.25em}
-.maya .sequence{display:grid;grid-template-columns:repeat(6,auto);text-align:center}
-.maya .sequence>*{display:grid;place-items:center}
-@media(max-width:850px){.maya .sequence{grid-template-columns:1fr 1fr}.maya .mail small+p{min-height:0}}
-@media(max-width:650px){.maya .principle{padding:16px;grid-template-columns:1fr;gap:4px}.maya .principle svg{height:175px}.maya figcaption div{padding:12px 0}.maya .principle h3{font-size:22px}}
+.maya .source{max-width:740px;margin:18px auto 55px;text-align:center}
+.maya .story p+h2{margin-top:52px}
+.maya .tree{margin:26px 0;padding:24px 10px;background:#183f34;color:#fffdf6;border-radius:14px;text-align:center}
+.maya .tree pre{display:inline-block;text-align:left;position:relative;left:-1.5ch;white-space:pre;color:#fff5db;font:600 clamp(15px,3.8vw,23px)/1.23 Menlo,monospace;padding:0}
+.maya .tree figcaption{color:#e6ecdf;font-size:16px;margin:18px 8px 0}
+.maya .questions{padding-left:1.65em;font:clamp(21px,3vw,26px)/1.24 Georgia,serif}
+.maya .questions li::marker{color:#8d512e}
+.maya .map>small{text-align:center}
+.maya .top{background:#183f34;color:white;margin-top:10px}
+.maya .fork>div+div{background:#fbe9bc}
+.maya .install{font-weight:650}
+.maya details{margin-top:14px;padding:16px 0 6px}
+.maya .origin{padding-top:32px;border-top:2px solid #cad6cc;margin-top:60px}
+.maya .origin h2{margin-top:0}
+.maya .code-wrap pre{font:17px/1.5 system-ui,sans-serif}
+.maya .code-wrap code{font:inherit}
+@media(max-width:850px){.maya .mail small+p{min-height:0}.maya .source{text-align:left}.maya .fork{margin-left:12px;padding-left:12px;border-left:2px solid #adc1ac}.maya .fork>div{position:relative}.maya .fork>div:before{content:"";position:absolute;top:30px;left:-14px;width:14px;border-top:2px solid #adc1ac}}
+.maya .fork small{margin-bottom:12px;color:#344d40}
+@media(min-width:851px){
+  .maya .fork>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+}
