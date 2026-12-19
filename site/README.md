@@ -31,6 +31,5 @@ The Minto guide uses docs/minto/email.html and email.css. The before and after e
 
 The homepage directory and editorial copy live in `site/home.mjs` and `site/home.css`. The shared navigation, Search panel, and separate `install.html` page are assembled by `site/build.mjs`. Keep installation guidance in sync with `install.md`.
 
-The Xray guide uses `docs/xray/story.html`, `records.json`, `xray.css` and `xray.js`. The screenshot in `docs/xray/message.png` is excluded from the MIT licence. See [image credits](../ATTRIBUTION.md#third-party-images).
 
-Keep one current reader guide per skill. Preserve previous versions in Git. Never link to an archived guide from the site. For Minto, Xray, Gemini and Perplexity, the old `earlier.html` URLs only redirect to the current guide. Perplexity uses `docs/pplx-decision/notice.html` with its own CSS and JavaScript.
+Keep one current reader guide per skill. Preserve previous versions in Git. Never link to an archived guide from the site. For Minto, Gemini and Perplexity, the old `earlier.html` URLs only redirect to the current guide. Perplexity uses `docs/pplx-decision/notice.html` with its own CSS and JavaScript.

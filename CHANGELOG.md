@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.0
+
+- Retired Xray and Cold-Eyes Audit from the directory and current downloads. Earlier versions remain in Git. Old guide links lead to retirement notices.
+
 ## v0.10.0
 
 - Retired GitHub Pages Guide from the collection and current downloads. The [last published version](https://github.com/goolamabbas/curated-skills/tree/v0.9.1/skills/github-pages-guide) remains in Git. Existing guide links explain the retirement.
