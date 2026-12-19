@@ -756,9 +756,12 @@ My explanation or question:`,
 
 My reader and their question:
 My notes:`))
-      .replace('<!-- prompt -->',promptBox(`Use the minto skill to rewrite this draft. First tell me what you think I’m asking the reader to do. Put that request up front and group the facts that support each reason. Keep my voice and flag anything I’m assuming. If my request is unclear, ask me before rewriting.
+      .replace('<!-- plain -->',promptBox(`Rewrite this proposal using Barbara Minto’s Pyramid Principle. Put my recommendation first. Group the reasons behind it and keep the evidence with each reason. Preserve my voice and flag any important gaps. If you can’t tell what I’m recommending, ask me.
 
-My reader and what I want them to do:
+My reader:
+My draft:`))
+      .replace('<!-- prompt -->',promptBox(`Use the Minto skill to rewrite this email for my manager. Keep it in my voice.
+
 My draft:`))
       .replace('<!-- review -->',promptBox('Use the minto skill to review this draft. What question is my reader likely to ask? Show me my answer, the reasons behind it and any gaps in the evidence. Leave the wording to me.\n\nMy reader and draft:'));
     write(current,shell(s.name,email,current,'When to use Barbara Minto’s Pyramid Principle, how it changes an email and how to try it on your own writing.'));
