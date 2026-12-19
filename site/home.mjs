@@ -15,15 +15,6 @@ const letter=`<div class="subject">
   <p>Thoughts on the Q1 website refresh</p>
   <small>Rewritten with Minto</small>
   <p>Q1 website refresh: <mark>pause redesign to fix sign-up first?</mark></p></div>`
-const reading=`<div class="duo">
-<div>
-  <small>Reading the news</small>
-  <h3>Who benefits from this story?</h3>
-  <p>A company gains when bad news breaks about a rival. What would it take to show that it helped spread the story?</p>${skill('xray','Examine a headline with Xray')}</div>
-<div>
-  <small>Before you publish</small>
-  <h3>What have you left unsaid?</h3>
-  <p>The assistant that helped write your draft knows what you meant. Give it to a fresh chat and see where a newcomer gets lost.</p>${skill('cold-eyes-audit','Try a Cold-Eyes Audit')}</div></div>`
 const specialists=`<div class="duo specialists" id="specialists">
 <div>
   <small>Perplexity Decisions</small>
@@ -40,7 +31,7 @@ const craft=`<section id="skills-craft" class="chapter case">
 <div>
   <small>Building with AI &nbsp; / &nbsp; AGENTS.md Author</small>
   <h2>What belongs in AGENTS.md?</h2>
-  <p>You want to change the description of Cold-Eyes Audit on the homepage. Your assistant finds two files that describe the skill. Would you trust the project instructions?</p>
+  <p>You want to change a description on the homepage. Your assistant finds two files that describe the skill. Would you trust the project instructions?</p>
   ${skill('agents-md-author','Try the homepage edit')}</div>
 <div class="subject">
   <small>The project instructions</small>
@@ -70,7 +61,7 @@ export function homepage(search) {
   <small>Writing and thinking &nbsp; / &nbsp; Minto</small>
 <h2>What can a subject line tell your manager?</h2>
 <p>An agency has quoted $18,000 to redesign your website. You want to fix one sign-up screen first. Which email makes your proposal clear before your manager opens it?</p>
-${skill('minto','Compare the two emails')}</div>${letter}</div>${reading}</section>`
+${skill('minto','Compare the two emails')}</div>${letter}</div></section>`
   const family=`<section class="decision-family" id="skills-decisions">
 <div class="dm-feature">
   <div>

@@ -6,15 +6,13 @@ Most "prompt libraries" break the moment you need them — you copy a 300-word p
 
 Browse the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for before-and-after examples, guided walkthroughs, and step-by-step setup, or follow new playbooks and workflow notes on [Substack](https://goolamabbas.substack.com/).
 
-## Everyday writing & critical reading
+## Writing and thinking
 
 Useful for any founder, analyst, writer, or team member — no coding required.
 
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **Minto** | Turn a rambling email, memo, or pitch into a clear top-down argument with supporting proof and flagged assumptions. | [Use Minto](skills/minto/README.md) | [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip) |
-| **Xray** | Look past a news headline by separating **benefiting from causing** and **truth from placement** — asking what actually changed, who benefits, and what could happen next without assuming a conspiracy. | [Use Xray](skills/xray/README.md) | [`xray.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/xray.zip) |
-| **Cold-Eyes Audit** | Find out what a fresh reader takes away from your draft. Compare that with what you meant, check the evidence and decide what needs fixing before you share it. | [Use Cold-Eyes Audit](skills/cold-eyes-audit/README.md) | [`cold-eyes-audit.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/cold-eyes-audit.zip) |
 
 ## Building with AI
 
@@ -55,7 +53,7 @@ Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Ant
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-Swap `minto` for `xray`, `cold-eyes-audit`, `agents-md-author`, `pplx-decision`, `gemini-decision`, `exa-decision`, or `all skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
+Swap `minto` for `agents-md-author`, `pplx-decision`, `gemini-decision`, `exa-decision`, or `all skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
 
 ### Manual folder copy & CLI shortcuts
 
@@ -83,4 +81,4 @@ Each skill guide includes copy-paste prompts and what to expect.
 
 Each skill guide records its upstream origin and adaptations; see [ATTRIBUTION.md](ATTRIBUTION.md). Attribution does not imply endorsement by the original author.
 
-Licensed under [MIT](LICENSE). Third-party images are excluded. See [image credits](ATTRIBUTION.md#third-party-images). Every skill folder includes its own copy of `LICENSE` so it travels with standalone installations.
+Licensed under [MIT](LICENSE). Third-party images are excluded. Every skill folder includes its own copy of `LICENSE` so it travels with standalone installations.

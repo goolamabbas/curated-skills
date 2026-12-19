@@ -12,7 +12,7 @@ An `AGENTS.md` file is a place to leave instructions for the next assistant work
 
 ## Which file would you change?
 
-This project produces a homepage and a separate catalogue of skills. Each has its own description of Cold-Eyes Audit. Here’s the homepage card.
+We made a small copy of an earlier version of this site. It has two descriptions of a skill we’ve since retired, Cold-Eyes Audit. One appears on the homepage and the other in a separate catalogue. Here’s the homepage card.
 
 <div class="aa-card">
 <strong>Cold-Eyes Audit</strong>
@@ -158,11 +158,11 @@ Keep the decisions a new assistant faces regularly in the file. A long procedure
 
 If you’re happy with the proposed wording, save it in `AGENTS.md` in a private copy of your project. Open a fresh chat in that copy. Give your assistant a similar task and leave out the detail you usually have to explain.
 
-On our homepage, I’d try the Xray card next. Here’s the whole request I’d send.
+On our current homepage, I’d try the Minto card next. Here’s the whole request I’d send.
 
 <div class="aa-request">
 
-Change the description on the Xray homepage card to “Find out who benefits from a news story and what the evidence shows.” Leave the catalogue alone. Show me a private preview.
+Change the description on the Minto homepage card to “Put your proposal first, then give your reasons and the facts behind them.” Leave the catalogue alone. Show me a private preview.
 
 </div>
 

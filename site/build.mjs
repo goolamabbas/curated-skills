@@ -32,26 +32,6 @@ const skills = [
     sampleAsk: 'Use the minto skill to tighten this proposal',
   },
   {
-    id: 'xray',
-    group: 'everyday',
-    name: 'Xray',
-    category: 'Critical reading',
-    hook: 'Look past the headline.',
-    summary:
-      'Separates benefiting from causing and truth from placement—asking what actually changed, who benefits, and what could happen next without assuming a conspiracy.',
-    sampleAsk: 'Use the xray skill on this announcement',
-  },
-  {
-    id: 'cold-eyes-audit',
-    group: 'everyday',
-    name: 'Cold-Eyes Audit',
-    category: 'Pre-publish audit',
-    hook: 'What will someone take away from your draft?',
-    summary:
-      'Read the email we left out of a guide and see what a fresh reader taught us about our own writing.',
-    sampleAsk: 'Use the cold-eyes-audit skill on this draft before I publish',
-  },
-  {
     id: 'agents-md-author',
     group: 'craft',
     name: 'AGENTS.md Author',
@@ -307,7 +287,7 @@ function shell(
   title,
   body,
   current = 'index.html',
-  description = 'Free, open-source AI skill playbooks for sharper writing, critical news reading, pre-publish audits, cleaner AGENTS.md rules, and decision-model apps.'
+  description = 'Free, open-source AI skill playbooks for sharper writing, cleaner AGENTS.md rules, and decision-model apps.'
 ) {
   const lesson = current === 'skills/gemini-decision/index.html';
   const home = relLink(current, 'index.html');
@@ -472,8 +452,8 @@ const installBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>xray</code>, <code>cold-eyes-audit</code>, <code>agents-md-author</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all skills</code>.</p>
-      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto, Xray, and Cold-Eyes Audit so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
+      <p>Swap <code>minto</code> for <code>agents-md-author</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all skills</code>.</p>
+      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
 
@@ -550,15 +530,22 @@ const installBody = `
 
 write('home.css', fs.readFileSync(path.join(root, 'site/home.css'), 'utf8'));
 // Preserve inbound bookmarks without listing the retired skill as a current download.
-for (const page of ['index.html', 'SKILL.html', 'references/implementation.html', 'references/project-lessons.html']) {
-  const current = 'skills/github-pages-guide/' + page;
-  const body = `<section class="section">
-    <h1>GitHub Pages Guide has been retired</h1>
-    <p>This skill is no longer maintained or included in Curated Skills.</p>
-    <p><a href="${relLink(current, 'index.html')}">Browse the current collection →</a></p>
-  </section>`;
-  write(current, shell('GitHub Pages Guide retired', body, current, 'This skill has been retired from Curated Skills.')
-    .replace('<head>', '<head>\n  <meta name="robots" content="noindex">'));
+const retired = [
+  ['github-pages-guide', 'GitHub Pages Guide', ['references/implementation.html', 'references/project-lessons.html']],
+  ['xray', 'Xray', ['earlier.html', 'references/strategic-analysis.html']],
+  ['cold-eyes-audit', 'Cold-Eyes Audit', ['references/developer-and-skills.html']],
+];
+for (const [id, name, extra] of retired) {
+  for (const page of ['index.html', 'SKILL.html', ...extra]) {
+    const current = `skills/${id}/${page}`;
+    const body = `<section class="section">
+      <h1>${name} has been retired</h1>
+      <p>This skill is no longer part of the public collection.</p>
+      <p><a href="${relLink(current, 'index.html')}">Browse the current collection →</a></p>
+    </section>`;
+    write(current, shell(name + ' retired', body, current, 'This skill has been retired from Curated Skills.')
+      .replace('<head>', '<head>\n  <meta name="robots" content="noindex">'));
+  }
 }
 
 write('index.html', shell('Curated Skills · What else could you do with AI?', homepage(searchSection),
@@ -581,9 +568,6 @@ for (const s of details) {
     s.id === 'agents-md-author' ? {
       'try-it-on-your-project':['install-and-invoke','try-it','copyable-examples','audit-before-editing','apply-a-focused-cleanup','draft-guidance-from-project-evidence','sort-lessons-into-named-destinations','what-belongs-where','what-a-cleanup-looks-like-illustrative'],
       'did-your-instructions-make-a-difference':['did-the-next-assistant-get-the-message','how-to-get-a-better-result','what-to-expect']
-    } : s.id === 'cold-eyes-audit' ? {
-      'try-the-same-two-steps-with-your-draft': ['try-it-on-something-youre-about-to-send','try-it','copyable-examples','install-this-skill','install-and-invoke','when-to-use-it','how-to-get-a-sharper-result'],
-      'what-did-the-assistant-learn-from-lees-email': ['what-a-fresh-reader-picked-up','how-the-passes-work','example-output-illustrative']
     } : s.id === 'pplx-decision'
       ? {
           'choose-a-starting-point': ['try-it', 'copyable-examples', 'what-to-provide', 'what-to-expect'],
@@ -658,7 +642,7 @@ ${header}
 </div>`;
 
   // Keep former URLs usable without publishing a second reader guide.
-  if (['gemini-decision', 'pplx-decision', 'minto', 'xray'].includes(s.id)) {
+  if (['gemini-decision', 'pplx-decision', 'minto'].includes(s.id)) {
     const dir = path.posix.dirname(current);
     write(dir + '/earlier.html', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -695,32 +679,6 @@ ${header}
     const read = file => fs.readFileSync(path.join(root, 'docs/pplx-decision',file));
     for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
     write(current,shell(s.name,read('notice.html').toString(),current,s.summary));
-  } else if (s.id === 'xray') {
-    const dir = path.posix.dirname(current);
-    const read = file => fs.readFileSync(path.join(root,'docs/xray',file),'utf8');
-    const records = JSON.parse(read('records.json'));
-    const prompts = {
-      prompt: `Use the xray skill to examine this story. What changed? Who could benefit from the event, and who could benefit just from people believing the headline? Compare my explanation with the strongest alternative. What evidence would help tell them apart? Link to the sources you used and tell me what you couldn’t check.
-
-Article and date:
-My explanation or question:`,
-      pair: 'Use multi-provider-research to trace the February 2024 Gmail shutdown screenshot. Look for early public posts, an account from whoever made it and the original Google Analytics email, if it exists. Link to what you find. Flag reports that repeat the same source.\n\nThen use xray to answer two questions separately. What evidence tells us how the image was made? What evidence, if any, connects a rival email service to its spread? Tell me what you couldn’t verify.',
-      quick: 'Use the xray skill for a quick take. Use only the text below. In under 200 words, explain what it establishes, what it suggests and what you’d need to check elsewhere.\n\nArticle and date:',
-      placed: 'Use the xray skill to assess whether someone arranged this coverage. Check the factual claim separately. Could the articles be reporting the same announcement or reprinting one story? Show me the evidence for each conclusion.\n\nArticles and dates:',
-      predict: 'Use the xray skill in predict mode. What would I expect to see if this explanation is right? Give me a date to check back, an observable outcome and something that would weaken the explanation. If the evidence is too thin, tell me why.\n\nStory, date and explanation:'
-    };
-    const md = text=>render(text,'skills/xray/README.md',current).html;
-    const bodyText = read('story.html')
-      .replace(/<a([^>]*) data-src="(\d)">(.*?)<\/a>/g, (_,attrs,n,label)=>extLink(records.links[n],label,attrs?'cite':''))
-      .replace(/{{(\w+)}}/g,(_,k)=>{
-        if (prompts[k]) return md('```text\n'+prompts[k]+'\n```');
-        const r=records[k];
-        return `<div class="record"><small>Our request with Xray</small><p class="request">${esc(r.request)}</p><small>Full recorded reply</small>${md(r.reply)}</div>`;
-      });
-    write(dir+'/message.png',fs.readFileSync(path.join(root,'docs/xray/message.png')));
-    write(dir+'/xray.css',read('xray.css'));
-    write(dir+'/xray.js',read('xray.js'));
-    write(current,shell(s.name,bodyText,current,'Read a story with Xray. Check the claim, the explanation and the evidence for who helped it spread.'));
   } else if (s.id === 'agents-md-author') {
     const dir = path.posix.dirname(current);
     for (const asset of ['author.css','author.js']) write(dir+'/'+asset,fs.readFileSync(path.join(root,'site',asset)));
@@ -733,16 +691,6 @@ My explanation or question:`,
     <h1>${esc(s.intro)}</h1></header>${story}
     <footer><a href="../../install.html">Installation options</a> · <a href="${releaseBase}/agents-md-author.zip">Latest published ZIP ↓</a></footer>
     </article><script src="author.js" defer></script>`,current,s.intro));
-  } else if (s.id === 'cold-eyes-audit') {
-    const dir = path.posix.dirname(current);
-    const story = rendered.html.replace('<!-- reader-note -->',
-      '<label class="ce-note"><span>Your question, if you’d like to jot it down</span><textarea rows="2" autocomplete="off" spellcheck="false" placeholder="Lee, …"></textarea><span>For your eyes only. This page doesn’t send or save your note.</span></label>');
-    write(dir+'/audit.css',fs.readFileSync(path.join(root,'site/audit.css')));
-    const guide = `<link rel="stylesheet" href="audit.css"><article class="ce">
-    <header><small>Cold-Eyes Audit &nbsp; / &nbsp; Review your writing</small>
-    <h1>${esc(s.intro)}</h1></header>${story}
-    <footer><a href="../../install.html">How to install the skill</a> · <a href="${releaseBase}/cold-eyes-audit.zip">Download Cold-Eyes Audit (ZIP) ↓</a></footer></article>`;
-    write(current,shell(s.name,guide,current,s.intro));
   } else if (s.id === 'minto') {
     const dir = path.posix.dirname(current);
     const read = file => fs.readFileSync(path.join(root, 'docs/minto',file),'utf8');
