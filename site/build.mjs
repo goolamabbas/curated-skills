@@ -321,7 +321,8 @@ function shell(
   ${current === 'index.html' ? '<link rel="stylesheet" href="home.css">' : ''}
   <script src="${lesson ? 'lesson.js' : asset('app.js')}" defer></script>
   ${current === 'index.html' || current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-guide.css')}">` : ''}
-  ${current === introductionPage ? `<script src="${asset('decision-guide.js')}" defer></script>` : ''}
+  ${current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-inbox.css')}">
+  <script src="${asset('decision-guide.js')}" defer></script>` : ''}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -382,13 +383,6 @@ function renderSkillCard(s, current = 'index.html') {
       <a href="${href}">Read guide &amp; examples <span aria-hidden="true">→</span></a>
     </div>
   </article>`;
-}
-
-function decisionCards(current) {
-  const cards = details
-    .filter(s => ['pplx-decision', 'gemini-decision'].includes(s.id))
-    .map(s => renderSkillCard(s, current));
-  return `<div class="cards cards-2">${cards.join('\n')}</div>`;
 }
 
 const zipDownloads = details
@@ -724,16 +718,14 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
   const current = pageFor(source);
   const title = text.match(/^# (.+)$/m)?.[1] || source;
-  // The event exercise uses native controls and paired panels written in HTML.
+  // Preserve the inbox controls and paired panels as authored.
   if (source === introductionSource) {
-    const guide = text.slice(text.indexOf('\n')).trim()
-      .replace('<!-- search-rooms -->', () => extLink(searchRooms, 'Separate Intelligence &amp; Search'))
-      .replace('<!-- specialist-cards -->', () => decisionCards(current));
+    const guide = text.slice(text.indexOf('\n')).trim();
     write(current, shell(title, `<article class="dm-read">
-      <a class="dm-back" href="../index.html#skills-decisions">← Decision models and specialist guides</a>
+      <a class="dm-back" href="../index.html">← Curated Skills</a>
       <h1 id="understanding-decision-models">${esc(title)}</h1>
       ${guide}</article>`, current,
-      'Try a decision about a local event, compare five models and estimate the cost of checking listings again overnight.'));
+      'Has the bank missed its delivery date? Compare five decision models, then see how a change in criteria affects a list of 3,080 customer messages.'));
     continue;
   }
   const html = render(text, source, current).html;
@@ -777,7 +769,7 @@ write(
   )
 );
 
-for (const name of ['decision-guide.css', 'decision-guide.js']) {
+for (const name of ['decision-guide.css', 'decision-guide.js', 'decision-inbox.css']) {
   write(name, fs.readFileSync(path.join(root, 'site', name), 'utf8'));
 }
 
