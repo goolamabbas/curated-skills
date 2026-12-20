@@ -242,7 +242,7 @@ For developers, see the [request and response for a search that combines extract
 
 ## Choosing across all four decision surfaces
 
-If you already have the evidence, [Understanding Decision Models](../understanding-decision-models/guide.md) shows how five models handled a change to an event listing.
+If you already have the evidence, [Understanding Decision Models](../understanding-decision-models/guide.md) shows how five models used a conversation to decide whether a bank missed a delivery date.
 
 If you're comparing web search with judgments about documents, images, audio or video you already have, see [Perplexity, TypeSafe/Jev, Gemini and Exa compared](../pplx-decision/model-comparison.md). For a broader introduction to search, see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/).
 

@@ -67,9 +67,9 @@ ${skill('minto','Compare the two emails')}</div>${letter}</div></section>`
   <div>
   <small>Decision models</small>
   <h2>Understanding Decision Models</h2>
-<p>Your events app helps people find talks they can watch from home. The organiser has just changed the announcement. Does the conference still belong on the list?</p>
+<p>A customer is waiting for a replacement card. What would you need to know before deciding whether the bank is late?</p>
 <a class="dm-go" href="understanding-decision-models/index.html">Compare your answer with five models →</a></div>
-<a class="dm-ticket" href="understanding-decision-models/index.html"><span class="dm-tag">Your listing</span><span class="dm-quote">“You can join online.”</span><span class="dm-rule"></span><span class="dm-tag">The organiser’s update</span><span class="update">“Register online for the conference. A link to your booking will arrive by email.”</span><strong>Keep the claim, change it or find out more?</strong></a></div>
+<a class="dm-ticket" href="understanding-decision-models/index.html"><span class="dm-tag">Monday · Your bank</span><span class="update">“Your replacement card should arrive by Friday.”</span><span class="dm-rule"></span><span class="dm-tag">Thursday · Customer</span><span class="dm-quote">“It still hasn’t arrived.”</span><strong>Has the bank missed its delivery date?</strong></a></div>
 ${specialists}</section>`
   return `<div class="collection">${lead}${writing}${family}${search}${craft}${end}</div>`
 }
