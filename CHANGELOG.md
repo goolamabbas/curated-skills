@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.0
+
+- Minto is now the only featured skill and download. Its package is unchanged. AGENTS.md Author has been retired from the public collection. Its former guide address explains the change.
+
 ## v0.13.0
 
 - Removed the Perplexity and Gemini decision skills from the collection and downloads. The decision guides, technical references and examples remain at their existing web addresses. Minto and AGENTS.md Author are unchanged.

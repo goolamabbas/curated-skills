@@ -1,6 +1,6 @@
 # Site development
 
-The educational site is a static reading layer over the collection. Skill guides and copyable prompts normally come from `skills/*/README.md`. The standalone Perplexity and Gemini lessons use `docs/pplx-decision/notice.html` and `docs/gemini-decision/lesson.html`. Their guide.md files direct repository readers to the published lessons. `build.mjs` contains the homepage presentation and skill catalogue labels. `style.css` and `app.js` supply layout and interactions.
+The educational site is a static reading layer over the collection. Skill guides and copyable prompts normally come from `skills/*/README.md`. The standalone Perplexity and Gemini lessons use `docs/pplx-decision/notice.html` and `docs/gemini-decision/lesson.html`. Their guide.md files direct repository readers to the published lessons. `home.mjs` contains the homepage copy. `build.mjs` contains the skill catalogue labels. `style.css` and `app.js` supply layout and interactions.
 
 From this directory, install the pinned build dependency with `npm ci --ignore-scripts`, then run `npm run build && npm run check`. Output goes to `../_site/`, which is not tracked. From the repository root, preview with `python3 -m http.server 8873 --bind 127.0.0.1 --directory _site` and open `http://127.0.0.1:8873/`.
 
@@ -29,7 +29,7 @@ The Gemini video lesson uses the shared shell with dedicated content, CSS and Ja
 
 The Minto guide uses docs/minto/email.html and email.css. The before and after emails still come from skills/minto/README.md.
 
-The homepage directory and editorial copy live in `site/home.mjs` and `site/home.css`. The shared navigation, Search panel, and separate `install.html` page are assembled by `site/build.mjs`. Keep installation guidance in sync with `install.md`.
+The homepage directory and editorial copy live in `site/home.mjs` and `site/home.css`. The shared navigation and separate `install.html` page are assembled by `site/build.mjs`. Keep installation guidance in sync with `install.md`.
 
 
 Keep one current reader guide per skill. Preserve previous versions in Git. Never link to an archived guide from the site. For Minto, Gemini and Perplexity, the old `earlier.html` URLs only redirect to the current guide. Perplexity uses `docs/pplx-decision/notice.html` with its own CSS and JavaScript.
