@@ -31,8 +31,8 @@ user's stack, chosen model, provider restrictions and scope.
   propose a bounded comparison before drawing conclusions. Follow the
   [evaluation checklist](references/multimodal-and-evaluation.md).
 - Retrieve missing facts through permitted
-  sources. Gemini Decisions evaluates the supplied input. For filtered web
-  search with integrated judgments, see `exa-decision` when available.
+  sources. Gemini Decisions evaluates the supplied input. For judgments over live search results,
+  use a permitted search provider that supports them.
 
 ## Design the judgment
 

@@ -24,17 +24,16 @@ For people who want their coding assistant to understand how a project works.
 
 ## Decision models
 
-Which judgments in your app could you express as a fixed set of choices? Three sibling playbooks for yes/no, choice, and rubric judgments across supplied text, native media, and live filtered web search.
+Which judgments in your app could you express as a fixed set of choices? Two playbooks cover decisions about text, images, audio, video and PDFs.
 
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **Perplexity Decisions** | Compare all four decision-model surfaces and build apps using Perplexity's Decisions API (`noul`, `choice`, `score`, `locate`). | [Use Perplexity Decisions](docs/pplx-decision/guide.md) | [`pplx-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/pplx-decision.zip) |
 | **Gemini Decisions** | Check spoken claims against slides and test Gemini Decision 2 on text, images, audio, video and PDFs. | [Use Gemini Decisions](docs/gemini-decision/guide.md) | [`gemini-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/gemini-decision.zip) |
-| **Exa Decisions** | Compare options against the same requirements, check supporting passages and decide what needs review. Includes examples for chat and code. | [Use Exa Decisions](docs/exa-decision/guide.md) | [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) |
 
 ## Installation
 
-Skills are plain-text playbooks. They install no runtime packages and require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions, Gemini Decisions, or Exa Decisions from code you build still uses your own API key).
+Skills are plain-text playbooks. They install no runtime packages and require no extra accounts or API keys to install (calling external APIs such as Perplexity Decisions or Gemini Decisions from code you build still uses your own API key).
 
 ### Option 1: Point-and-click ZIP upload (Claude Web, Desktop, or Cowork)
 
@@ -53,7 +52,7 @@ Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Ant
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-Swap `minto` for `agents-md-author`, `pplx-decision`, `gemini-decision`, `exa-decision`, or `all skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
+Swap `minto` for `agents-md-author`, `pplx-decision`, `gemini-decision`, or `all skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
 
 ### Manual folder copy & CLI shortcuts
 

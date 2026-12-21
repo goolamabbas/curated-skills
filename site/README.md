@@ -1,6 +1,6 @@
 # Site development
 
-The educational site is a static reading layer over the collection. Skill guides and copyable prompts normally come from `skills/*/README.md`. The three decision-model skills (`pplx-decision`, `gemini-decision`, and `exa-decision`) instead use standalone long-form guides under `docs/*/guide.md`, selected via `guideSource` in `build.mjs`; their skill `README.md` files are concise package overviews. These guide files remain the maintained content sources for introductions and prompt examples. `build.mjs` contains the homepage presentation and skill catalogue labels. `style.css` and `app.js` supply layout and interactions.
+The educational site is a static reading layer over the collection. Skill guides and copyable prompts normally come from `skills/*/README.md`. The two decision-model skills (`pplx-decision` and `gemini-decision`) instead use standalone long-form guides under `docs/*/guide.md`, selected via `guideSource` in `build.mjs`; their skill `README.md` files are concise package overviews. These guide files remain the maintained content sources for introductions and prompt examples. `build.mjs` contains the homepage presentation and skill catalogue labels. `style.css` and `app.js` supply layout and interactions.
 
 From this directory, install the pinned build dependency with `npm ci --ignore-scripts`, then run `npm run build && npm run check`. Output goes to `../_site/`, which is not tracked. From the repository root, preview with `python3 -m http.server 8873 --bind 127.0.0.1 --directory _site` and open `http://127.0.0.1:8873/`.
 
@@ -17,7 +17,7 @@ The build appends scoped Perplexity and Gemini styles and scripts to the common 
 The long-form decision-model reader pages live under `docs/`:
 - `docs/pplx-decision/guide.md`, `docs/pplx-decision/model-comparison.md`, and `docs/pplx-decision/worked-example.md`
 - `docs/gemini-decision/guide.md`
-- `docs/exa-decision/guide.md`
+- `docs/exa-decision/guide.md` and its references are standalone documentation. Preserve their historical URLs independently of the skill catalogue.
 
 They are excluded from the installable skill folders. The `documentationPages` map in `build.mjs` preserves their public paths under `skills/*/index.html` (plus `skills/pplx-decision/model-comparison.html` and `worked-example.html`). Each skill guide is rendered once through the skill-guide template; the supporting-page loop skips those sources. Preserve existing section anchors and copyable prompts when changing source locations.
 

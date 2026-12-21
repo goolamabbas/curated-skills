@@ -152,7 +152,7 @@ Three tickets demonstrate the mechanics; they cannot validate production thresho
 
 ## Which model should you try first?
 
-**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#cost)). Compare **TypeSafe/Jev** for independent parallel evaluation or `Box` image detection, [**Gemini Decision 2**](../gemini-decision/guide.md) for new integrations when tickets include audio, video, or PDF attachments, or [**Exa Decisions**](../exa-decision/guide.md) when decisions require live filtered web search.
+**Start with Standard (`pplx-decider-v1.3`)** with all three related questions in one request. Test **Flash (`pplx-decider-flash-v1.3`)** next on the same held-out set to verify whether it hits your quality target at lower cost ([cost illustration](guide.md#cost)). Compare **TypeSafe/Jev** for independent parallel evaluation or `Box` image detection, [**Gemini Decision 2**](../gemini-decision/guide.md) for new integrations when tickets include audio, video, or PDF attachments, or **Exa Decisions** when decisions require live filtered web search.
 
 For optional source-text highlighting, see [the locate example](guide.md#proof) (uses a separate string `state` because `locate` does not accept this walkthrough’s object `state`).
 

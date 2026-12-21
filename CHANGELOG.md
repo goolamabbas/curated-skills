@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.0
+
+- Retired the standalone Exa Decisions skill from installation and release downloads. Its tutorial, developer references and recorded examples remain available. Updated the Search link and removed retired skill recommendations from Gemini and Perplexity.
+
 ## v0.11.0
 
 - Retired Xray and Cold-Eyes Audit from the directory and current downloads. Earlier versions remain in Git. Old guide links lead to retirement notices.

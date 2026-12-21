@@ -38,7 +38,8 @@
 .slip,.specialists img{width:100%;height:165px;margin:auto 0 20px;border-radius:8px;object-fit:cover;object-position:50% 62%}
 .slip{display:grid;align-content:center;background:#f5eddb;padding:22px;font:25px/1.2 Georgia}
 .slip small{margin-bottom:10px}
-.collection .search-feature{margin:60px 0}
+.collection .search-feature{margin:60px 0;display:block}
+.collection .search-feature>div{max-width:68ch}
 .endcap{gap:7%;padding:44px 0;border-top:1px solid #bccbbb}
 .collection .endcap h2{font-size:34px}
 @media(max-width:940px){
