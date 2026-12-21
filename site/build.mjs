@@ -11,7 +11,7 @@ const releaseBase = `${repo}/releases/latest/download`;
 const rawInstallUrl = 'https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md';
 const siteUrl = 'https://goolamabbas.github.io/curated-skills/';
 
-const searchGuide = 'https://goolamabbas.github.io/separate-intelligence-and-search/';
+
 
 const esc = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,16 +29,6 @@ const skills = [
     summary:
       'Turns a rambling email, memo, or pitch into a top-down argument with the decision up front, grouped proof underneath, and missing assumptions flagged.',
     sampleAsk: 'Use the minto skill to tighten this proposal',
-  },
-  {
-    id: 'agents-md-author',
-    group: 'craft',
-    name: 'AGENTS.md Author',
-    category: 'Agent instructions',
-    hook: 'Keep the rules agents actually follow.',
-    summary:
-      'Try changing a homepage card and see what a fresh assistant can learn from a single project instruction.',
-    sampleAsk: 'Use the agents-md-author skill to audit AGENTS.md',
   },
 ];
 
@@ -279,7 +269,7 @@ function shell(
   title,
   body,
   current = 'index.html',
-  description = 'Free, open-source AI skill playbooks for sharper writing and clearer project instructions.'
+  description = 'Write a clearer proposal with the Minto Pyramid Principle.'
 ) {
   const lesson = current === 'skills/gemini-decision/index.html';
   const home = relLink(current, 'index.html');
@@ -303,7 +293,7 @@ function shell(
   <meta property="og:image" content="${siteUrl}og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Curated Skills: open-source AI skills for writing, web search and building with AI">
+  <meta property="og:image:alt" content="Curated Skills: Writing with Minto">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -322,7 +312,7 @@ function shell(
     <header class="header">
       <a class="brand" href="${home}"><span class="mark" aria-hidden="true">c.</span>Curated Skills</a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="${home}#skills">Guides</a>
+        <a href="${asset('skills/minto/index.html')}">Minto</a>
         <a href="${home}#about">About</a>
         <a href="${asset('install.html')}">Install</a>
       </nav>
@@ -396,20 +386,13 @@ const cmdCliBlock = render(
   'index.html'
 ).html;
 
-const searchSection = `<section id="skills-search" class="dm-feature search-feature" aria-labelledby="search-title">
-   <div><span class="dm-tag">Searching the web</span>
-   <h3 id="search-title"><a href="${searchGuide}" target="_blank" rel="noopener noreferrer">Separate Intelligence and Search</a></h3>
-   <p>Keep the AI assistant you already use. See how changing its search engine changes what it finds and what it can check for you.</p>
-
-   ${extLink(searchGuide,'Read the Search guide','dm-go')}</div>
- </section>`;
 const installBody = `
 <section class="section" id="installation">
   <span id="install"></span>
   <div class="section-head">
-    <p class="eyebrow">All skills and downloads</p>
-    <h1>Install a skill</h1>
-    <p>Skills are plain-text playbooks. They install no software and require no extra account or API key to install (calling external APIs from code you build still uses your own API key).</p>
+    <p class="eyebrow">Curated Skills</p>
+    <h1>Install Minto</h1>
+    <p>Minto is a set of plain-text instructions for your AI assistant. You can read the guide before installing it.</p>
   </div>
 
   <div class="install-grid">
@@ -419,7 +402,7 @@ const installBody = `
       <p class="install-note">Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability), or any app that accepts single-skill ZIP uploads.</p>
       <ol>
         <li>In Claude, make sure <strong>Settings → Capabilities → Create and edit files</strong> (or organization settings on Team/Enterprise plans) is turned on.</li>
-        <li>Download the verified <code>.zip</code> for the skill you want below. Leave it zipped.</li>
+        <li>Download the verified <code>.zip</code> for Minto below. Leave it zipped.</li>
         <li>Open <strong>Customize → Skills</strong>, click <strong>+</strong> → <strong>+ Create skill</strong> → <strong>Upload a skill</strong>, and pick the <code>.zip</code>.</li>
         <li>Start a chat and ask in plain English. Uploaded skills also work in Cowork and sync to Claude Code for claude.ai-signed-in sessions.</li>
       </ol>
@@ -434,8 +417,7 @@ const installBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>agents-md-author</code>, or <code>all skills</code>.</p>
-      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
+      <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto so they stay available whenever you switch folders. Omit it if you only want Minto inside one project.</p>
     </div>
   </div>
 
@@ -513,6 +495,7 @@ const installBody = `
 write('home.css', fs.readFileSync(path.join(root, 'site/home.css'), 'utf8'));
 // Preserve inbound bookmarks without listing the retired skill as a current download.
 const retired = [
+  ['agents-md-author', 'AGENTS.md Author', []],
   ['github-pages-guide', 'GitHub Pages Guide', ['references/implementation.html', 'references/project-lessons.html']],
   ['xray', 'Xray', ['earlier.html', 'references/strategic-analysis.html']],
   ['cold-eyes-audit', 'Cold-Eyes Audit', ['references/developer-and-skills.html']],
@@ -530,9 +513,9 @@ for (const [id, name, extra] of retired) {
   }
 }
 
-write('index.html', shell('Curated Skills · What else could you do with AI?', homepage(searchSection),
-  'index.html', 'Explore writing, web search and building with AI through worked examples and reusable skills.'));
-write('install.html', shell('Install a skill', installBody, 'install.html'));
+write('index.html', shell('Curated Skills · Writing with Minto', homepage(),
+  'index.html', 'Compare two versions of a proposal and see how Minto puts the recommendation first.'));
+write('install.html', shell('Install Minto', installBody, 'install.html'));
 
 function writeEarlierRedirect(dir, name) {
   write(dir + '/earlier.html', `<!doctype html>
@@ -554,11 +537,7 @@ for (const s of details) {
   const rendered = render(body, s.rel, current);
 
   // Preserve previously shared section anchors across all guides.
-  const aliases =
-    s.id === 'agents-md-author' ? {
-      'try-it-on-your-project':['install-and-invoke','try-it','copyable-examples','audit-before-editing','apply-a-focused-cleanup','draft-guidance-from-project-evidence','sort-lessons-into-named-destinations','what-belongs-where','what-a-cleanup-looks-like-illustrative'],
-      'did-your-instructions-make-a-difference':['did-the-next-assistant-get-the-message','how-to-get-a-better-result','what-to-expect']
-    } : {
+  const aliases = {
           'copyable-examples': ['try-it'],
           'install-this-skill': ['install-and-invoke'],
         };
@@ -602,19 +581,7 @@ ${header}
 </div>`;
 
   if (s.id === 'minto') writeEarlierRedirect(path.posix.dirname(current), s.name);
-  if (s.id === 'agents-md-author') {
-    const dir = path.posix.dirname(current);
-    for (const asset of ['author.css','author.js']) write(dir+'/'+asset,fs.readFileSync(path.join(root,'site',asset)));
-    const story = rendered.html.replace('<summary>About this skill', '<summary id="origin">About this skill').replace('<p><a href="SKILL.html">', '<p id="license"><a href="SKILL.html">').replace('<!-- file-choice -->', `<div class="aa-controls" hidden>
-      <p>Choose a file to see both descriptions after a simulated rebuild.</p>
-      <div class="aa-buttons"><button type="button" aria-pressed="false">site/build.mjs</button><button type="button" aria-pressed="false">site/home.mjs</button></div>
-      <div role="status" aria-atomic="true" hidden><strong></strong><small>Homepage card</small><p></p><small>Catalogue entry</small><p></p></div></div>`);
-    write(current,shell(s.name,`<link rel="stylesheet" href="author.css"><article class="aa">
-    <header><small>AGENTS.md Author &nbsp; / &nbsp; Project instructions</small>
-    <h1>${esc(s.intro)}</h1></header>${story}
-    <footer><a href="../../install.html">Installation options</a> · <a href="${releaseBase}/agents-md-author.zip">Latest published ZIP ↓</a></footer>
-    </article><script src="author.js" defer></script>`,current,s.intro));
-  } else if (s.id === 'minto') {
+  if (s.id === 'minto') {
     const dir = path.posix.dirname(current);
     const read = file => fs.readFileSync(path.join(root, 'docs/minto',file),'utf8');
     write(dir+'/email.css',read('email.css'));

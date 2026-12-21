@@ -1,10 +1,6 @@
 # Curated Skills
 
-Practical AI skill playbooks selected, adapted, and maintained by Yusuf Goolamabbas.
-
-Most "prompt libraries" break the moment you need them — you copy a 300-word prompt out of a notes app, forget the one guardrail that keeps AI from inventing numbers, and lose everything when you switch apps. An Agent Skill is a small folder of plain-text instructions — no executable code, no tracking, no extra account — that loads once and travels across every AI app you use. Every skill stands on its own; install only the ones you want.
-
-Browse the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for before-and-after examples, guided walkthroughs, and step-by-step setup, or follow new playbooks and workflow notes on [Substack](https://goolamabbas.substack.com/).
+Explore the [Curated Skills website](https://goolamabbas.github.io/curated-skills/) for a worked example of the Minto Pyramid Principle and step-by-step setup, or follow new playbooks and workflow notes on [Substack](https://goolamabbas.substack.com/).
 
 ## Writing and thinking
 
@@ -13,14 +9,6 @@ Useful for any founder, analyst, writer, or team member — no coding required.
 | Skill | What it helps you do | Guide | Verified ZIP |
 | --- | --- | --- | --- |
 | **Minto** | Turn a rambling email, memo, or pitch into a clear top-down argument with supporting proof and flagged assumptions. | [Use Minto](skills/minto/README.md) | [`minto.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/minto.zip) |
-
-## Building with AI
-
-For people who want their coding assistant to understand how a project works.
-
-| Skill | What it helps you do | Guide | Verified ZIP |
-| --- | --- | --- | --- |
-| **AGENTS.md Author** | Draft, audit, or prune `AGENTS.md` project rules so coding agents actually follow them. | [Use AGENTS.md Author](skills/agents-md-author/README.md) | [`agents-md-author.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/agents-md-author.zip) |
 
 ## Installation
 
@@ -43,7 +31,7 @@ Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Ant
 Install the minto skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
 ```
 
-Swap `minto` for `agents-md-author`, or `all skills`. Keep `for all my projects` for everyday skills so they follow you across folders; omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
+Keep `for all my projects` to use Minto across folders. Omit it to install only inside the current project. Your assistant downloads the verified release ZIP and checks [`SHA256SUMS`](https://github.com/goolamabbas/curated-skills/releases/latest/download/SHA256SUMS) automatically (same-repo hashes verify download integrity, not independent code signing).
 
 ### Manual folder copy & CLI shortcuts
 

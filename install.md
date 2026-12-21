@@ -5,14 +5,11 @@ Instructions for the AI assistant receiving an installation request for one or m
 Available skills in this repository:
 
 - `minto` — Structure drafts, memos, and proposals around a clear answer and supporting logic.
-- `agents-md-author` — Draft, audit, or prune `AGENTS.md` project instructions.
-
-
 Each skill installs instructions and reference material only. None of these skills install runtime packages, create accounts, store credentials, or run paid API calls.
 
 ## Choose the skill and destination scope
 
-1. Identify which skill(s) the user requested (`minto`, `agents-md-author`, or all skills). If the user did not name a skill, ask which skill they want before downloading.
+1. Only Minto is available. If the request names a different skill, explain that it is unavailable and stop.
 2. Honor the scope requested by the user or project instructions:
    - Treat **"for all my projects"** (or "globally" / "personally") as a personal installation for the **current application** only (do not write into every application on the machine).
    - For project-only installation, use the current application's project skills folder:
