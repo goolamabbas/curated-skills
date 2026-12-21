@@ -11,9 +11,9 @@
 .minor a{margin-left:6px;font-weight:650}
 .directory,.case,.duo,.endcap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .directory a{background:#f3e6d3;color:#59351e;position:relative;text-decoration:none;display:flex;align-items:center;gap:24px;padding:26px 42px 26px 24px;min-height:168px;border-radius:15px;box-shadow:inset 0 0 0 1px #18271d13}
-.directory a:nth-child(2){background:#dfebd9;color:#224a37}
-.directory a:nth-child(3){background:#dce9f2;color:#21435c}
-.directory a:nth-child(4){background:#e9e5ef;color:#493b5a}
+.directory{grid-template-columns:repeat(3,minmax(0,1fr))}
+.directory a:nth-child(2){background:#dce9f2;color:#21435c}
+.directory a:nth-child(3){background:#e9e5ef;color:#493b5a}
 .directory a:hover{box-shadow:inset 0 0 0 2px currentColor}
 .directory svg{flex:none;width:24%}
 .directory b{position:absolute;top:14px;right:18px;font-size:21px}
@@ -78,3 +78,6 @@
 .nav{gap:8px}
 .brand{font-size:15px}
 .collection .dm-feature h2{font-size:31px}}
+
+@media(min-width:901px){.directory a{flex-direction:column;align-items:flex-start;gap:12px;padding:24px}.directory svg{width:84px}.directory strong{font-size:clamp(23px,2.2vw,29px)}}
+@media(max-width:900px){.directory{grid-template-columns:1fr}}

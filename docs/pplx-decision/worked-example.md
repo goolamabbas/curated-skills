@@ -18,7 +18,7 @@ The application may suggest a team or flag a ticket. It never automatically repl
 
 ## Supply the evidence as state
 
-Include the customer's words, product context, and triage policy in `state`, distinguishing reported claims from verified facts. In production, retrieval might add account details or incident status; Perplexity's optional web grounding can fetch public evidence (like a status page), while private account records need an authorised data source ([where evidence comes from](../../skills/pplx-decision/references/web-grounding.md)).
+Include the customer's words, product context, and triage policy in `state`, distinguishing reported claims from verified facts. In production, retrieval might add account details or incident status; Perplexity's optional web grounding can fetch public evidence (like a status page), while private account records need an authorised data source ([where evidence comes from](references/web-grounding.md)).
 
 | Customer message | Expected policy outcome |
 | --- | --- |
@@ -160,6 +160,6 @@ For optional source-text highlighting, see [the locate example](guide.md#proof) 
 
 Start with a small UI or CLI that accepts a message, displays suggested ownership and urgency, and explains the application's review decision. Test action rules and error paths offline with saved fixtures first, then run live smoke checks and evaluate on a labelled set within an agreed budget.
 
-[Plan an evaluation](../../skills/pplx-decision/references/evaluation.md).
+[Plan an evaluation](references/evaluation.md).
 
 [Back to the guide](guide.md) · [Choose between Perplexity, TypeSafe/Jev, Gemini, and Exa](model-comparison.md)

@@ -1,7 +1,7 @@
 # Implement Perplexity Decisions
 
 Start from [api-snapshot.md](api-snapshot.md) and fetch live Perplexity docs
-when pricing, limits, or models newer than v1.3 matter (see `SKILL.md`).
+when pricing, limits, or models newer than v1.3 matter.
 
 ## Connect to the API
 
