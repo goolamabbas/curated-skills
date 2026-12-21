@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
-import { enhance as enhanceGemini } from './gemini-decision.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
@@ -41,25 +40,21 @@ const skills = [
       'Try changing a homepage card and see what a fresh assistant can learn from a single project instruction.',
     sampleAsk: 'Use the agents-md-author skill to audit AGENTS.md',
   },
+];
+
+// Standalone lessons keep their published addresses without registering a skill.
+const lessons = [
   {
     id: 'pplx-decision',
-    group: 'decisions',
     guideSource: 'docs/pplx-decision/guide.md',
     name: 'Perplexity Decisions',
-    category: 'Text · Personalised alerts',
-    hook: 'Will your newsletter still go out?',
     summary: 'Change one sentence in a service announcement. See who needs a warning and how one request can serve many readers.',
-    sampleAsk: 'Use the pplx-decision skill to check which customers need an alert about a service change.',
   },
   {
     id: 'gemini-decision',
-    group: 'decisions',
     guideSource: 'docs/gemini-decision/guide.md',
     name: 'Gemini Decisions',
-    category: 'Video and sound',
-    hook: 'Did the demonstration follow the spoken instruction?',
     summary: 'Watch five seconds of video. Then change the soundtrack and see whether two models change their answers about what they saw.',
-    sampleAsk: 'Use the gemini-decision skill to check a spoken instruction against a picture.',
   },
 ];
 
@@ -77,6 +72,9 @@ const introductionSource = 'docs/understanding-decision-models/guide.md';
 const introductionPage = 'understanding-decision-models/index.html';
 const documentationPages = new Map([
   [introductionSource, introductionPage],
+  ...lessons.flatMap(({id}) => list(path.join(root, 'docs', id, 'references'))
+    .filter(file => file.endsWith('.md'))
+    .map(file => [path.relative(root, file), `skills/${id}/references/${path.basename(file, '.md')}.html`])),
   ['docs/pplx-decision/guide.md', 'skills/pplx-decision/index.html'],
   [comparisonSource, 'skills/pplx-decision/model-comparison.html'],
   [workedExampleSource, 'skills/pplx-decision/worked-example.html'],
@@ -281,7 +279,7 @@ function shell(
   title,
   body,
   current = 'index.html',
-  description = 'Free, open-source AI skill playbooks for sharper writing, cleaner AGENTS.md rules, and decision-model apps.'
+  description = 'Free, open-source AI skill playbooks for sharper writing and clearer project instructions.'
 ) {
   const lesson = current === 'skills/gemini-decision/index.html';
   const home = relLink(current, 'index.html');
@@ -305,7 +303,7 @@ function shell(
   <meta property="og:image" content="${siteUrl}og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Curated Skills: open-source AI skills for writing, decision models, web search and building with AI">
+  <meta property="og:image:alt" content="Curated Skills: open-source AI skills for writing, web search and building with AI">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -436,7 +434,7 @@ const installBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>agents-md-author</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, or <code>all skills</code>.</p>
+      <p>Swap <code>minto</code> for <code>agents-md-author</code>, or <code>all skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
@@ -533,8 +531,20 @@ for (const [id, name, extra] of retired) {
 }
 
 write('index.html', shell('Curated Skills · What else could you do with AI?', homepage(searchSection),
-  'index.html', 'Explore writing, decision models, web search and building with AI through worked examples and reusable skills.'));
+  'index.html', 'Explore writing, web search and building with AI through worked examples and reusable skills.'));
 write('install.html', shell('Install a skill', installBody, 'install.html'));
+
+function writeEarlierRedirect(dir, name) {
+  write(dir + '/earlier.html', `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>${esc(name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${new URL(dir + '/', siteUrl).href}">
+<meta property="og:image" content="${siteUrl}og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0;url=./">
+</head><body><a href="./">Open ${esc(name)}</a></body></html>`);
+}
 
 // Render each skill guide in natural source order (no duplicate prompts or orphaned paragraphs).
 for (const s of details) {
@@ -543,28 +553,18 @@ for (const s of details) {
   body = body.slice(s.intro.length).trim();
   const rendered = render(body, s.rel, current);
 
-  if (s.id === 'gemini-decision') {
-    rendered.html = enhanceGemini(rendered.html);
-  }
-
   // Preserve previously shared section anchors across all guides.
   const aliases =
     s.id === 'agents-md-author' ? {
       'try-it-on-your-project':['install-and-invoke','try-it','copyable-examples','audit-before-editing','apply-a-focused-cleanup','draft-guidance-from-project-evidence','sort-lessons-into-named-destinations','what-belongs-where','what-a-cleanup-looks-like-illustrative'],
       'did-your-instructions-make-a-difference':['did-the-next-assistant-get-the-message','how-to-get-a-better-result','what-to-expect']
-    } : s.id === 'pplx-decision'
-      ? {
-          'choose-a-starting-point': ['try-it', 'copyable-examples', 'what-to-provide', 'what-to-expect'],
-          'perplexity-decisions-and-typesafejev': ['jev-typesafe-and-perplexity-decisions'],
-        }
-      : {
+    } : {
           'copyable-examples': ['try-it'],
           'install-this-skill': ['install-and-invoke'],
         };
 
   for (const [target, ids] of Object.entries(aliases)) {
-    const level = target === 'perplexity-decisions-and-typesafejev' ? 3 : 2;
-    const heading = `<h${level} id="${target}">`;
+    const heading = `<h2 id="${target}">`;
     if (!rendered.html.includes(heading)) {
       throw new Error(`Missing alias target #${target} in ${s.rel}`);
     }
@@ -572,34 +572,13 @@ for (const s of details) {
   }
 
   const tocLinks = rendered.toc.map((x) => `<a href="#${x.id}">${x.label}</a>`).join('');
-  const decisionGuide = s.group === 'decisions';
-  const builderTarget = {
-    'gemini-decision': 'where-would-it-fit-in-your-app',
-    'pplx-decision': 'choose-a-starting-point',
-  }[s.id];
-  const codeTarget = {
-    'pplx-decision': 'build-a-reminder-you-can-inspect',
-    'gemini-decision': 'how-does-a-judgment-reach-the-editor',
-  }[s.id];
-  const codeLink = codeTarget ? `<a href="#${codeTarget}">See the code ↓</a>` : '';
-  const heroActions = decisionGuide
-    ? `${codeLink}<a href="#${builderTarget}">${s.id === 'pplx-decision' ? 'Choose a prompt' : 'Build a workflow'} ↓</a>
-       <a href="#install-this-skill">Install ↓</a>`
-    : `<a class="button" href="#try-it">Copy a prompt <span aria-hidden="true">↓</span></a>
+  const heroActions = `<a class="button" href="#try-it">Copy a prompt <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="#install-this-skill">Install this skill <span aria-hidden="true">↓</span></a>
          <a class="text-link" href="${releaseBase}/${s.id}.zip">Download ${s.id}.zip <span aria-hidden="true">↓</span></a>`;
 
   const introHtml = inlineMd.parseInline(s.intro);
   const introPlain = stripTags(introHtml);
-  const decisionBreadcrumb = `<a href="../../index.html#skills-decisions">← Decision guides</a> / <a href="${relLink(current, introductionPage)}">Understanding Decision Models</a>`;
-  const header = decisionGuide
-    ? `<div class="breadcrumb">${decisionBreadcrumb}</div>
-       <header class="decision-hero ${s.id}">
-         <h1>${esc(s.name)}</h1>
-         <div class="decision-links">${heroActions}</div>
-         <p>${introHtml}</p>
-       </header>`
-    : `<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
+  const header = `<div class="breadcrumb"><a href="../../index.html#skills">← All skills</a> / ${esc(s.name)}</div>
        <header class="guide-hero">
          <p class="eyebrow">${esc(s.category)}</p>
          <h1>${esc(s.name)}</h1>
@@ -613,7 +592,7 @@ ${header}
     <p>In this guide</p>
     ${tocLinks}
   </aside>
-  <article class="article${s.id === 'pplx-decision' ? ' beginner-guide' : ''}">
+  <article class="article">
     <details class="mobile-contents">
       <summary>In this guide</summary>
       ${tocLinks}
@@ -622,45 +601,8 @@ ${header}
   </article>
 </div>`;
 
-  // Keep former URLs usable without publishing a second reader guide.
-  if (['gemini-decision', 'pplx-decision', 'minto'].includes(s.id)) {
-    const dir = path.posix.dirname(current);
-    write(dir + '/earlier.html', `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>${esc(s.name)}</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${new URL(dir + '/', siteUrl).href}">
-<meta property="og:image" content="${siteUrl}og-card.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0;url=./">
-</head><body><a href="./">Open ${esc(s.name)}</a></body></html>`);
-  }
-  if (s.id === 'gemini-decision') {
-    const dir = path.posix.dirname(current);
-    const source = path.join(root, 'docs/gemini-decision');
-    const read = file => fs.readFileSync(path.join(source, file));
-    const recorded = JSON.parse(read('lesson/narrated.json'));
-    const questions = JSON.parse(read('lesson/questions.json'));
-    const request = {
-      model: 'gemini-decision-2',
-      input: [{ type: 'video', mime_type: 'video/mp4', resolution: 'low',
-        data: read('lesson/overlap.mp4').toString('base64') }],
-      questions,
-    };
-    for (const file of ['still.jpg', 'blue.mp4', 'red.mp4', 'overlap.mp4', 'silent.mp4', 'gemini-mugs.zip', 'narrated.json']) {
-      write(dir + '/lesson/' + file, read('lesson/' + file));
-    }
-    write(dir + '/lesson/request.json', JSON.stringify(request, null, 2));
-    const data = JSON.stringify({ questions, recorded });
-    write(dir + '/lesson.js', 'const lessonData = ' + data + ';\n' + read('lesson.js'));
-    write(dir + '/lesson.css', read('lesson.css'));
-    write(current, shell(s.name, read('lesson.html').toString(), current, s.summary));
-  } else if (s.id === 'pplx-decision') {
-    const dir = path.posix.dirname(current);
-    const read = file => fs.readFileSync(path.join(root, 'docs/pplx-decision',file));
-    for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
-    write(current,shell(s.name,read('notice.html').toString(),current,s.summary));
-  } else if (s.id === 'agents-md-author') {
+  if (s.id === 'minto') writeEarlierRedirect(path.posix.dirname(current), s.name);
+  if (s.id === 'agents-md-author') {
     const dir = path.posix.dirname(current);
     for (const asset of ['author.css','author.js']) write(dir+'/'+asset,fs.readFileSync(path.join(root,'site',asset)));
     const story = rendered.html.replace('<summary>About this skill', '<summary id="origin">About this skill').replace('<p><a href="SKILL.html">', '<p id="license"><a href="SKILL.html">').replace('<!-- file-choice -->', `<div class="aa-controls" hidden>
@@ -699,9 +641,41 @@ My draft:`))
   }
 }
 
+for (const s of lessons) {
+  const current = pageFor(s.guideSource);
+  const dir = path.posix.dirname(current);
+  writeEarlierRedirect(dir, s.name);
+  if (s.id === 'gemini-decision') {
+    const source = path.join(root, 'docs/gemini-decision');
+    const read = file => fs.readFileSync(path.join(source, file));
+    const recorded = JSON.parse(read('lesson/narrated.json'));
+    const questions = JSON.parse(read('lesson/questions.json'));
+    const request = {
+      model: 'gemini-decision-2',
+      input: [{ type: 'video', mime_type: 'video/mp4', resolution: 'low',
+        data: read('lesson/overlap.mp4').toString('base64') }],
+      questions,
+    };
+    for (const file of ['still.jpg', 'blue.mp4', 'red.mp4', 'overlap.mp4', 'silent.mp4', 'gemini-mugs.zip', 'narrated.json']) {
+      write(dir + '/lesson/' + file, read('lesson/' + file));
+    }
+    write(dir + '/lesson/request.json', JSON.stringify(request, null, 2));
+    const data = JSON.stringify({ questions, recorded });
+    write(dir + '/lesson.js', 'const lessonData = ' + data + ';\n' + read('lesson.js'));
+    write(dir + '/lesson.css', read('lesson.css'));
+    write(current, shell(s.name, read('lesson.html').toString(), current, s.summary));
+  } else if (s.id === 'pplx-decision') {
+    const read = file => fs.readFileSync(path.join(root, 'docs/pplx-decision',file));
+    for(const file of ['notice.css','notice.js','newsletter.zip','study.csv']) write(dir+'/'+file,read(file));
+    write(current,shell(s.name,read('notice.html').toString(),current,s.summary));
+  }
+  write(dir + '/LICENSE', fs.readFileSync(path.join(root, 'docs', s.id, 'LICENSE')));
+  write(dir + '/SKILL.html', shell(s.name, `<section class="section"><h1>${esc(s.name)}</h1><p>The standalone skill has been retired.</p><a href="./">Read the guide →</a></section>`, dir + '/SKILL.html').replace('<head>', '<head><meta name="robots" content="noindex">'));
+}
+
 // Render supporting pages, SKILL.html files, reference pages, and Attribution with proper parent breadcrumbs.
 for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTION.md']) {
-  if (source.endsWith('/README.md') || details.some((s) => s.rel === source)) continue;
+  if (source.endsWith('/README.md') || lessons.some(s => s.guideSource === source) || details.some((s) => s.rel === source)) continue;
   const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
   const current = pageFor(source);
   const title = text.match(/^# (.+)$/m)?.[1] || source;
@@ -722,7 +696,7 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
   const exaReference = source.startsWith('docs/exa-decision/references/');
   const readerPage = comparison || example || source === 'docs/exa-decision/guide.md';
   const skillMatch = current.match(/^skills\/([^/]+)\//);
-  const parentSkill = skillMatch ? skillById.get(skillMatch[1]) : undefined;
+  const parentSkill = skillMatch ? skillById.get(skillMatch[1]) || lessons.find(s => s.id === skillMatch[1]) : undefined;
 
   const backPage = exaReference ? pageFor('docs/exa-decision/guide.md') : parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
   const backLabel = exaReference ? 'Exa Decisions guide' : parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';

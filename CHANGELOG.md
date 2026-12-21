@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.0
+
+- Removed the Perplexity and Gemini decision skills from the collection and downloads. The decision guides, technical references and examples remain at their existing web addresses. Minto and AGENTS.md Author are unchanged.
+
 ## v0.12.0
 
 - Retired the standalone Exa Decisions skill from installation and release downloads. Its tutorial, developer references and recorded examples remain available. Updated the Search link and removed retired skill recommendations from Gemini and Perplexity.

@@ -1,6 +1,6 @@
 # Site development
 
-The educational site is a static reading layer over the collection. Skill guides and copyable prompts normally come from `skills/*/README.md`. The two decision-model skills (`pplx-decision` and `gemini-decision`) instead use standalone long-form guides under `docs/*/guide.md`, selected via `guideSource` in `build.mjs`; their skill `README.md` files are concise package overviews. These guide files remain the maintained content sources for introductions and prompt examples. `build.mjs` contains the homepage presentation and skill catalogue labels. `style.css` and `app.js` supply layout and interactions.
+The educational site is a static reading layer over the collection. Skill guides and copyable prompts normally come from `skills/*/README.md`. The standalone Perplexity and Gemini lessons use `docs/pplx-decision/notice.html` and `docs/gemini-decision/lesson.html`. Their guide.md files direct repository readers to the published lessons. `build.mjs` contains the homepage presentation and skill catalogue labels. `style.css` and `app.js` supply layout and interactions.
 
 From this directory, install the pinned build dependency with `npm ci --ignore-scripts`, then run `npm run build && npm run check`. Output goes to `../_site/`, which is not tracked. From the repository root, preview with `python3 -m http.server 8873 --bind 127.0.0.1 --directory _site` and open `http://127.0.0.1:8873/`.
 
@@ -12,16 +12,16 @@ To package per-skill release ZIPs and `SHA256SUMS` into `dist/` (gitignored) bef
 
 The optional introduction at `docs/understanding-decision-models/guide.md` builds to `understanding-decision-models/index.html`. Each specialist guide links back to it. Keep the first paragraph after each skill guide title on its own, as it supplies the header and page description.
 
-The build appends scoped Perplexity and Gemini styles and scripts to the common site files. The Gemini renderer in `gemini-decision.mjs` uses recorded answers from `slides-direct.json`. Preserve the fallback between the Gemini markers for Markdown readers. When testing, try both Perplexity choices and all eight Gemini clips, then check that the answers remain readable with scripts disabled.
+The build appends scoped Perplexity and Gemini styles and scripts to the common site files. Try the three newsletter endings and the mug clips, then check the downloaded examples offline.
 
 The long-form decision-model reader pages live under `docs/`:
 - `docs/pplx-decision/guide.md`, `docs/pplx-decision/model-comparison.md`, and `docs/pplx-decision/worked-example.md`
 - `docs/gemini-decision/guide.md`
 - `docs/exa-decision/guide.md` and its references are standalone documentation. Preserve their historical URLs independently of the skill catalogue.
 
-They are excluded from the installable skill folders. The `documentationPages` map in `build.mjs` preserves their public paths under `skills/*/index.html` (plus `skills/pplx-decision/model-comparison.html` and `worked-example.html`). Each skill guide is rendered once through the skill-guide template; the supporting-page loop skips those sources. Preserve existing section anchors and copyable prompts when changing source locations.
+They are excluded from the installable skill folders. The `documentationPages` map in `build.mjs` preserves their public paths under `skills/*/index.html` (plus `skills/pplx-decision/model-comparison.html` and `worked-example.html`). The two standalone lessons are rendered outside the installation catalogue; the supporting-page loop skips those sources. Preserve existing section anchors and copyable prompts when changing source locations.
 
-Short skill READMEs link to the published documentation so installed copies do not depend on files outside their folder. The site renderer turns links within this site into relative, same-tab navigation. Update repository and documentation cross-links when moving a source; the public URL need not change with its source path.
+The site renderer turns links within this site into relative, same-tab navigation. Update repository and documentation cross-links when moving a source; the public URL need not change with its source path.
 
 Historical experiment records remain in `examples/pplx-question-grouping/`, with the retired narrative in `records/pplx-question-grouping/`. Neither directory is an input to the published site. Preserve those records and their hashes when editing the reader guides. The build clears generated `_site/` before rendering so removed pages and evidence downloads cannot survive a local rebuild. Only explicitly selected documentation, skill files, and site assets are published.
 

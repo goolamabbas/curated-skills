@@ -34,7 +34,7 @@ the intended request shapes.
 Record state preparation, question wording, rubric, grouping, requested
 model, and policy. Change one factor at a time when diagnosing failures.
 
-Follow the shared-state grouping rule in `SKILL.md`: keep the question set
+Keep the question set
 fixed while tuning, test separate requests only when interaction could flip an
 action, and leave headroom below 256K tokens to avoid automatic splitting. On
 upgrades, keep the previous configuration as a baseline and compare held-out

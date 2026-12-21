@@ -6,14 +6,13 @@ Available skills in this repository:
 
 - `minto` — Structure drafts, memos, and proposals around a clear answer and supporting logic.
 - `agents-md-author` — Draft, audit, or prune `AGENTS.md` project instructions.
-- `pplx-decision` — Build, evaluate, or port applications using Perplexity Decisions (`/v1/decisions`).
-- `gemini-decision` — Build and evaluate multimodal decision-model apps using Google's Gemini Decisions API (`gemini-decision-2`).
+
 
 Each skill installs instructions and reference material only. None of these skills install runtime packages, create accounts, store credentials, or run paid API calls.
 
 ## Choose the skill and destination scope
 
-1. Identify which skill(s) the user requested (`minto`, `agents-md-author`, `pplx-decision`, `gemini-decision`, or all skills). If the user did not name a skill, ask which skill they want before downloading.
+1. Identify which skill(s) the user requested (`minto`, `agents-md-author`, or all skills). If the user did not name a skill, ask which skill they want before downloading.
 2. Honor the scope requested by the user or project instructions:
    - Treat **"for all my projects"** (or "globally" / "personally") as a personal installation for the **current application** only (do not write into every application on the machine).
    - For project-only installation, use the current application's project skills folder:

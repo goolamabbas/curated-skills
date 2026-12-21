@@ -19,8 +19,7 @@ independent question evaluation, and its
 [fan-out guide](https://docs.typesafe.ai/patterns/fan-out.md) encourages
 speculative branch questions whose unused results code ignores. On Perplexity
 v1.3, direct question attention is isolated while Perplexity notes questions
-"can still affect one another a little through the shared `state`" (see
-`SKILL.md`). When porting speculative TypeSafe fan-out branches, prune unused
+"can still affect one another a little through the shared `state`". When porting speculative TypeSafe fan-out branches, prune unused
 questions rather than assuming zero interaction, and never rely on question
 ordering to enforce policy—keep enforcement in code.
 

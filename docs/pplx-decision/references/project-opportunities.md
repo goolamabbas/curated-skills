@@ -13,8 +13,8 @@ An investigation does not itself authorize production changes.
 
 ## Establish the evidence
 
-Start from [api-snapshot.md](api-snapshot.md) and check live Perplexity docs per
-`SKILL.md` when pricing, limits, or models newer than v1.3 affect the assessment.
+Start from [api-snapshot.md](api-snapshot.md) and check live Perplexity docs
+when pricing, limits, or models newer than v1.3 affect the assessment.
 
 Inspect enough of the project to understand its purpose, relevant execution
 paths, data, and operating constraints. Follow evidence into additional

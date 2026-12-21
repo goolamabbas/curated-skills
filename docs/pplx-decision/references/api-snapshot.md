@@ -119,7 +119,7 @@ megapixel figure as an estimate and budget from returned `usage.input_tokens`.
 
 ## Grouping, models, and billing
 
-Per `SKILL.md`, both v1.3 models evaluate all questions in a request over shared
+Both v1.3 models evaluate all questions in a request over shared
 state (Perplexity notes questions *"can still affect one another a little through
 the shared `state`"*). State is billed once per request unless total input
 exceeds 256K tokens, in which case the API splits questions into consecutive
