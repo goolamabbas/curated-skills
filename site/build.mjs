@@ -12,7 +12,7 @@ const releaseBase = `${repo}/releases/latest/download`;
 const rawInstallUrl = 'https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md';
 const siteUrl = 'https://goolamabbas.github.io/curated-skills/';
 
-const searchRooms = 'https://goolamabbas.github.io/separate-intelligence-and-search/guide/#what-if-you-have-30-workshop-rooms';
+const searchGuide = 'https://goolamabbas.github.io/separate-intelligence-and-search/';
 
 const esc = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -61,16 +61,6 @@ const skills = [
     summary: 'Watch five seconds of video. Then change the soundtrack and see whether two models change their answers about what they saw.',
     sampleAsk: 'Use the gemini-decision skill to check a spoken instruction against a picture.',
   },
-  {
-    id: 'exa-decision',
-    group: 'decisions',
-    guideSource: 'docs/exa-decision/guide.md',
-    name: 'Exa Decisions',
-    category: 'Search and compare',
-    hook: 'Which venue would you call first?',
-    summary: 'See what a search can tell you about step-free access and why even a 100% score deserves a closer look.',
-    sampleAsk: 'Which venues offer Saturday hire and step-free access? Show me the source for each finding.',
-  },
 ];
 
 const skillById = new Map(skills.map((s) => [s.id, s]));
@@ -91,6 +81,10 @@ const documentationPages = new Map([
   [comparisonSource, 'skills/pplx-decision/model-comparison.html'],
   [workedExampleSource, 'skills/pplx-decision/worked-example.html'],
   ['docs/gemini-decision/guide.md', 'skills/gemini-decision/index.html'],
+  // Keep the standalone tutorial and developer bookmarks independent of downloads.
+  ...['api-and-mcp-snapshot', 'evaluation-and-thresholding'].map(name => [
+    `docs/exa-decision/references/${name}.md`, `skills/exa-decision/references/${name}.html`
+  ]),
   ['docs/exa-decision/guide.md', 'skills/exa-decision/index.html'],
 ]);
 
@@ -388,7 +382,7 @@ function renderSkillCard(s, current = 'index.html') {
 const zipDownloads = details
   .map(
     (s) =>
-      `<a class="zip-pill" href="${releaseBase}/${s.id}.zip"><span>${s.id==='exa-decision'?'Web search skill (ZIP)':esc(s.id)+'.zip'}</span><span aria-hidden="true">↓</span></a>`
+      `<a class="zip-pill" href="${releaseBase}/${s.id}.zip"><span>${esc(s.id)+'.zip'}</span><span aria-hidden="true">↓</span></a>`
   )
   .join('\n');
 
@@ -404,16 +398,12 @@ const cmdCliBlock = render(
   'index.html'
 ).html;
 
-const searchGuide = searchRooms.split('#')[0];
 const searchSection = `<section id="skills-search" class="dm-feature search-feature" aria-labelledby="search-title">
    <div><span class="dm-tag">Searching the web</span>
    <h3 id="search-title"><a href="${searchGuide}" target="_blank" rel="noopener noreferrer">Separate Intelligence and Search</a></h3>
    <p>Keep the AI assistant you already use. See how changing its search engine changes what it finds and what it can check for you.</p>
 
    ${extLink(searchGuide,'Read the Search guide','dm-go')}</div>
-   <a class="dm-ticket" href="${searchRooms}" target="_blank" rel="noopener noreferrer">
-   <span class="dm-quote">What happens when a search engine uses a decision model?</span>
-   <span class="dm-link">Read more ↗</span></a>
  </section>`;
 const installBody = `
 <section class="section" id="installation">
@@ -446,7 +436,7 @@ const installBody = `
       <h3>Any app or agent with local file access</h3>
       <p class="install-note">Works in OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, and any other Agent Skills app. Your assistant downloads the verified release ZIP and checks its SHA-256 hash automatically.</p>
       ${installPromptBlock}
-      <p>Swap <code>minto</code> for <code>agents-md-author</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, <code>exa-decision</code>, or <code>all skills</code>.</p>
+      <p>Swap <code>minto</code> for <code>agents-md-author</code>, <code>pplx-decision</code>, <code>gemini-decision</code>, or <code>all skills</code>.</p>
       <p class="small-note"><strong>Scope tip:</strong> Keep <code>for all my projects</code> for everyday skills like Minto so they stay available whenever you switch folders. Omit it if you only want a builder skill inside one repository.</p>
     </div>
   </div>
@@ -586,7 +576,6 @@ for (const s of details) {
   const builderTarget = {
     'gemini-decision': 'where-would-it-fit-in-your-app',
     'pplx-decision': 'choose-a-starting-point',
-    'exa-decision': 'build-a-workflow',
   }[s.id];
   const codeTarget = {
     'pplx-decision': 'build-a-reminder-you-can-inspect',
@@ -602,9 +591,7 @@ for (const s of details) {
 
   const introHtml = inlineMd.parseInline(s.intro);
   const introPlain = stripTags(introHtml);
-  const decisionBreadcrumb = s.id === 'exa-decision'
-    ? extLink(searchRooms, 'Separate Intelligence &amp; Search · What if you have 30 workshop rooms?')
-    : `<a href="../../index.html#skills-decisions">← Decision guides</a> / <a href="${relLink(current, introductionPage)}">Understanding Decision Models</a>`;
+  const decisionBreadcrumb = `<a href="../../index.html#skills-decisions">← Decision guides</a> / <a href="${relLink(current, introductionPage)}">Understanding Decision Models</a>`;
   const header = decisionGuide
     ? `<div class="breadcrumb">${decisionBreadcrumb}</div>
        <header class="decision-hero ${s.id}">
@@ -732,12 +719,13 @@ for (const source of [...sources.map((f) => path.relative(root, f)), 'ATTRIBUTIO
 
   const comparison = source === comparisonSource;
   const example = source === workedExampleSource;
-  const readerPage = comparison || example;
+  const exaReference = source.startsWith('docs/exa-decision/references/');
+  const readerPage = comparison || example || source === 'docs/exa-decision/guide.md';
   const skillMatch = current.match(/^skills\/([^/]+)\//);
   const parentSkill = skillMatch ? skillById.get(skillMatch[1]) : undefined;
 
-  const backPage = parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
-  const backLabel = parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
+  const backPage = exaReference ? pageFor('docs/exa-decision/guide.md') : parentSkill ? `skills/${parentSkill.id}/index.html` : 'index.html';
+  const backLabel = exaReference ? 'Exa Decisions guide' : parentSkill ? `${parentSkill.name} guide` : 'Curated Skills';
   const description = comparison
     ? 'Choose between Perplexity, TypeSafe Jev, Gemini Decision 2, and Exa Decisions by input modality, grounding, pricing, and confidence semantics.'
     : example

@@ -556,7 +556,7 @@ Estimate the maximum cost before asking to run any live checks.
 - [Narrated charts](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/slides-direct.json) compare Decision 2 with Gemini 4 Neon on eight preselected slide and audio pairs.
 - [A damaged mug and a voice message](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/returns.json) show what changed when we removed the order. [Other recorded checks](https://github.com/goolamabbas/curated-skills/blob/main/examples/gemini-decision-smoke/decision-2.json) cover PDFs, video and grouped questions.
 - [Migration and evaluation notes](../../skills/gemini-decision/references/multimodal-and-evaluation.md) cover changed probability ranges, rating confidence and how to test questions together.
-- [Perplexity Decisions](../pplx-decision/guide.md) can point you to passages in text. [Exa Decisions](../exa-decision/guide.md) makes judgments during search. [Compare the four approaches](../pplx-decision/model-comparison.md).
+- [Perplexity Decisions](../pplx-decision/guide.md) can point you to passages in text. Exa Decisions makes judgments during search. [Compare the four approaches](../pplx-decision/model-comparison.md).
 
 </details>
 

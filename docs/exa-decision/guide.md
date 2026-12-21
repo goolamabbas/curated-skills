@@ -150,7 +150,7 @@ What list of your own would you check more often if the first pass came back wit
 
 Check whether your assistant has access to Exa’s advanced search with Decisions enabled.
 
-Two optional skills help with different parts of the job. [Multi-provider research](https://github.com/goolamabbas/multi-provider-research) helps your assistant choose among the search tools you have available. The [Exa Decisions skill](#install-this-skill) goes into more detail about when to ask Exa for a judgment, how to phrase the question and how to check the answer.
+[Multi-provider research](https://github.com/goolamabbas/multi-provider-research) helps your assistant choose among the search tools you have available.
 
 ### Check your connection
 
@@ -220,7 +220,7 @@ This is an illustrative application record. Store the actual URLs, dates and pas
 
 Set action thresholds using labelled cases and the cost of mistakes. Keep refusals, missing answers and unsupported types separate. Route ambiguous cases to review. Compare your workflow with ordinary reading before claiming it saves time or improves decisions.
 
-See [evaluation and routing](../../skills/exa-decision/references/evaluation-and-thresholding.md) for test cases and a historical threshold example.
+See [evaluation and routing](references/evaluation-and-thresholding.md) for test cases and a historical threshold example.
 
 </details>
 
@@ -238,33 +238,13 @@ A supplier checker should leave the status unverified. Give it a way to record m
 
 </details>
 
-For developers, see the [request and response for a search that combines extraction and judgment](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/supabase.md) and the [REST and MCP reference](../../skills/exa-decision/references/api-and-mcp-snapshot.md).
+For developers, see the [request and response for a search that combines extraction and judgment](https://github.com/goolamabbas/curated-skills/blob/main/examples/exa-decision-smoke/supabase.md) and the [REST and MCP reference](references/api-and-mcp-snapshot.md).
 
 ## Choosing across all four decision surfaces
 
 If you already have the evidence, [Understanding Decision Models](../understanding-decision-models/guide.md) shows how five models used a conversation to decide whether a bank missed a delivery date.
 
 If you're comparing web search with judgments about documents, images, audio or video you already have, see [Perplexity, TypeSafe/Jev, Gemini and Exa compared](../pplx-decision/model-comparison.md). For a broader introduction to search, see [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/).
-
-## Install this skill
-
-- **Any coding agent or app with local file access** (Claude Code, Codex, OpenCode, Command Code, ChatGPT Desktop, Google Antigravity, Grok Build (formerly Cursor), Droid, etc.): Paste this prompt (omit `for all my projects` if you only want it inside one repository):
-
-```text
-Install the exa-decision skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/curated-skills/main/install.md
-```
-
-- **Claude Web, Desktop, or Cowork ZIP upload:** Works on Claude plans that support custom skill uploads (check Anthropic's current plan availability). First turn on **Settings → Capabilities → Create and edit files** (or organization settings on Team/Enterprise plans), download [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip), and upload it in **Customize → Skills → + Create skill → Upload a skill** if you want to design Exa Decisions workflows or run plain-English MCP checks without local repository access. To inspect or edit an existing codebase, use a coding agent with local file access above.
-
-<details>
-<summary>Manual folder copy & CLI options</summary>
-
-- **Command Code CLI:** `cmd skills add goolamabbas/curated-skills --skill exa-decision --global` (installs directly from the repository rather than the checksummed release ZIP).
-- **Manual folder install:** Unzip [`exa-decision.zip`](https://github.com/goolamabbas/curated-skills/releases/latest/download/exa-decision.zip) and copy the complete `exa-decision/` folder (`SKILL.md`, `README.md`, `LICENSE`, `references/`, and `agents/`) into your app's skills directory (`~/.claude/skills/`, `~/.agents/skills/`, `~/.config/opencode/skills/`, `~/.commandcode/skills/`, or `~/.gemini/config/skills/`).
-
-</details>
-
-See the [full installation guide](../../README.md#installation) for checksums and troubleshooting.
 
 ## Copyable examples
 
@@ -307,6 +287,4 @@ has supporting evidence and when the workflow stops searching.
 
 Authored and maintained by Yusuf Goolamabbas as part of [Curated Skills](../../README.md), grounded in Exa's official [Decisions](https://exa.ai/docs/search/decisions) and [MCP](https://exa.ai/docs/reference/exa-mcp) documentation, live checks on 9 December 2026 and a room comparison on 15 December 2026, and operational notes from [Separate Intelligence & Search](https://goolamabbas.github.io/separate-intelligence-and-search/) and [multi-provider-research](https://github.com/goolamabbas/multi-provider-research). Independent practical guide, not an official Exa or TypeSafe publication.
 
-[MIT](../../skills/exa-decision/LICENSE). Keep the license notice with copies of this skill.
-
-[Read the agent instructions (SKILL.md)](../../skills/exa-decision/SKILL.md) · [REST & MCP baseline](../../skills/exa-decision/references/api-and-mcp-snapshot.md) · [Thresholding & evaluation](../../skills/exa-decision/references/evaluation-and-thresholding.md) · [Back to all skills](../../README.md)
+[MIT](../../LICENSE) · [REST & MCP baseline](references/api-and-mcp-snapshot.md) · [Thresholding & evaluation](references/evaluation-and-thresholding.md) · [Back to all skills](../../README.md)

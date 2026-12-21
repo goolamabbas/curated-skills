@@ -7,7 +7,7 @@ description: >-
   and optional `web_grounding`. Use for Perplexity decision-model integrations,
   project-fit assessments, and TypeSafe/Jev-to-Perplexity migrations; not for
   native audio/video/PDF decisions (use `gemini-decision`), live filtered web
-  search decisions (use `exa-decision`), general Perplexity search, or
+  search decisions, general Perplexity search, or
   TypeSafe-only work.
 ---
 
