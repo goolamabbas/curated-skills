@@ -277,6 +277,12 @@ function shell(
   const canonicalPath = current.replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith('/') ? '/' : ''));
   const canonicalUrl = new URL(canonicalPath, siteUrl).href;
   const pageTitle = current === 'index.html' ? title : `${title} · Curated Skills`;
+  const preview = current === 'index.html'
+    ? {
+        file: 'curated-skills-toolbox.png', width: 1734, height: 907,
+        alt: 'A brain beside a green toolbox holding a fountain pen, a magnifying glass and a fan of coloured lenses.',
+      }
+    : { file: 'og-card.png', width: 1200, height: 630, alt: 'Curated Skills: Writing with Minto' };
 
   return `<!doctype html>
 <html lang="en">
@@ -290,14 +296,15 @@ function shell(
   <meta property="og:title" content="${esc(pageTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonicalUrl)}">
-  <meta property="og:image" content="${siteUrl}og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Curated Skills: Writing with Minto">
+  <meta property="og:image" content="${siteUrl}${preview.file}">
+  <meta property="og:image:width" content="${preview.width}">
+  <meta property="og:image:height" content="${preview.height}">
+  <meta property="og:image:alt" content="${esc(preview.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${siteUrl}og-card.png">
+  <meta name="twitter:image" content="${siteUrl}${preview.file}">${current === 'index.html' ? `
+  <meta name="twitter:image:alt" content="${esc(preview.alt)}">` : ''}
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="${lesson ? 'lesson.css' : asset('style.css')}">
   ${current === 'index.html' ? '<link rel="stylesheet" href="home.css">' : ''}
@@ -719,6 +726,7 @@ for (const name of ['style.css', 'app.js']) {
   const parts = [name, 'pplx-decision' + extension, 'gemini-decision' + extension];
   write(name, parts.map(file => fs.readFileSync(path.join(root, 'site', file), 'utf8')).join('\n'));
 }
+write('curated-skills-toolbox.png', fs.readFileSync(path.join(root, 'site', 'curated-skills-toolbox.png')));
 write('og-card.png', fs.readFileSync(path.join(root, 'site', 'og-card.png')));
 
 write(
