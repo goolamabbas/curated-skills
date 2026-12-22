@@ -302,7 +302,7 @@ function shell(
   <link rel="stylesheet" href="${lesson ? 'lesson.css' : asset('style.css')}">
   ${current === 'index.html' ? '<link rel="stylesheet" href="home.css">' : ''}
   <script src="${lesson ? 'lesson.js' : asset('app.js')}" defer></script>
-  ${current === 'index.html' || current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-guide.css')}">` : ''}
+  ${current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-guide.css')}">` : ''}
   ${current === introductionPage ? `<link rel="stylesheet" href="${asset('decision-inbox.css')}">
   <script src="${asset('decision-guide.js')}" defer></script>` : ''}
 </head>
@@ -311,21 +311,32 @@ function shell(
   <div class="wrap">
     <header class="header">
       <a class="brand" href="${home}"><span class="mark" aria-hidden="true">c.</span>Curated Skills</a>
-      <nav class="nav" aria-label="Main navigation">
+      <nav class="nav" aria-label="Main navigation">${current === 'index.html' ? `
+        <a href="${home}#writing">Writing</a>
+        <a href="${home}#research">Research</a>
+        <a href="${home}#decisions">Decisions</a>
+        ${extLink('https://goolamabbas.substack.com/', 'Writing on Substack', 'journal-link')}` : `
         <a href="${asset('skills/minto/index.html')}">Minto</a>
         <a href="${home}#about">About</a>
-        <a href="${asset('install.html')}">Install</a>
+        <a href="${asset('install.html')}">Install</a>`}
       </nav>
     </header>
     <main id="main">${body}</main>
-    <footer class="footer">
+    <footer class="footer">${current === 'index.html' ? `
+      <div>Curated by Yusuf Goolamabbas.</div>
+      <nav aria-label="Footer">
+        <a href="${asset('ATTRIBUTION.html')}">Minto attribution</a>
+        <a href="${asset('LICENSE.html')}">Minto licence</a>
+        <a href="${home}#about">About Yusuf</a>
+        ${extLink(repo, 'Curated Skills on GitHub')}
+      </nav>` : `
       <div>Selected, adapted, and maintained by Yusuf Goolamabbas.<br>Free, open-source playbooks under MIT.</div>
       <nav aria-label="Footer">
         <a href="${asset('ATTRIBUTION.html')}">Attribution</a>
         <a href="${asset('LICENSE.html')}">MIT license</a>
         ${extLink('https://goolamabbas.substack.com/', 'Substack')}
         ${extLink(repo, 'GitHub repository')}
-      </nav>
+      </nav>`}
     </footer>
   </div>
   <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
@@ -513,8 +524,8 @@ for (const [id, name, extra] of retired) {
   }
 }
 
-write('index.html', shell('Curated Skills · Writing with Minto', homepage(),
-  'index.html', 'Compare two versions of a proposal and see how Minto puts the recommendation first.'));
+write('index.html', shell('Curated Skills · Writing, research and decisions', homepage(),
+  'index.html', 'Explore skills I’ve written or adapted for my own use. Each guide includes an example you can try before installing anything.'));
 write('install.html', shell('Install Minto', installBody, 'install.html'));
 
 function writeEarlierRedirect(dir, name) {
