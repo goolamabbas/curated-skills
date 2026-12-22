@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const siteDir = path.join(repoRoot, '_site');
-const expectedOgImage = 'https://goolamabbas.github.io/curated-skills/og-card.png';
+const siteUrl = 'https://goolamabbas.github.io/curated-skills/';
 
 if (!fs.existsSync(siteDir)) {
   console.error('FAIL: _site/ does not exist. Run `cd site && npm run build` first.');
@@ -121,6 +121,17 @@ for (const [file, info] of parsed.entries()) {
   }
   if (!info.canonical) {
     errors.push(`${rel}: missing <link rel="canonical">`);
+  }
+  const expectedOgImage = siteUrl + (rel === 'index.html' ? 'curated-skills-toolbox.png' : 'og-card.png');
+  if (rel === 'index.html') {
+    const m = info.metas;
+    if (m['twitter:image'] !== expectedOgImage || !m['og:image:alt'] || m['twitter:image:alt'] !== m['og:image:alt']) {
+      errors.push('Homepage sharing images and alt text must match');
+    }
+    if (m['og:image:width'] !== '1734' || m['og:image:height'] !== '907' ||
+        !fs.existsSync(path.join(siteDir, 'curated-skills-toolbox.png'))) {
+      errors.push('Expected the 1734 × 907 homepage toolbox image');
+    }
   }
   if (info.metas['og:image'] !== expectedOgImage) {
     errors.push(`${rel}: unexpected og:image (${info.metas['og:image'] || 'missing'})`);
